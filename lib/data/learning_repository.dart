@@ -1,0 +1,477 @@
+import 'dart:math' as math;
+
+import 'package:intl/intl.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../core/review_scheduler.dart';
+import 'app_database.dart';
+import 'models.dart';
+
+class LearningRepository {
+  LearningRepository(this._appDatabase);
+
+  final AppDatabase _appDatabase;
+  final DateFormat _dateFormat = DateFormat('yyyy-MM-dd');
+
+  Future<void> initialize() => _appDatabase.initialize();
+
+  Future<AppSettings> loadSettings() => _appDatabase.loadSettings();
+
+  Future<void> saveSettings(AppSettings settings) =>
+      _appDatabase.saveSettings(settings);
+
+  Future<List<LearningItem>> getAllItems({String query = ''}) async {
+    final db = await _appDatabase.database;
+    final normalized = query.trim();
+    final rows = await db.query(
+      'learning_items',
+      where: normalized.isEmpty
+          ? null
+          : '(term LIKE ? OR translation LIKE ? OR tags LIKE ?)',
+      whereArgs: normalized.isEmpty
+          ? null
+          : ['%$normalized%', '%$normalized%', '%$normalized%'],
+      orderBy: 'difficulty ASC, term COLLATE NOCASE ASC',
+    );
+    return rows.map(LearningItem.fromMap).toList();
+  }
+
+  Future<LearningItem> getItem(String id) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      'learning_items',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    if (rows.isEmpty) throw StateError('找不到學習項目 $id');
+    return LearningItem.fromMap(rows.first);
+  }
+
+  Future<ReviewState?> getReviewState(String itemId) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      'review_states',
+      where: 'item_id = ?',
+      whereArgs: [itemId],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : ReviewState.fromMap(rows.first);
+  }
+
+  Future<StudySession?> getActiveSession() async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      'study_sessions',
+      where: 'is_completed = 0',
+      orderBy: 'started_at DESC',
+      limit: 1,
+    );
+    return rows.isEmpty ? null : StudySession.fromMap(rows.first);
+  }
+
+  Future<StudySession> getOrCreateTodaySession(
+    int goal, {
+    List<String>? preferredItemIds,
+  }) async {
+    final active = await getActiveSession();
+    if (active != null) return active;
+    final db = await _appDatabase.database;
+    final now = DateTime.now();
+    final dueRows = await db.rawQuery(
+      '''
+      SELECT learning_items.id
+      FROM learning_items
+      JOIN review_states ON review_states.item_id = learning_items.id
+      WHERE review_states.due_at <= ?
+      ORDER BY review_states.due_at ASC
+    ''',
+      [now.toIso8601String()],
+    );
+    final mistakeRows = await db.rawQuery('''
+      SELECT item_id AS id
+      FROM mistakes
+      WHERE is_active = 1
+      ORDER BY last_mistake_at DESC
+    ''');
+    final newRows = await db.rawQuery('''
+      SELECT learning_items.id
+      FROM learning_items
+      LEFT JOIN review_states ON review_states.item_id = learning_items.id
+      WHERE review_states.item_id IS NULL
+      ORDER BY learning_items.difficulty ASC, learning_items.id ASC
+    ''');
+
+    final queue = <String>[];
+    void appendUnique(Iterable<String> values) {
+      for (final id in values) {
+        if (queue.length >= goal) break;
+        if (!queue.contains(id)) queue.add(id);
+      }
+    }
+
+    if (preferredItemIds != null && preferredItemIds.isNotEmpty) {
+      appendUnique(preferredItemIds);
+    } else {
+      appendUnique(dueRows.map((row) => row['id']! as String));
+      appendUnique(mistakeRows.map((row) => row['id']! as String));
+      appendUnique(newRows.map((row) => row['id']! as String));
+    }
+    if (queue.isEmpty) {
+      final fallback = await db.query(
+        'learning_items',
+        columns: ['id'],
+        orderBy: 'RANDOM()',
+        limit: math.max(1, goal),
+      );
+      appendUnique(fallback.map((row) => row['id']! as String));
+    }
+    final session = StudySession(
+      id: now.microsecondsSinceEpoch.toString(),
+      localDate: _dateFormat.format(now),
+      itemIds: queue,
+      currentIndex: 0,
+      startedAt: now,
+      draft: '',
+      isCompleted: false,
+    );
+    await db.insert('study_sessions', session.toMap());
+    return session;
+  }
+
+  ExerciseType exerciseTypeFor(StudySession session) {
+    final index = session.currentIndex;
+    return ExerciseType.values[index % ExerciseType.values.length];
+  }
+
+  Future<void> saveDraft(StudySession session, String draft) async {
+    final db = await _appDatabase.database;
+    await db.update(
+      'study_sessions',
+      {'draft': draft},
+      where: 'id = ?',
+      whereArgs: [session.id],
+    );
+  }
+
+  Future<ReviewResult> recordResult({
+    required StudySession session,
+    required LearningItem item,
+    required ExerciseType exerciseType,
+    required String firstAnswer,
+    required String finalAnswer,
+    required bool independentCorrect,
+    required int hintCount,
+    required bool revealedAnswer,
+    required Duration elapsed,
+  }) async {
+    final db = await _appDatabase.database;
+    final now = DateTime.now();
+    final previous = await getReviewState(item.id);
+    final result = ReviewScheduler.schedule(
+      itemId: item.id,
+      previous: previous,
+      independentCorrect: independentCorrect,
+      hintCount: hintCount,
+      elapsed: elapsed,
+      now: now,
+    );
+    await db.transaction((txn) async {
+      await txn.insert(
+        'review_states',
+        result.state.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await txn.insert('review_logs', {
+        'item_id': item.id,
+        'exercise_type': exerciseType.value,
+        'first_answer': firstAnswer,
+        'final_answer': finalAnswer,
+        'independent_correct': independentCorrect ? 1 : 0,
+        'hint_count': hintCount,
+        'revealed_answer': revealedAnswer ? 1 : 0,
+        'duration_ms': elapsed.inMilliseconds,
+        'scheduled_due': result.state.dueAt.toIso8601String(),
+        'content_version': item.contentVersion,
+        'created_at': now.toIso8601String(),
+        'local_date': _dateFormat.format(now),
+      });
+      final existingMistake = await txn.query(
+        'mistakes',
+        where: 'item_id = ?',
+        whereArgs: [item.id],
+        limit: 1,
+      );
+      if (!independentCorrect) {
+        await txn.insert('mistakes', {
+          'item_id': item.id,
+          'error_type': exerciseType == ExerciseType.spelling
+              ? '拼字錯誤'
+              : exerciseType == ExerciseType.ordering
+              ? '語序錯誤'
+              : '回想錯誤',
+          'first_answer': firstAnswer,
+          'correct_answer': item.acceptableAnswers.first,
+          'count': existingMistake.isEmpty
+              ? 1
+              : (existingMistake.first['count']! as int) + 1,
+          'last_mistake_at': now.toIso8601String(),
+          'consecutive_correct': 0,
+          'is_active': 1,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+      } else if (existingMistake.isNotEmpty) {
+        final correct =
+            (existingMistake.first['consecutive_correct']! as int) + 1;
+        await txn.update(
+          'mistakes',
+          {'consecutive_correct': correct, 'is_active': correct >= 2 ? 0 : 1},
+          where: 'item_id = ?',
+          whereArgs: [item.id],
+        );
+      }
+      await txn.update(
+        'study_sessions',
+        {'draft': ''},
+        where: 'id = ?',
+        whereArgs: [session.id],
+      );
+    });
+    return result;
+  }
+
+  Future<StudySession> moveNext(StudySession session) async {
+    final nextIndex = session.currentIndex + 1;
+    final complete = nextIndex >= session.itemIds.length;
+    final updated = session.copyWith(
+      currentIndex: nextIndex,
+      draft: '',
+      isCompleted: complete,
+    );
+    final db = await _appDatabase.database;
+    await db.update(
+      'study_sessions',
+      {
+        'current_index': updated.currentIndex,
+        'draft': '',
+        'is_completed': complete ? 1 : 0,
+      },
+      where: 'id = ?',
+      whereArgs: [session.id],
+    );
+    return updated;
+  }
+
+  Future<bool> isFavorite(String itemId) async {
+    final db = await _appDatabase.database;
+    final result =
+        Sqflite.firstIntValue(
+          await db.rawQuery('SELECT COUNT(*) FROM wordbook WHERE item_id = ?', [
+            itemId,
+          ]),
+        ) ??
+        0;
+    return result > 0;
+  }
+
+  Future<bool> toggleFavorite(String itemId) async {
+    final db = await _appDatabase.database;
+    if (await isFavorite(itemId)) {
+      await db.delete('wordbook', where: 'item_id = ?', whereArgs: [itemId]);
+      return false;
+    }
+    await db.insert('wordbook', {
+      'item_id': itemId,
+      'saved_at': DateTime.now().toIso8601String(),
+      'note': '',
+      'tags': '[]',
+    });
+    return true;
+  }
+
+  Future<List<LearningItem>> getFavorites({String query = ''}) async {
+    final db = await _appDatabase.database;
+    final normalized = query.trim();
+    final rows = await db.rawQuery('''
+      SELECT learning_items.*
+      FROM learning_items
+      JOIN wordbook ON wordbook.item_id = learning_items.id
+      ${normalized.isEmpty ? '' : 'WHERE learning_items.term LIKE ? OR learning_items.translation LIKE ?'}
+      ORDER BY wordbook.saved_at DESC
+    ''', normalized.isEmpty ? [] : ['%$normalized%', '%$normalized%']);
+    return rows.map(LearningItem.fromMap).toList();
+  }
+
+  Future<List<MistakeEntry>> getMistakes() async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery('''
+      SELECT learning_items.*, mistakes.error_type, mistakes.first_answer,
+             mistakes.correct_answer, mistakes.count, mistakes.last_mistake_at,
+             mistakes.consecutive_correct
+      FROM mistakes
+      JOIN learning_items ON learning_items.id = mistakes.item_id
+      WHERE mistakes.is_active = 1
+      ORDER BY mistakes.last_mistake_at DESC
+    ''');
+    return rows
+        .map(
+          (row) => MistakeEntry(
+            item: LearningItem.fromMap(row),
+            errorType: row['error_type']! as String,
+            firstAnswer: row['first_answer']! as String,
+            correctAnswer: row['correct_answer']! as String,
+            count: row['count']! as int,
+            lastMistakeAt: DateTime.parse(row['last_mistake_at']! as String),
+            consecutiveCorrect: row['consecutive_correct']! as int,
+          ),
+        )
+        .toList();
+  }
+
+  Future<HomeSnapshot> getHomeSnapshot() async {
+    final db = await _appDatabase.database;
+    final now = DateTime.now();
+    final today = _dateFormat.format(now);
+    final todayRows = await db.rawQuery(
+      '''
+      SELECT COUNT(*) AS total,
+             COALESCE(SUM(independent_correct), 0) AS correct
+      FROM review_logs WHERE local_date = ?
+    ''',
+      [today],
+    );
+    final dueCount =
+        Sqflite.firstIntValue(
+          await db.rawQuery(
+            'SELECT COUNT(*) FROM review_states WHERE due_at <= ?',
+            [now.toIso8601String()],
+          ),
+        ) ??
+        0;
+    final newCount =
+        Sqflite.firstIntValue(
+          await db.rawQuery('''
+          SELECT COUNT(*) FROM learning_items
+          LEFT JOIN review_states ON review_states.item_id = learning_items.id
+          WHERE review_states.item_id IS NULL
+        '''),
+        ) ??
+        0;
+    final totalLearned =
+        Sqflite.firstIntValue(
+          await db.rawQuery('SELECT COUNT(*) FROM review_states'),
+        ) ??
+        0;
+    final favorites =
+        Sqflite.firstIntValue(
+          await db.rawQuery('SELECT COUNT(*) FROM wordbook'),
+        ) ??
+        0;
+    final mistakes =
+        Sqflite.firstIntValue(
+          await db.rawQuery(
+            'SELECT COUNT(*) FROM mistakes WHERE is_active = 1',
+          ),
+        ) ??
+        0;
+    final active = await getActiveSession();
+    return HomeSnapshot(
+      todayCompleted: todayRows.first['total']! as int,
+      todayCorrect: todayRows.first['correct']! as int,
+      dueCount: dueCount,
+      newCount: newCount,
+      streak: await _calculateStreak(db, now),
+      totalLearned: totalLearned,
+      favoriteCount: favorites,
+      mistakeCount: mistakes,
+      weeklyCounts: await _weeklyCounts(db, now),
+      hasActiveSession: active != null,
+    );
+  }
+
+  Future<int> _calculateStreak(Database db, DateTime now) async {
+    final rows = await db.rawQuery(
+      'SELECT DISTINCT local_date FROM review_logs ORDER BY local_date DESC',
+    );
+    final learnedDates = rows
+        .map((row) => row['local_date']! as String)
+        .toSet();
+    var cursor = DateTime(now.year, now.month, now.day);
+    if (!learnedDates.contains(_dateFormat.format(cursor))) {
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    var streak = 0;
+    while (learnedDates.contains(_dateFormat.format(cursor))) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
+  Future<List<int>> _weeklyCounts(Database db, DateTime now) async {
+    final counts = <int>[];
+    for (var offset = 6; offset >= 0; offset--) {
+      final date = _dateFormat.format(now.subtract(Duration(days: offset)));
+      counts.add(
+        Sqflite.firstIntValue(
+              await db.rawQuery(
+                'SELECT COUNT(*) FROM review_logs WHERE local_date = ?',
+                [date],
+              ),
+            ) ??
+            0,
+      );
+    }
+    return counts;
+  }
+
+  Future<StatsSnapshot> getStats() async {
+    final db = await _appDatabase.database;
+    final now = DateTime.now();
+    final totals = (await db.rawQuery('''
+      SELECT COUNT(*) AS total,
+             COALESCE(SUM(independent_correct), 0) AS correct
+      FROM review_logs
+    ''')).first;
+    final total = totals['total']! as int;
+    final correct = totals['correct']! as int;
+    final reviewed =
+        Sqflite.firstIntValue(
+          await db.rawQuery('''
+          SELECT COUNT(*) FROM review_states
+          WHERE status = '複習'
+        '''),
+        ) ??
+        0;
+    final learned =
+        Sqflite.firstIntValue(
+          await db.rawQuery('SELECT COUNT(*) FROM review_states'),
+        ) ??
+        0;
+    final weakRows = await db.rawQuery('''
+      SELECT exercise_type, AVG(independent_correct) AS accuracy
+      FROM review_logs
+      GROUP BY exercise_type
+      ORDER BY accuracy ASC
+      LIMIT 1
+    ''');
+    final weakest = weakRows.isEmpty
+        ? '尚無資料'
+        : ExerciseTypeX.fromValue(
+            weakRows.first['exercise_type']! as String,
+          ).label;
+    return StatsSnapshot(
+      weeklyCounts: await _weeklyCounts(db, now),
+      totalAnswers: total,
+      accuracy: total == 0 ? 0 : correct / total,
+      retention: learned == 0 ? 0 : reviewed / learned,
+      weakestType: weakest,
+    );
+  }
+
+  Future<Map<String, Object?>> exportData() => _appDatabase.exportData();
+
+  Future<void> importData(Map<String, Object?> data) =>
+      _appDatabase.importData(data);
+
+  Future<void> clearUserData() => _appDatabase.clearUserData();
+}

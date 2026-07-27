@@ -1,0 +1,384 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/answer_utils.dart';
+import '../data/learning_repository.dart';
+import '../data/models.dart';
+import 'app_providers.dart';
+
+enum StudyPhase { asking, retry, feedback, completed }
+
+class StudyState {
+  const StudyState({
+    this.isLoading = true,
+    this.session,
+    this.item,
+    this.reviewState,
+    this.exerciseType = ExerciseType.fill,
+    this.phase = StudyPhase.asking,
+    this.answer = '',
+    this.selectedChunks = const [],
+    this.remainingChunks = const [],
+    this.firstAnswer = '',
+    this.hintCount = 0,
+    this.hintText,
+    this.feedbackText,
+    this.finalCorrect = false,
+    this.revealedAnswer = false,
+    this.nextDue,
+    this.isFavorite = false,
+    this.correctCount = 0,
+    this.needsReviewCount = 0,
+    this.error,
+  });
+
+  final bool isLoading;
+  final StudySession? session;
+  final LearningItem? item;
+  final ReviewState? reviewState;
+  final ExerciseType exerciseType;
+  final StudyPhase phase;
+  final String answer;
+  final List<String> selectedChunks;
+  final List<String> remainingChunks;
+  final String firstAnswer;
+  final int hintCount;
+  final String? hintText;
+  final String? feedbackText;
+  final bool finalCorrect;
+  final bool revealedAnswer;
+  final DateTime? nextDue;
+  final bool isFavorite;
+  final int correctCount;
+  final int needsReviewCount;
+  final Object? error;
+
+  int get questionNumber => (session?.currentIndex ?? 0) + 1;
+  int get totalQuestions => session?.itemIds.length ?? 0;
+
+  StudyState copyWith({
+    bool? isLoading,
+    StudySession? session,
+    LearningItem? item,
+    ReviewState? reviewState,
+    ExerciseType? exerciseType,
+    StudyPhase? phase,
+    String? answer,
+    List<String>? selectedChunks,
+    List<String>? remainingChunks,
+    String? firstAnswer,
+    int? hintCount,
+    String? hintText,
+    String? feedbackText,
+    bool? finalCorrect,
+    bool? revealedAnswer,
+    DateTime? nextDue,
+    bool? isFavorite,
+    int? correctCount,
+    int? needsReviewCount,
+    Object? error,
+    bool clearHint = false,
+    bool clearFeedback = false,
+    bool clearError = false,
+  }) => StudyState(
+    isLoading: isLoading ?? this.isLoading,
+    session: session ?? this.session,
+    item: item ?? this.item,
+    reviewState: reviewState ?? this.reviewState,
+    exerciseType: exerciseType ?? this.exerciseType,
+    phase: phase ?? this.phase,
+    answer: answer ?? this.answer,
+    selectedChunks: selectedChunks ?? this.selectedChunks,
+    remainingChunks: remainingChunks ?? this.remainingChunks,
+    firstAnswer: firstAnswer ?? this.firstAnswer,
+    hintCount: hintCount ?? this.hintCount,
+    hintText: clearHint ? null : hintText ?? this.hintText,
+    feedbackText: clearFeedback ? null : feedbackText ?? this.feedbackText,
+    finalCorrect: finalCorrect ?? this.finalCorrect,
+    revealedAnswer: revealedAnswer ?? this.revealedAnswer,
+    nextDue: nextDue ?? this.nextDue,
+    isFavorite: isFavorite ?? this.isFavorite,
+    correctCount: correctCount ?? this.correctCount,
+    needsReviewCount: needsReviewCount ?? this.needsReviewCount,
+    error: clearError ? null : error ?? this.error,
+  );
+}
+
+class StudyController extends StateNotifier<StudyState> {
+  StudyController(this._repository, this._settings, {this.preferredItemIds})
+    : super(const StudyState()) {
+    initialize();
+  }
+
+  final LearningRepository _repository;
+  final AppSettings _settings;
+  final List<String>? preferredItemIds;
+  DateTime _questionStartedAt = DateTime.now();
+
+  Future<void> initialize() async {
+    try {
+      final session = await _repository.getOrCreateTodaySession(
+        _settings.dailyGoal,
+        preferredItemIds: preferredItemIds,
+      );
+      await _loadQuestion(session);
+    } catch (error) {
+      state = state.copyWith(isLoading: false, error: error);
+    }
+  }
+
+  Future<void> _loadQuestion(StudySession session) async {
+    if (session.currentIndex >= session.itemIds.length || session.isCompleted) {
+      state = state.copyWith(
+        isLoading: false,
+        session: session,
+        phase: StudyPhase.completed,
+      );
+      return;
+    }
+    final item = await _repository.getItem(
+      session.itemIds[session.currentIndex],
+    );
+    final review = await _repository.getReviewState(item.id);
+    final favorite = await _repository.isFavorite(item.id);
+    var answer = '';
+    var selected = <String>[];
+    var firstAnswer = '';
+    var hintCount = 0;
+    var phase = StudyPhase.asking;
+    String? hintText;
+    if (session.draft.isNotEmpty) {
+      try {
+        final draft = jsonDecode(session.draft) as Map<String, dynamic>;
+        answer = draft['answer'] as String? ?? '';
+        selected = List<String>.from(draft['selected'] as List? ?? const []);
+        firstAnswer = draft['firstAnswer'] as String? ?? '';
+        hintCount = draft['hintCount'] as int? ?? 0;
+        hintText = draft['hintText'] as String?;
+        if (draft['phase'] == 'retry') phase = StudyPhase.retry;
+      } catch (_) {
+        answer = session.draft;
+      }
+    }
+    final remaining = [...item.chunks];
+    for (final chunk in selected) {
+      remaining.remove(chunk);
+    }
+    _questionStartedAt = DateTime.now();
+    state = StudyState(
+      isLoading: false,
+      session: session,
+      item: item,
+      reviewState: review,
+      exerciseType: _repository.exerciseTypeFor(session),
+      phase: phase,
+      answer: answer,
+      selectedChunks: selected,
+      remainingChunks: remaining,
+      firstAnswer: firstAnswer,
+      hintCount: hintCount,
+      hintText: hintText,
+      isFavorite: favorite,
+      correctCount: state.correctCount,
+      needsReviewCount: state.needsReviewCount,
+    );
+  }
+
+  Future<void> _persistDraft() {
+    final session = state.session;
+    if (session == null) return Future.value();
+    return _repository.saveDraft(
+      session,
+      jsonEncode({
+        'answer': state.answer,
+        'selected': state.selectedChunks,
+        'firstAnswer': state.firstAnswer,
+        'hintCount': state.hintCount,
+        'hintText': state.hintText,
+        'phase': state.phase == StudyPhase.retry ? 'retry' : 'asking',
+      }),
+    );
+  }
+
+  Future<void> updateAnswer(String value) async {
+    if (state.phase != StudyPhase.asking && state.phase != StudyPhase.retry) {
+      return;
+    }
+    state = state.copyWith(answer: value, clearError: true);
+    await _persistDraft();
+  }
+
+  Future<void> selectChunk(String chunk) async {
+    if (state.phase != StudyPhase.asking && state.phase != StudyPhase.retry) {
+      return;
+    }
+    final remaining = [...state.remainingChunks]..remove(chunk);
+    state = state.copyWith(
+      selectedChunks: [...state.selectedChunks, chunk],
+      remainingChunks: remaining,
+      clearError: true,
+    );
+    await _persistDraft();
+  }
+
+  Future<void> removeChunkAt(int index) async {
+    if (state.phase != StudyPhase.asking && state.phase != StudyPhase.retry) {
+      return;
+    }
+    final selected = [...state.selectedChunks];
+    final chunk = selected.removeAt(index);
+    state = state.copyWith(
+      selectedChunks: selected,
+      remainingChunks: [...state.remainingChunks, chunk],
+      clearError: true,
+    );
+    await _persistDraft();
+  }
+
+  String get _currentAnswer {
+    if (state.exerciseType == ExerciseType.ordering) {
+      return state.selectedChunks.join(' ');
+    }
+    return state.answer.trim();
+  }
+
+  bool _isCorrect(String answer) {
+    final item = state.item!;
+    return switch (state.exerciseType) {
+      ExerciseType.fill => AnswerUtils.matches(answer, item.acceptableAnswers),
+      ExerciseType.spelling => AnswerUtils.matches(answer, [item.term]),
+      ExerciseType.ordering =>
+        AnswerUtils.normalize(answer) == AnswerUtils.normalize(item.example),
+    };
+  }
+
+  Future<void> checkAnswer() async {
+    final answer = _currentAnswer;
+    if (answer.isEmpty) {
+      state = state.copyWith(error: '請先輸入或排列答案');
+      return;
+    }
+    final correct = _isCorrect(answer);
+    if (state.phase == StudyPhase.asking && !correct) {
+      final item = state.item!;
+      final hint = state.exerciseType == ExerciseType.spelling
+          ? AnswerUtils.differenceHint(answer, item.term)
+          : state.exerciseType == ExerciseType.ordering
+          ? '語序還不正確。點選已排詞塊可撤回，再重新排列。'
+          : '答案還差一點。請留意片語的每個單字與空格。';
+      state = state.copyWith(
+        phase: StudyPhase.retry,
+        firstAnswer: answer,
+        hintText: hint,
+        feedbackText: '第一次答案已保留，修正後再確認一次。',
+      );
+      await _persistDraft();
+      return;
+    }
+    final independentCorrect =
+        state.phase == StudyPhase.asking && correct && state.hintCount == 0;
+    await _finalize(
+      firstAnswer: state.firstAnswer.isEmpty ? answer : state.firstAnswer,
+      finalAnswer: answer,
+      independentCorrect: independentCorrect,
+      finalCorrect: correct,
+      revealed: false,
+    );
+  }
+
+  Future<void> showAnswer() async {
+    if (state.phase == StudyPhase.feedback) return;
+    final answer = _currentAnswer;
+    await _finalize(
+      firstAnswer: state.firstAnswer.isEmpty ? answer : state.firstAnswer,
+      finalAnswer: answer,
+      independentCorrect: false,
+      finalCorrect: false,
+      revealed: true,
+    );
+  }
+
+  Future<void> _finalize({
+    required String firstAnswer,
+    required String finalAnswer,
+    required bool independentCorrect,
+    required bool finalCorrect,
+    required bool revealed,
+  }) async {
+    final session = state.session!;
+    final item = state.item!;
+    state = state.copyWith(isLoading: true, clearError: true);
+    try {
+      final result = await _repository.recordResult(
+        session: session,
+        item: item,
+        exerciseType: state.exerciseType,
+        firstAnswer: firstAnswer,
+        finalAnswer: finalAnswer,
+        independentCorrect: independentCorrect,
+        hintCount: state.hintCount,
+        revealedAnswer: revealed,
+        elapsed: DateTime.now().difference(_questionStartedAt),
+      );
+      final feedback = independentCorrect
+          ? '獨立答對，做得很好。'
+          : finalCorrect
+          ? '修正成功；第一次錯誤仍保留，稍後會較快複習。'
+          : revealed
+          ? '已顯示答案，這題會安排近期重學。'
+          : '這次先記住正解，稍後再挑戰一次。';
+      state = state.copyWith(
+        isLoading: false,
+        phase: StudyPhase.feedback,
+        finalCorrect: finalCorrect,
+        revealedAnswer: revealed || !finalCorrect,
+        feedbackText: feedback,
+        nextDue: result.state.dueAt,
+        reviewState: result.state,
+        correctCount: state.correctCount + (independentCorrect ? 1 : 0),
+        needsReviewCount: state.needsReviewCount + (independentCorrect ? 0 : 1),
+      );
+    } catch (error) {
+      state = state.copyWith(isLoading: false, error: error);
+    }
+  }
+
+  Future<void> useHint() async {
+    final item = state.item;
+    if (item == null || state.phase == StudyPhase.feedback) return;
+    final hint = switch (state.exerciseType) {
+      ExerciseType.fill =>
+        '提示：${item.acceptableAnswers.first.split(' ').map((word) => '${word[0]}${'＿' * (word.length - 1)}').join(' ')}',
+      ExerciseType.spelling =>
+        '提示：共 ${item.term.replaceAll(' ', '').length} 個字母，以「${item.term[0].toUpperCase()}」開頭。',
+      ExerciseType.ordering => '提示：句子以「${item.chunks.first}」開頭；片語詞塊不需拆開。',
+    };
+    state = state.copyWith(hintCount: state.hintCount + 1, hintText: hint);
+    await _persistDraft();
+  }
+
+  Future<void> toggleFavorite() async {
+    final item = state.item;
+    if (item == null) return;
+    final favorite = await _repository.toggleFavorite(item.id);
+    state = state.copyWith(isFavorite: favorite);
+  }
+
+  Future<void> nextQuestion() async {
+    final session = state.session;
+    if (session == null || state.phase != StudyPhase.feedback) return;
+    state = state.copyWith(isLoading: true);
+    final updated = await _repository.moveNext(session);
+    await _loadQuestion(updated);
+  }
+}
+
+final studyControllerProvider = StateNotifierProvider.autoDispose
+    .family<StudyController, StudyState, List<String>?>(
+      (ref, preferredItemIds) => StudyController(
+        ref.watch(repositoryProvider),
+        ref.watch(appControllerProvider).settings,
+        preferredItemIds: preferredItemIds,
+      ),
+    );

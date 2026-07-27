@@ -1,0 +1,752 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../core/app_theme.dart';
+import '../data/models.dart';
+import '../providers/app_providers.dart';
+import '../providers/study_controller.dart';
+import '../widgets/common_widgets.dart';
+
+class StudyScreen extends ConsumerStatefulWidget {
+  const StudyScreen({super.key, this.preferredItemIds});
+
+  final List<String>? preferredItemIds;
+
+  @override
+  ConsumerState<StudyScreen> createState() => _StudyScreenState();
+}
+
+class _StudyScreenState extends ConsumerState<StudyScreen> {
+  final _textController = TextEditingController();
+  final _focusNode = FocusNode();
+  String? _loadedItemId;
+  String? _autoPlayedItemId;
+
+  @override
+  void dispose() {
+    _textController.dispose();
+    _focusNode.dispose();
+    ref.read(ttsServiceProvider).stop();
+    super.dispose();
+  }
+
+  Future<void> _speak(String text, double speed) async {
+    try {
+      await ref.read(ttsServiceProvider).speak(text, speed: speed);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('目前無法播放。請確認裝置已安裝英文語音。')));
+    }
+  }
+
+  Future<void> _requestExit(StudyState state) async {
+    if (state.phase == StudyPhase.completed ||
+        state.phase == StudyPhase.feedback ||
+        (state.answer.isEmpty && state.selectedChunks.isEmpty)) {
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('暫停這次練習？'),
+        content: const Text('目前答案與題號已保存在本機，下次可從同一題繼續。'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('繼續作答'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('暫停離開'),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = studyControllerProvider(widget.preferredItemIds);
+    final state = ref.watch(provider);
+    final controller = ref.read(provider.notifier);
+    final settings = ref.watch(appControllerProvider).settings;
+
+    if (state.item != null && _loadedItemId != state.item!.id) {
+      _loadedItemId = state.item!.id;
+      _textController.text = state.answer;
+      _textController.selection = TextSelection.collapsed(
+        offset: _textController.text.length,
+      );
+    }
+    if (settings.autoPlay &&
+        state.item != null &&
+        _autoPlayedItemId != state.item!.id) {
+      _autoPlayedItemId = state.item!.id;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _speak(state.item!.example, settings.playbackSpeed);
+      });
+    }
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _requestExit(state);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: AppTheme.cream,
+          surfaceTintColor: AppTheme.cream,
+          leading: IconButton(
+            tooltip: '暫停並返回',
+            onPressed: () => _requestExit(state),
+            icon: const Icon(Icons.close_rounded),
+          ),
+          title: state.phase == StudyPhase.completed
+              ? const Text('本次完成')
+              : Text('${state.questionNumber} / ${state.totalQuestions}'),
+          centerTitle: true,
+          actions: [
+            if (state.item != null)
+              IconButton(
+                tooltip: state.isFavorite ? '取消收藏' : '加入單字本',
+                onPressed: controller.toggleFavorite,
+                icon: Icon(
+                  state.isFavorite
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
+                  color: state.isFavorite ? AppTheme.gold : null,
+                ),
+              ),
+          ],
+          bottom:
+              state.totalQuestions > 0 && state.phase != StudyPhase.completed
+              ? PreferredSize(
+                  preferredSize: const Size.fromHeight(5),
+                  child: LinearProgressIndicator(
+                    value: state.questionNumber / state.totalQuestions,
+                    minHeight: 5,
+                    backgroundColor: AppTheme.mint,
+                  ),
+                )
+              : null,
+        ),
+        body: state.isLoading && state.item == null
+            ? const LoadingPane()
+            : state.error != null && state.item == null
+            ? ErrorPane(error: state.error!, onRetry: controller.initialize)
+            : state.phase == StudyPhase.completed
+            ? _SessionComplete(
+                total: state.totalQuestions,
+                correct: state.correctCount,
+                needsReview: state.needsReviewCount,
+                onDone: () => Navigator.of(context).pop(),
+              )
+            : _QuestionBody(
+                state: state,
+                controller: controller,
+                textController: _textController,
+                focusNode: _focusNode,
+                settings: settings,
+                onSpeak: _speak,
+              ),
+        bottomNavigationBar:
+            state.item == null || state.phase == StudyPhase.completed
+            ? null
+            : _StudyActions(
+                state: state,
+                settings: settings,
+                onHint: controller.useHint,
+                onShowAnswer: controller.showAnswer,
+                onCheck: controller.checkAnswer,
+                onNext: controller.nextQuestion,
+              ),
+      ),
+    );
+  }
+}
+
+class _QuestionBody extends StatelessWidget {
+  const _QuestionBody({
+    required this.state,
+    required this.controller,
+    required this.textController,
+    required this.focusNode,
+    required this.settings,
+    required this.onSpeak,
+  });
+
+  final StudyState state;
+  final StudyController controller;
+  final TextEditingController textController;
+  final FocusNode focusNode;
+  final AppSettings settings;
+  final Future<void> Function(String, double) onSpeak;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = state.item!;
+    final canEdit = state.phase != StudyPhase.feedback;
+    return SingleChildScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 190),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              Chip(
+                avatar: const Icon(Icons.extension_rounded, size: 18),
+                label: Text(state.exerciseType.label),
+              ),
+              Chip(label: Text('難度 ${item.difficulty}')),
+              Chip(label: Text(state.reviewState?.status ?? '新學')),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Text(
+            _instructionFor(state.exerciseType),
+            style: const TextStyle(
+              color: AppTheme.forest,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.exampleTranslation,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => onSpeak(item.example, settings.playbackSpeed),
+                icon: const Icon(Icons.volume_up_rounded),
+                label: Text('${settings.playbackSpeed}× 例句'),
+              ),
+              const SizedBox(width: 8),
+              IconButton.filledTonal(
+                tooltip: '慢速播放例句',
+                onPressed: () => onSpeak(item.example, 0.75),
+                icon: const Icon(Icons.slow_motion_video_rounded),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: switch (state.exerciseType) {
+                ExerciseType.fill => _TextExercise(
+                  prompt: item.blankedExample,
+                  hint: '輸入缺少的單字或片語',
+                  controller: textController,
+                  focusNode: focusNode,
+                  enabled: canEdit,
+                  onChanged: controller.updateAnswer,
+                ),
+                ExerciseType.spelling => _TextExercise(
+                  prompt: '${item.partOfSpeech}  ${item.translation}',
+                  secondary: item.definitionEn,
+                  hint: '拼出英文答案',
+                  controller: textController,
+                  focusNode: focusNode,
+                  enabled: canEdit,
+                  onChanged: controller.updateAnswer,
+                ),
+                ExerciseType.ordering => _OrderingExercise(
+                  state: state,
+                  enabled: canEdit,
+                  onSelect: controller.selectChunk,
+                  onRemove: controller.removeChunkAt,
+                ),
+              },
+            ),
+          ),
+          if (state.error != null) ...[
+            const SizedBox(height: 12),
+            _Notice(
+              icon: Icons.info_outline_rounded,
+              text: '${state.error}',
+              color: AppTheme.coral,
+            ),
+          ],
+          if (state.hintText != null) ...[
+            const SizedBox(height: 12),
+            _Notice(
+              icon: Icons.lightbulb_outline_rounded,
+              text: state.hintText!,
+              color: AppTheme.gold,
+            ),
+          ],
+          if (state.phase == StudyPhase.retry &&
+              state.feedbackText != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              state.feedbackText!,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ],
+          if (state.phase == StudyPhase.feedback) ...[
+            const SizedBox(height: 18),
+            _FeedbackCard(
+              state: state,
+              onSpeak: onSpeak,
+              speed: settings.playbackSpeed,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  String _instructionFor(ExerciseType type) => switch (type) {
+    ExerciseType.fill => '依照中文提示，完成英文句子',
+    ExerciseType.spelling => '看提示，拼出單字或片語',
+    ExerciseType.ordering => '點選詞塊，排成自然的英文句子',
+  };
+}
+
+class _TextExercise extends StatelessWidget {
+  const _TextExercise({
+    required this.prompt,
+    required this.hint,
+    required this.controller,
+    required this.focusNode,
+    required this.enabled,
+    required this.onChanged,
+    this.secondary,
+  });
+
+  final String prompt;
+  final String? secondary;
+  final String hint;
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          prompt,
+          style: const TextStyle(
+            color: AppTheme.ink,
+            fontSize: 21,
+            height: 1.45,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        if (secondary != null) ...[
+          const SizedBox(height: 8),
+          Text(secondary!, style: Theme.of(context).textTheme.bodyMedium),
+        ],
+        const SizedBox(height: 20),
+        TextField(
+          controller: controller,
+          focusNode: focusNode,
+          enabled: enabled,
+          autocorrect: false,
+          enableSuggestions: false,
+          textCapitalization: TextCapitalization.none,
+          keyboardType: TextInputType.visiblePassword,
+          onChanged: onChanged,
+          onSubmitted: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+          decoration: InputDecoration(
+            labelText: hint,
+            prefixIcon: const Icon(Icons.keyboard_rounded),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _OrderingExercise extends StatelessWidget {
+  const _OrderingExercise({
+    required this.state,
+    required this.enabled,
+    required this.onSelect,
+    required this.onRemove,
+  });
+
+  final StudyState state;
+  final bool enabled;
+  final ValueChanged<String> onSelect;
+  final ValueChanged<int> onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          constraints: const BoxConstraints(minHeight: 92),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF3F6F3),
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(color: const Color(0xFFD7DDD8)),
+          ),
+          child: state.selectedChunks.isEmpty
+              ? const Center(child: Text('依序點選下方詞塊'))
+              : Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: List.generate(
+                    state.selectedChunks.length,
+                    (index) => InputChip(
+                      label: Text(state.selectedChunks[index]),
+                      onDeleted: enabled ? () => onRemove(index) : null,
+                      deleteIcon: const Icon(Icons.undo_rounded, size: 18),
+                    ),
+                  ),
+                ),
+        ),
+        const SizedBox(height: 20),
+        Wrap(
+          spacing: 8,
+          runSpacing: 10,
+          children: state.remainingChunks
+              .map(
+                (chunk) => ActionChip(
+                  label: Text(chunk),
+                  onPressed: enabled ? () => onSelect(chunk) : null,
+                  avatar: const Icon(Icons.add_rounded, size: 18),
+                ),
+              )
+              .toList(),
+        ),
+      ],
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  const _Notice({required this.icon, required this.text, required this.color});
+
+  final IconData icon;
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 21),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeedbackCard extends StatelessWidget {
+  const _FeedbackCard({
+    required this.state,
+    required this.onSpeak,
+    required this.speed,
+  });
+
+  final StudyState state;
+  final Future<void> Function(String, double) onSpeak;
+  final double speed;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = state.item!;
+    final independent =
+        state.finalCorrect &&
+        state.firstAnswer.isEmpty &&
+        state.hintCount == 0 &&
+        !state.revealedAnswer;
+    final color = independent ? AppTheme.forest : AppTheme.coral;
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.09),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: color.withValues(alpha: 0.5), width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                independent
+                    ? Icons.check_circle_rounded
+                    : Icons.refresh_rounded,
+                color: color,
+              ),
+              const SizedBox(width: 9),
+              Text(
+                independent ? '獨立答對' : '需要再複習',
+                style: TextStyle(
+                  color: color,
+                  fontSize: 19,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (state.feedbackText != null) Text(state.feedbackText!),
+          const SizedBox(height: 16),
+          const Text('正確答案', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(
+            state.exerciseType == ExerciseType.ordering
+                ? item.example
+                : state.exerciseType == ExerciseType.spelling
+                ? item.term
+                : item.acceptableAnswers.first,
+            style: const TextStyle(
+              color: AppTheme.ink,
+              fontSize: 24,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(item.example),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => onSpeak(item.term, speed),
+                icon: const Icon(Icons.volume_up_rounded),
+                label: const Text('聽字詞'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => onSpeak(item.example, speed),
+                icon: const Icon(Icons.replay_rounded),
+                label: const Text('重聽例句'),
+              ),
+            ],
+          ),
+          const Divider(height: 28),
+          Row(
+            children: [
+              const Icon(
+                Icons.event_repeat_rounded,
+                size: 20,
+                color: AppTheme.forest,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '下次複習：${_formatDue(state.nextDue)}',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
+          Text(
+            state.reviewState?.reason ?? '',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const Divider(height: 28),
+          Text(
+            '來源：${item.source}｜${item.license}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _formatDue(DateTime? due) {
+    if (due == null) return '計算中';
+    final difference = due.difference(DateTime.now());
+    final relative = difference.inHours < 1
+        ? '約 ${difference.inMinutes.clamp(1, 59)} 分鐘後'
+        : difference.inHours < 24
+        ? '約 ${difference.inHours} 小時後'
+        : '約 ${difference.inDays} 天後';
+    return '$relative（${DateFormat('M/d HH:mm').format(due)}）';
+  }
+}
+
+class _StudyActions extends StatelessWidget {
+  const _StudyActions({
+    required this.state,
+    required this.settings,
+    required this.onHint,
+    required this.onShowAnswer,
+    required this.onCheck,
+    required this.onNext,
+  });
+
+  final StudyState state;
+  final AppSettings settings;
+  final VoidCallback onHint;
+  final VoidCallback onShowAnswer;
+  final VoidCallback onCheck;
+  final VoidCallback onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final feedback = state.phase == StudyPhase.feedback;
+    return SafeArea(
+      top: false,
+      child: Material(
+        color: const Color(0xFFFFFCF8),
+        elevation: 12,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+          child: feedback
+              ? FilledButton.icon(
+                  onPressed: state.isLoading ? null : onNext,
+                  icon: state.isLoading
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.arrow_forward_rounded),
+                  label: Text(
+                    state.questionNumber >= state.totalQuestions
+                        ? '查看本次結果'
+                        : '下一題',
+                  ),
+                )
+              : Row(
+                  children: [
+                    if (settings.hintsEnabled)
+                      IconButton.outlined(
+                        tooltip: '使用提示',
+                        onPressed: state.isLoading ? null : onHint,
+                        icon: const Icon(Icons.lightbulb_outline_rounded),
+                      ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: state.isLoading ? null : onShowAnswer,
+                      child: const Text('查看答案'),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: state.isLoading ? null : onCheck,
+                        child: Text(
+                          state.phase == StudyPhase.retry ? '再次確認' : '確認答案',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionComplete extends StatelessWidget {
+  const _SessionComplete({
+    required this.total,
+    required this.correct,
+    required this.needsReview,
+    required this.onDone,
+  });
+
+  final int total;
+  final int correct;
+  final int needsReview;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            const SizedBox(height: 34),
+            Container(
+              width: 126,
+              height: 126,
+              decoration: const BoxDecoration(
+                color: AppTheme.mint,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.celebration_rounded,
+                color: AppTheme.forest,
+                size: 62,
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text('完成這次練習！', style: Theme.of(context).textTheme.headlineLarge),
+            const SizedBox(height: 8),
+            const Text('每一次主動回想，都在讓記憶更穩固。'),
+            const SizedBox(height: 28),
+            Row(
+              children: [
+                Expanded(
+                  child: MetricCard(
+                    icon: Icons.check_circle_rounded,
+                    value: '$correct',
+                    label: '獨立答對',
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: MetricCard(
+                    icon: Icons.refresh_rounded,
+                    value: '$needsReview',
+                    label: '安排重學',
+                    color: AppTheme.coral,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.fact_check_rounded,
+                  color: AppTheme.forest,
+                ),
+                title: Text('共完成 $total 題'),
+                subtitle: const Text('下次到期時間已依這次表現自動更新'),
+              ),
+            ),
+            const SizedBox(height: 26),
+            FilledButton.icon(
+              onPressed: onDone,
+              icon: const Icon(Icons.home_rounded),
+              label: const Text('回到首頁'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

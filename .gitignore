@@ -1,1 +1,22 @@
 *.mp4
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
+# IDE
+.idea/
+*.iml
+
+# Local Android configuration and caches
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# Local tooling
+.kotlin/

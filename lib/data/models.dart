@@ -1,0 +1,311 @@
+import 'dart:convert';
+
+enum ExerciseType { fill, spelling, ordering }
+
+extension ExerciseTypeX on ExerciseType {
+  String get value => name;
+
+  String get label => switch (this) {
+    ExerciseType.fill => '句子填空',
+    ExerciseType.spelling => '拼字練習',
+    ExerciseType.ordering => '句子排序',
+  };
+
+  static ExerciseType fromValue(String value) {
+    return ExerciseType.values.firstWhere(
+      (type) => type.name == value,
+      orElse: () => ExerciseType.fill,
+    );
+  }
+}
+
+class LearningItem {
+  const LearningItem({
+    required this.id,
+    required this.term,
+    required this.itemType,
+    required this.partOfSpeech,
+    required this.translation,
+    required this.definitionEn,
+    required this.example,
+    required this.exampleTranslation,
+    required this.blankedExample,
+    required this.acceptableAnswers,
+    required this.difficulty,
+    required this.tags,
+    required this.source,
+    required this.license,
+    required this.chunks,
+    this.contentVersion = 1,
+  });
+
+  final String id;
+  final String term;
+  final String itemType;
+  final String partOfSpeech;
+  final String translation;
+  final String definitionEn;
+  final String example;
+  final String exampleTranslation;
+  final String blankedExample;
+  final List<String> acceptableAnswers;
+  final int difficulty;
+  final List<String> tags;
+  final String source;
+  final String license;
+  final List<String> chunks;
+  final int contentVersion;
+
+  Map<String, Object?> toMap() => {
+    'id': id,
+    'term': term,
+    'item_type': itemType,
+    'part_of_speech': partOfSpeech,
+    'translation': translation,
+    'definition_en': definitionEn,
+    'example': example,
+    'example_translation': exampleTranslation,
+    'blanked_example': blankedExample,
+    'acceptable_answers': jsonEncode(acceptableAnswers),
+    'difficulty': difficulty,
+    'tags': jsonEncode(tags),
+    'source': source,
+    'license': license,
+    'chunks': jsonEncode(chunks),
+    'content_version': contentVersion,
+  };
+
+  factory LearningItem.fromMap(Map<String, Object?> map) => LearningItem(
+    id: map['id']! as String,
+    term: map['term']! as String,
+    itemType: map['item_type']! as String,
+    partOfSpeech: map['part_of_speech']! as String,
+    translation: map['translation']! as String,
+    definitionEn: map['definition_en']! as String,
+    example: map['example']! as String,
+    exampleTranslation: map['example_translation']! as String,
+    blankedExample: map['blanked_example']! as String,
+    acceptableAnswers: List<String>.from(
+      jsonDecode(map['acceptable_answers']! as String),
+    ),
+    difficulty: map['difficulty']! as int,
+    tags: List<String>.from(jsonDecode(map['tags']! as String)),
+    source: map['source']! as String,
+    license: map['license']! as String,
+    chunks: List<String>.from(jsonDecode(map['chunks']! as String)),
+    contentVersion: map['content_version']! as int,
+  );
+}
+
+class AppSettings {
+  const AppSettings({
+    this.onboardingDone = false,
+    this.level = 'A2–B1',
+    this.dailyGoal = 20,
+    this.playbackSpeed = 1.0,
+    this.autoPlay = false,
+    this.hintsEnabled = true,
+  });
+
+  final bool onboardingDone;
+  final String level;
+  final int dailyGoal;
+  final double playbackSpeed;
+  final bool autoPlay;
+  final bool hintsEnabled;
+
+  AppSettings copyWith({
+    bool? onboardingDone,
+    String? level,
+    int? dailyGoal,
+    double? playbackSpeed,
+    bool? autoPlay,
+    bool? hintsEnabled,
+  }) => AppSettings(
+    onboardingDone: onboardingDone ?? this.onboardingDone,
+    level: level ?? this.level,
+    dailyGoal: dailyGoal ?? this.dailyGoal,
+    playbackSpeed: playbackSpeed ?? this.playbackSpeed,
+    autoPlay: autoPlay ?? this.autoPlay,
+    hintsEnabled: hintsEnabled ?? this.hintsEnabled,
+  );
+
+  Map<String, Object?> toJson() => {
+    'onboardingDone': onboardingDone,
+    'level': level,
+    'dailyGoal': dailyGoal,
+    'playbackSpeed': playbackSpeed,
+    'autoPlay': autoPlay,
+    'hintsEnabled': hintsEnabled,
+  };
+
+  factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
+    onboardingDone: json['onboardingDone'] as bool? ?? false,
+    level: json['level'] as String? ?? 'A2–B1',
+    dailyGoal: json['dailyGoal'] as int? ?? 20,
+    playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
+    autoPlay: json['autoPlay'] as bool? ?? false,
+    hintsEnabled: json['hintsEnabled'] as bool? ?? true,
+  );
+}
+
+class ReviewState {
+  const ReviewState({
+    required this.itemId,
+    required this.status,
+    required this.difficulty,
+    required this.stability,
+    required this.dueAt,
+    this.lastReviewedAt,
+    required this.reason,
+  });
+
+  final String itemId;
+  final String status;
+  final double difficulty;
+  final double stability;
+  final DateTime dueAt;
+  final DateTime? lastReviewedAt;
+  final String reason;
+
+  Map<String, Object?> toMap() => {
+    'item_id': itemId,
+    'status': status,
+    'difficulty': difficulty,
+    'stability': stability,
+    'due_at': dueAt.toIso8601String(),
+    'last_reviewed_at': lastReviewedAt?.toIso8601String(),
+    'reason': reason,
+  };
+
+  factory ReviewState.fromMap(Map<String, Object?> map) => ReviewState(
+    itemId: map['item_id']! as String,
+    status: map['status']! as String,
+    difficulty: (map['difficulty']! as num).toDouble(),
+    stability: (map['stability']! as num).toDouble(),
+    dueAt: DateTime.parse(map['due_at']! as String),
+    lastReviewedAt: map['last_reviewed_at'] == null
+        ? null
+        : DateTime.parse(map['last_reviewed_at']! as String),
+    reason: map['reason']! as String,
+  );
+}
+
+class StudySession {
+  const StudySession({
+    required this.id,
+    required this.localDate,
+    required this.itemIds,
+    required this.currentIndex,
+    required this.startedAt,
+    required this.draft,
+    required this.isCompleted,
+  });
+
+  final String id;
+  final String localDate;
+  final List<String> itemIds;
+  final int currentIndex;
+  final DateTime startedAt;
+  final String draft;
+  final bool isCompleted;
+
+  StudySession copyWith({
+    int? currentIndex,
+    String? draft,
+    bool? isCompleted,
+  }) => StudySession(
+    id: id,
+    localDate: localDate,
+    itemIds: itemIds,
+    currentIndex: currentIndex ?? this.currentIndex,
+    startedAt: startedAt,
+    draft: draft ?? this.draft,
+    isCompleted: isCompleted ?? this.isCompleted,
+  );
+
+  Map<String, Object?> toMap() => {
+    'id': id,
+    'local_date': localDate,
+    'item_ids': jsonEncode(itemIds),
+    'current_index': currentIndex,
+    'started_at': startedAt.toIso8601String(),
+    'draft': draft,
+    'is_completed': isCompleted ? 1 : 0,
+  };
+
+  factory StudySession.fromMap(Map<String, Object?> map) => StudySession(
+    id: map['id']! as String,
+    localDate: map['local_date']! as String,
+    itemIds: List<String>.from(jsonDecode(map['item_ids']! as String)),
+    currentIndex: map['current_index']! as int,
+    startedAt: DateTime.parse(map['started_at']! as String),
+    draft: map['draft']! as String,
+    isCompleted: (map['is_completed']! as int) == 1,
+  );
+}
+
+class HomeSnapshot {
+  const HomeSnapshot({
+    this.todayCompleted = 0,
+    this.todayCorrect = 0,
+    this.dueCount = 0,
+    this.newCount = 0,
+    this.streak = 0,
+    this.totalLearned = 0,
+    this.favoriteCount = 0,
+    this.mistakeCount = 0,
+    this.weeklyCounts = const <int>[],
+    this.hasActiveSession = false,
+  });
+
+  final int todayCompleted;
+  final int todayCorrect;
+  final int dueCount;
+  final int newCount;
+  final int streak;
+  final int totalLearned;
+  final int favoriteCount;
+  final int mistakeCount;
+  final List<int> weeklyCounts;
+  final bool hasActiveSession;
+
+  double progressFor(int goal) =>
+      goal == 0 ? 0 : (todayCompleted / goal).clamp(0, 1);
+}
+
+class StatsSnapshot {
+  const StatsSnapshot({
+    required this.weeklyCounts,
+    required this.totalAnswers,
+    required this.accuracy,
+    required this.retention,
+    required this.weakestType,
+  });
+
+  final List<int> weeklyCounts;
+  final int totalAnswers;
+  final double accuracy;
+  final double retention;
+  final String weakestType;
+}
+
+class MistakeEntry {
+  const MistakeEntry({
+    required this.item,
+    required this.errorType,
+    required this.firstAnswer,
+    required this.correctAnswer,
+    required this.count,
+    required this.lastMistakeAt,
+    required this.consecutiveCorrect,
+  });
+
+  final LearningItem item;
+  final String errorType;
+  final String firstAnswer;
+  final String correctAnswer;
+  final int count;
+  final DateTime lastMistakeAt;
+  final int consecutiveCorrect;
+}
