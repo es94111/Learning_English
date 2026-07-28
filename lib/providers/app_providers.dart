@@ -18,7 +18,9 @@ final backupServiceProvider = Provider<BackupService>(
 
 final ttsServiceProvider = Provider<TtsService>((ref) {
   final service = TtsService();
-  ref.onDispose(service.stop);
+  ref.onDispose(() {
+    service.dispose();
+  });
   return service;
 });
 

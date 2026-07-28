@@ -228,7 +228,7 @@ class _QuestionBody extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: () => onSpeak(item.example, settings.playbackSpeed),
                 icon: const Icon(Icons.volume_up_rounded),
-                label: Text('${settings.playbackSpeed}× 例句'),
+                label: Text('${settings.playbackSpeed}× AI 例句'),
               ),
               const SizedBox(width: 8),
               IconButton.filledTonal(

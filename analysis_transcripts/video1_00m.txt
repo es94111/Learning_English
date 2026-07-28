@@ -1,0 +1,10 @@
+language=en probability=0.913
+[00:06–00:18] How long do you think it'll take for you to complete this project?
+[00:18–00:22] As you're about to complete your training, I want to say congratulations.
+[00:22–00:38] I've got an interview at nine tomorrow.
+[00:38–00:52] He never listens to me.
+[00:52–01:01] Enough. That's good enough.
+[01:01–01:59] I was wrong until now.
+[01:59–02:14] Going to the park this weekend.
+[02:14–02:23] Going to the park this weekend.
+[02:23–02:44] How about going to the park this weekend?

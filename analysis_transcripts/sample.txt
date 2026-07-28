@@ -1,0 +1,4 @@
+language=en probability=0.950
+[00:05–00:20] As, as you're about to complete your training, I want to say congratulations, toy.
+[00:20–00:27] He wants a new toy.
+[00:27–00:29] Do you mind if I stay here tonight?

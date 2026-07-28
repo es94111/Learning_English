@@ -214,6 +214,11 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
                 Text(item.license),
                 const SizedBox(height: 4),
                 Text('內容版本 ${item.contentVersion}'),
+                const SizedBox(height: 10),
+                const Text(
+                  '音訊由 AI 語音合成，並非真人錄音；遠端音訊不可用時會改用裝置 TTS。',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
               ],
             ),
           ),

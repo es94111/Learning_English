@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { buildApp } from '../src/app.js';
+import { FakeTtsProvider } from '../src/tts-provider.js';
+
+function fixtures() {
+  const calls = [];
+  const pool = {
+    async query(sql, values) {
+      calls.push({ sql, values });
+      if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+      return { rows: [], rowCount: 0 };
+    },
+  };
+  const storage = {
+    async ready() {},
+  };
+  const config = {
+    logLevel: 'silent',
+    trustProxy: false,
+    corsOrigins: true,
+    adminApiKey: 'a'.repeat(32),
+    tts: {
+      maxTextLength: 2000,
+      openai: {
+        model: 'gpt-4o-mini-tts',
+        voice: 'marin',
+        instructions: 'Speak clearly.',
+      },
+    },
+    s3: { deliveryMode: 'proxy' },
+  };
+  return { calls, pool, storage, config };
+}
+
+test('exposes liveness and readiness probes', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const live = await app.inject({ method: 'GET', url: '/healthz' });
+  const ready = await app.inject({ method: 'GET', url: '/readyz' });
+  assert.equal(live.statusCode, 200);
+  assert.deepEqual(live.json(), { status: 'ok' });
+  assert.equal(ready.statusCode, 200);
+  await app.close();
+});
+
+test('blocks synthesis without the server-side admin key', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/synthesize',
+    payload: { text: 'Hello.' },
+  });
+  assert.equal(response.statusCode, 401);
+  assert.equal(response.json().error, 'unauthorized');
+  await app.close();
+});
+
+test('uses a parameterized prefix query for dictionary search', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/dictionary/search?q=learn&pos=v&limit=5',
+  });
+  assert.equal(response.statusCode, 200);
+  const query = fixture.calls.at(-1);
+  assert.deepEqual(query.values, ['learn%', 'v', 5]);
+  assert.match(query.sql, /lemma ILIKE \$1/);
+  await app.close();
+});

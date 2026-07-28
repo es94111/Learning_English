@@ -6,6 +6,13 @@
 .flutter-plugins-dependencies
 .packages
 build/
+.env
+server/.env
+server/node_modules/
+server/coverage/
+server/importer/.wn_data/
+**/__pycache__/
+artifacts/
 
 # IDE
 .idea/
