@@ -44,7 +44,7 @@ export function loadConfig(env = process.env) {
       endpoint: required('S3_ENDPOINT', env.S3_ENDPOINT),
       publicEndpoint: env.S3_PUBLIC_ENDPOINT || '',
       region: env.S3_REGION || 'us-east-1',
-      bucket: env.S3_BUCKET || 'lingualoop-audio',
+      bucket: env.S3_BUCKET || 'shaoloop-audio',
       accessKeyId: required('S3_ACCESS_KEY_ID', env.S3_ACCESS_KEY_ID),
       secretAccessKey: required('S3_SECRET_ACCESS_KEY', env.S3_SECRET_ACCESS_KEY),
       forcePathStyle: booleanValue(env.S3_FORCE_PATH_STYLE, true),

@@ -15,7 +15,7 @@ class AppDatabase {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    final path = p.join(await getDatabasesPath(), 'lingualoop.db');
+    final path = p.join(await getDatabasesPath(), 'shaoloop.db');
     _database = await openDatabase(
       path,
       version: schemaVersion,
@@ -175,7 +175,7 @@ class AppDatabase {
       'study_sessions',
     ];
     final data = <String, Object?>{
-      'format': 'lingualoop-backup',
+      'format': 'shaoloop-backup',
       'schemaVersion': schemaVersion,
       'exportedAt': DateTime.now().toUtc().toIso8601String(),
     };
@@ -186,8 +186,8 @@ class AppDatabase {
   }
 
   Future<void> importData(Map<String, Object?> data) async {
-    if (data['format'] != 'lingualoop-backup') {
-      throw const FormatException('不是有效的 LinguaLoop 備份檔');
+    if (data['format'] != 'shaoloop-backup') {
+      throw const FormatException('不是有效的 ShaoLoop 備份檔');
     }
     final version = data['schemaVersion'] as int?;
     if (version == null || version > schemaVersion) {

@@ -59,7 +59,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   const SizedBox(width: 8),
                   const Text(
-                    'LinguaLoop',
+                    'ShaoLoop',
                     style: TextStyle(
                       color: AppTheme.ink,
                       fontSize: 18,

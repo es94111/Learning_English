@@ -1,0 +1,6 @@
+## 複製這份檔案為 android/key.properties（該檔已被 .gitignore 排除，不會進版控）。
+## storeFile 是相對於 android/app 目錄的路徑，一般把 .jks 檔直接放在 android/app/ 底下。
+storePassword=your-store-password
+keyPassword=your-key-password
+keyAlias=upload
+storeFile=upload-keystore.jks

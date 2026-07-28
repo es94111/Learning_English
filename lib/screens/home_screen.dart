@@ -36,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
               backgroundColor: AppTheme.cream,
               surfaceTintColor: AppTheme.cream,
               title: const Text(
-                'LinguaLoop',
+                'ShaoLoop',
                 style: TextStyle(
                   color: AppTheme.ink,
                   fontWeight: FontWeight.w900,

@@ -1,0 +1,55 @@
+version: 2
+updates:
+  # Node.js dependencies for the content server
+  - package-ecosystem: "npm"
+    directory: "/server"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "server"
+
+  # Base image for the content server's Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/server"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "docker"
+
+  # Python dependencies for the dictionary importer
+  - package-ecosystem: "pip"
+    directory: "/server/importer"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "importer"
+
+  # Base image for the importer's Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/server/importer"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "docker"
+
+  # Dart/Flutter dependencies for the app
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "flutter"
+
+  # GitHub Actions used in workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "ci"

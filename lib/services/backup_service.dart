@@ -17,7 +17,7 @@ class BackupService {
   Future<File> createBackupFile() async {
     final directory = await getApplicationDocumentsDirectory();
     final stamp = DateFormat('yyyyMMdd-HHmmss').format(DateTime.now());
-    final file = File(p.join(directory.path, 'lingualoop-$stamp.json'));
+    final file = File(p.join(directory.path, 'shaoloop-$stamp.json'));
     await file.writeAsString(
       const JsonEncoder.withIndent(
         '  ',
@@ -30,7 +30,7 @@ class BackupService {
   Future<String> exportAndShare() async {
     final file = await createBackupFile();
     await SharePlus.instance.share(
-      ShareParams(text: 'LinguaLoop 本機學習資料備份', files: [XFile(file.path)]),
+      ShareParams(text: 'ShaoLoop 本機學習資料備份', files: [XFile(file.path)]),
     );
     return file.path;
   }

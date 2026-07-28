@@ -18,7 +18,7 @@ function parseLimit(value, fallback = 20, max = 100) {
 }
 
 function secureEqual(actual, expected) {
-  const secret = 'lingualoop-admin-key-comparison';
+  const secret = 'shaoloop-admin-key-comparison';
   const left = createHmac('sha256', secret).update(actual).digest();
   const right = createHmac('sha256', secret).update(expected).digest();
   return timingSafeEqual(left, right);

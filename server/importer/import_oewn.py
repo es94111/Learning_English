@@ -1,4 +1,4 @@
-"""Import Open English WordNet into LinguaLoop PostgreSQL.
+"""Import Open English WordNet into ShaoLoop PostgreSQL.
 
 Each WordNet sense becomes one dictionary row so definitions, examples,
 synonyms, and subcategorization frames remain tied to their exact sense.
