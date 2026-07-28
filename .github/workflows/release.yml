@@ -60,12 +60,25 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
+  check-play-secret:
+    name: Check whether Play Console publishing is configured
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    outputs:
+      has_play_secret: ${{ steps.check.outputs.has_play_secret }}
+    steps:
+      - name: Check for PLAY_SERVICE_ACCOUNT_JSON secret
+        id: check
+        run: echo "has_play_secret=${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}" >> "$GITHUB_OUTPUT"
+
   play-publish:
     name: Build and publish Android App Bundle to Google Play (internal track)
-    needs: release-please
+    needs: [release-please, check-play-secret]
     # PLAY_SERVICE_ACCOUNT_JSON 尚未設定前（Play Console 還沒完成第一次手動上傳／服務帳戶授權）
     # 這個 job 會直接跳過，不會讓整個 release workflow 失敗。
-    if: ${{ needs.release-please.outputs.release_created == 'true' && secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    # 注意：job 層級的 if 不能直接讀 secrets context，所以改由 check-play-secret job 先判斷。
+    if: ${{ needs.release-please.outputs.release_created == 'true' && needs.check-play-secret.outputs.has_play_secret == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
