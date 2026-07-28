@@ -296,7 +296,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SizedBox(height: 22),
           Center(
             child: Text(
-              'LinguaLoop MVP · 內容版本 1',
+              'ShaoLoop MVP · 內容版本 1',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

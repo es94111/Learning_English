@@ -10,13 +10,13 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       TRUST_PROXY: ${TRUST_PROXY:-false}
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
-      DATABASE_URL: postgresql://lingualoop:${POSTGRES_PASSWORD:-local-dev-password}@postgres:5432/lingualoop
+      DATABASE_URL: postgresql://shaoloop:${POSTGRES_PASSWORD:-local-dev-password}@postgres:5432/shaoloop
       DATABASE_SSL: "false"
       S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
       S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-}
       S3_REGION: ${S3_REGION:-us-east-1}
-      S3_BUCKET: ${S3_BUCKET:-lingualoop-audio}
-      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-lingualoop}
+      S3_BUCKET: ${S3_BUCKET:-shaoloop-audio}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-shaoloop}
       S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-local-minio-password}
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-true}
       AUDIO_DELIVERY_MODE: ${AUDIO_DELIVERY_MODE:-proxy}
@@ -49,13 +49,13 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: lingualoop
-      POSTGRES_USER: lingualoop
+      POSTGRES_DB: shaoloop
+      POSTGRES_USER: shaoloop
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-password}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U lingualoop -d lingualoop"]
+      test: ["CMD-SHELL", "pg_isready -U shaoloop -d shaoloop"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -65,7 +65,7 @@ services:
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-lingualoop}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-shaoloop}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-local-minio-password}
     volumes:
       - minio-data:/data
@@ -78,7 +78,7 @@ services:
     build:
       context: ./server/importer
     environment:
-      DATABASE_URL: postgresql://lingualoop:${POSTGRES_PASSWORD:-local-dev-password}@postgres:5432/lingualoop
+      DATABASE_URL: postgresql://shaoloop:${POSTGRES_PASSWORD:-local-dev-password}@postgres:5432/shaoloop
       OEWN_LEXICON: ${OEWN_LEXICON:-oewn:2025}
       OEWN_DATA_URL: ${OEWN_DATA_URL:-https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz}
       OEWN_IMPORT_LIMIT: ${OEWN_IMPORT_LIMIT:-0}

@@ -1,6 +1,6 @@
 import 'models.dart';
 
-const String _source = 'LinguaLoop 原創示範題庫';
+const String _source = 'ShaoLoop 原創示範題庫';
 const String _license = '專案原創內容；可隨 App 使用與修改';
 
 const List<LearningItem> seedItems = [

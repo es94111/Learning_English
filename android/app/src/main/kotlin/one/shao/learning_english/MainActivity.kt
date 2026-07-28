@@ -1,4 +1,4 @@
-package com.lingualoop.learning_english
+package one.shao.learning_english
 
 import io.flutter.embedding.android.FlutterActivity
 

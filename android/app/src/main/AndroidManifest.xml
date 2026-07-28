@@ -6,7 +6,7 @@
         </intent>
     </queries>
     <application
-        android:label="LinguaLoop 英語練習"
+        android:label="ShaoLoop 英語練習"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

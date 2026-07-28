@@ -6,14 +6,14 @@ import 'providers/app_providers.dart';
 import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 
-class LinguaLoopApp extends ConsumerWidget {
-  const LinguaLoopApp({super.key});
+class ShaoLoopApp extends ConsumerWidget {
+  const ShaoLoopApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appControllerProvider);
     return MaterialApp(
-      title: 'LinguaLoop 英語練習',
+      title: 'ShaoLoop 英語練習',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       home: appState.isLoading
@@ -53,7 +53,7 @@ class _AppSplash extends StatelessWidget {
             ),
             SizedBox(height: 20),
             Text(
-              'LinguaLoop',
+              'ShaoLoop',
               style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 28,

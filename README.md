@@ -1,4 +1,4 @@
-# LinguaLoop 英語練習
+# ShaoLoop 英語練習
 
 依據專案內四份需求文件實作的 Flutter Android MVP。App 採單機、單一使用者、離線優先設計，不需要登入，也沒有好友、排名、訂閱或付費牆。可選的 Docker Content Server 提供 Open English WordNet 查詢，以及保存於 S3 相容空間的 AI 合成音訊。
 
@@ -60,7 +60,7 @@ APK 輸出：
 若專案位於 Synology Drive 且檔案使用隨選同步，Gradle/CMake 可能把
 Synology reparse point 判定為「不是一般檔案」。請將專案標記為永遠保留
 在本機，或複製到本機 NTFS 暫存目錄建置，再把 APK 複製回來。本次已用
-後者成功產生 `artifacts/lingualoop-content-server-debug.apk`。
+後者成功產生 `artifacts/shaoloop-content-server-debug.apk`。
 
 目前 Release build 仍使用 Flutter 範本的 debug signing config，適合內部安裝測試；上架 Google Play 前需建立正式 keystore、調整 application ID、App icon 與商店素材。
 
@@ -74,3 +74,23 @@ Synology reparse point 判定為「不是一般檔案」。請將專案標記為
 - `server`：字典 API、AI TTS、S3 音訊索引、OEWN 匯入器與測試
 - `docker-compose.yml`：API、PostgreSQL、MinIO 與可選字典匯入工作
 - `test`：判分、拼字距離、排程與內容完整性測試
+
+## CI/CD
+
+- **套件更新**：`.github/dependabot.yml` 每週檢查 `server`（npm）、`server/importer`（pip）、專案根目錄（pub / Flutter）、兩個 Dockerfile 的 base image，以及 workflow 本身用到的 GitHub Actions，並開 PR。
+- **版本與 Release**：`.github/workflows/release.yml` 使用 [release-please](https://github.com/googleapis/release-please) 依 [Conventional Commits](https://www.conventionalcommits.org/)（`feat:`、`fix:` 等）分析 push 到 `main` 的 commit，自動維護一個 Release PR；合併該 PR 後會自動打 tag、產生 CHANGELOG 並建立 GitHub Release。
+- **Docker Image 發布**：Release 建立成功後，同一個 workflow 會建置 `server/Dockerfile` 並推送到 Docker Hub 的 `es94111/shaoloop-server`，同時標記 `latest` 與該次 release 的版本號（如 `v0.2.0`）。需先在 repo 的 *Settings → Secrets and variables → Actions* 設定 `DOCKERHUB_USERNAME` 與 `DOCKERHUB_TOKEN`（Docker Hub 存取權杖，而非帳號密碼）。
+- **使用者導向更新日誌**：`changelog.json` 是給一般使用者看的版本紀錄（純繁體中文、不含技術細節），每次發版前手動維護，與 release-please 依 commit 訊息自動產生的技術向 `CHANGELOG.md` 用途不同、互不覆蓋。
+- **Google Play 自動發布**：Release 建立成功時，`play-publish` job 會建置簽署過的 App Bundle 並上傳到 Google Play 的 **internal（內部測試）**軌道。**這個 job 需要以下前置作業，且在完成之前會自動跳過（不會讓 release workflow 失敗）：**
+  1. **正式簽署金鑰**：本機執行一次，產生你自己保管的 upload keystore（絕對不要把 `.jks` 或密碼交給任何人，包含我）：
+     ```powershell
+     keytool -genkey -v -keystore upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+     ```
+     接著複製 `android/key.properties.example` 為 `android/key.properties`（已在 `.gitignore` 排除）並填入實際密碼，本機 `flutter build appbundle --release` 才會用正式金鑰簽署。
+  2. **Play Console 建立 App 並手動上傳第一個版本**：Google Play Developer API 無法建立全新 App、也無法完成第一次上傳，必須先到 [Play Console](https://play.google.com/console) 建立這個 App（package name `one.shao.learning_english`），並手動上傳一次用上述 keystore 簽署的 `.aab` 到任一測試軌道，Play 才會接受後續 API 上傳。
+  3. **建立 Play Console 服務帳戶**：在 Play Console *設定 → API 存取* 建立／連結 Google Cloud 服務帳戶，下載其 JSON 金鑰，並在 Play Console 授予該帳戶「管理版本」權限（至少 internal 軌道）。
+  4. 在 repo 的 *Settings → Secrets and variables → Actions* 設定：
+     - `ANDROID_KEYSTORE_BASE64`：`.jks` 檔案的 base64（`certutil -encode upload-keystore.jks tmp.b64` 或 `base64 -w0 upload-keystore.jks`）
+     - `ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`
+     - `PLAY_SERVICE_ACCOUNT_JSON`：步驟 3 下載的服務帳戶 JSON 完整內容
+  - App Bundle 的版本號取自 release tag（如 `v0.2.0` → versionName `0.2.0`），versionCode 用 GitHub Actions 的 run number，確保每次上傳都遞增。

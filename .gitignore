@@ -27,3 +27,4 @@ android/key.properties
 
 # Local tooling
 .kotlin/
+android/app/tmp.b64
