@@ -17,9 +17,17 @@ export function createDatabase(config) {
 }
 
 export async function migrateDatabase(pool) {
-  const migrationPath = path.join(here, 'migrations', '001_initial.sql');
-  const migration = await fs.readFile(migrationPath, 'utf8');
-  await pool.query(migration);
+  const migrationsDirectory = path.join(here, 'migrations');
+  const migrationNames = (await fs.readdir(migrationsDirectory))
+    .filter((name) => name.endsWith('.sql'))
+    .sort();
+  for (const name of migrationNames) {
+    const migration = await fs.readFile(
+      path.join(migrationsDirectory, name),
+      'utf8',
+    );
+    await pool.query(migration);
+  }
 }
 
 export async function findAudioById(pool, id) {

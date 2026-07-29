@@ -10,7 +10,7 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "test": "node --test",
-    "check": "node --check src/index.js"
+    "check": "node --check src/index.js && node --check src/app.js && node --check src/admin-routes.js && node --check src/account-routes.js && node --check public/admin.js && node scripts/validate-admin.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.0.0",

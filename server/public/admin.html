@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#173b34">
+    <title>管理中心｜ShaoLoop</title>
+    <link rel="icon" href="/assets/app-icon.png">
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <main id="login-view" class="login-shell">
+      <section class="login-brand">
+        <a class="brand brand-light" href="/">
+          <img src="/assets/app-icon.png" alt="" width="52" height="52">
+          <span>ShaoLoop</span>
+        </a>
+        <div>
+          <p class="eyebrow">CONTENT &amp; PEOPLE</p>
+          <h1>讓每一筆內容，<br>都值得被學會。</h1>
+          <p>集中管理題庫、使用者與帳號開放狀態。</p>
+        </div>
+        <p class="login-footnote">管理工作階段會在 12 小時後失效。</p>
+      </section>
+      <section class="login-panel">
+        <form id="login-form" class="login-form">
+          <p class="eyebrow">ADMIN ACCESS</p>
+          <h2>管理員登入</h2>
+          <p>使用伺服器環境設定的管理員帳號。</p>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="username" required>
+          </label>
+          <label>
+            <span>密碼</span>
+            <input name="password" type="password" autocomplete="current-password" minlength="12" required>
+          </label>
+          <p id="login-error" class="form-message error-message" role="alert"></p>
+          <button class="button button-primary button-wide" type="submit">安全登入</button>
+          <a class="back-link" href="/">← 回公開首頁</a>
+        </form>
+      </section>
+    </main>
+
+    <div id="admin-view" class="admin-shell" hidden>
+      <aside class="admin-sidebar">
+        <a class="brand brand-light admin-brand" href="/">
+          <img src="/assets/app-icon.png" alt="" width="42" height="42">
+          <span>ShaoLoop</span>
+        </a>
+        <nav class="admin-nav" aria-label="管理功能">
+          <button class="nav-item active" data-section="dashboard" type="button">
+            <span>概覽</span><small>Overview</small>
+          </button>
+          <button class="nav-item" data-section="content" type="button">
+            <span>學習內容</span><small>Content</small>
+          </button>
+          <button class="nav-item" data-section="users" type="button">
+            <span>使用者</span><small>People</small>
+          </button>
+          <button class="nav-item" data-section="access" type="button">
+            <span>存取設定</span><small>Access</small>
+          </button>
+        </nav>
+        <div class="admin-account">
+          <small>目前管理員</small>
+          <strong id="admin-email">—</strong>
+          <button id="logout-button" type="button">登出</button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <p class="eyebrow" id="section-kicker">CONTROL ROOM</p>
+            <h1 id="section-title">營運概覽</h1>
+          </div>
+          <p id="global-message" class="global-message" role="status"></p>
+        </header>
+
+        <section id="section-dashboard" class="admin-section">
+          <div class="metric-grid">
+            <article class="metric-card metric-dark">
+              <span>全部使用者</span>
+              <strong id="metric-users">—</strong>
+              <small id="metric-users-note">載入中</small>
+            </article>
+            <article class="metric-card">
+              <span>已發布內容</span>
+              <strong id="metric-content">—</strong>
+              <small id="metric-content-note">載入中</small>
+            </article>
+            <article class="metric-card metric-mint">
+              <span>雲端備份</span>
+              <strong id="metric-backups">—</strong>
+              <small id="metric-backups-note">載入中</small>
+            </article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel access-snapshot">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">ACCESS SNAPSHOT</p>
+                  <h2>目前開放狀態</h2>
+                </div>
+                <button class="text-button" data-go-section="access" type="button">調整</button>
+              </div>
+              <div class="access-row">
+                <span>新使用者註冊</span><strong id="snapshot-register">—</strong>
+              </div>
+              <div class="access-row">
+                <span>現有使用者登入</span><strong id="snapshot-login">—</strong>
+              </div>
+            </article>
+            <article class="panel quick-actions">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">QUICK START</p>
+                  <h2>快速新增內容</h2>
+                </div>
+              </div>
+              <p>建立單字、文法或句子，也能從 Open English WordNet 帶入可追溯的開源資料。</p>
+              <button class="button button-primary" data-go-section="content" type="button">新增學習內容</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="section-content" class="admin-section" hidden>
+          <div class="toolbar">
+            <div class="filter-row">
+              <input id="content-search" type="search" placeholder="搜尋標題或英文內容" aria-label="搜尋內容">
+              <select id="content-type-filter" aria-label="內容類型">
+                <option value="">全部類型</option>
+                <option value="word">單字</option>
+                <option value="grammar">文法</option>
+                <option value="sentence">句子</option>
+              </select>
+              <select id="content-status-filter" aria-label="發布狀態">
+                <option value="">全部狀態</option>
+                <option value="draft">草稿</option>
+                <option value="published">已發布</option>
+                <option value="archived">已封存</option>
+              </select>
+            </div>
+            <button id="new-content-button" class="button button-primary" type="button">＋ 新增內容</button>
+          </div>
+          <div class="content-workspace">
+            <div class="panel list-panel">
+              <div id="content-list" class="record-list" aria-live="polite"></div>
+            </div>
+            <form id="content-form" class="panel editor-panel">
+              <div class="panel-heading sticky-heading">
+                <div>
+                  <p class="eyebrow">EDITOR</p>
+                  <h2 id="editor-title">新增學習內容</h2>
+                </div>
+                <button id="delete-content-button" class="danger-link" type="button" hidden>刪除</button>
+              </div>
+              <input id="content-id" type="hidden">
+              <div class="form-grid">
+                <label>
+                  <span>內容類型 *</span>
+                  <select id="content-type" required>
+                    <option value="word">單字</option>
+                    <option value="grammar">文法</option>
+                    <option value="sentence">句子</option>
+                  </select>
+                </label>
+                <label>
+                  <span>狀態 *</span>
+                  <select id="content-status" required>
+                    <option value="draft">草稿</option>
+                    <option value="published">已發布</option>
+                    <option value="archived">已封存</option>
+                  </select>
+                </label>
+                <label class="span-two">
+                  <span>標題 *</span>
+                  <input id="content-title" maxlength="160" required placeholder="例如：make progress">
+                </label>
+                <label class="span-two">
+                  <span>英文內容 *</span>
+                  <textarea id="content-english" rows="3" maxlength="4000" required placeholder="單字、文法句型或完整例句"></textarea>
+                </label>
+                <label class="span-two">
+                  <span>中文翻譯</span>
+                  <textarea id="content-chinese" rows="2" maxlength="4000"></textarea>
+                </label>
+                <label>
+                  <span>詞性</span>
+                  <input id="content-pos" maxlength="80" placeholder="verb / noun / phrase">
+                </label>
+                <label>
+                  <span>程度</span>
+                  <select id="content-difficulty">
+                    <option>A1-A2</option>
+                    <option selected>A2-B1</option>
+                    <option>B1-B2</option>
+                    <option>B2-C1</option>
+                  </select>
+                </label>
+                <label class="span-two">
+                  <span>英文定義</span>
+                  <textarea id="content-definition" rows="3" maxlength="4000"></textarea>
+                </label>
+                <label class="span-two">
+                  <span>教學說明</span>
+                  <textarea id="content-explanation" rows="4" maxlength="8000" placeholder="用繁體中文補充用法、常見錯誤或文法重點"></textarea>
+                </label>
+                <label class="span-two">
+                  <span>例句</span>
+                  <textarea id="content-example" rows="2" maxlength="4000"></textarea>
+                </label>
+                <label class="span-two">
+                  <span>例句翻譯</span>
+                  <textarea id="content-example-translation" rows="2" maxlength="4000"></textarea>
+                </label>
+                <label class="span-two">
+                  <span>標籤（以逗號分隔）</span>
+                  <input id="content-tags" maxlength="500" placeholder="日常, 工作, 搭配詞">
+                </label>
+              </div>
+              <details class="source-details">
+                <summary>來源與授權</summary>
+                <div class="form-grid source-grid">
+                  <label>
+                    <span>來源名稱</span>
+                    <input id="content-source-name" maxlength="200" value="ShaoLoop editorial">
+                  </label>
+                  <label>
+                    <span>授權</span>
+                    <input id="content-license" maxlength="120" value="Original">
+                  </label>
+                  <label class="span-two">
+                    <span>來源網址</span>
+                    <input id="content-source-url" type="url" maxlength="1000">
+                  </label>
+                  <label>
+                    <span>來源記錄 ID</span>
+                    <input id="content-source-id" maxlength="300">
+                  </label>
+                  <label>
+                    <span>署名</span>
+                    <input id="content-attribution" maxlength="1000" value="ShaoLoop">
+                  </label>
+                </div>
+              </details>
+              <div class="editor-actions">
+                <button id="dictionary-button" class="button button-secondary" type="button">從開源字典帶入</button>
+                <button class="button button-primary" type="submit">儲存內容</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="section-users" class="admin-section" hidden>
+          <div class="toolbar">
+            <div class="filter-row">
+              <input id="user-search" type="search" placeholder="搜尋 Email 或顯示名稱" aria-label="搜尋使用者">
+              <select id="user-status-filter" aria-label="使用者狀態">
+                <option value="">全部狀態</option>
+                <option value="active">使用中</option>
+                <option value="suspended">已停權</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>使用者</th>
+                    <th>狀態</th>
+                    <th>最近登入</th>
+                    <th>雲端備份</th>
+                    <th><span class="sr-only">操作</span></th>
+                  </tr>
+                </thead>
+                <tbody id="users-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-access" class="admin-section" hidden>
+          <div class="access-layout">
+            <article class="panel access-control-card">
+              <p class="eyebrow">REGISTRATION</p>
+              <div class="setting-heading">
+                <div>
+                  <h2>允許新使用者註冊</h2>
+                  <p>關閉後，現有帳號仍可登入；App 會顯示暫停註冊訊息。</p>
+                </div>
+                <label class="switch">
+                  <input id="registration-toggle" type="checkbox">
+                  <span aria-hidden="true"></span>
+                  <span class="sr-only">允許新使用者註冊</span>
+                </label>
+              </div>
+            </article>
+            <article class="panel access-control-card">
+              <p class="eyebrow">SIGN IN</p>
+              <div class="setting-heading">
+                <div>
+                  <h2>允許使用者登入</h2>
+                  <p>緊急維護時可暫停新的登入。已核發的登入權杖仍可個別撤銷。</p>
+                </div>
+                <label class="switch">
+                  <input id="login-toggle" type="checkbox">
+                  <span aria-hidden="true"></span>
+                  <span class="sr-only">允許使用者登入</span>
+                </label>
+              </div>
+            </article>
+            <div class="access-save-row">
+              <p id="access-updated">尚未載入設定</p>
+              <button id="save-access-button" class="button button-primary" type="button">儲存存取設定</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="dictionary-dialog">
+      <form method="dialog" class="dialog-shell">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">OPEN DATA IMPORT</p>
+            <h2>從 Open English WordNet 帶入</h2>
+          </div>
+          <button class="dialog-close" value="cancel" aria-label="關閉">×</button>
+        </div>
+        <p>搜尋已匯入伺服器的 OEWN 2025 資料；帶入後仍可編輯中文翻譯與教學說明。</p>
+        <div class="dictionary-search-row">
+          <input id="dictionary-query" type="search" placeholder="輸入英文單字" aria-label="英文字典搜尋">
+          <button id="dictionary-search-button" class="button button-primary" type="button">搜尋</button>
+        </div>
+        <div id="dictionary-results" class="dictionary-results" aria-live="polite"></div>
+      </form>
+    </dialog>
+  </body>
+</html>
+
