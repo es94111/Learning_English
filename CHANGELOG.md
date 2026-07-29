@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.2...learning-english-v0.3.3) (2026-07-29)
+
+
+### Bug Fixes
+
+* prevent [hidden] elements from being overridden by component display rules ([#12](https://github.com/es94111/Learning_English/issues/12)) ([6fdec39](https://github.com/es94111/Learning_English/commit/6fdec395261b3780bbe7fdfa51a27266b8f4c252))
+
 ## [0.3.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.1...learning-english-v0.3.2) (2026-07-29)
 
 
