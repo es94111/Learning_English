@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../core/app_theme.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
+import 'settings_screen.dart';
 
 class ItemDetailScreen extends ConsumerStatefulWidget {
   const ItemDetailScreen({super.key, required this.item});
@@ -58,9 +59,26 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
     }
   }
 
+  Future<void> _openAiAssistant() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => _AiAssistantSheet(item: widget.item),
+    );
+  }
+
+  Future<void> _openAiSettings() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (context) => const SettingsScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
+    final appState = ref.watch(appControllerProvider);
+    final aiReady = appState.settings.aiEnabled && appState.hasAiApiKey;
     return Scaffold(
       appBar: AppBar(
         title: const Text('單字詳情'),
@@ -179,6 +197,36 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
           ),
           const SizedBox(height: 14),
           _DetailSection(
+            title: 'AI 助教',
+            icon: Icons.auto_awesome_rounded,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  aiReady
+                      ? '使用 ${appState.settings.aiProvider.label} · ${appState.settings.aiModel} 解釋文法、語意與用法。'
+                      : '設定你自己的 AI API 提供者與金鑰後，可針對這個學習內容提問。',
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: aiReady ? _openAiAssistant : _openAiSettings,
+                  icon: Icon(
+                    aiReady ? Icons.forum_outlined : Icons.settings_outlined,
+                  ),
+                  label: Text(aiReady ? '詢問 AI' : '設定 AI 提供者'),
+                ),
+                if (aiReady) ...[
+                  const SizedBox(height: 9),
+                  Text(
+                    '送出前會顯示要分享的內容；此功能需要網路並可能產生 API 費用。',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          _DetailSection(
             title: '複習狀態',
             icon: Icons.event_repeat_rounded,
             child: _review == null
@@ -223,6 +271,242 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AiAssistantSheet extends ConsumerStatefulWidget {
+  const _AiAssistantSheet({required this.item});
+
+  final LearningItem item;
+
+  @override
+  ConsumerState<_AiAssistantSheet> createState() => _AiAssistantSheetState();
+}
+
+class _AiAssistantSheetState extends ConsumerState<_AiAssistantSheet> {
+  final _questionController = TextEditingController();
+  bool _sending = false;
+  String? _answer;
+  String? _error;
+
+  static const _suggestions = [
+    '這個字在例句中為什麼這樣用？',
+    '請比較它和常見近義詞的差別。',
+    '請再給我兩個生活化例句。',
+  ];
+
+  @override
+  void dispose() {
+    _questionController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _ask() async {
+    if (_sending) return;
+    final settings = ref.read(appControllerProvider).settings;
+    setState(() {
+      _sending = true;
+      _answer = null;
+      _error = null;
+    });
+    try {
+      final answer = await ref
+          .read(aiAssistantServiceProvider)
+          .askAboutItem(
+            settings: settings,
+            item: widget.item,
+            question: _questionController.text,
+          );
+      if (!mounted) return;
+      setState(() => _answer = answer);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = ref.watch(appControllerProvider).settings;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    return AnimatedPadding(
+      duration: const Duration(milliseconds: 180),
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.82,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 10, 10),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.auto_awesome_rounded,
+                    color: AppTheme.forest,
+                  ),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Text(
+                      '詢問 AI 助教',
+                      style: TextStyle(
+                        color: AppTheme.ink,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: '關閉',
+                    onPressed: _sending ? null : () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppTheme.mint,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Text(
+                      '將傳送給 ${settings.aiProvider.label}：'
+                      '「${widget.item.term}」、英文解釋、例句、翻譯，以及你輸入的問題。'
+                      '不會傳送學習進度或其他題目。',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _questionController,
+                    enabled: !_sending,
+                    minLines: 3,
+                    maxLines: 5,
+                    maxLength: 1000,
+                    textInputAction: TextInputAction.newline,
+                    decoration: const InputDecoration(
+                      labelText: '你想問什麼？',
+                      hintText: '例如：這個片語和相近說法有什麼差別？',
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _suggestions
+                        .map(
+                          (suggestion) => ActionChip(
+                            label: Text(suggestion),
+                            onPressed: _sending
+                                ? null
+                                : () {
+                                    _questionController.text = suggestion;
+                                    _questionController.selection =
+                                        TextSelection.collapsed(
+                                          offset: suggestion.length,
+                                        );
+                                  },
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    onPressed: _sending ? null : _ask,
+                    icon: _sending
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send_rounded),
+                    label: Text(_sending ? '正在詢問…' : '送出問題'),
+                  ),
+                  if (_error != null) ...[
+                    const SizedBox(height: 18),
+                    Card(
+                      color: const Color(0xFFFFEAE5),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.error_outline_rounded,
+                              color: AppTheme.coral,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                _error!,
+                                style: const TextStyle(
+                                  color: AppTheme.coral,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                  if (_answer != null) ...[
+                    const SizedBox(height: 18),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.auto_awesome_rounded,
+                                  size: 20,
+                                  color: AppTheme.forest,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  '${settings.aiProvider.label} 的回答',
+                                  style: const TextStyle(
+                                    color: AppTheme.ink,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            SelectionArea(
+                              child: Text(
+                                _answer!,
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              'AI 可能出錯；重要文法與用法請再核對可靠字典。',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

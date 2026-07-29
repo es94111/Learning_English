@@ -19,6 +19,45 @@ extension ExerciseTypeX on ExerciseType {
   }
 }
 
+enum AiProvider { openAi, anthropic, gemini, openAiCompatible }
+
+extension AiProviderX on AiProvider {
+  String get value => switch (this) {
+    AiProvider.openAi => 'openai',
+    AiProvider.anthropic => 'anthropic',
+    AiProvider.gemini => 'gemini',
+    AiProvider.openAiCompatible => 'openai_compatible',
+  };
+
+  String get label => switch (this) {
+    AiProvider.openAi => 'OpenAI',
+    AiProvider.anthropic => 'Anthropic Claude',
+    AiProvider.gemini => 'Google Gemini',
+    AiProvider.openAiCompatible => 'OpenAI 相容／自架服務',
+  };
+
+  String get defaultBaseUrl => switch (this) {
+    AiProvider.openAi => 'https://api.openai.com/v1',
+    AiProvider.anthropic => 'https://api.anthropic.com/v1',
+    AiProvider.gemini => 'https://generativelanguage.googleapis.com/v1beta',
+    AiProvider.openAiCompatible => '',
+  };
+
+  String get defaultModel => switch (this) {
+    AiProvider.openAi => 'gpt-5.6-luna',
+    AiProvider.anthropic => 'claude-haiku-4-5-20251001',
+    AiProvider.gemini => 'gemini-3.5-flash',
+    AiProvider.openAiCompatible => '',
+  };
+
+  static AiProvider fromValue(String? value) {
+    return AiProvider.values.firstWhere(
+      (provider) => provider.value == value,
+      orElse: () => AiProvider.openAi,
+    );
+  }
+}
+
 class LearningItem {
   const LearningItem({
     required this.id,
@@ -105,6 +144,10 @@ class AppSettings {
     this.playbackSpeed = 1.0,
     this.autoPlay = false,
     this.hintsEnabled = true,
+    this.aiEnabled = false,
+    this.aiProvider = AiProvider.openAi,
+    this.aiBaseUrl = 'https://api.openai.com/v1',
+    this.aiModel = 'gpt-5.6-luna',
   });
 
   final bool onboardingDone;
@@ -113,6 +156,10 @@ class AppSettings {
   final double playbackSpeed;
   final bool autoPlay;
   final bool hintsEnabled;
+  final bool aiEnabled;
+  final AiProvider aiProvider;
+  final String aiBaseUrl;
+  final String aiModel;
 
   AppSettings copyWith({
     bool? onboardingDone,
@@ -121,6 +168,10 @@ class AppSettings {
     double? playbackSpeed,
     bool? autoPlay,
     bool? hintsEnabled,
+    bool? aiEnabled,
+    AiProvider? aiProvider,
+    String? aiBaseUrl,
+    String? aiModel,
   }) => AppSettings(
     onboardingDone: onboardingDone ?? this.onboardingDone,
     level: level ?? this.level,
@@ -128,6 +179,10 @@ class AppSettings {
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
     autoPlay: autoPlay ?? this.autoPlay,
     hintsEnabled: hintsEnabled ?? this.hintsEnabled,
+    aiEnabled: aiEnabled ?? this.aiEnabled,
+    aiProvider: aiProvider ?? this.aiProvider,
+    aiBaseUrl: aiBaseUrl ?? this.aiBaseUrl,
+    aiModel: aiModel ?? this.aiModel,
   );
 
   Map<String, Object?> toJson() => {
@@ -137,16 +192,27 @@ class AppSettings {
     'playbackSpeed': playbackSpeed,
     'autoPlay': autoPlay,
     'hintsEnabled': hintsEnabled,
+    'aiEnabled': aiEnabled,
+    'aiProvider': aiProvider.value,
+    'aiBaseUrl': aiBaseUrl,
+    'aiModel': aiModel,
   };
 
-  factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
-    onboardingDone: json['onboardingDone'] as bool? ?? false,
-    level: json['level'] as String? ?? 'A2–B1',
-    dailyGoal: json['dailyGoal'] as int? ?? 20,
-    playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
-    autoPlay: json['autoPlay'] as bool? ?? false,
-    hintsEnabled: json['hintsEnabled'] as bool? ?? true,
-  );
+  factory AppSettings.fromJson(Map<String, Object?> json) {
+    final provider = AiProviderX.fromValue(json['aiProvider'] as String?);
+    return AppSettings(
+      onboardingDone: json['onboardingDone'] as bool? ?? false,
+      level: json['level'] as String? ?? 'A2–B1',
+      dailyGoal: json['dailyGoal'] as int? ?? 20,
+      playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
+      autoPlay: json['autoPlay'] as bool? ?? false,
+      hintsEnabled: json['hintsEnabled'] as bool? ?? true,
+      aiEnabled: json['aiEnabled'] as bool? ?? false,
+      aiProvider: provider,
+      aiBaseUrl: json['aiBaseUrl'] as String? ?? provider.defaultBaseUrl,
+      aiModel: json['aiModel'] as String? ?? provider.defaultModel,
+    );
+  }
 }
 
 class ReviewState {
