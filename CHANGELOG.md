@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.1...learning-english-v0.3.2) (2026-07-29)
+
+
+### Bug Fixes
+
+* capture form element before await in admin login handler ([c8d1012](https://github.com/es94111/Learning_English/commit/c8d1012173c5410133621f0826fa6288a00626f2))
+
 ## [0.3.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.0...learning-english-v0.3.1) (2026-07-29)
 
 
