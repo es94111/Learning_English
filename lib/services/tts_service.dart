@@ -21,9 +21,7 @@ class TtsService {
     _tts.setPitch(1);
   }
 
-  static const String _configuredApiUrl = String.fromEnvironment(
-    'CONTENT_API_URL',
-  );
+  static const String _configuredApiUrl = 'https://aie.shao.one/';
   static const String _configuredVoice = String.fromEnvironment(
     'CONTENT_AUDIO_VOICE',
     defaultValue: 'marin',

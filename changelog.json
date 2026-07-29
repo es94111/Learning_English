@@ -1,6 +1,25 @@
 {
-  "currentVersion": "0.1.0",
+  "currentVersion": "0.1.2",
   "releases": [
+    {
+      "version": "0.1.2",
+      "date": "2026-07-29",
+      "title": "套用正式 App 圖示並修正 AI 語音預設連線",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "App 圖示、啟動畫面與導覽頁改用正式的 ShaoLoop 品牌圖示，並支援 Android 12 以上的動態圖示與圓形圖示樣式。" },
+        { "tag": "fixed", "text": "修正 AI 語音朗讀功能未預先設定時可能無法連線語音伺服器、只能使用裝置內建語音的問題，現在預設即可正常使用雲端語音朗讀。" }
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-07-29",
+      "title": "優化發布流程，提升後續更新穩定性",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "改進了自動發布流程的穩定性，讓之後每個版本的更新能更順利地自動送出，減少發布失敗的情況。" }
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-07-28",

@@ -90,7 +90,7 @@ Synology reparse point 判定為「不是一般檔案」。請將專案標記為
   2. **Play Console 建立 App 並手動上傳第一個版本**：Google Play Developer API 無法建立全新 App、也無法完成第一次上傳，必須先到 [Play Console](https://play.google.com/console) 建立這個 App（package name `one.shao.learning_english`），並手動上傳一次用上述 keystore 簽署的 `.aab` 到任一測試軌道，Play 才會接受後續 API 上傳。
   3. **建立 Play Console 服務帳戶**：在 Play Console *設定 → API 存取* 建立／連結 Google Cloud 服務帳戶，下載其 JSON 金鑰，並在 Play Console 授予該帳戶「管理版本」權限（至少 internal 軌道）。
   4. 在 repo 的 *Settings → Secrets and variables → Actions* 設定：
-     - `ANDROID_KEYSTORE_BASE64`：`.jks` 檔案的 base64（`certutil -encode upload-keystore.jks tmp.b64` 或 `base64 -w0 upload-keystore.jks`）
+     - `ANDROID_KEYSTORE_BASE64`：`.jks` 檔案的純 base64。Windows PowerShell 請使用 `[Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path "upload-keystore.jks"))) | Set-Content -NoNewline tmp.b64`；Linux 可使用 `base64 -w0 upload-keystore.jks > tmp.b64`。請勿使用 `certutil -encode`，其輸出包含標頭與結尾，無法由 workflow 的 `base64 -d` 直接解碼。
      - `ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`
      - `PLAY_SERVICE_ACCOUNT_JSON`：步驟 3 下載的服務帳戶 JSON 完整內容
   - App Bundle 的版本號取自 release tag（如 `v0.2.0` → versionName `0.2.0`），versionCode 用 GitHub Actions 的 run number，確保每次上傳都遞增。

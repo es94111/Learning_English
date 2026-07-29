@@ -53,9 +53,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.record_voice_over_rounded,
-                    color: AppTheme.forest,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(7),
+                    child: Image.asset(
+                      'assets/branding/app_icon.png',
+                      width: 28,
+                      height: 28,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   const Text(
