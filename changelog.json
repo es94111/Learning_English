@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.3.0",
+  "currentVersion": "0.3.2",
   "releases": [
+    {
+      "version": "0.3.2",
+      "date": "2026-07-29",
+      "title": "修正管理後台登入後卡住的問題",
+      "type": "fixed",
+      "changes": [
+        { "tag": "fixed", "text": "修正管理後台登入成功後，畫面仍顯示錯誤訊息並停留在登入頁、需重新整理才能進入後台的問題。" }
+      ]
+    },
     {
       "version": "0.3.0",
       "date": "2026-07-29",

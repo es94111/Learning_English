@@ -485,9 +485,9 @@ function debounce(callback, delay = 280) {
 document.addEventListener('DOMContentLoaded', async () => {
   element('login-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const submit =
-      event.submitter || event.currentTarget.querySelector('[type="submit"]');
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const submit = event.submitter || formElement.querySelector('[type="submit"]');
     const errorTarget = element('login-error');
     errorTarget.textContent = '';
     submit.disabled = true;
@@ -499,7 +499,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           password: form.get('password'),
         }),
       });
-      event.currentTarget.reset();
+      formElement.reset();
       showAdmin(data.admin);
     } catch (error) {
       errorTarget.textContent = error.message;
