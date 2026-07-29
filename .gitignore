@@ -28,3 +28,6 @@ android/key.properties
 # Local tooling
 .kotlin/
 android/app/tmp.b64
+
+# Claude Code local overrides
+.claude/settings.local.json

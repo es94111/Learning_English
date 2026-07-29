@@ -32,27 +32,23 @@ class _AppSplash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppTheme.forest,
-                borderRadius: BorderRadius.all(Radius.circular(24)),
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(20),
-                child: Icon(
-                  Icons.record_voice_over_rounded,
-                  color: Colors.white,
-                  size: 42,
-                ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/branding/app_icon.png',
+                width: 82,
+                height: 82,
+                filterQuality: FilterQuality.high,
+                excludeFromSemantics: true,
               ),
             ),
-            SizedBox(height: 20),
-            Text(
+            const SizedBox(height: 20),
+            const Text(
               'ShaoLoop',
               style: TextStyle(
                 color: AppTheme.ink,
@@ -60,8 +56,8 @@ class _AppSplash extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            SizedBox(height: 20),
-            CircularProgressIndicator(),
+            const SizedBox(height: 20),
+            const CircularProgressIndicator(),
           ],
         ),
       ),
