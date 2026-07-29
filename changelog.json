@@ -1,6 +1,18 @@
 {
-  "currentVersion": "0.1.2",
+  "currentVersion": "0.2.0",
   "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2026-07-29",
+      "title": "新增 AI 助教問答功能，可自選多家 AI 服務",
+      "type": "new",
+      "changes": [
+        { "tag": "new", "text": "單字詳情頁新增「AI 助教」功能，可針對目前學習的字詞或片語提出文法、語意或例句相關的問題，由 AI 即時回答並提醒重要用法仍需再核對可靠字典。" },
+        { "tag": "new", "text": "設定頁新增「AI 助教」設定，可選擇 OpenAI、Anthropic Claude、Google Gemini 或相容 OpenAI 格式的自架服務，自訂 API 網址與模型，並可先測試連線再啟用。" },
+        { "tag": "improved", "text": "AI API 金鑰使用裝置安全儲存區保存，不會寫入資料庫、安裝檔或備份檔案；提問時僅傳送目前學習內容與問題，不含其他學習紀錄或進度。" },
+        { "tag": "improved", "text": "提升裝置資料安全性，關閉系統層級的自動雲端備份，避免應用程式資料經由作業系統備份機制外流。" }
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-07-29",

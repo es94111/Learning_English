@@ -12,6 +12,7 @@
 - 依首次正確、提示、耗時、難度與穩定度調整的自適應複習排程
 - 每題草稿、首次答案、最終答案、提示、耗時與內容版本的本機保存
 - S3 AI 音訊下載、SHA-256 驗證、本機快取，以及裝置英文 TTS 離線備援
+- 可自行設定 OpenAI、Anthropic Claude、Google Gemini 或 OpenAI 相容 API，並在單字詳情使用 AI 文法／語意問答
 - 單字本、搜尋、內容詳情、來源與授權欄位
 - 錯題累積與重練；連續兩次獨立答對後移出待加強
 - 個人正確率、保留率、題型弱點與近 7 日統計
@@ -36,6 +37,20 @@
 flutter pub get
 flutter run
 ```
+
+## AI 助教與自備金鑰
+
+在 App 的「設定 → AI 助教」可選擇：
+
+- OpenAI（Responses API）
+- Anthropic Claude（Messages API）
+- Google Gemini（GenerateContent API）
+- OpenAI 相容／自架服務（Chat Completions API）
+
+每個提供者都能自訂 API Base URL 與 model ID，並可先測試連線。API
+金鑰使用作業系統安全儲存，不會寫入 SQLite、APK、Content Server 或
+JSON 備份。只有使用者在單字詳情主動送出問題時，當前字詞、解釋、例句、
+翻譯和問題才會傳給所選提供者；核心練習不需要 AI，也不受網路失敗影響。
 
 若要使用 Docker Content Server，請見 [server/README.md](server/README.md)。本機 Android emulator 可使用：
 
