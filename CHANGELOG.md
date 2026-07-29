@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.0...learning-english-v0.3.1) (2026-07-29)
+
+
+### Bug Fixes
+
+* correct docker build context for server image ([458b329](https://github.com/es94111/Learning_English/commit/458b329595a86d9f43088171290bf07f8392a12c))
+
 ## [0.3.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.2.0...learning-english-v0.3.0) (2026-07-29)
 
 
