@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.1.2...learning-english-v0.2.0) (2026-07-29)
+
+
+### Features
+
+* add multi-provider AI assistant for grammar/semantic Q&A and bump version to 0.2.0 ([#6](https://github.com/es94111/Learning_English/issues/6)) ([e6134c7](https://github.com/es94111/Learning_English/commit/e6134c728bffeb8920ca3542de13f2d4b4db5a78))
+
 ## [0.1.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.1.1...learning-english-v0.1.2) (2026-07-29)
 
 
