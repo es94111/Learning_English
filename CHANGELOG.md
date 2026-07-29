@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.2.0...learning-english-v0.3.0) (2026-07-29)
+
+
+### Features
+
+* add optional account sync, admin backend, and content management ([#8](https://github.com/es94111/Learning_English/issues/8)) ([e069f96](https://github.com/es94111/Learning_English/commit/e069f96a92499c3e0384ed38bf5ba93b71b2cead))
+
 ## [0.2.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.1.2...learning-english-v0.2.0) (2026-07-29)
 
 
