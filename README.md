@@ -1,6 +1,9 @@
 # ShaoLoop 英語練習
 
-依據專案內四份需求文件實作的 Flutter Android MVP。App 採單機、單一使用者、離線優先設計，不需要登入，也沒有好友、排名、訂閱或付費牆。可選的 Docker Content Server 提供 Open English WordNet 查詢，以及保存於 S3 相容空間的 AI 合成音訊。
+依據專案內需求文件實作的 Flutter Android App。核心學習仍採離線優先，
+不登入也能使用；使用者可選擇建立帳號，手動將學習備份同步到 Server。
+Docker Server 同時提供公開首頁、隱私權政策、管理後台、內容 API、
+Open English WordNet 查詢，以及保存於 S3 相容空間的 AI 合成音訊。
 
 ## 已完成
 
@@ -17,6 +20,10 @@
 - 錯題累積與重練；連續兩次獨立答對後移出待加強
 - 個人正確率、保留率、題型弱點與近 7 日統計
 - JSON 完整備份、系統分享、匯入前自動備份、交易式還原與清除資料
+- 選擇性使用者註冊／登入、權杖安全儲存，以及手動上傳／下載學習備份
+- Server 管理員登入、使用者停權、撤銷工作階段、註冊／登入全域開關
+- 單字、文法、句子管理與發布；可從 OEWN 2025 開源資料帶入內容
+- 響應式公開首頁、管理後台與隱私權政策頁
 - 24 筆 A2–B1 原創示範內容，片語以完整學習單位保存
 
 ## 開發環境
@@ -59,6 +66,16 @@ docker compose up -d --build
 flutter run --dart-define=CONTENT_API_URL=http://10.0.2.2:8080
 ```
 
+啟動後可開啟：
+
+- 公開首頁：`http://localhost:8080/`
+- 隱私權政策：`http://localhost:8080/privacy`
+- 管理後台：`http://localhost:8080/admin`
+
+本機管理員帳密由 `.env` 的 `ADMIN_EMAIL`、`ADMIN_PASSWORD` 設定。
+若未設定 `ADMIN_PASSWORD`，Server 會為相容舊環境暫時使用
+`ADMIN_API_KEY`；正式環境務必分別設定兩組高強度 secrets。
+
 ## 驗證
 
 ```powershell
@@ -86,7 +103,8 @@ Synology reparse point 判定為「不是一般檔案」。請將專案標記為
 - `lib/providers`：Riverpod 全域狀態與學習題組控制器
 - `lib/screens`：導覽、首頁、學習、單字本、錯題、統計、設定
 - `lib/services`：TTS 與匯出／還原
-- `server`：字典 API、AI TTS、S3 音訊索引、OEWN 匯入器與測試
+- `server`：公開網站、管理後台、帳號／同步、內容與字典 API、AI TTS、
+  S3 音訊索引、OEWN 匯入器與測試
 - `docker-compose.yml`：API、PostgreSQL、MinIO 與可選字典匯入工作
 - `test`：判分、拼字距離、排程與內容完整性測試
 

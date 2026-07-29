@@ -1,0 +1,556 @@
+const state = {
+  admin: null,
+  content: [],
+  users: [],
+  settings: null,
+  currentSection: 'dashboard',
+};
+
+const sectionMeta = {
+  dashboard: ['CONTROL ROOM', '營運概覽'],
+  content: ['LEARNING LIBRARY', '學習內容'],
+  users: ['PEOPLE & ACCESS', '使用者管理'],
+  access: ['ACCOUNT CONTROLS', '存取設定'],
+};
+
+function element(id) {
+  return document.getElementById(id);
+}
+
+function formatDate(value) {
+  if (!value) return '—';
+  return new Intl.DateTimeFormat('zh-TW', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value));
+}
+
+function formatBytes(value) {
+  const bytes = Number(value || 0);
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: 'same-origin',
+    headers: {
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {}),
+    },
+    ...options,
+  });
+  if (response.status === 204) return null;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    if (response.status === 401 && !path.endsWith('/auth/login')) {
+      showLogin();
+    }
+    throw new Error(data.message || '操作失敗，請稍後再試');
+  }
+  return data;
+}
+
+function setMessage(message, isError = false) {
+  const target = element('global-message');
+  target.textContent = message;
+  target.classList.toggle('error', isError);
+  if (message) {
+    window.setTimeout(() => {
+      if (target.textContent === message) target.textContent = '';
+    }, 4500);
+  }
+}
+
+function showLogin() {
+  state.admin = null;
+  element('admin-view').hidden = true;
+  element('login-view').hidden = false;
+}
+
+function showAdmin(admin) {
+  state.admin = admin;
+  element('admin-email').textContent = admin.email;
+  element('login-view').hidden = true;
+  element('admin-view').hidden = false;
+  void loadDashboard();
+  void loadSettings();
+}
+
+function showSection(section) {
+  state.currentSection = section;
+  document.querySelectorAll('.admin-section').forEach((node) => {
+    node.hidden = node.id !== `section-${section}`;
+  });
+  document.querySelectorAll('.nav-item').forEach((button) => {
+    button.classList.toggle('active', button.dataset.section === section);
+  });
+  element('section-kicker').textContent = sectionMeta[section][0];
+  element('section-title').textContent = sectionMeta[section][1];
+  if (section === 'content') void loadContent();
+  if (section === 'users') void loadUsers();
+  if (section === 'access') void loadSettings();
+}
+
+async function loadDashboard() {
+  try {
+    const data = await api('/v1/admin/dashboard');
+    element('metric-users').textContent = data.users.total;
+    element('metric-users-note').textContent =
+      `${data.users.active} 位使用中 · 近 30 天新增 ${data.users.new_30_days}`;
+    element('metric-content').textContent = data.content.published;
+    element('metric-content-note').textContent =
+      `全部 ${data.content.total} 筆 · ${data.content.draft} 份草稿`;
+    element('metric-backups').textContent = data.backups.total;
+    element('metric-backups-note').textContent =
+      `合計 ${formatBytes(data.backups.bytes)}`;
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+function renderAccessSnapshot() {
+  if (!state.settings) return;
+  const register = element('snapshot-register');
+  const login = element('snapshot-login');
+  register.textContent = state.settings.registrationEnabled ? '開放' : '暫停';
+  login.textContent = state.settings.loginEnabled ? '開放' : '暫停';
+  register.className = state.settings.registrationEnabled ? 'enabled' : 'disabled';
+  login.className = state.settings.loginEnabled ? 'enabled' : 'disabled';
+}
+
+async function loadSettings() {
+  try {
+    state.settings = await api('/v1/admin/settings');
+    element('registration-toggle').checked = state.settings.registrationEnabled;
+    element('login-toggle').checked = state.settings.loginEnabled;
+    element('access-updated').textContent =
+      `上次更新：${formatDate(state.settings.updatedAt)}`;
+    renderAccessSnapshot();
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+async function saveSettings() {
+  const button = element('save-access-button');
+  button.disabled = true;
+  try {
+    state.settings = await api('/v1/admin/settings', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        registrationEnabled: element('registration-toggle').checked,
+        loginEnabled: element('login-toggle').checked,
+      }),
+    });
+    element('access-updated').textContent =
+      `上次更新：${formatDate(state.settings.updatedAt)}`;
+    renderAccessSnapshot();
+    setMessage('存取設定已儲存');
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function loadContent() {
+  const params = new URLSearchParams({
+    q: element('content-search').value.trim(),
+    type: element('content-type-filter').value,
+    status: element('content-status-filter').value,
+  });
+  try {
+    const data = await api(`/v1/admin/content?${params}`);
+    state.content = data.items;
+    renderContentList();
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+function typeLabel(type) {
+  return { word: '單字', grammar: '文法', sentence: '句子' }[type] || type;
+}
+
+function statusLabel(status) {
+  return { draft: '草稿', published: '已發布', archived: '已封存' }[status] || status;
+}
+
+function renderContentList() {
+  const target = element('content-list');
+  const currentId = element('content-id').value;
+  if (!state.content.length) {
+    target.innerHTML = '<div class="empty-state">目前沒有符合條件的內容</div>';
+    return;
+  }
+  target.innerHTML = state.content
+    .map(
+      (item) => `
+        <button class="record-item ${currentId === item.id ? 'active' : ''}"
+          type="button" data-content-id="${escapeHtml(item.id)}">
+          <strong>${escapeHtml(item.title)}</strong>
+          <span class="record-badge badge-${escapeHtml(item.status)}">${statusLabel(item.status)}</span>
+          <small>${typeLabel(item.contentType)} · ${escapeHtml(item.difficulty)}</small>
+        </button>`,
+    )
+    .join('');
+  target.querySelectorAll('[data-content-id]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const item = state.content.find((candidate) => candidate.id === button.dataset.contentId);
+      if (item) fillContentForm(item);
+    });
+  });
+}
+
+function resetContentForm() {
+  element('content-form').reset();
+  element('content-id').value = '';
+  element('content-type').value = 'word';
+  element('content-status').value = 'draft';
+  element('content-difficulty').value = 'A2-B1';
+  element('content-source-name').value = 'ShaoLoop editorial';
+  element('content-license').value = 'Original';
+  element('content-attribution').value = 'ShaoLoop';
+  element('editor-title').textContent = '新增學習內容';
+  element('delete-content-button').hidden = true;
+  renderContentList();
+}
+
+function fillContentForm(item) {
+  element('content-id').value = item.id;
+  element('content-type').value = item.contentType;
+  element('content-status').value = item.status;
+  element('content-title').value = item.title;
+  element('content-english').value = item.english;
+  element('content-chinese').value = item.chinese;
+  element('content-pos').value = item.partOfSpeech;
+  element('content-difficulty').value = item.difficulty;
+  element('content-definition').value = item.definition;
+  element('content-explanation').value = item.explanation;
+  element('content-example').value = item.exampleSentence;
+  element('content-example-translation').value = item.exampleTranslation;
+  element('content-tags').value = (item.tags || []).join(', ');
+  element('content-source-name').value = item.sourceName;
+  element('content-source-url').value = item.sourceUrl;
+  element('content-source-id').value = item.sourceRecordId;
+  element('content-license').value = item.licenseId;
+  element('content-attribution').value = item.attribution;
+  element('editor-title').textContent = `編輯：${item.title}`;
+  element('delete-content-button').hidden = false;
+  renderContentList();
+}
+
+function contentPayload() {
+  return {
+    contentType: element('content-type').value,
+    status: element('content-status').value,
+    title: element('content-title').value,
+    english: element('content-english').value,
+    chinese: element('content-chinese').value,
+    partOfSpeech: element('content-pos').value,
+    difficulty: element('content-difficulty').value,
+    definition: element('content-definition').value,
+    explanation: element('content-explanation').value,
+    exampleSentence: element('content-example').value,
+    exampleTranslation: element('content-example-translation').value,
+    tags: element('content-tags').value,
+    sourceName: element('content-source-name').value,
+    sourceUrl: element('content-source-url').value,
+    sourceRecordId: element('content-source-id').value,
+    licenseId: element('content-license').value,
+    attribution: element('content-attribution').value,
+  };
+}
+
+async function saveContent(event) {
+  event.preventDefault();
+  const id = element('content-id').value;
+  const submit =
+    event.submitter || event.currentTarget.querySelector('[type="submit"]');
+  submit.disabled = true;
+  try {
+    const data = await api(id ? `/v1/admin/content/${id}` : '/v1/admin/content', {
+      method: id ? 'PUT' : 'POST',
+      body: JSON.stringify(contentPayload()),
+    });
+    await loadContent();
+    fillContentForm(data.item);
+    await loadDashboard();
+    setMessage(id ? '內容已更新' : '內容已建立');
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    submit.disabled = false;
+  }
+}
+
+async function deleteContent() {
+  const id = element('content-id').value;
+  if (!id || !window.confirm('確定永久刪除這筆內容？此操作無法復原。')) return;
+  try {
+    await api(`/v1/admin/content/${id}`, { method: 'DELETE' });
+    resetContentForm();
+    await loadContent();
+    await loadDashboard();
+    setMessage('內容已刪除');
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+async function searchDictionary() {
+  const query = element('dictionary-query').value.trim();
+  const target = element('dictionary-results');
+  if (!query) return;
+  target.innerHTML = '<div class="empty-state">正在搜尋…</div>';
+  try {
+    const data = await api(
+      `/v1/admin/dictionary/suggest?q=${encodeURIComponent(query)}`,
+    );
+    if (!data.entries.length) {
+      target.innerHTML = '<div class="empty-state">找不到結果；請先執行 OEWN 匯入器，或改用手動新增。</div>';
+      return;
+    }
+    target.innerHTML = data.entries
+      .map((entry, index) => {
+        const example = Array.isArray(entry.examples) ? entry.examples[0] || '' : '';
+        return `
+          <article class="dictionary-entry">
+            <strong>${escapeHtml(entry.lemma)} <small>${escapeHtml(entry.part_of_speech)}</small></strong>
+            <p>${escapeHtml(entry.definition)}</p>
+            ${example ? `<p><em>${escapeHtml(example)}</em></p>` : ''}
+            <button class="mini-button" type="button" data-entry-index="${index}">帶入</button>
+          </article>`;
+      })
+      .join('');
+    target.querySelectorAll('[data-entry-index]').forEach((button) => {
+      button.addEventListener('click', () => {
+        importDictionaryEntry(data.entries[Number(button.dataset.entryIndex)]);
+      });
+    });
+  } catch (error) {
+    target.innerHTML = `<div class="empty-state">${escapeHtml(error.message)}</div>`;
+  }
+}
+
+function importDictionaryEntry(entry) {
+  const example = Array.isArray(entry.examples) ? entry.examples[0] || '' : '';
+  element('content-type').value = 'word';
+  element('content-title').value = entry.lemma;
+  element('content-english').value = entry.lemma;
+  element('content-pos').value = entry.part_of_speech;
+  element('content-definition').value = entry.definition;
+  element('content-example').value = example;
+  element('content-tags').value = Array.isArray(entry.synonyms)
+    ? entry.synonyms.slice(0, 8).join(', ')
+    : '';
+  element('content-source-name').value = entry.source_name;
+  element('content-source-url').value = entry.source_url;
+  element('content-source-id').value = entry.id;
+  element('content-license').value = entry.license_id;
+  element('content-attribution').value = entry.attribution;
+  element('dictionary-dialog').close();
+  setMessage('已帶入開源字典資料；請補上中文翻譯並確認內容');
+}
+
+async function loadUsers() {
+  const params = new URLSearchParams({
+    q: element('user-search').value.trim(),
+    status: element('user-status-filter').value,
+  });
+  try {
+    const data = await api(`/v1/admin/users?${params}`);
+    state.users = data.users;
+    renderUsers();
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+function renderUsers() {
+  const target = element('users-table');
+  if (!state.users.length) {
+    target.innerHTML = '<tr><td colspan="5" class="empty-state">目前沒有符合條件的使用者</td></tr>';
+    return;
+  }
+  target.innerHTML = state.users
+    .map(
+      (user) => `
+        <tr>
+          <td>
+            <div class="user-cell">
+              <strong>${escapeHtml(user.displayName)}</strong>
+              <span>${escapeHtml(user.email)}</span>
+            </div>
+          </td>
+          <td><span class="status-badge status-${escapeHtml(user.status)}">${user.status === 'active' ? '使用中' : '已停權'}</span></td>
+          <td>${formatDate(user.lastLoginAt)}</td>
+          <td>${user.backup ? `v${user.backup.revision} · ${formatBytes(user.backup.sizeBytes)}<br><span class="table-muted">${formatDate(user.backup.updatedAt)}</span>` : '尚無備份'}</td>
+          <td>
+            <div class="table-actions">
+              <button class="mini-button ${user.status === 'active' ? 'danger' : ''}" type="button"
+                data-user-status="${escapeHtml(user.id)}">${user.status === 'active' ? '停權' : '恢復'}</button>
+              <button class="mini-button" type="button" data-revoke-user="${escapeHtml(user.id)}">登出全部裝置</button>
+              <button class="mini-button danger" type="button" data-delete-user="${escapeHtml(user.id)}">刪除帳號</button>
+            </div>
+          </td>
+        </tr>`,
+    )
+    .join('');
+  target.querySelectorAll('[data-user-status]').forEach((button) => {
+    button.addEventListener('click', () => toggleUserStatus(button.dataset.userStatus));
+  });
+  target.querySelectorAll('[data-revoke-user]').forEach((button) => {
+    button.addEventListener('click', () => revokeUserSessions(button.dataset.revokeUser));
+  });
+  target.querySelectorAll('[data-delete-user]').forEach((button) => {
+    button.addEventListener('click', () => deleteUser(button.dataset.deleteUser));
+  });
+}
+
+async function toggleUserStatus(id) {
+  const user = state.users.find((candidate) => candidate.id === id);
+  if (!user) return;
+  const next = user.status === 'active' ? 'suspended' : 'active';
+  const action = next === 'suspended' ? '停權' : '恢復';
+  if (!window.confirm(`確定要${action} ${user.email}？`)) return;
+  try {
+    await api(`/v1/admin/users/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: next }),
+    });
+    await loadUsers();
+    await loadDashboard();
+    setMessage(`使用者已${action}`);
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+async function revokeUserSessions(id) {
+  const user = state.users.find((candidate) => candidate.id === id);
+  if (!user || !window.confirm(`要讓 ${user.email} 從所有裝置登出嗎？`)) return;
+  try {
+    const data = await api(`/v1/admin/users/${id}/revoke-sessions`, {
+      method: 'POST',
+    });
+    setMessage(`已撤銷 ${data.revoked} 個登入工作階段`);
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+async function deleteUser(id) {
+  const user = state.users.find((candidate) => candidate.id === id);
+  if (
+    !user ||
+    !window.confirm(
+      `確定永久刪除 ${user.email}？登入工作階段與雲端備份會一併刪除，且無法復原。`,
+    )
+  ) {
+    return;
+  }
+  try {
+    await api(`/v1/admin/users/${id}`, { method: 'DELETE' });
+    await loadUsers();
+    await loadDashboard();
+    setMessage('使用者帳號與雲端備份已刪除');
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+function debounce(callback, delay = 280) {
+  let timer;
+  return (...args) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => callback(...args), delay);
+  };
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  element('login-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const submit =
+      event.submitter || event.currentTarget.querySelector('[type="submit"]');
+    const errorTarget = element('login-error');
+    errorTarget.textContent = '';
+    submit.disabled = true;
+    try {
+      const data = await api('/v1/admin/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: form.get('email'),
+          password: form.get('password'),
+        }),
+      });
+      event.currentTarget.reset();
+      showAdmin(data.admin);
+    } catch (error) {
+      errorTarget.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  element('logout-button').addEventListener('click', async () => {
+    try {
+      await api('/v1/admin/auth/logout', { method: 'POST' });
+    } finally {
+      showLogin();
+    }
+  });
+
+  document.querySelectorAll('.nav-item').forEach((button) => {
+    button.addEventListener('click', () => showSection(button.dataset.section));
+  });
+  document.querySelectorAll('[data-go-section]').forEach((button) => {
+    button.addEventListener('click', () => showSection(button.dataset.goSection));
+  });
+
+  element('save-access-button').addEventListener('click', saveSettings);
+  element('new-content-button').addEventListener('click', resetContentForm);
+  element('content-form').addEventListener('submit', saveContent);
+  element('delete-content-button').addEventListener('click', deleteContent);
+  element('content-search').addEventListener('input', debounce(loadContent));
+  element('content-type-filter').addEventListener('change', loadContent);
+  element('content-status-filter').addEventListener('change', loadContent);
+  element('user-search').addEventListener('input', debounce(loadUsers));
+  element('user-status-filter').addEventListener('change', loadUsers);
+
+  element('dictionary-button').addEventListener('click', () => {
+    element('dictionary-query').value = element('content-title').value;
+    element('dictionary-results').innerHTML = '';
+    element('dictionary-dialog').showModal();
+    element('dictionary-query').focus();
+  });
+  element('dictionary-search-button').addEventListener('click', searchDictionary);
+  element('dictionary-query').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      void searchDictionary();
+    }
+  });
+
+  try {
+    const data = await api('/v1/admin/session');
+    showAdmin(data.admin);
+  } catch {
+    showLogin();
+  }
+});

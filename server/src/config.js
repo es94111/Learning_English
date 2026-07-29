@@ -73,10 +73,17 @@ export function loadConfig(env = process.env) {
       },
     },
     adminApiKey: required('ADMIN_API_KEY', env.ADMIN_API_KEY),
+    admin: {
+      email: (env.ADMIN_EMAIL || 'admin@shaoloop.local').trim().toLowerCase(),
+      password: env.ADMIN_PASSWORD || env.ADMIN_API_KEY,
+    },
   };
 
   if (config.adminApiKey.length < 32) {
     throw new Error('ADMIN_API_KEY must contain at least 32 characters');
+  }
+  if (config.admin.password.length < 12) {
+    throw new Error('ADMIN_PASSWORD must contain at least 12 characters');
   }
   if (ttsProvider === 'openai' && !config.tts.openai.apiKey) {
     throw new Error('OPENAI_API_KEY is required when TTS_PROVIDER=openai');

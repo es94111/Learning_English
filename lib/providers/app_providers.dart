@@ -4,6 +4,7 @@ import '../data/app_database.dart';
 import '../data/learning_repository.dart';
 import '../data/models.dart';
 import '../services/ai_assistant_service.dart';
+import '../services/account_service.dart';
 import '../services/backup_service.dart';
 import '../services/tts_service.dart';
 
@@ -16,6 +17,12 @@ final repositoryProvider = Provider<LearningRepository>(
 final backupServiceProvider = Provider<BackupService>(
   (ref) => BackupService(ref.watch(repositoryProvider)),
 );
+
+final accountServiceProvider = Provider<AccountService>((ref) {
+  final service = AccountService();
+  ref.onDispose(service.dispose);
+  return service;
+});
 
 final aiCredentialStoreProvider = Provider<AiCredentialStore>(
   (ref) => SecureAiCredentialStore(),
@@ -160,6 +167,165 @@ final appControllerProvider = StateNotifierProvider<AppController, AppState>(
     ref.watch(aiCredentialStoreProvider),
   ),
 );
+
+class AccountState {
+  const AccountState({
+    this.isLoading = true,
+    this.isBusy = false,
+    this.access,
+    this.user,
+    this.lastSyncAt,
+    this.error,
+  });
+
+  final bool isLoading;
+  final bool isBusy;
+  final AccountAccess? access;
+  final AccountUser? user;
+  final DateTime? lastSyncAt;
+  final Object? error;
+
+  bool get isSignedIn => user != null;
+
+  AccountState copyWith({
+    bool? isLoading,
+    bool? isBusy,
+    AccountAccess? access,
+    AccountUser? user,
+    DateTime? lastSyncAt,
+    Object? error,
+    bool clearUser = false,
+    bool clearError = false,
+  }) => AccountState(
+    isLoading: isLoading ?? this.isLoading,
+    isBusy: isBusy ?? this.isBusy,
+    access: access ?? this.access,
+    user: clearUser ? null : user ?? this.user,
+    lastSyncAt: lastSyncAt ?? this.lastSyncAt,
+    error: clearError ? null : error ?? this.error,
+  );
+}
+
+class AccountController extends StateNotifier<AccountState> {
+  AccountController(this._service, this._repository, this._backupService)
+    : super(const AccountState()) {
+    initialize();
+  }
+
+  final AccountService _service;
+  final LearningRepository _repository;
+  final BackupService _backupService;
+
+  Future<void> initialize() async {
+    if (!_service.isConfigured) {
+      state = const AccountState(
+        isLoading: false,
+        error: AccountException('尚未設定內容伺服器網址'),
+      );
+      return;
+    }
+    try {
+      final access = await _service.loadAccess();
+      AccountUser? user;
+      try {
+        user = await _service.restoreAccount();
+      } catch (_) {
+        // 帳號服務暫時離線時不阻擋本機核心學習。
+      }
+      state = AccountState(isLoading: false, access: access, user: user);
+    } catch (error) {
+      state = AccountState(isLoading: false, error: error);
+    }
+  }
+
+  Future<void> login({required String email, required String password}) async {
+    state = state.copyWith(isBusy: true, clearError: true);
+    try {
+      final user = await _service.login(email: email, password: password);
+      state = state.copyWith(isBusy: false, user: user, clearError: true);
+    } catch (error) {
+      state = state.copyWith(isBusy: false, error: error);
+      rethrow;
+    }
+  }
+
+  Future<void> register({
+    required String email,
+    required String displayName,
+    required String password,
+  }) async {
+    state = state.copyWith(isBusy: true, clearError: true);
+    try {
+      final user = await _service.register(
+        email: email,
+        displayName: displayName,
+        password: password,
+      );
+      state = state.copyWith(isBusy: false, user: user, clearError: true);
+    } catch (error) {
+      state = state.copyWith(isBusy: false, error: error);
+      rethrow;
+    }
+  }
+
+  Future<void> logout() async {
+    state = state.copyWith(isBusy: true, clearError: true);
+    try {
+      await _service.logout();
+      state = state.copyWith(isBusy: false, clearUser: true, clearError: true);
+    } catch (error) {
+      state = state.copyWith(isBusy: false, clearUser: true, error: error);
+      rethrow;
+    }
+  }
+
+  Future<DateTime?> uploadBackup() async {
+    if (!state.isSignedIn) throw const AccountException('請先登入');
+    state = state.copyWith(isBusy: true, clearError: true);
+    try {
+      final updatedAt = await _service.uploadBackup(
+        await _repository.exportData(),
+      );
+      state = state.copyWith(
+        isBusy: false,
+        lastSyncAt: updatedAt ?? DateTime.now(),
+        clearError: true,
+      );
+      return updatedAt;
+    } catch (error) {
+      state = state.copyWith(isBusy: false, error: error);
+      rethrow;
+    }
+  }
+
+  Future<CloudBackup> downloadBackup() async {
+    if (!state.isSignedIn) throw const AccountException('請先登入');
+    state = state.copyWith(isBusy: true, clearError: true);
+    try {
+      final backup = await _service.downloadBackup();
+      await _backupService.createBackupFile();
+      await _repository.importData(backup.data);
+      state = state.copyWith(
+        isBusy: false,
+        lastSyncAt: backup.serverUpdatedAt ?? DateTime.now(),
+        clearError: true,
+      );
+      return backup;
+    } catch (error) {
+      state = state.copyWith(isBusy: false, error: error);
+      rethrow;
+    }
+  }
+}
+
+final accountControllerProvider =
+    StateNotifierProvider<AccountController, AccountState>(
+      (ref) => AccountController(
+        ref.watch(accountServiceProvider),
+        ref.watch(repositoryProvider),
+        ref.watch(backupServiceProvider),
+      ),
+    );
 
 final allItemsProvider = FutureProvider.autoDispose<List<LearningItem>>(
   (ref) => ref.watch(repositoryProvider).getAllItems(),

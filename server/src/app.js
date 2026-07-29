@@ -1,12 +1,14 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
 
+import { registerAccountRoutes } from './account-routes.js';
+import { registerAdminRoutes } from './admin-routes.js';
 import { normalizeSpeechText, sha256Hex } from './audio-key.js';
 import { AudioService } from './audio-service.js';
 import { findAudioById, findReadyAudioByText } from './db.js';
+import { registerSiteRoutes } from './site-routes.js';
 
 const POS_VALUES = new Set(['n', 'v', 'a', 's', 'r']);
 
@@ -15,13 +17,6 @@ function parseLimit(value, fallback = 20, max = 100) {
   return Number.isInteger(parsed)
     ? Math.min(max, Math.max(1, parsed))
     : fallback;
-}
-
-function secureEqual(actual, expected) {
-  const secret = 'shaoloop-admin-key-comparison';
-  const left = createHmac('sha256', secret).update(actual).digest();
-  const right = createHmac('sha256', secret).update(expected).digest();
-  return timingSafeEqual(left, right);
 }
 
 function validateText(value, maxLength) {
@@ -54,7 +49,7 @@ export async function buildApp({ config, pool, storage, ttsProvider }) {
   const app = Fastify({
     logger: { level: config.logLevel },
     trustProxy: config.trustProxy,
-    bodyLimit: 128 * 1024,
+    bodyLimit: 6 * 1024 * 1024,
   });
   const audioService = new AudioService({
     config,
@@ -66,23 +61,16 @@ export async function buildApp({ config, pool, storage, ttsProvider }) {
   await app.register(helmet, { global: true });
   await app.register(cors, {
     origin: config.corsOrigins,
-    methods: ['GET', 'POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   });
   await app.register(rateLimit, {
     max: 120,
     timeWindow: '1 minute',
   });
 
-  app.addHook('preHandler', async (request, reply) => {
-    if (!request.url.startsWith('/v1/admin/')) return;
-    const key = request.headers['x-admin-key'];
-    if (typeof key !== 'string' || !secureEqual(key, config.adminApiKey)) {
-      return reply.code(401).send({
-        error: 'unauthorized',
-        message: '缺少或無效的管理端金鑰',
-      });
-    }
-  });
+  registerSiteRoutes(app);
+  registerAccountRoutes(app, { pool });
+  registerAdminRoutes(app, { config, pool });
 
   app.get('/healthz', async () => ({ status: 'ok' }));
   app.get('/readyz', async () => {

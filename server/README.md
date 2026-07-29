@@ -1,11 +1,15 @@
 # ShaoLoop Content Server
 
-此服務負責兩類「可更新、需要網路」的內容：
+此服務負責以下需要網路的功能：
 
 1. 將 AI 合成音訊保存到 S3 相容空間，並以 PostgreSQL 保存索引、SHA-256、聲音、模型和狀態。
 2. 將 Open English WordNet（OEWN）的詞義、詞性、同義詞、例句及 syntactic frames 匯入 PostgreSQL。
+3. 提供公開首頁、隱私權政策與管理後台。
+4. 管理單字、文法、句子及發布狀態，並從 OEWN 開源資料帶入候選內容。
+5. 提供選擇性的使用者註冊／登入，以及學習備份上傳與還原。
 
-App 的學習進度仍保存在本機 SQLite。伺服器不保存使用者帳號或作答紀錄。
+App 的學習進度以本機 SQLite 為主要來源；只有使用者在 App 內主動選擇
+「上傳學習備份」時，完整 JSON 備份才會保存到伺服器。
 
 ## 架構
 
@@ -13,10 +17,17 @@ App 的學習進度仍保存在本機 SQLite。伺服器不保存使用者帳號
 Flutter App
   ├─ GET /v1/audio/resolve ── Content API ── PostgreSQL
   │                                  └────── S3 / MinIO
+  ├─ POST /v1/auth/login ───── Account API ── PostgreSQL
+  ├─ PUT/GET /v1/sync ──────── User backup ── PostgreSQL
   └─ 遠端失敗 ──────────────────────── 裝置 TTS
 
-內容管理工作
+Browser
+  ├─ /、/privacy ─────────────── 公開網站
+  └─ /admin ─────────────────── 管理後台
+
+內容管理
   ├─ OEWN importer ─────────── PostgreSQL
+  ├─ Admin Content API ─────── PostgreSQL
   └─ AI TTS pre-generator ─── Content API ── S3 / MinIO
 ```
 
@@ -36,6 +47,40 @@ Invoke-RestMethod http://localhost:8080/readyz
 預設 `TTS_PROVIDER=fake`，會產生短靜音 WAV，適合驗證 S3、快取和 App 播放流程，不會呼叫付費 API。
 
 MinIO 管理介面預設為 `http://localhost:9001`。本機帳密來自根目錄 `.env`。
+
+## 管理後台
+
+啟動後開啟 `http://localhost:8080/admin`。管理員帳密只來自 Server 環境：
+
+```dotenv
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=<至少 12 字元的高強度隨機密碼>
+ADMIN_API_KEY=<至少 32 字元、供自動化腳本使用的獨立金鑰>
+```
+
+管理員可：
+
+- 新增、編輯、發布、封存或刪除單字、文法與句子。
+- 從已匯入的 OEWN 2025 搜尋並帶入定義、例句、同義詞與授權署名。
+- 搜尋使用者、停權／恢復或刪除帳號、撤銷所有登入工作階段。
+- 分別開關新帳號註冊與現有帳號登入。
+- 查看使用者、已發布內容及雲端備份摘要。
+
+管理後台使用 12 小時的 HttpOnly、SameSite=Strict cookie；密碼不寫入
+資料庫。App 使用者密碼採加鹽 scrypt 雜湊，登入權杖只保存 SHA-256
+摘要，原始權杖保存在裝置安全儲存區。
+
+## 使用者備份
+
+App 登入是選擇性的，且不會自動同步。使用者可在「設定 → 帳號與同步」：
+
+- 建立帳號或登入。
+- 以目前本機資料覆蓋伺服器最新版備份。
+- 下載伺服器備份；還原前 App 會先建立本機 JSON 備份。
+- 登出帳號但保留本機學習資料。
+
+每個帳號保存一份最新版備份，包含版本、大小、SHA-256 校驗值與更新時間；
+單份上限為 5 MB。
 
 ## 匯入開源英文字典
 
@@ -164,11 +209,22 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 | GET | `/healthz` | 公開 | liveness |
 | GET | `/readyz` | 公開 | PostgreSQL + S3 readiness |
 | GET | `/v1/sources` | 公開 | 資料來源與授權 |
+| GET | `/v1/app/config` | 公開 | 註冊、登入與同步開放狀態 |
+| POST | `/v1/auth/register` | 公開／可關閉 | 建立使用者帳號 |
+| POST | `/v1/auth/login` | 公開／可關閉 | 使用者登入 |
+| POST | `/v1/auth/logout` | Bearer token | 使用者登出 |
+| GET/PATCH | `/v1/account` | Bearer token | 取得／更新帳號 |
+| GET/PUT | `/v1/sync` | Bearer token | 下載／上傳學習備份 |
+| GET | `/v1/content` | 公開 | 讀取已發布內容 |
 | GET | `/v1/dictionary/search?q=...` | 公開 | OEWN prefix search |
 | GET | `/v1/dictionary/:id` | 公開 | 單一 sense |
 | GET | `/v1/audio/resolve?text=...&voice=...` | 公開 | 解析已合成音訊 |
 | GET | `/v1/audio/:id/file` | 公開 | proxy 下載 |
 | POST | `/v1/admin/audio/synthesize` | `X-Admin-Key` | 合成、去重並寫入 S3 |
+| POST | `/v1/admin/auth/login` | 管理員帳密 | 建立管理工作階段 |
+| GET/POST/PUT/DELETE | `/v1/admin/content...` | 管理員 | 管理學習內容 |
+| GET/PATCH | `/v1/admin/users...` | 管理員 | 管理使用者與工作階段 |
+| GET/PATCH | `/v1/admin/settings` | 管理員 | 控制使用者註冊與登入 |
 
 ## 驗證
 

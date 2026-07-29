@@ -1,7 +1,8 @@
 services:
   api:
     build:
-      context: ./server
+      context: .
+      dockerfile: server/Dockerfile
     restart: unless-stopped
     environment:
       PORT: "8080"
@@ -26,6 +27,8 @@ services:
       OPENAI_TTS_VOICE: ${OPENAI_TTS_VOICE:-marin}
       OPENAI_TTS_INSTRUCTIONS: ${OPENAI_TTS_INSTRUCTIONS:-Speak clear, natural American English for a language learner.}
       ADMIN_API_KEY: ${ADMIN_API_KEY:-local-development-admin-key-change-me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@shaoloop.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-local-development-admin-password}
     depends_on:
       postgres:
         condition: service_healthy

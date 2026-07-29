@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/app_theme.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
+import '../services/account_service.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -127,9 +128,90 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         .updateSettings(settings.copyWith(aiEnabled: enabled));
   }
 
+  Future<void> _openAccount(AccountState accountState) async {
+    if (accountState.access == null) {
+      await ref.read(accountControllerProvider.notifier).initialize();
+      if (!mounted) return;
+    }
+    final refreshed = ref.read(accountControllerProvider);
+    if (refreshed.access == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${refreshed.error ?? '帳號服務目前無法使用'}')),
+      );
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (context) => _AccountDialog(access: refreshed.access!),
+    );
+  }
+
+  Future<void> _uploadCloudBackup() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('上傳目前學習資料？'),
+        content: const Text('伺服器上的舊備份會被這台裝置的最新資料取代。'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('上傳備份'),
+          ),
+        ],
+      ),
+    );
+    if (confirm != true) return;
+    await _run(() async {
+      await ref.read(accountControllerProvider.notifier).uploadBackup();
+      return '';
+    }, success: '學習資料已安全上傳');
+  }
+
+  Future<void> _downloadCloudBackup() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('下載並還原雲端備份？'),
+        content: const Text('這台裝置的資料會先自動建立本機備份，再以伺服器上的版本完整取代。'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('下載並還原'),
+          ),
+        ],
+      ),
+    );
+    if (confirm != true) return;
+    await _run(() async {
+      final backup = await ref
+          .read(accountControllerProvider.notifier)
+          .downloadBackup();
+      await ref.read(appControllerProvider.notifier).reloadAfterImport();
+      ref.invalidate(allItemsProvider);
+      ref.invalidate(favoritesProvider);
+      ref.invalidate(mistakesProvider);
+      ref.invalidate(statsProvider);
+      return '已還原雲端備份 v${backup.revision}';
+    }, success: '雲端資料已還原');
+  }
+
+  Future<void> _logoutAccount() => _run(() async {
+    await ref.read(accountControllerProvider.notifier).logout();
+    return '';
+  }, success: '已登出帳號，本機學習資料仍保留');
+
   @override
   Widget build(BuildContext context) {
     final appState = ref.watch(appControllerProvider);
+    final accountState = ref.watch(accountControllerProvider);
     final settings = appState.settings;
     final controller = ref.read(appControllerProvider.notifier);
     return Scaffold(
@@ -292,6 +374,83 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 24),
+          const _SettingsHeader('帳號與同步'),
+          Card(
+            child: accountState.isLoading
+                ? const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        SizedBox(width: 14),
+                        Text('正在檢查帳號服務…'),
+                      ],
+                    ),
+                  )
+                : accountState.isSignedIn
+                ? Column(
+                    children: [
+                      ListTile(
+                        leading: const CircleAvatar(
+                          child: Icon(Icons.person_outline_rounded),
+                        ),
+                        title: Text(accountState.user!.displayName),
+                        subtitle: Text(accountState.user!.email),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        enabled: !_busy && !accountState.isBusy,
+                        leading: const Icon(Icons.cloud_upload_outlined),
+                        title: const Text('上傳學習備份'),
+                        subtitle: const Text('以這台裝置的資料更新伺服器備份'),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: _uploadCloudBackup,
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        enabled: !_busy && !accountState.isBusy,
+                        leading: const Icon(Icons.cloud_download_outlined),
+                        title: const Text('下載並還原備份'),
+                        subtitle: const Text('還原前會先保留目前的本機備份'),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: _downloadCloudBackup,
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        enabled: !_busy && !accountState.isBusy,
+                        leading: const Icon(Icons.logout_rounded),
+                        title: const Text('登出帳號'),
+                        subtitle: const Text('不會刪除這台裝置的學習資料'),
+                        onTap: _logoutAccount,
+                      ),
+                    ],
+                  )
+                : ListTile(
+                    enabled: !_busy && accountState.access != null,
+                    leading: const Icon(Icons.cloud_outlined),
+                    title: const Text('登入或建立帳號'),
+                    subtitle: Text(
+                      accountState.access == null
+                          ? '${accountState.error ?? '帳號服務目前無法使用'}'
+                          : [
+                              accountState.access!.loginEnabled
+                                  ? '可登入'
+                                  : '登入暫停',
+                              accountState.access!.registrationEnabled
+                                  ? '可建立帳號'
+                                  : '註冊暫停',
+                              '不登入仍可離線學習',
+                            ].join(' · '),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => _openAccount(accountState),
+                  ),
+          ),
+          const SizedBox(height: 24),
           const _SettingsHeader('資料與隱私'),
           Card(
             child: Column(
@@ -346,8 +505,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   Expanded(
                     child: Text(
                       settings.aiEnabled && appState.hasAiApiKey
-                          ? '不需登入。進度保存在裝置上；只有你主動詢問時，當前學習內容與問題才會傳給 ${settings.aiProvider.label}。API 金鑰使用裝置安全儲存，且不會寫入匯出備份。'
-                          : '不需登入。核心練習與進度保存在裝置上；播放 AI 音訊可能連線內容服務。AI 問答目前關閉，App 不要求聯絡人、位置、相簿或麥克風權限。',
+                          ? '登入是選擇性的。只有你主動同步時，學習備份才會上傳；只有你主動詢問時，當前學習內容與問題才會傳給 ${settings.aiProvider.label}。API 金鑰只保存在裝置安全儲存區。'
+                          : '登入是選擇性的，核心練習與進度仍保存在裝置上；只有你主動同步時才會上傳學習備份。App 不要求聯絡人、位置、相簿或麥克風權限。',
                     ),
                   ),
                 ],
@@ -363,6 +522,215 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AccountDialog extends ConsumerStatefulWidget {
+  const _AccountDialog({required this.access});
+
+  final AccountAccess access;
+
+  @override
+  ConsumerState<_AccountDialog> createState() => _AccountDialogState();
+}
+
+class _AccountDialogState extends ConsumerState<_AccountDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _displayNameController = TextEditingController();
+  final _passwordController = TextEditingController();
+  late bool _registerMode;
+  bool _obscurePassword = true;
+  bool _working = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _registerMode =
+        !widget.access.loginEnabled && widget.access.registrationEnabled;
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _displayNameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _changeMode(bool registerMode) {
+    if (registerMode && !widget.access.registrationEnabled) return;
+    if (!registerMode && !widget.access.loginEnabled) return;
+    setState(() {
+      _registerMode = registerMode;
+      _error = null;
+    });
+  }
+
+  Future<void> _submit() async {
+    if (_working || !_formKey.currentState!.validate()) return;
+    setState(() {
+      _working = true;
+      _error = null;
+    });
+    try {
+      final controller = ref.read(accountControllerProvider.notifier);
+      if (_registerMode) {
+        await controller.register(
+          email: _emailController.text,
+          displayName: _displayNameController.text,
+          password: _passwordController.text,
+        );
+      } else {
+        await controller.login(
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
+      }
+      if (mounted) Navigator.pop(context);
+    } catch (error) {
+      if (mounted) setState(() => _error = '$error');
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(_registerMode ? '建立 ShaoLoop 帳號' : '登入 ShaoLoop'),
+      content: SizedBox(
+        width: 480,
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SegmentedButton<bool>(
+                  segments: [
+                    ButtonSegment(
+                      value: false,
+                      enabled: widget.access.loginEnabled,
+                      icon: const Icon(Icons.login_rounded),
+                      label: Text(widget.access.loginEnabled ? '登入' : '登入暫停'),
+                    ),
+                    ButtonSegment(
+                      value: true,
+                      enabled: widget.access.registrationEnabled,
+                      icon: const Icon(Icons.person_add_alt_rounded),
+                      label: Text(
+                        widget.access.registrationEnabled ? '建立帳號' : '註冊暫停',
+                      ),
+                    ),
+                  ],
+                  selected: {_registerMode},
+                  onSelectionChanged: _working
+                      ? null
+                      : (selection) => _changeMode(selection.first),
+                ),
+                const SizedBox(height: 20),
+                if (_registerMode) ...[
+                  TextFormField(
+                    controller: _displayNameController,
+                    enabled: !_working,
+                    textInputAction: TextInputAction.next,
+                    decoration: const InputDecoration(
+                      labelText: '顯示名稱',
+                      prefixIcon: Icon(Icons.badge_outlined),
+                    ),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? '請輸入顯示名稱'
+                        : null,
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                TextFormField(
+                  controller: _emailController,
+                  enabled: !_working,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    prefixIcon: Icon(Icons.alternate_email_rounded),
+                  ),
+                  validator: (value) {
+                    final email = value?.trim() ?? '';
+                    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)
+                        ? null
+                        : '請輸入有效的 Email';
+                  },
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _passwordController,
+                  enabled: !_working,
+                  obscureText: _obscurePassword,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  onFieldSubmitted: (_) => _submit(),
+                  decoration: InputDecoration(
+                    labelText: '密碼',
+                    helperText: _registerMode ? '至少 10 個字元' : null,
+                    prefixIcon: const Icon(Icons.lock_outline_rounded),
+                    suffixIcon: IconButton(
+                      tooltip: _obscurePassword ? '顯示密碼' : '隱藏密碼',
+                      onPressed: () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
+                    ),
+                  ),
+                  validator: (value) =>
+                      value == null || value.length < (_registerMode ? 10 : 1)
+                      ? _registerMode
+                            ? '密碼至少需要 10 個字元'
+                            : '請輸入密碼'
+                      : null,
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 14),
+                  Text(
+                    _error!,
+                    style: const TextStyle(
+                      color: AppTheme.coral,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                const Text(
+                  '登入不會自動上傳資料；你可以稍後在設定中自行選擇上傳或下載備份。',
+                  style: TextStyle(fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _working ? null : () => Navigator.pop(context),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          onPressed: _working ? null : _submit,
+          child: _working
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(_registerMode ? '建立帳號' : '登入'),
+        ),
+      ],
     );
   }
 }

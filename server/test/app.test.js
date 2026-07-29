@@ -21,6 +21,10 @@ function fixtures() {
     trustProxy: false,
     corsOrigins: true,
     adminApiKey: 'a'.repeat(32),
+    admin: {
+      email: 'admin@example.com',
+      password: 'local-test-admin-password',
+    },
     tts: {
       maxTextLength: 2000,
       openai: {
@@ -45,6 +49,30 @@ test('exposes liveness and readiness probes', async () => {
   assert.equal(live.statusCode, 200);
   assert.deepEqual(live.json(), { status: 'ok' });
   assert.equal(ready.statusCode, 200);
+  await app.close();
+});
+
+test('serves the public homepage, privacy policy, and admin login', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  for (const url of ['/', '/privacy', '/admin']) {
+    const response = await app.inject({ method: 'GET', url });
+    assert.equal(response.statusCode, 200);
+    assert.match(response.headers['content-type'], /text\/html/);
+    if (url === '/') {
+      assert.doesNotMatch(response.body, /\{\{PUBLIC_BASE_URL\}\}/);
+      assert.match(response.body, /\/assets\/og\.png/);
+    }
+  }
+  const socialImage = await app.inject({
+    method: 'GET',
+    url: '/assets/og.png',
+  });
+  assert.equal(socialImage.statusCode, 200);
+  assert.equal(socialImage.headers['content-type'], 'image/png');
   await app.close();
 });
 
