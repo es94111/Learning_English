@@ -104,6 +104,10 @@ export function loadConfig(env = process.env) {
       email: (env.ADMIN_EMAIL || 'admin@recallloop.local').trim().toLowerCase(),
       password: env.ADMIN_PASSWORD || env.ADMIN_API_KEY,
     },
+    turnstile: {
+      // 選填。留空時管理員登入不會要求 Turnstile 驗證。
+      secret: env.TURNSTILE_SECRET || '',
+    },
   };
 
   if (config.adminApiKey.length < 32) {

@@ -45,7 +45,7 @@ function publicAudio(asset, request, config, url) {
   };
 }
 
-export async function buildApp({ config, pool, storage, ttsProvider }) {
+export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl = fetch }) {
   const app = Fastify({
     logger: { level: config.logLevel },
     trustProxy: config.trustProxy,
@@ -58,7 +58,17 @@ export async function buildApp({ config, pool, storage, ttsProvider }) {
     provider: ttsProvider,
   });
 
-  await app.register(helmet, { global: true });
+  await app.register(helmet, {
+    global: true,
+    contentSecurityPolicy: {
+      directives: {
+        // /admin loads the Cloudflare Turnstile widget: its script and the
+        // challenge iframe it renders both come from challenges.cloudflare.com.
+        'script-src': ["'self'", 'https://challenges.cloudflare.com'],
+        'frame-src': ["'self'", 'https://challenges.cloudflare.com'],
+      },
+    },
+  });
   await app.register(cors, {
     origin: config.corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -70,7 +80,7 @@ export async function buildApp({ config, pool, storage, ttsProvider }) {
 
   registerSiteRoutes(app);
   registerAccountRoutes(app, { pool });
-  registerAdminRoutes(app, { config, pool });
+  registerAdminRoutes(app, { config, pool, fetchImpl });
 
   app.get('/healthz', async () => ({ status: 'ok' }));
   app.get('/readyz', async () => {

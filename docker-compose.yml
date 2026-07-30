@@ -29,6 +29,7 @@ services:
       ADMIN_API_KEY: ${ADMIN_API_KEY:-local-development-admin-key-change-me}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@recallloop.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-local-development-admin-password}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
     depends_on:
       postgres:
         condition: service_healthy

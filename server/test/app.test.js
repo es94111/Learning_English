@@ -36,6 +36,7 @@ function fixtures() {
       },
     },
     s3: { deliveryMode: 'proxy' },
+    turnstile: { secret: '' },
   };
   return { calls, pool, storage, config };
 }
@@ -75,6 +76,100 @@ test('serves the public homepage, privacy policy, and admin login', async () => 
   });
   assert.equal(socialImage.statusCode, 200);
   assert.equal(socialImage.headers['content-type'], 'image/png');
+  await app.close();
+});
+
+test('allows the Turnstile script and challenge frame through the admin CSP', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({ method: 'GET', url: '/admin' });
+  const csp = response.headers['content-security-policy'];
+  assert.match(csp, /script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+  assert.match(csp, /frame-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+  await app.close();
+});
+
+test('logs the admin in with correct credentials when Turnstile is not configured', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/auth/login',
+    payload: {
+      email: fixture.config.admin.email,
+      password: fixture.config.admin.password,
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.json().admin.email, fixture.config.admin.email);
+  await app.close();
+});
+
+test('rejects admin login when Turnstile verification fails', async () => {
+  const fixture = fixtures();
+  fixture.config.turnstile = { secret: 'test-secret' };
+  let capturedRequest;
+  const fetchImpl = async (url, options) => {
+    capturedRequest = { url, options };
+    return new Response(
+      JSON.stringify({ success: false, 'error-codes': ['invalid-input-response'] }),
+      { status: 200 },
+    );
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+    fetchImpl,
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/auth/login',
+    payload: {
+      email: fixture.config.admin.email,
+      password: fixture.config.admin.password,
+      'cf-turnstile-response': 'bogus-token',
+    },
+  });
+  assert.equal(response.statusCode, 403);
+  assert.equal(response.json().error, 'turnstile_failed');
+  assert.equal(
+    capturedRequest.url,
+    'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+  );
+  assert.ok(
+    !fixture.calls.some((call) => call.sql.includes('INSERT INTO admin_sessions')),
+    'expected no admin session to be created when Turnstile verification fails',
+  );
+  await app.close();
+});
+
+test('logs the admin in once Turnstile verification succeeds', async () => {
+  const fixture = fixtures();
+  fixture.config.turnstile = { secret: 'test-secret' };
+  const fetchImpl = async () =>
+    new Response(JSON.stringify({ success: true }), { status: 200 });
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+    fetchImpl,
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/auth/login',
+    payload: {
+      email: fixture.config.admin.email,
+      password: fixture.config.admin.password,
+      'cf-turnstile-response': 'real-token',
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.json().admin.email, fixture.config.admin.email);
   await app.close();
 });
 

@@ -17,6 +17,12 @@ test('loads a safe local fake-provider configuration', () => {
   assert.equal(config.port, 8080);
   assert.equal(config.tts.provider, 'fake');
   assert.equal(config.s3.deliveryMode, 'proxy');
+  assert.equal(config.turnstile.secret, '');
+});
+
+test('reads TURNSTILE_SECRET into config.turnstile.secret when set', () => {
+  const config = loadConfig({ ...base, TURNSTILE_SECRET: 'a-turnstile-secret' });
+  assert.equal(config.turnstile.secret, 'a-turnstile-secret');
 });
 
 test('requires an OpenAI key only for the OpenAI provider', () => {

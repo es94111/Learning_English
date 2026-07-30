@@ -826,6 +826,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         body: JSON.stringify({
           email: form.get('email'),
           password: form.get('password'),
+          'cf-turnstile-response': form.get('cf-turnstile-response'),
         }),
       });
       formElement.reset();
@@ -834,6 +835,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       errorTarget.textContent = error.message;
     } finally {
       submit.disabled = false;
+      // Turnstile tokens are single-use; reset so a retry gets a fresh one
+      // instead of being rejected as timeout-or-duplicate.
+      window.turnstile?.reset();
     }
   });
 

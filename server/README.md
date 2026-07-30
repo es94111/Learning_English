@@ -58,6 +58,9 @@ ADMIN_PASSWORD=<至少 12 字元的高強度隨機密碼>
 ADMIN_API_KEY=<至少 32 字元、供自動化腳本使用的獨立金鑰>
 ```
 
+設定 `TURNSTILE_SECRET`（對應 Cloudflare 主控台已建立的 Turnstile widget）後，
+`/admin` 登入表單會先驗證 Turnstile token 才檢查帳密；留空則不驗證。
+
 管理員可：
 
 - 新增、編輯、發布、封存或刪除單字、文法與句子。
