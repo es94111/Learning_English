@@ -92,7 +92,7 @@ public static class PlayStoreGraphicsExporter
 
             graphics.DrawImage(icon, new Rectangle(72, 105, 290, 290));
 
-            graphics.DrawString("ShaoLoop", nameFont, creamBrush, 410, 92);
+            graphics.DrawString("RecallLoop", nameFont, creamBrush, 410, 92);
             graphics.DrawString(
                 "\u6bcf\u5929\u4e00\u5c0f\u6b65\uff0c\u628a\u82f1\u6587\u7559\u5728\u8166\u4e2d",
                 taglineFont,
@@ -219,7 +219,7 @@ public static class PlayStoreGraphicsExporter
             SetHighQuality(graphics);
             graphics.FillRectangle(creamBrush, 0, 0, 1080, 1920);
             graphics.DrawImage(icon, new Rectangle(54, 46, 78, 78));
-            graphics.DrawString("ShaoLoop", brandFont, darkBrush, 153, 60);
+            graphics.DrawString("RecallLoop", brandFont, darkBrush, 153, 60);
 
             if (page == 0)
             {

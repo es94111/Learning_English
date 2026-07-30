@@ -55,7 +55,7 @@ export async function verifyPassword(password, encoded) {
 }
 
 export function secureEqual(actual, expected) {
-  const secret = 'shaoloop-constant-time-comparison-v1';
+  const secret = 'recallloop-constant-time-comparison-v1';
   const left = createHmac('sha256', secret).update(String(actual)).digest();
   const right = createHmac('sha256', secret).update(String(expected)).digest();
   return timingSafeEqual(left, right);
@@ -101,7 +101,7 @@ export function bearerToken(request) {
 export function adminCookie(token, request, maxAgeSeconds) {
   const secure = request.protocol === 'https' ? '; Secure' : '';
   return [
-    `shaoloop_admin_session=${encodeURIComponent(token)}`,
+    `recallloop_admin_session=${encodeURIComponent(token)}`,
     'Path=/',
     'HttpOnly',
     'SameSite=Strict',

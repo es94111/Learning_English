@@ -12,7 +12,7 @@ Map<String, dynamic> _content({
   String exampleTranslation = '不要放棄你的夢想。',
   Object? difficulty = 'A2-B1',
   Object? tags = const ['motivation'],
-  String sourceName = 'ShaoLoop editorial',
+  String sourceName = 'RecallLoop editorial',
   String licenseId = 'Original',
 }) => {
   'id': id,
@@ -43,7 +43,7 @@ void main() {
       expect(item.example, "Don't give up on your dream.");
       expect(item.exampleTranslation, '不要放棄你的夢想。');
       expect(item.tags, ['motivation']);
-      expect(item.source, 'ShaoLoop editorial');
+      expect(item.source, 'RecallLoop editorial');
       expect(item.license, 'Original');
       expect(item.acceptableAnswers, ['give up']);
     });

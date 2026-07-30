@@ -63,7 +63,7 @@ class AiAssistantService {
     : _client = client ?? http.Client();
 
   static const _systemPrompt = '''
-你是 ShaoLoop 的英語學習助教。請使用繁體中文回答，只處理使用者提供的英文學習內容。
+你是 RecallLoop 的英語學習助教。請使用繁體中文回答，只處理使用者提供的英文學習內容。
 解釋需正確、精簡、適合 A2–B1 學習者；必要時可附英文例句與中文翻譯。
 不要捏造字典來源或引用。若資訊不足或不確定，請清楚說明。''';
 

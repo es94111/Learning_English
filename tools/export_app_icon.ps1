@@ -17,7 +17,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 
-public static class ShaoLoopIconExporter
+public static class RecallLoopIconExporter
 {
     private static readonly Color Forest = Color.FromArgb(255, 20, 107, 85);
     private static readonly Color Cream = Color.FromArgb(255, 247, 246, 240);
@@ -219,5 +219,5 @@ public static class ShaoLoopIconExporter
 }
 '@
 
-[ShaoLoopIconExporter]::Export($resolvedSourcePath, $workspacePath)
-Write-Output 'ShaoLoop app icon assets exported.'
+[RecallLoopIconExporter]::Export($resolvedSourcePath, $workspacePath)
+Write-Output 'RecallLoop app icon assets exported.'

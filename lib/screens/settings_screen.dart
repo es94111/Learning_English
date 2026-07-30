@@ -540,7 +540,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SizedBox(height: 22),
           Center(
             child: Text(
-              'ShaoLoop MVP · 內容版本 1',
+              'RecallLoop MVP · 內容版本 1',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -624,7 +624,7 @@ class _AccountDialogState extends ConsumerState<_AccountDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(_registerMode ? '建立 ShaoLoop 帳號' : '登入 ShaoLoop'),
+      title: Text(_registerMode ? '建立 RecallLoop 帳號' : '登入 RecallLoop'),
       content: SizedBox(
         width: 480,
         child: Form(
