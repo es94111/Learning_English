@@ -202,6 +202,11 @@
                   <span>英文內容 *</span>
                   <textarea id="content-english" rows="3" maxlength="4000" required placeholder="單字、文法句型或完整例句"></textarea>
                 </label>
+                <div class="tts-row span-two">
+                  <span id="tts-status-english" class="tts-status">—</span>
+                  <button id="tts-generate-english" class="mini-button" type="button">產生語音</button>
+                  <audio id="tts-audio-english" controls hidden></audio>
+                </div>
                 <label class="span-two">
                   <span>中文翻譯</span>
                   <textarea id="content-chinese" rows="2" maxlength="4000"></textarea>
@@ -231,6 +236,11 @@
                   <span>例句</span>
                   <textarea id="content-example" rows="2" maxlength="4000"></textarea>
                 </label>
+                <div class="tts-row span-two">
+                  <span id="tts-status-example" class="tts-status">—</span>
+                  <button id="tts-generate-example" class="mini-button" type="button">產生語音</button>
+                  <audio id="tts-audio-example" controls hidden></audio>
+                </div>
                 <label class="span-two">
                   <span>例句翻譯</span>
                   <textarea id="content-example-translation" rows="2" maxlength="4000"></textarea>

@@ -122,12 +122,47 @@ jobs:
 
       - name: Build App Bundle
         run: |
-          VERSION="${TAG_NAME#v}"
+          # tag 形如 learning-english-v0.8.0，剝掉前綴得到 0.8.0
+          VERSION="${TAG_NAME#learning-english-v}"
           flutter build appbundle --release \
             --build-name="$VERSION" \
             --build-number="$GITHUB_RUN_NUMBER"
         env:
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
+
+      - name: Generate release notes from CHANGELOG
+        env:
+          TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          # 從 CHANGELOG.md 抽出當次版本區段，轉成純文字 release notes
+          VERSION="${TAG_NAME#learning-english-v}"
+          export VERSION
+          mkdir -p distribution/whatsnew
+          python3 - <<'PY'
+          import os, re
+          version = os.environ["VERSION"]
+          with open("CHANGELOG.md", encoding="utf-8") as f:
+              text = f.read()
+          m = re.search(
+              r"^## \[" + re.escape(version) + r"\].*?\n(.*?)(?=^## \[|\Z)",
+              text, re.S | re.M,
+          )
+          body = m.group(1).strip() if m else ""
+          # 把 markdown 降成 Play Console 可接受的純文字
+          body = re.sub(r"\*\*(.+?)\*\*", r"\1", body)        # **粗體** → 純文字
+          body = re.sub(r"\[(.*?)\]\((.*?)\)", r"\1", body)    # [文字](連結) → 文字
+          body = re.sub(r"^###\s+", "", body, flags=re.M)      # ### 標題 → 純文字
+          body = re.sub(r"^\*\s+", "• ", body, flags=re.M)     # * 項目 → • 項目
+          body = re.sub(r"\n{3,}", "\n\n", body).strip()
+          # Play Console 每個語系上限 500 字元
+          if len(body) > 500:
+              body = body[:497].rstrip() + "…"
+          path = "distribution/whatsnew/whatsnew-zh-TW"
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(body)
+          print("---- release notes (zh-TW) ----")
+          print(body)
+          PY
 
       - name: Upload to Play Store (internal track)
         uses: r0adkll/upload-google-play@v1
@@ -137,3 +172,4 @@ jobs:
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: internal
           status: completed
+          whatsNewDirectory: distribution/whatsnew

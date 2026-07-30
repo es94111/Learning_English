@@ -1261,6 +1261,48 @@ tbody tr:last-child td {
   border-color: #d8b2a9;
 }
 
+.tts-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: -6px;
+}
+
+.tts-row audio {
+  height: 34px;
+  max-width: 260px;
+}
+
+.tts-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: #f2efe7;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.tts-status.tts-ready {
+  color: #24624f;
+  background: #d8eee4;
+}
+
+.tts-status.tts-missing {
+  color: #7d6020;
+  background: #f4e8c9;
+}
+
+.tts-status.tts-generating {
+  color: #2b5f8a;
+  background: #d9e8f4;
+}
+
+.tts-status.tts-failed {
+  color: #8b493a;
+  background: #f2dcd6;
+}
+
 .access-layout {
   max-width: 880px;
   margin-top: 28px;
