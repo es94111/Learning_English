@@ -1,6 +1,16 @@
 {
-  "currentVersion": "0.5.0",
+  "currentVersion": "0.6.0",
   "releases": [
+    {
+      "version": "0.6.0",
+      "date": "2026-07-30",
+      "title": "App 與網站品牌名稱更新為 RecallLoop",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "App 名稱、首頁、隱私權政策與管理後台的品牌顯示，全面從「ShaoLoop」更新為「RecallLoop」，僅為名稱與識別調整，操作方式與現有資料不受影響。" },
+        { "tag": "improved", "text": "先前版本在裝置上建立的本機備份檔案，升級後仍然可以正常匯入還原，不需要重新手動建立備份。" }
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-07-30",

@@ -62,11 +62,11 @@ CREATE TABLE IF NOT EXISTS content_items (
   example_translation TEXT NOT NULL DEFAULT '',
   difficulty TEXT NOT NULL DEFAULT 'A2-B1',
   tags JSONB NOT NULL DEFAULT '[]'::jsonb,
-  source_name TEXT NOT NULL DEFAULT 'ShaoLoop editorial',
+  source_name TEXT NOT NULL DEFAULT 'RecallLoop editorial',
   source_url TEXT NOT NULL DEFAULT '',
   source_record_id TEXT NOT NULL DEFAULT '',
   license_id TEXT NOT NULL DEFAULT 'Original',
-  attribution TEXT NOT NULL DEFAULT 'ShaoLoop',
+  attribution TEXT NOT NULL DEFAULT 'RecallLoop',
   status TEXT NOT NULL DEFAULT 'draft'
     CHECK (status IN ('draft', 'published', 'archived')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),

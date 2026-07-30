@@ -1,4 +1,4 @@
-# ShaoLoop Content Server
+# RecallLoop Content Server
 
 此服務負責以下需要網路的功能：
 
@@ -170,7 +170,7 @@ OpenAI 的語音端點為 `/v1/audio/speech`，本服務使用 MP3。官方文�
 ```dotenv
 S3_ENDPOINT=https://<provider-endpoint>
 S3_REGION=<provider-region>
-S3_BUCKET=shaoloop-audio
+S3_BUCKET=recallloop-audio
 S3_ACCESS_KEY_ID=<secret>
 S3_SECRET_ACCESS_KEY=<secret>
 S3_FORCE_PATH_STYLE=true

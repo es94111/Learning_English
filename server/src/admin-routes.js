@@ -23,7 +23,7 @@ async function authenticateAdmin(pool, request, config) {
   ) {
     return { kind: 'api_key', email: config.admin.email };
   }
-  const token = parseCookies(request.headers.cookie).shaoloop_admin_session;
+  const token = parseCookies(request.headers.cookie).recallloop_admin_session;
   if (!token) return null;
   const result = await pool.query(
     `SELECT id, email FROM admin_sessions
@@ -83,12 +83,12 @@ function contentInput(body = {}) {
     difficulty: cleanString(body.difficulty, 40, 'A2-B1') || 'A2-B1',
     tags,
     sourceName:
-      cleanString(body.sourceName, 200, 'ShaoLoop editorial') ||
-      'ShaoLoop editorial',
+      cleanString(body.sourceName, 200, 'RecallLoop editorial') ||
+      'RecallLoop editorial',
     sourceUrl: cleanString(body.sourceUrl, 1000),
     sourceRecordId: cleanString(body.sourceRecordId, 300),
     licenseId: cleanString(body.licenseId, 120, 'Original') || 'Original',
-    attribution: cleanString(body.attribution, 1000, 'ShaoLoop') || 'ShaoLoop',
+    attribution: cleanString(body.attribution, 1000, 'RecallLoop') || 'RecallLoop',
     status: cleanString(body.status, 20, 'draft') || 'draft',
   };
 }

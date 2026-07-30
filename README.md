@@ -1,4 +1,4 @@
-# ShaoLoop 英語練習
+# RecallLoop 英語練習
 
 依據專案內需求文件實作的 Flutter Android App。核心學習仍採離線優先，
 不登入也能使用；使用者可選擇建立帳號，手動將學習備份同步到 Server。
@@ -94,7 +94,7 @@ APK 輸出：
 若專案位於 Synology Drive 且檔案使用隨選同步，Gradle/CMake 可能把
 Synology reparse point 判定為「不是一般檔案」。請將專案標記為永遠保留
 在本機，或複製到本機 NTFS 暫存目錄建置，再把 APK 複製回來。本次已用
-後者成功產生 `artifacts/shaoloop-content-server-debug.apk`。
+後者成功產生 `artifacts/recallloop-content-server-debug.apk`。
 
 目前 Release build 仍使用 Flutter 範本的 debug signing config，適合內部安裝測試；上架 Google Play 前需建立正式 keystore、調整 application ID、App icon 與商店素材。
 

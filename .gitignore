@@ -31,3 +31,4 @@ android/app/tmp.b64
 
 # Claude Code local overrides
 .claude/settings.local.json
+.analysis_python/*

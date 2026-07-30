@@ -237,15 +237,17 @@ export function registerAccountRoutes(app, { pool }) {
       });
     }
     const payload = request.body?.data;
+    // 'shaoloop-backup' is accepted alongside the current 'recallloop-backup'
+    // tag so backups exported before the ShaoLoop → RecallLoop rename still sync.
     if (
       !payload ||
       typeof payload !== 'object' ||
       Array.isArray(payload) ||
-      payload.format !== 'shaoloop-backup'
+      !['recallloop-backup', 'shaoloop-backup'].includes(payload.format)
     ) {
       return reply.code(400).send({
         error: 'invalid_backup',
-        message: '同步資料不是有效的 ShaoLoop 備份',
+        message: '同步資料不是有效的 RecallLoop 備份',
       });
     }
     const encoded = JSON.stringify(payload);

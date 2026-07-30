@@ -276,9 +276,9 @@ function resetContentForm() {
   element('content-type').value = 'word';
   element('content-status').value = 'draft';
   element('content-difficulty').value = 'A2-B1';
-  element('content-source-name').value = 'ShaoLoop editorial';
+  element('content-source-name').value = 'RecallLoop editorial';
   element('content-license').value = 'Original';
-  element('content-attribution').value = 'ShaoLoop';
+  element('content-attribution').value = 'RecallLoop';
   element('editor-title').textContent = '新增學習內容';
   element('delete-content-button').hidden = true;
   renderContentList();

@@ -6,14 +6,14 @@ import 'providers/app_providers.dart';
 import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 
-class ShaoLoopApp extends ConsumerWidget {
-  const ShaoLoopApp({super.key});
+class RecallLoopApp extends ConsumerWidget {
+  const RecallLoopApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appControllerProvider);
     return MaterialApp(
-      title: 'ShaoLoop 英語練習',
+      title: 'RecallLoop 英語練習',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       home: appState.isLoading
@@ -49,7 +49,7 @@ class _AppSplash extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Text(
-              'ShaoLoop',
+              'RecallLoop',
               style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 28,

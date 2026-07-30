@@ -191,7 +191,7 @@ class AppDatabase {
       'study_sessions',
     ];
     final data = <String, Object?>{
-      'format': 'shaoloop-backup',
+      'format': 'recallloop-backup',
       'schemaVersion': schemaVersion,
       'exportedAt': DateTime.now().toUtc().toIso8601String(),
     };
@@ -202,8 +202,11 @@ class AppDatabase {
   }
 
   Future<void> importData(Map<String, Object?> data) async {
-    if (data['format'] != 'shaoloop-backup') {
-      throw const FormatException('不是有效的 ShaoLoop 備份檔');
+    // Accept the pre-rebrand format tag too, so backups exported before the
+    // ShaoLoop → RecallLoop rename still restore.
+    const validFormats = {'recallloop-backup', 'shaoloop-backup'};
+    if (!validFormats.contains(data['format'])) {
+      throw const FormatException('不是有效的 RecallLoop 備份檔');
     }
     final version = data['schemaVersion'] as int?;
     if (version == null || version > schemaVersion) {
