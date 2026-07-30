@@ -142,6 +142,101 @@ test('imports content items in bulk, skipping duplicates and reporting invalid r
   await app.close();
 });
 
+test('rejects batch content status update without selected ids', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/content/status',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { ids: [], status: 'published' },
+  });
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.json().error, 'invalid_ids');
+  await app.close();
+});
+
+test('rejects batch content status update with an invalid status', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/content/status',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { ids: ['a'], status: 'deleted' },
+  });
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.json().error, 'invalid_status');
+  await app.close();
+});
+
+test('batch updates content status for the selected ids', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('UPDATE content_items')) {
+      return { rows: [{ id: 'a' }, { id: 'b' }], rowCount: 2 };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/content/status',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { ids: ['a', 'b', 'a'], status: 'archived' },
+  });
+  assert.equal(response.statusCode, 200);
+  const body = response.json();
+  assert.equal(body.updated, 2);
+  assert.deepEqual(body.ids, ['a', 'b']);
+  const query = fixture.calls.find((call) => call.sql.includes('UPDATE content_items'));
+  assert.deepEqual(query.values, ['archived', ['a', 'b']]);
+  await app.close();
+});
+
+test('batch suspending users also revokes their sessions', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('UPDATE users')) {
+      return { rows: [{ id: 'u1' }], rowCount: 1 };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/users/status',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { ids: ['u1'], status: 'suspended' },
+  });
+  assert.equal(response.statusCode, 200);
+  const body = response.json();
+  assert.equal(body.updated, 1);
+  assert.deepEqual(body.ids, ['u1']);
+  const revoke = fixture.calls.find((call) =>
+    call.sql.includes('DELETE FROM user_sessions'),
+  );
+  assert.ok(revoke, 'expected sessions to be revoked for suspended users');
+  assert.deepEqual(revoke.values, [['u1']]);
+  await app.close();
+});
+
 test('uses a parameterized prefix query for dictionary search', async () => {
   const fixture = fixtures();
   const app = await buildApp({

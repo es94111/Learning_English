@@ -15,6 +15,9 @@ class LearningRepository {
 
   Future<void> initialize() => _appDatabase.initialize();
 
+  Future<int> syncPublishedContent(List<LearningItem> items) =>
+      _appDatabase.upsertItems(items);
+
   Future<AppSettings> loadSettings() => _appDatabase.loadSettings();
 
   Future<void> saveSettings(AppSettings settings) =>

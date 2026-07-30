@@ -139,6 +139,22 @@ class AppDatabase {
     }
   }
 
+  Future<int> upsertItems(List<LearningItem> items) async {
+    final db = await database;
+    final existing = await db.query('learning_items', columns: ['id']);
+    final existingIds = existing.map((row) => row['id'] as String).toSet();
+    final batch = db.batch();
+    for (final item in items) {
+      batch.insert(
+        'learning_items',
+        item.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+    await batch.commit(noResult: true);
+    return items.where((item) => !existingIds.contains(item.id)).length;
+  }
+
   Future<AppSettings> loadSettings() async {
     final db = await database;
     final rows = await db.query(
