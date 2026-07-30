@@ -14,13 +14,17 @@ export class AudioService {
     this.provider = provider;
   }
 
+  // 產生與查詢(/v1/audio/resolve)必須使用同一個 voice,否則會出現「已產生
+  // 但 web 顯示尚未產生」的現象。查詢端固定用 config.tts.defaultVoice
+  // (見 app.js),所以這裡的產生預設也統一走 defaultVoice,不各自讀
+  // elevenlabs.voice / openai.voice,避免 TTS_VOICE 與 *_TTS_VOICE 不一致時分裂。
   defaults() {
     const tts = this.config.tts;
     switch (this.provider.name) {
       case 'elevenlabs':
         return {
           model: tts.elevenlabs.model,
-          voice: tts.elevenlabs.voice,
+          voice: tts.defaultVoice,
           instructions: '',
         };
       case 'fake':
@@ -29,7 +33,7 @@ export class AudioService {
       default:
         return {
           model: tts.openai.model,
-          voice: tts.openai.voice,
+          voice: tts.defaultVoice,
           instructions: tts.openai.instructions,
         };
     }
@@ -38,7 +42,7 @@ export class AudioService {
   async synthesize(input) {
     const defaults = this.defaults();
     const model = input.model || defaults.model;
-    const voice = input.voice || defaults.voice || this.config.tts.defaultVoice;
+    const voice = input.voice || defaults.voice;
     const instructions = input.instructions || defaults.instructions;
     const format = this.provider.outputFormat;
     const key = createAudioCacheKey({

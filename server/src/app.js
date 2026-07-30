@@ -3,8 +3,8 @@ import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
 
-import { registerAccountRoutes } from './account-routes.js';
-import { registerAdminRoutes } from './admin-routes.js';
+import { authenticateUser, registerAccountRoutes } from './account-routes.js';
+import { authenticateAdmin, registerAdminRoutes } from './admin-routes.js';
 import { normalizeSpeechText, sha256Hex } from './audio-key.js';
 import { AudioService } from './audio-service.js';
 import { findAudioById, findReadyAudioByText } from './db.js';
@@ -45,6 +45,17 @@ function publicAudio(asset, request, config, url) {
   };
 }
 
+function createLoginGuard(pool, config) {
+  return async (request, reply) => {
+    if (await authenticateUser(pool, request)) return;
+    if (await authenticateAdmin(pool, request, config)) return;
+    return reply.code(401).send({
+      error: 'unauthorized',
+      message: '請先登入',
+    });
+  };
+}
+
 export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl = fetch }) {
   const app = Fastify({
     logger: { level: config.logLevel },
@@ -76,11 +87,18 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
   await app.register(rateLimit, {
     max: 120,
     timeWindow: '1 minute',
+    allowList: async (request) => {
+      // admin（API key 或管理後台 session）一律放行，不受速率限制
+      if (await authenticateAdmin(pool, request, config)) return true;
+      return false;
+    },
   });
+
+  const requireLogin = createLoginGuard(pool, config);
 
   registerSiteRoutes(app);
   registerAccountRoutes(app, { pool });
-  registerAdminRoutes(app, { config, pool, fetchImpl });
+  registerAdminRoutes(app, { config, pool, fetchImpl, requireLogin });
 
   app.get('/healthz', async () => ({ status: 'ok' }));
   app.get('/readyz', async () => {
@@ -89,7 +107,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     return { status: 'ready' };
   });
 
-  app.get('/v1/sources', async () => ({
+  app.get('/v1/sources', { preHandler: requireLogin }, async () => ({
     sources: [
       {
         name: 'Open English WordNet',
@@ -104,7 +122,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     ],
   }));
 
-  app.get('/v1/dictionary/search', async (request, reply) => {
+  app.get('/v1/dictionary/search', { preHandler: requireLogin }, async (request, reply) => {
     const q = typeof request.query?.q === 'string'
       ? request.query.q.trim().slice(0, 100)
       : '';
@@ -138,7 +156,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     return { entries: result.rows, count: result.rowCount };
   });
 
-  app.get('/v1/dictionary/:id', async (request, reply) => {
+  app.get('/v1/dictionary/:id', { preHandler: requireLogin }, async (request, reply) => {
     const result = await pool.query(
       `SELECT id, lemma, part_of_speech, definition, examples,
               syntactic_frames, synonyms, source_name, source_version,
@@ -152,12 +170,12 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     return result.rows[0];
   });
 
-  app.get('/v1/audio/voice', async () => ({
+  app.get('/v1/audio/voice', { preHandler: requireLogin }, async () => ({
     provider: config.tts.provider,
     voice: config.tts.defaultVoice,
   }));
 
-  app.get('/v1/audio/resolve', async (request, reply) => {
+  app.get('/v1/audio/resolve', { preHandler: requireLogin }, async (request, reply) => {
     const text = validateText(request.query?.text, config.tts.maxTextLength);
     if (!text) {
       return reply.code(400).send({
@@ -183,7 +201,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     return publicAudio(asset, request, config, url);
   });
 
-  app.get('/v1/audio/:id', async (request, reply) => {
+  app.get('/v1/audio/:id', { preHandler: requireLogin }, async (request, reply) => {
     const asset = await findAudioById(pool, request.params.id);
     if (!asset || asset.status !== 'ready') {
       return reply.code(404).send({ error: 'not_found' });
@@ -195,7 +213,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     return publicAudio(asset, request, config, url);
   });
 
-  app.get('/v1/audio/:id/file', async (request, reply) => {
+  app.get('/v1/audio/:id/file', { preHandler: requireLogin }, async (request, reply) => {
     const asset = await findAudioById(pool, request.params.id);
     if (!asset || asset.status !== 'ready') {
       return reply.code(404).send({ error: 'not_found' });

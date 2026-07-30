@@ -189,6 +189,37 @@ test('blocks synthesis without the server-side admin key', async () => {
   await app.close();
 });
 
+test('exempts admin requests from the global rate limit', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  // 超過全域限流上限（120/分）也不會回 429
+  for (let i = 0; i < 130; i += 1) {
+    const res = await app.inject({
+      method: 'GET',
+      url: '/v1/dictionary/search?q=hello',
+      headers: { 'x-admin-key': fixture.config.adminApiKey },
+    });
+    assert.equal(res.statusCode, 200, `admin request #${i} got ${res.statusCode}`);
+  }
+  // 同一個 IP 在未登入情境下仍受限流
+  let hit429 = false;
+  for (let i = 0; i < 130; i += 1) {
+    const res = await app.inject({
+      method: 'GET',
+      url: '/v1/dictionary/search?q=hello',
+    });
+    if (res.statusCode === 429) {
+      hit429 = true;
+      break;
+    }
+  }
+  assert.ok(hit429, 'non-admin requests should still be rate limited');
+  await app.close();
+});
+
 test('rejects bulk content import when the payload is not an array', async () => {
   const fixture = fixtures();
   const app = await buildApp({
@@ -340,7 +371,11 @@ test('exposes the active TTS provider and voice for the app to sync against', as
     ...fixture,
     ttsProvider: new FakeTtsProvider(),
   });
-  const response = await app.inject({ method: 'GET', url: '/v1/audio/voice' });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/audio/voice',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
   assert.equal(response.statusCode, 200);
   assert.deepEqual(response.json(), { provider: 'fake', voice: 'marin' });
   await app.close();
@@ -355,10 +390,86 @@ test('uses a parameterized prefix query for dictionary search', async () => {
   const response = await app.inject({
     method: 'GET',
     url: '/v1/dictionary/search?q=learn&pos=v&limit=5',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
   });
   assert.equal(response.statusCode, 200);
   const query = fixture.calls.at(-1);
   assert.deepEqual(query.values, ['learn%', 'v', 5]);
   assert.match(query.sql, /lemma ILIKE \$1/);
+  await app.close();
+});
+
+test('requires login for the previously public content and audio endpoints', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const targets = [
+    { method: 'GET', url: '/v1/sources' },
+    { method: 'GET', url: '/v1/dictionary/search?q=learn' },
+    { method: 'GET', url: '/v1/dictionary/some-id' },
+    { method: 'GET', url: '/v1/audio/voice' },
+    { method: 'GET', url: '/v1/audio/resolve?text=hello' },
+    { method: 'GET', url: '/v1/audio/some-id' },
+    { method: 'GET', url: '/v1/audio/some-id/file' },
+    { method: 'GET', url: '/v1/content' },
+  ];
+  for (const target of targets) {
+    const response = await app.inject(target);
+    assert.equal(response.statusCode, 401, `${target.url} should require login`);
+    assert.equal(response.json().error, 'unauthorized');
+  }
+  await app.close();
+});
+
+test('allows a logged-in app user to reach the gated content endpoints', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('FROM user_sessions')) {
+      return {
+        rows: [
+          {
+            id: 'user-1',
+            email: 'reader@example.com',
+            display_name: 'Reader',
+            status: 'active',
+            created_at: new Date().toISOString(),
+            last_login_at: null,
+            session_id: 'session-1',
+          },
+        ],
+      };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/audio/voice',
+    headers: { authorization: 'Bearer a-valid-user-token' },
+  });
+  assert.equal(response.statusCode, 200);
+  await app.close();
+});
+
+test('still allows the admin session to preview audio while editing content', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/audio/resolve?text=hello',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 404);
+  assert.equal(response.json().error, 'audio_not_found');
   await app.close();
 });
