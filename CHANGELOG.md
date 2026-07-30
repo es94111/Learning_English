@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.7.1...learning-english-v0.8.0) (2026-07-30)
+
+
+### Features
+
+* 新增語音來源選項並修正雲端語音未同步問題，並更新版號至 0.8.0 ([#23](https://github.com/es94111/Learning_English/issues/23)) ([52cf5ae](https://github.com/es94111/Learning_English/commit/52cf5ae58f89b27bc877dd1bfe15c275e0ec0e7a))
+
 ## [0.7.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.7.0...learning-english-v0.7.1) (2026-07-30)
 
 
