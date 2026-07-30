@@ -144,7 +144,11 @@
                 <option value="archived">已封存</option>
               </select>
             </div>
-            <button id="new-content-button" class="button button-primary" type="button">＋ 新增內容</button>
+            <div class="toolbar-actions">
+              <input id="content-import-input" type="file" accept="application/json,.json" hidden>
+              <button id="content-import-button" class="button button-secondary" type="button">上傳 JSON 批次新增</button>
+              <button id="new-content-button" class="button button-primary" type="button">＋ 新增內容</button>
+            </div>
           </div>
           <div class="content-workspace">
             <div class="panel list-panel">

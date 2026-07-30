@@ -312,6 +312,33 @@ async function deleteContent() {
   }
 }
 
+async function importContentFile(file) {
+  let items;
+  try {
+    items = JSON.parse(await file.text());
+  } catch {
+    setMessage('JSON 檔案格式錯誤，請確認內容可正確解析', true);
+    return;
+  }
+  try {
+    const data = await api('/v1/admin/content/import', {
+      method: 'POST',
+      body: JSON.stringify(items),
+    });
+    await loadContent();
+    await loadDashboard();
+    const parts = [`已新增 ${data.created} 筆`];
+    if (data.skipped) parts.push(`略過 ${data.skipped} 筆（已存在）`);
+    if (data.errors.length) parts.push(`${data.errors.length} 筆格式錯誤`);
+    setMessage(parts.join('，'), data.errors.length > 0 && data.created === 0);
+    if (data.errors.length) {
+      console.warn('內容匯入錯誤', data.errors);
+    }
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
 async function searchDictionary() {
   const query = element('dictionary-query').value.trim();
   const target = element('dictionary-results');
@@ -525,6 +552,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   element('save-access-button').addEventListener('click', saveSettings);
   element('new-content-button').addEventListener('click', resetContentForm);
+  element('content-import-button').addEventListener('click', () => {
+    element('content-import-input').click();
+  });
+  element('content-import-input').addEventListener('change', async (event) => {
+    const [file] = event.currentTarget.files;
+    event.currentTarget.value = '';
+    if (file) await importContentFile(file);
+  });
   element('content-form').addEventListener('submit', saveContent);
   element('delete-content-button').addEventListener('click', deleteContent);
   element('content-search').addEventListener('input', debounce(loadContent));

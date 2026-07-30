@@ -121,6 +121,43 @@ const CONTENT_SELECT = `
          license_id, attribution, status, created_at, updated_at
     FROM content_items`;
 
+const MAX_IMPORT_ITEMS = 500;
+
+async function insertContentRow(pool, input) {
+  const result = await pool.query(
+    `INSERT INTO content_items (
+       id, content_type, title, english, chinese, part_of_speech,
+       definition, explanation, example_sentence, example_translation,
+       difficulty, tags, source_name, source_url, source_record_id,
+       license_id, attribution, status
+     ) VALUES (
+       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18
+     )
+     RETURNING *`,
+    [
+      createId(),
+      input.contentType,
+      input.title,
+      input.english,
+      input.chinese,
+      input.partOfSpeech,
+      input.definition,
+      input.explanation,
+      input.exampleSentence,
+      input.exampleTranslation,
+      input.difficulty,
+      JSON.stringify(input.tags),
+      input.sourceName,
+      input.sourceUrl,
+      input.sourceRecordId,
+      input.licenseId,
+      input.attribution,
+      input.status,
+    ],
+  );
+  return result.rows[0];
+}
+
 export function registerAdminRoutes(app, { config, pool }) {
   app.decorateRequest('adminAuth', null);
 
@@ -383,38 +420,81 @@ export function registerAdminRoutes(app, { config, pool }) {
         message: error,
       });
     }
-    const result = await pool.query(
-      `INSERT INTO content_items (
-         id, content_type, title, english, chinese, part_of_speech,
-         definition, explanation, example_sentence, example_translation,
-         difficulty, tags, source_name, source_url, source_record_id,
-         license_id, attribution, status
-       ) VALUES (
-         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18
-       )
-       RETURNING *`,
-      [
-        createId(),
-        input.contentType,
-        input.title,
-        input.english,
-        input.chinese,
-        input.partOfSpeech,
-        input.definition,
-        input.explanation,
-        input.exampleSentence,
-        input.exampleTranslation,
-        input.difficulty,
-        JSON.stringify(input.tags),
-        input.sourceName,
-        input.sourceUrl,
-        input.sourceRecordId,
-        input.licenseId,
-        input.attribution,
-        input.status,
-      ],
+    const row = await insertContentRow(pool, input);
+    return reply.code(201).send({ item: publicContent(row) });
+  });
+
+  app.post('/v1/admin/content/import', async (request, reply) => {
+    const body = request.body;
+    const rawItems = Array.isArray(body)
+      ? body
+      : Array.isArray(body?.items)
+        ? body.items
+        : null;
+    if (!rawItems) {
+      return reply.code(400).send({
+        error: 'invalid_import',
+        message: '請提供內容項目的 JSON 陣列',
+      });
+    }
+    if (rawItems.length === 0) {
+      return reply.code(400).send({
+        error: 'invalid_import',
+        message: 'JSON 陣列中沒有任何內容',
+      });
+    }
+    if (rawItems.length > MAX_IMPORT_ITEMS) {
+      return reply.code(400).send({
+        error: 'invalid_import',
+        message: `單次匯入最多 ${MAX_IMPORT_ITEMS} 筆，請分批上傳`,
+      });
+    }
+
+    const typesInBatch = [
+      ...new Set(
+        rawItems
+          .map((item) => cleanString(item?.contentType, 20))
+          .filter((type) => CONTENT_TYPES.has(type)),
+      ),
+    ];
+    const existingResult = typesInBatch.length
+      ? await pool.query(
+          `SELECT content_type, lower(title) AS title
+             FROM content_items
+            WHERE content_type = ANY($1::text[])`,
+          [typesInBatch],
+        )
+      : { rows: [] };
+    const existingKeys = new Set(
+      existingResult.rows.map((row) => `${row.content_type}:${row.title}`),
     );
-    return reply.code(201).send({ item: publicContent(result.rows[0]) });
+
+    let created = 0;
+    const skippedTitles = [];
+    const errors = [];
+    for (const [index, rawItem] of rawItems.entries()) {
+      const input = contentInput(rawItem);
+      const error = validateContent(input);
+      if (error) {
+        errors.push({ index, title: input.title, message: error });
+        continue;
+      }
+      const key = `${input.contentType}:${input.title.toLowerCase()}`;
+      if (existingKeys.has(key)) {
+        skippedTitles.push(input.title);
+        continue;
+      }
+      await insertContentRow(pool, input);
+      existingKeys.add(key);
+      created += 1;
+    }
+
+    return reply.code(201).send({
+      created,
+      skipped: skippedTitles.length,
+      skippedTitles,
+      errors,
+    });
   });
 
   app.put('/v1/admin/content/:id', async (request, reply) => {

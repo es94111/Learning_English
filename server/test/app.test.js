@@ -92,6 +92,56 @@ test('blocks synthesis without the server-side admin key', async () => {
   await app.close();
 });
 
+test('rejects bulk content import when the payload is not an array', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content/import',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { title: 'neighbor' },
+  });
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.json().error, 'invalid_import');
+  await app.close();
+});
+
+test('imports content items in bulk, skipping duplicates and reporting invalid rows', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('content_type = ANY')) {
+      return { rows: [{ content_type: 'word', title: 'neighbor' }] };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content/import',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: [
+      { contentType: 'word', title: 'neighbor', english: 'neighbor' },
+      { contentType: 'word', title: 'relative', english: 'relative' },
+      { contentType: 'word', title: '', english: '' },
+    ],
+  });
+  assert.equal(response.statusCode, 201);
+  const body = response.json();
+  assert.equal(body.created, 1);
+  assert.equal(body.skipped, 1);
+  assert.deepEqual(body.skippedTitles, ['neighbor']);
+  assert.equal(body.errors.length, 1);
+  await app.close();
+});
+
 test('uses a parameterized prefix query for dictionary search', async () => {
   const fixture = fixtures();
   const app = await buildApp({

@@ -994,6 +994,12 @@ textarea:focus {
   gap: 10px;
 }
 
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .filter-row input {
   width: min(330px, 40vw);
 }
