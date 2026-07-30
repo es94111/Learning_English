@@ -214,11 +214,18 @@ flutter run --dart-define=CONTENT_API_URL=http://10.0.2.2:8080
 
 ```powershell
 flutter build apk --release `
-  --dart-define=CONTENT_API_URL=https://api.example.com `
-  --dart-define=CONTENT_AUDIO_VOICE=marin
+  --dart-define=CONTENT_API_URL=https://api.example.com
 ```
 
-Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺服器提供的 SHA-256 驗證後快取；解析、下載或校驗失敗時自動回退裝置英文 TTS。
+App 會在解析音訊前先呼叫 `GET /v1/audio/voice` 取得伺服器目前實際使用的
+voice，不需在編譯時手動指定；只有想強制覆蓋時才需要
+`--dart-define=CONTENT_AUDIO_VOICE=<voice>`。切換 `TTS_PROVIDER`（例如
+openai → elevenlabs）後，App 下次連線會自動改用新 voice 解析音訊，前提是
+該 voice 已用 `pregenerate.mjs` 或 `/v1/admin/audio/synthesize` 預先合成過，
+否則會依「設定 → 音訊 → 語音來源」自動或手動回退裝置 TTS。
+
+Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺服器提供的 SHA-256 驗證後快取；解析、下載或校驗失敗時自動回退裝置英文 TTS。使用者可在
+「設定 → 音訊」選擇一律使用裝置語音，略過雲端解析。
 
 ## API 摘要
 
@@ -236,6 +243,7 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 | GET | `/v1/content` | 公開 | 讀取已發布內容 |
 | GET | `/v1/dictionary/search?q=...` | 公開 | OEWN prefix search |
 | GET | `/v1/dictionary/:id` | 公開 | 單一 sense |
+| GET | `/v1/audio/voice` | 公開 | 目前使用的 TTS 供應商與 voice |
 | GET | `/v1/audio/resolve?text=...&voice=...` | 公開 | 解析已合成音訊 |
 | GET | `/v1/audio/:id/file` | 公開 | proxy 下載 |
 | POST | `/v1/admin/audio/synthesize` | `X-Admin-Key` | 合成、去重並寫入 S3 |

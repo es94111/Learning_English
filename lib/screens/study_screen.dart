@@ -32,8 +32,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   Future<void> _speak(String text, double speed) async {
+    final settings = ref.read(appControllerProvider).settings;
     try {
-      await ref.read(ttsServiceProvider).speak(text, speed: speed);
+      await ref
+          .read(ttsServiceProvider)
+          .speak(
+            text,
+            speed: speed,
+            preferDevice: settings.ttsSource == TtsSource.device,
+          );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(

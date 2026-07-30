@@ -58,6 +58,24 @@ extension AiProviderX on AiProvider {
   }
 }
 
+enum TtsSource { cloud, device }
+
+extension TtsSourceX on TtsSource {
+  String get value => name;
+
+  String get label => switch (this) {
+    TtsSource.cloud => '雲端 AI 語音',
+    TtsSource.device => '裝置語音',
+  };
+
+  static TtsSource fromValue(String? value) {
+    return TtsSource.values.firstWhere(
+      (source) => source.name == value,
+      orElse: () => TtsSource.cloud,
+    );
+  }
+}
+
 class LearningItem {
   const LearningItem({
     required this.id,
@@ -143,6 +161,7 @@ class AppSettings {
     this.dailyGoal = 20,
     this.playbackSpeed = 1.0,
     this.autoPlay = false,
+    this.ttsSource = TtsSource.cloud,
     this.hintsEnabled = true,
     this.aiEnabled = false,
     this.aiProvider = AiProvider.openAi,
@@ -155,6 +174,7 @@ class AppSettings {
   final int dailyGoal;
   final double playbackSpeed;
   final bool autoPlay;
+  final TtsSource ttsSource;
   final bool hintsEnabled;
   final bool aiEnabled;
   final AiProvider aiProvider;
@@ -167,6 +187,7 @@ class AppSettings {
     int? dailyGoal,
     double? playbackSpeed,
     bool? autoPlay,
+    TtsSource? ttsSource,
     bool? hintsEnabled,
     bool? aiEnabled,
     AiProvider? aiProvider,
@@ -178,6 +199,7 @@ class AppSettings {
     dailyGoal: dailyGoal ?? this.dailyGoal,
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
     autoPlay: autoPlay ?? this.autoPlay,
+    ttsSource: ttsSource ?? this.ttsSource,
     hintsEnabled: hintsEnabled ?? this.hintsEnabled,
     aiEnabled: aiEnabled ?? this.aiEnabled,
     aiProvider: aiProvider ?? this.aiProvider,
@@ -191,6 +213,7 @@ class AppSettings {
     'dailyGoal': dailyGoal,
     'playbackSpeed': playbackSpeed,
     'autoPlay': autoPlay,
+    'ttsSource': ttsSource.value,
     'hintsEnabled': hintsEnabled,
     'aiEnabled': aiEnabled,
     'aiProvider': aiProvider.value,
@@ -206,6 +229,7 @@ class AppSettings {
       dailyGoal: json['dailyGoal'] as int? ?? 20,
       playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
       autoPlay: json['autoPlay'] as bool? ?? false,
+      ttsSource: TtsSourceX.fromValue(json['ttsSource'] as String?),
       hintsEnabled: json['hintsEnabled'] as bool? ?? true,
       aiEnabled: json['aiEnabled'] as bool? ?? false,
       aiProvider: provider,

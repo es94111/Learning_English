@@ -50,7 +50,11 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
     try {
       await ref
           .read(ttsServiceProvider)
-          .speak(text, speed: speed ?? settings.playbackSpeed);
+          .speak(
+            text,
+            speed: speed ?? settings.playbackSpeed,
+            preferDevice: settings.ttsSource == TtsSource.device,
+          );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(

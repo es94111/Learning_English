@@ -343,6 +343,45 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                   ),
                 ),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '語音來源',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        settings.ttsSource == TtsSource.cloud
+                            ? '優先下載並快取伺服器合成的 AI 語音，找不到時自動改用裝置語音'
+                            : '一律使用裝置內建語音，不連線伺服器',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 12),
+                      SegmentedButton<TtsSource>(
+                        segments: [
+                          ButtonSegment(
+                            value: TtsSource.cloud,
+                            label: Text(TtsSource.cloud.label),
+                          ),
+                          ButtonSegment(
+                            value: TtsSource.device,
+                            label: Text(TtsSource.device.label),
+                          ),
+                        ],
+                        selected: {settings.ttsSource},
+                        onSelectionChanged: _busy
+                            ? null
+                            : (value) => controller.updateSettings(
+                                settings.copyWith(ttsSource: value.first),
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
