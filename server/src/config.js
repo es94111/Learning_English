@@ -19,11 +19,24 @@ function parseOrigins(value) {
   return value.split(',').map((origin) => origin.trim()).filter(Boolean);
 }
 
+function parseVoiceSettings(value) {
+  if (!value || value.trim() === '') return null;
+  try {
+    const parsed = JSON.parse(value);
+    if (parsed == null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('must be a JSON object');
+    }
+    return parsed;
+  } catch (error) {
+    throw new Error(`ELEVENLABS_VOICE_SETTINGS is invalid: ${error.message}`);
+  }
+}
+
 export function loadConfig(env = process.env) {
   const ttsProvider = env.TTS_PROVIDER || 'openai';
   const deliveryMode = env.AUDIO_DELIVERY_MODE || 'proxy';
-  if (!['openai', 'fake'].includes(ttsProvider)) {
-    throw new Error('TTS_PROVIDER must be openai or fake');
+  if (!['openai', 'elevenlabs', 'fake'].includes(ttsProvider)) {
+    throw new Error('TTS_PROVIDER must be openai, elevenlabs or fake');
   }
   if (!['proxy', 'presigned'].includes(deliveryMode)) {
     throw new Error('AUDIO_DELIVERY_MODE must be proxy or presigned');
@@ -62,6 +75,12 @@ export function loadConfig(env = process.env) {
         2000,
         { min: 1, max: 10000 },
       ),
+      defaultVoice:
+        env.TTS_VOICE ||
+        (ttsProvider === 'elevenlabs'
+          ? env.ELEVENLABS_VOICE_ID
+          : env.OPENAI_TTS_VOICE) ||
+        'marin',
       openai: {
         apiKey: env.OPENAI_API_KEY || '',
         baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''),
@@ -70,6 +89,14 @@ export function loadConfig(env = process.env) {
         instructions:
           env.OPENAI_TTS_INSTRUCTIONS ||
           'Speak clear, natural American English for a language learner.',
+      },
+      elevenlabs: {
+        apiKey: env.ELEVENLABS_API_KEY || '',
+        baseUrl: (env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io/v1').replace(/\/$/, ''),
+        model: env.ELEVENLABS_MODEL || 'eleven_multilingual_v2',
+        voice: env.ELEVENLABS_VOICE_ID || '',
+        outputFormat: env.ELEVENLABS_OUTPUT_FORMAT || 'mp3_44100_128',
+        voiceSettings: parseVoiceSettings(env.ELEVENLABS_VOICE_SETTINGS),
       },
     },
     adminApiKey: required('ADMIN_API_KEY', env.ADMIN_API_KEY),
@@ -87,6 +114,14 @@ export function loadConfig(env = process.env) {
   }
   if (ttsProvider === 'openai' && !config.tts.openai.apiKey) {
     throw new Error('OPENAI_API_KEY is required when TTS_PROVIDER=openai');
+  }
+  if (ttsProvider === 'elevenlabs') {
+    if (!config.tts.elevenlabs.apiKey) {
+      throw new Error('ELEVENLABS_API_KEY is required when TTS_PROVIDER=elevenlabs');
+    }
+    if (!config.tts.elevenlabs.voice) {
+      throw new Error('ELEVENLABS_VOICE_ID is required when TTS_PROVIDER=elevenlabs');
+    }
   }
   if (deliveryMode === 'presigned' && !config.s3.publicEndpoint) {
     throw new Error(

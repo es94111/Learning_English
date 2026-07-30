@@ -60,6 +60,65 @@ export class OpenAiTtsProvider {
   }
 }
 
+export class ElevenLabsTtsProvider {
+  constructor(config, fetchImpl = fetch) {
+    this.config = config;
+    this.fetch = fetchImpl;
+    this.name = 'elevenlabs';
+    // ElevenLabs output_format 形如 `mp3_44100_128`、`pcm_44100` 等；
+    // 取首段作為副檔名與快取鍵的格式識別。
+    this.outputFormat = (config.outputFormat || 'mp3_44100_128').split('_')[0];
+  }
+
+  async synthesize({ text, model, voice, instructions }) {
+    const voiceId = voice || this.config.voice;
+    if (!voiceId) {
+      throw new Error('ElevenLabs synthesize requires a voice_id');
+    }
+    const url = new URL(
+      `${this.config.baseUrl}/text-to-speech/${encodeURIComponent(voiceId)}`,
+    );
+    url.searchParams.set('output_format', this.config.outputFormat);
+
+    const body = {
+      text,
+      model_id: model,
+    };
+    // ElevenLabs 沒有 OpenAI 風格的 instructions；把它放進 voice_settings
+    // 的 style/emotion 對應欄位會破壞可重現性，故僅在設定明確提供時才傳。
+    const voiceSettings =
+      this.config.voiceSettings != null
+        ? { ...this.config.voiceSettings }
+        : null;
+    if (instructions && instructions.trim() && voiceSettings) {
+      voiceSettings.style = voiceSettings.style ?? 0;
+    }
+    if (voiceSettings) body.voice_settings = voiceSettings;
+
+    const response = await this.fetch(url, {
+      method: 'POST',
+      headers: {
+        'xi-api-key': this.config.apiKey,
+        'Content-Type': 'application/json',
+        Accept: 'audio/mpeg',
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(
+        `ElevenLabs TTS failed (${response.status}): ${detail.slice(0, 1000)}`,
+      );
+    }
+    return {
+      body: Buffer.from(await response.arrayBuffer()),
+      contentType: 'audio/mpeg',
+      extension: 'mp3',
+    };
+  }
+}
+
 export class FakeTtsProvider {
   constructor() {
     this.name = 'fake';
@@ -77,5 +136,8 @@ export class FakeTtsProvider {
 
 export function createTtsProvider(config) {
   if (config.provider === 'fake') return new FakeTtsProvider();
+  if (config.provider === 'elevenlabs') {
+    return new ElevenLabsTtsProvider(config.elevenlabs);
+  }
   return new OpenAiTtsProvider(config.openai);
 }
