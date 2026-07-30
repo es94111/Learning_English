@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.7.0...learning-english-v0.7.1) (2026-07-30)
+
+
+### Bug Fixes
+
+* **admin:** 修正學習內容頁勾選框過大與單字標題貼邊問題 並更新版號至 0.7.1 ([#21](https://github.com/es94111/Learning_English/issues/21)) ([8d8af8d](https://github.com/es94111/Learning_English/commit/8d8af8d49274895c895a052813ade426931e211a))
+
 ## [0.7.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.6.0...learning-english-v0.7.0) (2026-07-30)
 
 
