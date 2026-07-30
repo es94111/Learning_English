@@ -1027,6 +1027,17 @@ textarea:focus {
 }
 
 .record-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.record-item .record-checkbox {
+  flex: 0 0 auto;
+  margin-left: 4px;
+}
+
+.record-link {
   width: 100%;
   padding: 15px;
   display: grid;
@@ -1040,20 +1051,48 @@ textarea:focus {
   text-align: left;
 }
 
-.record-item:hover,
-.record-item.active {
+.record-link:hover,
+.record-link.active {
   border-color: #bdd2ca;
   background: var(--mint-light);
 }
 
-.record-item strong {
+.record-link strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.record-item small {
+.record-link small {
   color: var(--muted);
+}
+
+.batch-bar {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #bdd2ca;
+  border-radius: 13px;
+  background: var(--mint-light);
+}
+
+.batch-select-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--forest);
+}
+
+.batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .record-badge,

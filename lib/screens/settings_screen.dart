@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../core/app_theme.dart';
 import '../data/models.dart';
@@ -145,6 +146,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       builder: (context) => _AccountDialog(access: refreshed.access!),
     );
   }
+
+  Future<void> _syncContent() => _run(() async {
+    final added = await ref.read(appControllerProvider.notifier).syncContent();
+    ref.invalidate(allItemsProvider);
+    return added > 0 ? '已同步，新增 $added 筆內容' : '已是最新內容';
+  }, success: '內容已同步');
 
   Future<void> _uploadCloudBackup() async {
     final confirm = await showDialog<bool>(
@@ -371,6 +378,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onTap: () => _openAiConfiguration(settings),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          const _SettingsHeader('學習內容'),
+          Card(
+            child: ListTile(
+              enabled: !_busy,
+              leading: const Icon(Icons.library_books_outlined),
+              title: const Text('立即更新學習內容'),
+              subtitle: Text(
+                appState.lastContentSyncAt == null
+                    ? '開啟 App 時會自動嘗試更新，尚未同步過'
+                    : '上次更新：'
+                          '${DateFormat('yyyy-MM-dd HH:mm').format(appState.lastContentSyncAt!)}',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: _syncContent,
             ),
           ),
           const SizedBox(height: 24),

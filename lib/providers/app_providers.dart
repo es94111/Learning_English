@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/app_database.dart';
+import '../data/content_sync_mapper.dart';
 import '../data/learning_repository.dart';
 import '../data/models.dart';
 import '../services/ai_assistant_service.dart';
 import '../services/account_service.dart';
 import '../services/backup_service.dart';
+import '../services/content_sync_service.dart';
 import '../services/tts_service.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) => AppDatabase.instance);
@@ -44,6 +48,12 @@ final ttsServiceProvider = Provider<TtsService>((ref) {
   return service;
 });
 
+final contentSyncServiceProvider = Provider<ContentSyncService>((ref) {
+  final service = ContentSyncService();
+  ref.onDispose(service.dispose);
+  return service;
+});
+
 class AppState {
   const AppState({
     this.isLoading = true,
@@ -51,6 +61,7 @@ class AppState {
     this.home = const HomeSnapshot(),
     this.hasAiApiKey = false,
     this.error,
+    this.lastContentSyncAt,
   });
 
   final bool isLoading;
@@ -58,6 +69,7 @@ class AppState {
   final HomeSnapshot home;
   final bool hasAiApiKey;
   final Object? error;
+  final DateTime? lastContentSyncAt;
 
   AppState copyWith({
     bool? isLoading,
@@ -66,23 +78,26 @@ class AppState {
     bool? hasAiApiKey,
     Object? error,
     bool clearError = false,
+    DateTime? lastContentSyncAt,
   }) => AppState(
     isLoading: isLoading ?? this.isLoading,
     settings: settings ?? this.settings,
     home: home ?? this.home,
     hasAiApiKey: hasAiApiKey ?? this.hasAiApiKey,
     error: clearError ? null : error ?? this.error,
+    lastContentSyncAt: lastContentSyncAt ?? this.lastContentSyncAt,
   );
 }
 
 class AppController extends StateNotifier<AppState> {
-  AppController(this._repository, this._credentialStore)
+  AppController(this._repository, this._credentialStore, this._syncService)
     : super(const AppState()) {
     initialize();
   }
 
   final LearningRepository _repository;
   final AiCredentialStore _credentialStore;
+  final ContentSyncService _syncService;
 
   Future<void> initialize() async {
     try {
@@ -98,6 +113,25 @@ class AppController extends StateNotifier<AppState> {
       );
     } catch (error) {
       state = state.copyWith(isLoading: false, error: error);
+      return;
+    }
+    unawaited(_syncContentSilently());
+  }
+
+  Future<int> syncContent() async {
+    final rawItems = await _syncService.fetchPublishedContentRaw();
+    final items = rawItems.map(mapContentToLearningItem).toList();
+    final added = await _repository.syncPublishedContent(items);
+    final home = await _repository.getHomeSnapshot();
+    state = state.copyWith(home: home, lastContentSyncAt: DateTime.now());
+    return added;
+  }
+
+  Future<void> _syncContentSilently() async {
+    try {
+      await syncContent();
+    } catch (_) {
+      // 內容伺服器暫時無法連線時，不阻擋本機核心學習。
     }
   }
 
@@ -165,6 +199,7 @@ final appControllerProvider = StateNotifierProvider<AppController, AppState>(
   (ref) => AppController(
     ref.watch(repositoryProvider),
     ref.watch(aiCredentialStoreProvider),
+    ref.watch(contentSyncServiceProvider),
   ),
 );
 

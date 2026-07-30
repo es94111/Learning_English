@@ -150,6 +150,20 @@
               <button id="new-content-button" class="button button-primary" type="button">＋ 新增內容</button>
             </div>
           </div>
+          <div id="content-batch-bar" class="batch-bar" hidden>
+            <label class="batch-select-all">
+              <input id="content-select-all" type="checkbox">
+              <span id="content-selected-count">已選取 0 筆</span>
+            </label>
+            <div class="batch-actions">
+              <select id="content-batch-status" aria-label="批次設定狀態">
+                <option value="draft">設為草稿</option>
+                <option value="published">設為已發布</option>
+                <option value="archived">設為已封存</option>
+              </select>
+              <button id="content-batch-apply" class="button button-secondary" type="button">套用至已選取</button>
+            </div>
+          </div>
           <div class="content-workspace">
             <div class="panel list-panel">
               <div id="content-list" class="record-list" aria-live="polite"></div>
@@ -270,11 +284,24 @@
               </select>
             </div>
           </div>
+          <div id="users-batch-bar" class="batch-bar" hidden>
+            <div class="batch-select-all">
+              <span id="users-selected-count">已選取 0 位</span>
+            </div>
+            <div class="batch-actions">
+              <select id="users-batch-status" aria-label="批次設定狀態">
+                <option value="active">設為使用中</option>
+                <option value="suspended">設為已停權</option>
+              </select>
+              <button id="users-batch-apply" class="button button-secondary" type="button">套用至已選取</button>
+            </div>
+          </div>
           <div class="panel table-panel">
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
+                    <th><input id="users-select-all" type="checkbox" aria-label="全選"></th>
                     <th>使用者</th>
                     <th>狀態</th>
                     <th>最近登入</th>

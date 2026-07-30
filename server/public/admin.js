@@ -4,6 +4,8 @@ const state = {
   users: [],
   settings: null,
   currentSection: 'dashboard',
+  selectedContentIds: new Set(),
+  selectedUserIds: new Set(),
 };
 
 const sectionMeta = {
@@ -176,6 +178,7 @@ async function loadContent() {
   try {
     const data = await api(`/v1/admin/content?${params}`);
     state.content = data.items;
+    state.selectedContentIds.clear();
     renderContentList();
   } catch (error) {
     setMessage(error.message, true);
@@ -190,22 +193,36 @@ function statusLabel(status) {
   return { draft: '草稿', published: '已發布', archived: '已封存' }[status] || status;
 }
 
+function updateContentBatchBar() {
+  const count = state.selectedContentIds.size;
+  element('content-batch-bar').hidden = count === 0;
+  element('content-selected-count').textContent = `已選取 ${count} 筆`;
+  const selectAll = element('content-select-all');
+  selectAll.checked = state.content.length > 0 && count === state.content.length;
+  selectAll.indeterminate = count > 0 && count < state.content.length;
+}
+
 function renderContentList() {
   const target = element('content-list');
   const currentId = element('content-id').value;
   if (!state.content.length) {
     target.innerHTML = '<div class="empty-state">目前沒有符合條件的內容</div>';
+    updateContentBatchBar();
     return;
   }
   target.innerHTML = state.content
     .map(
       (item) => `
-        <button class="record-item ${currentId === item.id ? 'active' : ''}"
-          type="button" data-content-id="${escapeHtml(item.id)}">
-          <strong>${escapeHtml(item.title)}</strong>
-          <span class="record-badge badge-${escapeHtml(item.status)}">${statusLabel(item.status)}</span>
-          <small>${typeLabel(item.contentType)} · ${escapeHtml(item.difficulty)}</small>
-        </button>`,
+        <div class="record-item">
+          <input class="record-checkbox" type="checkbox" aria-label="選取 ${escapeHtml(item.title)}"
+            data-select-content="${escapeHtml(item.id)}" ${state.selectedContentIds.has(item.id) ? 'checked' : ''}>
+          <button class="record-link ${currentId === item.id ? 'active' : ''}"
+            type="button" data-content-id="${escapeHtml(item.id)}">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span class="record-badge badge-${escapeHtml(item.status)}">${statusLabel(item.status)}</span>
+            <small>${typeLabel(item.contentType)} · ${escapeHtml(item.difficulty)}</small>
+          </button>
+        </div>`,
     )
     .join('');
   target.querySelectorAll('[data-content-id]').forEach((button) => {
@@ -214,6 +231,43 @@ function renderContentList() {
       if (item) fillContentForm(item);
     });
   });
+  target.querySelectorAll('[data-select-content]').forEach((checkbox) => {
+    checkbox.addEventListener('change', () => {
+      const id = checkbox.dataset.selectContent;
+      if (checkbox.checked) state.selectedContentIds.add(id);
+      else state.selectedContentIds.delete(id);
+      updateContentBatchBar();
+    });
+  });
+  updateContentBatchBar();
+}
+
+async function applyContentBatchStatus() {
+  const ids = [...state.selectedContentIds];
+  if (!ids.length) return;
+  const status = element('content-batch-status').value;
+  if (
+    !window.confirm(
+      `確定要將已選取的 ${ids.length} 筆內容設為「${statusLabel(status)}」嗎？`,
+    )
+  ) {
+    return;
+  }
+  const button = element('content-batch-apply');
+  button.disabled = true;
+  try {
+    const data = await api('/v1/admin/content/status', {
+      method: 'PATCH',
+      body: JSON.stringify({ ids, status }),
+    });
+    await loadContent();
+    await loadDashboard();
+    setMessage(`已更新 ${data.updated} 筆內容狀態`);
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function resetContentForm() {
@@ -402,22 +456,35 @@ async function loadUsers() {
   try {
     const data = await api(`/v1/admin/users?${params}`);
     state.users = data.users;
+    state.selectedUserIds.clear();
     renderUsers();
   } catch (error) {
     setMessage(error.message, true);
   }
 }
 
+function updateUsersBatchBar() {
+  const count = state.selectedUserIds.size;
+  element('users-batch-bar').hidden = count === 0;
+  element('users-selected-count').textContent = `已選取 ${count} 位`;
+  const selectAll = element('users-select-all');
+  selectAll.checked = state.users.length > 0 && count === state.users.length;
+  selectAll.indeterminate = count > 0 && count < state.users.length;
+}
+
 function renderUsers() {
   const target = element('users-table');
   if (!state.users.length) {
-    target.innerHTML = '<tr><td colspan="5" class="empty-state">目前沒有符合條件的使用者</td></tr>';
+    target.innerHTML = '<tr><td colspan="6" class="empty-state">目前沒有符合條件的使用者</td></tr>';
+    updateUsersBatchBar();
     return;
   }
   target.innerHTML = state.users
     .map(
       (user) => `
         <tr>
+          <td><input class="record-checkbox" type="checkbox" aria-label="選取 ${escapeHtml(user.email)}"
+            data-select-user="${escapeHtml(user.id)}" ${state.selectedUserIds.has(user.id) ? 'checked' : ''}></td>
           <td>
             <div class="user-cell">
               <strong>${escapeHtml(user.displayName)}</strong>
@@ -438,6 +505,14 @@ function renderUsers() {
         </tr>`,
     )
     .join('');
+  target.querySelectorAll('[data-select-user]').forEach((checkbox) => {
+    checkbox.addEventListener('change', () => {
+      const id = checkbox.dataset.selectUser;
+      if (checkbox.checked) state.selectedUserIds.add(id);
+      else state.selectedUserIds.delete(id);
+      updateUsersBatchBar();
+    });
+  });
   target.querySelectorAll('[data-user-status]').forEach((button) => {
     button.addEventListener('click', () => toggleUserStatus(button.dataset.userStatus));
   });
@@ -447,6 +522,32 @@ function renderUsers() {
   target.querySelectorAll('[data-delete-user]').forEach((button) => {
     button.addEventListener('click', () => deleteUser(button.dataset.deleteUser));
   });
+  updateUsersBatchBar();
+}
+
+async function applyUsersBatchStatus() {
+  const ids = [...state.selectedUserIds];
+  if (!ids.length) return;
+  const status = element('users-batch-status').value;
+  const label = status === 'active' ? '使用中' : '已停權';
+  if (!window.confirm(`確定要將已選取的 ${ids.length} 位使用者設為「${label}」嗎？`)) {
+    return;
+  }
+  const button = element('users-batch-apply');
+  button.disabled = true;
+  try {
+    const data = await api('/v1/admin/users/status', {
+      method: 'PATCH',
+      body: JSON.stringify({ ids, status }),
+    });
+    await loadUsers();
+    await loadDashboard();
+    setMessage(`已更新 ${data.updated} 位使用者狀態`);
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function toggleUserStatus(id) {
@@ -565,8 +666,26 @@ document.addEventListener('DOMContentLoaded', async () => {
   element('content-search').addEventListener('input', debounce(loadContent));
   element('content-type-filter').addEventListener('change', loadContent);
   element('content-status-filter').addEventListener('change', loadContent);
+  element('content-select-all').addEventListener('change', (event) => {
+    if (event.currentTarget.checked) {
+      state.content.forEach((item) => state.selectedContentIds.add(item.id));
+    } else {
+      state.selectedContentIds.clear();
+    }
+    renderContentList();
+  });
+  element('content-batch-apply').addEventListener('click', applyContentBatchStatus);
   element('user-search').addEventListener('input', debounce(loadUsers));
   element('user-status-filter').addEventListener('change', loadUsers);
+  element('users-select-all').addEventListener('change', (event) => {
+    if (event.currentTarget.checked) {
+      state.users.forEach((user) => state.selectedUserIds.add(user.id));
+    } else {
+      state.selectedUserIds.clear();
+    }
+    renderUsers();
+  });
+  element('users-batch-apply').addEventListener('click', applyUsersBatchStatus);
 
   element('dictionary-button').addEventListener('click', () => {
     element('dictionary-query').value = element('content-title').value;

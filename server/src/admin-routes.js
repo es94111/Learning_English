@@ -47,6 +47,17 @@ function cleanString(value, maxLength, fallback = '') {
     : fallback;
 }
 
+function cleanIdList(value, max = MAX_BATCH_IDS) {
+  if (!Array.isArray(value)) return [];
+  return [
+    ...new Set(
+      value
+        .filter((id) => typeof id === 'string' && id.trim())
+        .map((id) => id.trim()),
+    ),
+  ].slice(0, max);
+}
+
 function contentInput(body = {}) {
   const tags = Array.isArray(body.tags)
     ? body.tags
@@ -122,6 +133,7 @@ const CONTENT_SELECT = `
     FROM content_items`;
 
 const MAX_IMPORT_ITEMS = 500;
+const MAX_BATCH_IDS = 500;
 
 async function insertContentRow(pool, input) {
   const result = await pool.query(
@@ -346,6 +358,36 @@ export function registerAdminRoutes(app, { config, pool }) {
     };
   });
 
+  app.patch('/v1/admin/users/status', async (request, reply) => {
+    const ids = cleanIdList(request.body?.ids);
+    const status = cleanString(request.body?.status, 20);
+    if (!ids.length) {
+      return reply.code(400).send({
+        error: 'invalid_ids',
+        message: '請至少選擇一位使用者',
+      });
+    }
+    if (!USER_STATUSES.has(status)) {
+      return reply.code(400).send({
+        error: 'invalid_status',
+        message: '使用者狀態不正確',
+      });
+    }
+    const result = await pool.query(
+      `UPDATE users SET status = $1, updated_at = now()
+        WHERE id = ANY($2::text[])
+        RETURNING id`,
+      [status, ids],
+    );
+    const updatedIds = result.rows.map((row) => row.id);
+    if (status === 'suspended' && updatedIds.length) {
+      await pool.query(`DELETE FROM user_sessions WHERE user_id = ANY($1::text[])`, [
+        updatedIds,
+      ]);
+    }
+    return { updated: result.rowCount, ids: updatedIds };
+  });
+
   app.patch('/v1/admin/users/:id', async (request, reply) => {
     const status = cleanString(request.body?.status, 20);
     if (!USER_STATUSES.has(status)) {
@@ -409,6 +451,30 @@ export function registerAdminRoutes(app, { config, pool }) {
       ],
     );
     return { items: result.rows.map(publicContent) };
+  });
+
+  app.patch('/v1/admin/content/status', async (request, reply) => {
+    const ids = cleanIdList(request.body?.ids);
+    const status = cleanString(request.body?.status, 20);
+    if (!ids.length) {
+      return reply.code(400).send({
+        error: 'invalid_ids',
+        message: '請至少選擇一筆內容',
+      });
+    }
+    if (!CONTENT_STATUSES.has(status)) {
+      return reply.code(400).send({
+        error: 'invalid_status',
+        message: '內容狀態不正確',
+      });
+    }
+    const result = await pool.query(
+      `UPDATE content_items SET status = $1, updated_at = now()
+        WHERE id = ANY($2::text[])
+        RETURNING id`,
+      [status, ids],
+    );
+    return { updated: result.rowCount, ids: result.rows.map((row) => row.id) };
   });
 
   app.post('/v1/admin/content', async (request, reply) => {
