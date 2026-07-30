@@ -999,13 +999,16 @@ textarea:focus {
 .toolbar {
   margin: 24px 0 16px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
 }
 
 .filter-row {
   min-width: 0;
   display: flex;
+  align-items: center;
   gap: 10px;
 }
 
@@ -1013,6 +1016,7 @@ textarea:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-left: auto;
 }
 
 .filter-row input {
@@ -1032,8 +1036,11 @@ textarea:focus {
 }
 
 .list-panel {
-  min-height: 650px;
   padding: 16px;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
 }
 
 .record-list {
@@ -1482,7 +1489,7 @@ dialog::backdrop {
   }
 
   .list-panel {
-    min-height: 0;
+    position: static;
     max-height: 340px;
     overflow-y: auto;
   }
@@ -1644,6 +1651,14 @@ dialog::backdrop {
   .toolbar,
   .filter-row {
     flex-direction: column;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .toolbar-actions {
+    margin-left: 0;
   }
 
   .filter-row input,

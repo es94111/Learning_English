@@ -15,27 +15,34 @@ class TtsService {
         RegExp(r'/$'),
         '',
       ),
-      _voice = voice ?? _configuredVoice {
+      _voiceOverride = voice ?? _configuredVoice {
     _tts.setLanguage('en-US');
     _tts.setVolume(1);
     _tts.setPitch(1);
   }
 
   static const String _configuredApiUrl = 'https://aie.shao.one/';
+
+  /// 手動覆蓋用；留空時改由 [_resolveVoice] 向伺服器查詢目前實際使用的 voice，
+  /// 避免編譯時寫死的 voice 跟伺服器切換 TTS_PROVIDER 後的設定不同步。
   static const String _configuredVoice = String.fromEnvironment(
     'CONTENT_AUDIO_VOICE',
-    defaultValue: 'marin',
   );
 
   final FlutterTts _tts = FlutterTts();
   final AudioPlayer _audioPlayer = AudioPlayer();
   final http.Client _client;
   final String _contentApiUrl;
-  final String _voice;
+  final String _voiceOverride;
+  String? _serverVoice;
 
-  Future<void> speak(String text, {double speed = 1.0}) async {
+  Future<void> speak(
+    String text, {
+    double speed = 1.0,
+    bool preferDevice = false,
+  }) async {
     await stop();
-    if (_contentApiUrl.isNotEmpty) {
+    if (!preferDevice && _contentApiUrl.isNotEmpty) {
       try {
         await _speakCachedAudio(text, speed);
         return;
@@ -46,10 +53,34 @@ class TtsService {
     await _speakWithDeviceTts(text, speed);
   }
 
+  Future<String> _resolveVoice() async {
+    if (_voiceOverride.isNotEmpty) return _voiceOverride;
+    final cached = _serverVoice;
+    if (cached != null) return cached;
+    final voiceUri = Uri.parse('$_contentApiUrl/v1/audio/voice');
+    final response = await _client
+        .get(voiceUri)
+        .timeout(const Duration(seconds: 5));
+    if (response.statusCode != 200) {
+      throw HttpException(
+        'Voice config fetch failed (${response.statusCode})',
+        uri: voiceUri,
+      );
+    }
+    final data = jsonDecode(response.body) as Map<String, dynamic>;
+    final voice = data['voice'] as String?;
+    if (voice == null || voice.isEmpty) {
+      throw const FormatException('Missing voice in /v1/audio/voice response');
+    }
+    _serverVoice = voice;
+    return voice;
+  }
+
   Future<void> _speakCachedAudio(String text, double speed) async {
+    final voice = await _resolveVoice();
     final resolveUri = Uri.parse(
       '$_contentApiUrl/v1/audio/resolve',
-    ).replace(queryParameters: {'text': text, 'voice': _voice});
+    ).replace(queryParameters: {'text': text, 'voice': voice});
     final metadataResponse = await _client
         .get(resolveUri)
         .timeout(const Duration(seconds: 8));

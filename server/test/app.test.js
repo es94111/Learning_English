@@ -26,6 +26,8 @@ function fixtures() {
       password: 'local-test-admin-password',
     },
     tts: {
+      provider: 'fake',
+      defaultVoice: 'marin',
       maxTextLength: 2000,
       openai: {
         model: 'gpt-4o-mini-tts',
@@ -234,6 +236,18 @@ test('batch suspending users also revokes their sessions', async () => {
   );
   assert.ok(revoke, 'expected sessions to be revoked for suspended users');
   assert.deepEqual(revoke.values, [['u1']]);
+  await app.close();
+});
+
+test('exposes the active TTS provider and voice for the app to sync against', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({ method: 'GET', url: '/v1/audio/voice' });
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.json(), { provider: 'fake', voice: 'marin' });
   await app.close();
 });
 

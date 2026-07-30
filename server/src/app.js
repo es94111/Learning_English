@@ -142,6 +142,11 @@ export async function buildApp({ config, pool, storage, ttsProvider }) {
     return result.rows[0];
   });
 
+  app.get('/v1/audio/voice', async () => ({
+    provider: config.tts.provider,
+    voice: config.tts.defaultVoice,
+  }));
+
   app.get('/v1/audio/resolve', async (request, reply) => {
     const text = validateText(request.query?.text, config.tts.maxTextLength);
     if (!text) {
