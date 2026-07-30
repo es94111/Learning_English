@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.12.0...learning-english-v0.13.0) (2026-07-30)
+
+
+### Features
+
+* 管理後台學習內容列表新增分頁，並移除批次匯入筆數上限 ([#34](https://github.com/es94111/Learning_English/issues/34)) ([0ab5e9f](https://github.com/es94111/Learning_English/commit/0ab5e9f81f0576ae273756846162e7b1c77fdeae))
+
 ## [0.12.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.11.0...learning-english-v0.12.0) (2026-07-30)
 
 
