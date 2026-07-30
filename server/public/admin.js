@@ -270,6 +270,107 @@ async function applyContentBatchStatus() {
   }
 }
 
+const ttsFields = {
+  english: {
+    textId: 'content-english',
+    statusId: 'tts-status-english',
+    buttonId: 'tts-generate-english',
+    audioId: 'tts-audio-english',
+  },
+  example: {
+    textId: 'content-example',
+    statusId: 'tts-status-example',
+    buttonId: 'tts-generate-example',
+    audioId: 'tts-audio-example',
+  },
+};
+
+async function fetchTtsAsset(text) {
+  const response = await fetch(
+    `/v1/audio/resolve?${new URLSearchParams({ text })}`,
+    { credentials: 'same-origin' },
+  );
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('無法查詢語音狀態');
+  return response.json();
+}
+
+async function refreshTtsStatus(key) {
+  const field = ttsFields[key];
+  const text = element(field.textId).value.trim();
+  const statusEl = element(field.statusId);
+  const audioEl = element(field.audioId);
+  if (!text) {
+    statusEl.textContent = '—';
+    statusEl.className = 'tts-status';
+    audioEl.hidden = true;
+    audioEl.removeAttribute('src');
+    return;
+  }
+  statusEl.textContent = '檢查中…';
+  statusEl.className = 'tts-status';
+  try {
+    const asset = await fetchTtsAsset(text);
+    if (asset) {
+      statusEl.textContent = '已產生語音';
+      statusEl.className = 'tts-status tts-ready';
+      audioEl.src = asset.url;
+      audioEl.hidden = false;
+    } else {
+      statusEl.textContent = '尚未產生語音';
+      statusEl.className = 'tts-status tts-missing';
+      audioEl.hidden = true;
+      audioEl.removeAttribute('src');
+    }
+  } catch {
+    statusEl.textContent = '查詢失敗';
+    statusEl.className = 'tts-status tts-failed';
+    audioEl.hidden = true;
+  }
+}
+
+function refreshAllTtsStatus() {
+  void refreshTtsStatus('english');
+  void refreshTtsStatus('example');
+}
+
+async function generateTts(key) {
+  const field = ttsFields[key];
+  const text = element(field.textId).value.trim();
+  const statusEl = element(field.statusId);
+  if (!text) {
+    setMessage('請先輸入文字內容才能產生語音', true);
+    return;
+  }
+  const button = element(field.buttonId);
+  button.disabled = true;
+  statusEl.textContent = '產生中…';
+  statusEl.className = 'tts-status tts-generating';
+  try {
+    const data = await api('/v1/admin/audio/synthesize', {
+      method: 'POST',
+      body: JSON.stringify({ text }),
+    });
+    if (data.status === 'generating') {
+      statusEl.textContent = '產生中，請稍後再確認';
+      setMessage('語音正在產生，請稍候再檢查狀態');
+      return;
+    }
+    statusEl.textContent = '已產生語音';
+    statusEl.className = 'tts-status tts-ready';
+    const audioEl = element(field.audioId);
+    audioEl.src = data.url;
+    audioEl.hidden = false;
+    setMessage(data.generated ? '語音已產生完成' : '語音先前已產生，可直接播放確認');
+  } catch (error) {
+    statusEl.textContent = '產生失敗';
+    statusEl.className = 'tts-status tts-failed';
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function resetContentForm() {
   element('content-form').reset();
   element('content-id').value = '';
@@ -282,6 +383,7 @@ function resetContentForm() {
   element('editor-title').textContent = '新增學習內容';
   element('delete-content-button').hidden = true;
   renderContentList();
+  refreshAllTtsStatus();
 }
 
 function fillContentForm(item) {
@@ -306,6 +408,7 @@ function fillContentForm(item) {
   element('editor-title').textContent = `編輯：${item.title}`;
   element('delete-content-button').hidden = false;
   renderContentList();
+  refreshAllTtsStatus();
 }
 
 function contentPayload() {
@@ -445,6 +548,7 @@ function importDictionaryEntry(entry) {
   element('content-license').value = entry.license_id;
   element('content-attribution').value = entry.attribution;
   element('dictionary-dialog').close();
+  refreshAllTtsStatus();
   setMessage('已帶入開源字典資料；請補上中文翻譯並確認內容');
 }
 
@@ -663,6 +767,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   element('content-form').addEventListener('submit', saveContent);
   element('delete-content-button').addEventListener('click', deleteContent);
+  element('tts-generate-english').addEventListener('click', () => generateTts('english'));
+  element('tts-generate-example').addEventListener('click', () => generateTts('example'));
+  element('content-english').addEventListener(
+    'input',
+    debounce(() => refreshTtsStatus('english'), 500),
+  );
+  element('content-example').addEventListener(
+    'input',
+    debounce(() => refreshTtsStatus('example'), 500),
+  );
   element('content-search').addEventListener('input', debounce(loadContent));
   element('content-type-filter').addEventListener('change', loadContent);
   element('content-status-filter').addEventListener('change', loadContent);
