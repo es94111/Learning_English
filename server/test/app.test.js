@@ -270,6 +270,71 @@ test('imports content items in bulk, skipping duplicates and reporting invalid r
   await app.close();
 });
 
+test('imports more than 500 content items without rejecting the batch', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('content_type = ANY')) return { rows: [] };
+    return { rows: [{ id: 'x' }], rowCount: 1 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const payload = Array.from({ length: 501 }, (_, i) => ({
+    contentType: 'word',
+    title: `word-${i}`,
+    english: `word-${i}`,
+  }));
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content/import',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload,
+  });
+  assert.equal(response.statusCode, 201);
+  assert.equal(response.json().created, 501);
+  await app.close();
+});
+
+test('returns paginated content list with page metadata', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('count(*)')) {
+      return { rows: [{ total: 123 }] };
+    }
+    return {
+      rows: [{ id: 'a', content_type: 'word', title: 'apple', status: 'published' }],
+      rowCount: 1,
+    };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/admin/content?page=3&pageSize=50',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 200);
+  const body = response.json();
+  assert.equal(body.total, 123);
+  assert.equal(body.totalPages, 3);
+  assert.equal(body.page, 3);
+  assert.equal(body.pageSize, 50);
+  assert.equal(body.items.length, 1);
+  const listQuery = fixture.calls.find((call) =>
+    call.sql.includes('LIMIT $4 OFFSET $5'),
+  );
+  assert.ok(listQuery, 'content list query uses LIMIT/OFFSET');
+  assert.deepEqual(listQuery.values.slice(-2), [50, 100]);
+  await app.close();
+});
+
 test('rejects batch content status update without selected ids', async () => {
   const fixture = fixtures();
   const app = await buildApp({
