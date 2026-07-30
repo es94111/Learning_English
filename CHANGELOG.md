@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.6.0...learning-english-v0.7.0) (2026-07-30)
+
+
+### Features
+
+* 新增 ElevenLabs 語音供應商並更新版號至 0.7.0 ([#19](https://github.com/es94111/Learning_English/issues/19)) ([bd5b3e3](https://github.com/es94111/Learning_English/commit/bd5b3e36d8a5b133435a20f594bb1c4d1894ab7a))
+
 ## [0.6.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.5.0...learning-english-v0.6.0) (2026-07-30)
 
 
