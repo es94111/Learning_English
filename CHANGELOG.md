@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.4.0...learning-english-v0.5.0) (2026-07-30)
+
+
+### Features
+
+* add admin batch status updates and sync published content to app ([#15](https://github.com/es94111/Learning_English/issues/15)) ([f41543a](https://github.com/es94111/Learning_English/commit/f41543a3ee14704f1a1bfcfd5edc797f379c0c84))
+
 ## [0.4.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.3...learning-english-v0.4.0) (2026-07-30)
 
 
