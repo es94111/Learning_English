@@ -270,6 +270,103 @@ async function applyContentBatchStatus() {
   }
 }
 
+const BATCH_TTS_FIELDS = [
+  { key: 'english', label: '單字/英文內容' },
+  { key: 'exampleSentence', label: '例句' },
+];
+const BATCH_TTS_SYNTHESIZE_DELAY_MS = 2200;
+let batchTtsCancelled = false;
+let batchTtsRunning = false;
+
+function sleep(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function collectBatchTtsTasks(ids) {
+  const idSet = new Set(ids);
+  const tasks = [];
+  for (const item of state.content) {
+    if (!idSet.has(item.id)) continue;
+    for (const field of BATCH_TTS_FIELDS) {
+      const text = (item[field.key] || '').trim();
+      if (text) tasks.push({ itemTitle: item.title, field: field.label, text });
+    }
+  }
+  return tasks;
+}
+
+async function runBatchTts() {
+  if (batchTtsRunning) return;
+  const ids = [...state.selectedContentIds];
+  if (!ids.length) return;
+  const tasks = collectBatchTtsTasks(ids);
+  if (!tasks.length) {
+    setMessage('已選取的內容沒有可產生語音的單字或例句文字', true);
+    return;
+  }
+  if (
+    !window.confirm(
+      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句），已產生過的會自動略過。`,
+    )
+  ) {
+    return;
+  }
+
+  batchTtsRunning = true;
+  batchTtsCancelled = false;
+  const triggerButton = element('content-batch-tts');
+  const applyButton = element('content-batch-apply');
+  const progressBar = element('content-batch-tts-bar');
+  const progressText = element('content-batch-tts-progress');
+  triggerButton.disabled = true;
+  applyButton.disabled = true;
+  progressBar.hidden = false;
+
+  let done = 0;
+  let generated = 0;
+  let alreadyReady = 0;
+  let failed = 0;
+  const updateProgress = () => {
+    progressText.textContent =
+      `處理中… ${done}/${tasks.length}` +
+      `（新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}）`;
+  };
+  updateProgress();
+
+  for (const task of tasks) {
+    if (batchTtsCancelled) break;
+    try {
+      const existing = await fetchTtsAsset(task.text);
+      if (existing) {
+        alreadyReady += 1;
+      } else {
+        if (batchTtsCancelled) break;
+        await sleep(BATCH_TTS_SYNTHESIZE_DELAY_MS);
+        await api('/v1/admin/audio/synthesize', {
+          method: 'POST',
+          body: JSON.stringify({ text: task.text }),
+        });
+        generated += 1;
+      }
+    } catch {
+      failed += 1;
+    }
+    done += 1;
+    updateProgress();
+  }
+
+  batchTtsRunning = false;
+  triggerButton.disabled = false;
+  applyButton.disabled = false;
+  progressBar.hidden = true;
+  refreshAllTtsStatus();
+  const cancelledSuffix = batchTtsCancelled ? '（使用者已取消，僅處理部分項目）' : '';
+  setMessage(
+    `批次語音處理完成：新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}${cancelledSuffix}`,
+    failed > 0,
+  );
+}
+
 const ttsFields = {
   english: {
     textId: 'content-english',
@@ -789,6 +886,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderContentList();
   });
   element('content-batch-apply').addEventListener('click', applyContentBatchStatus);
+  element('content-batch-tts').addEventListener('click', runBatchTts);
+  element('content-batch-tts-cancel').addEventListener('click', () => {
+    batchTtsCancelled = true;
+  });
   element('user-search').addEventListener('input', debounce(loadUsers));
   element('user-status-filter').addEventListener('change', loadUsers);
   element('users-select-all').addEventListener('change', (event) => {
