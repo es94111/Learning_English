@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.8.0...learning-english-v0.9.0) (2026-07-30)
+
+
+### Features
+
+* 補上 release-please conventional commit 前綴 ([#26](https://github.com/es94111/Learning_English/issues/26)) ([5414544](https://github.com/es94111/Learning_English/commit/54145444bcde7ef609c846413dcf47154bfb5343))
+
 ## [0.8.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.7.1...learning-english-v0.8.0) (2026-07-30)
 
 
