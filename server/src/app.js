@@ -153,7 +153,7 @@ export async function buildApp({ config, pool, storage, ttsProvider }) {
     const voice =
       typeof request.query?.voice === 'string'
         ? request.query.voice.slice(0, 64)
-        : config.tts.openai.voice;
+        : config.tts.defaultVoice;
     const asset = await findReadyAudioByText(pool, sha256Hex(text), voice);
     if (!asset) {
       return reply.code(404).send({

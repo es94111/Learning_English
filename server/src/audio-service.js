@@ -14,11 +14,32 @@ export class AudioService {
     this.provider = provider;
   }
 
+  defaults() {
+    const tts = this.config.tts;
+    switch (this.provider.name) {
+      case 'elevenlabs':
+        return {
+          model: tts.elevenlabs.model,
+          voice: tts.elevenlabs.voice,
+          instructions: '',
+        };
+      case 'fake':
+        return { model: '', voice: '', instructions: '' };
+      case 'openai':
+      default:
+        return {
+          model: tts.openai.model,
+          voice: tts.openai.voice,
+          instructions: tts.openai.instructions,
+        };
+    }
+  }
+
   async synthesize(input) {
-    const model = input.model || this.config.tts.openai.model;
-    const voice = input.voice || this.config.tts.openai.voice;
-    const instructions =
-      input.instructions || this.config.tts.openai.instructions;
+    const defaults = this.defaults();
+    const model = input.model || defaults.model;
+    const voice = input.voice || defaults.voice || this.config.tts.defaultVoice;
+    const instructions = input.instructions || defaults.instructions;
     const format = this.provider.outputFormat;
     const key = createAudioCacheKey({
       text: input.text,

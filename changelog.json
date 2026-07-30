@@ -1,6 +1,17 @@
 {
-  "currentVersion": "0.6.0",
+  "currentVersion": "0.7.0",
   "releases": [
+    {
+      "version": "0.7.0",
+      "date": "2026-07-30",
+      "title": "語音朗讀新增 ElevenLabs 服務選項",
+      "type": "new",
+      "changes": [
+        { "tag": "new", "text": "語音朗讀功能現在可選擇 ElevenLabs 作為雲端語音服務，管理人員只需在伺服器設定切換語音供應商並填入 ElevenLabs 金鑰與語音代碼，App 即可使用 ElevenLabs 提供的朗讀語音。" },
+        { "tag": "improved", "text": "統一不同語音服務的預設語音來源，切換供應商時系統會自動對應所選服務的語音，不需同時調整多處設定，降低設定出錯的機會。" },
+        { "tag": "warning", "text": "若要改用 ElevenLabs，需先在 ElevenLabs 官網取得語音代碼（voice_id），再於伺服器設定填入；原有的 OpenAI 語音設定不受影響，未切換者無需任何動作。" }
+      ]
+    },
     {
       "version": "0.6.0",
       "date": "2026-07-30",

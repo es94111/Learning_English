@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { FakeTtsProvider, OpenAiTtsProvider } from '../src/tts-provider.js';
+import { FakeTtsProvider, OpenAiTtsProvider, ElevenLabsTtsProvider } from '../src/tts-provider.js';
 
 test('OpenAI provider calls the speech endpoint without exposing its key', async () => {
   let captured;
@@ -40,6 +40,89 @@ test('OpenAI provider calls the speech endpoint without exposing its key', async
   });
   assert.equal(result.contentType, 'audio/mpeg');
   assert.deepEqual(result.body, Buffer.from([1, 2, 3]));
+});
+
+test('ElevenLabs provider posts to the per-voice TTS endpoint with xi-api-key', async () => {
+  let captured;
+  const provider = new ElevenLabsTtsProvider(
+    {
+      apiKey: 'eleven-key',
+      baseUrl: 'https://api.elevenlabs.io/v1',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+      outputFormat: 'mp3_44100_128',
+      voiceSettings: { stability: 0.5, similarity_boost: 0.75 },
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([9, 8, 7]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  const result = await provider.synthesize({
+    text: 'Hello.',
+    model: 'eleven_multilingual_v2',
+    voice: 'JBFqnCBsd6RMkjVDRZzb',
+    instructions: '',
+  });
+
+  assert.equal(
+    captured.url.toString(),
+    'https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128',
+  );
+  assert.equal(captured.options.headers['xi-api-key'], 'eleven-key');
+  assert.deepEqual(JSON.parse(captured.options.body), {
+    text: 'Hello.',
+    model_id: 'eleven_multilingual_v2',
+    voice_settings: { stability: 0.5, similarity_boost: 0.75 },
+  });
+  assert.equal(result.contentType, 'audio/mpeg');
+  assert.equal(result.extension, 'mp3');
+  assert.deepEqual(result.body, Buffer.from([9, 8, 7]));
+});
+
+test('ElevenLabs provider surfaces upstream errors without leaking the key', async () => {
+  const provider = new ElevenLabsTtsProvider(
+    {
+      apiKey: 'eleven-key',
+      baseUrl: 'https://api.elevenlabs.io/v1',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+      outputFormat: 'mp3_44100_128',
+      voiceSettings: null,
+    },
+    async () =>
+      new Response('{"detail":{"status":422}}', { status: 422 }),
+  );
+  await assert.rejects(
+    provider.synthesize({
+      text: 'Hello.',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+    }),
+    /ElevenLabs TTS failed \(422\)/,
+  );
+});
+
+test('ElevenLabs provider requires a voice_id', async () => {
+  const provider = new ElevenLabsTtsProvider(
+    {
+      apiKey: 'eleven-key',
+      baseUrl: 'https://api.elevenlabs.io/v1',
+      model: 'eleven_multilingual_v2',
+      voice: '',
+      outputFormat: 'mp3_44100_128',
+      voiceSettings: null,
+    },
+    async () => new Response(Buffer.from([]), { status: 200 }),
+  );
+  await assert.rejects(
+    provider.synthesize({ text: 'Hello.', model: 'eleven_multilingual_v2' }),
+    /voice_id/,
+  );
 });
 
 test('fake provider returns a valid WAV container for local smoke tests', async () => {

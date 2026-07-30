@@ -163,6 +163,23 @@ OpenAI 的語音端點為 `/v1/audio/speech`，本服務使用 MP3。官方文�
 - [OpenAI speech generation guide](https://developers.openai.com/api/docs/guides/text-to-speech)
 - [GPT-4o mini TTS model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts)
 
+### ElevenLabs
+
+改用 ElevenLabs 只需切換 `TTS_PROVIDER` 並提供 ElevenLabs 的金鑰與 voice_id（注意 ElevenLabs 以 voice_id 識別語音，例如 `JBFqnCBsd6RMkjVDRZzb`，需從 Voice Library 取得，不是名稱）：
+
+```dotenv
+TTS_PROVIDER=elevenlabs
+ELEVENLABS_API_KEY=...
+ELEVENLABS_VOICE_ID=JBFqnCBsd6RMkjVDRZzb
+# 可選:語音風格 JSON
+ELEVENLABS_VOICE_SETTINGS={"stability":0.5,"similarity_boost":0.75,"speed":1.0}
+```
+
+ElevenLabs 端點為 `POST /v1/text-to-speech/{voice_id}?output_format=mp3_44100_128`，使用 `xi-api-key` 標頭驗證，回應為 MP3。`instructions` 欄位在 ElevenLabs 沒有直接對應，故僅在明確設定 `ELEVENLABS_VOICE_SETTINGS` 時傳遞 `voice_settings`。
+
+- [ElevenLabs API quickstart](https://elevenlabs.io/docs/eleven-api/quickstart)
+- [ElevenLabs text-to-speech reference](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)
+
 ## S3 相容空間
 
 內建 MinIO 適合本機／自架。改用 Cloudflare R2、AWS S3、Backblaze B2 或其他 S3 相容供應商時，對 API container 設定：
