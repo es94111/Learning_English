@@ -1,0 +1,3637 @@
+[
+  {
+    "contentType": "word",
+    "title": "resignation",
+    "english": "resignation",
+    "chinese": "辭職、辭呈",
+    "partOfSpeech": "n.",
+    "definition": "acceptance of despair",
+    "explanation": "常用作名詞，表示「辭職、辭呈」。",
+    "exampleSentence": "In this lesson, \"resignation\" is used with the meaning \"acceptance of despair.\"",
+    "exampleTranslation": "在這堂課中，「resignation」使用的是「辭職、辭呈」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resigned",
+    "english": "resigned",
+    "chinese": "逆來順受的、死心的",
+    "partOfSpeech": "adj.",
+    "definition": "accepting an unpleasant situation without expecting it to improve",
+    "explanation": "常用作形容詞，表示「逆來順受的、死心的」。",
+    "exampleSentence": "In this lesson, \"resigned\" is used with the meaning \"accepting an unpleasant situation without expecting it to improve.\"",
+    "exampleTranslation": "在這堂課中，「resigned」使用的是「逆來順受的、死心的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "general vocabulary",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resist",
+    "english": "resist",
+    "chinese": "抵抗、反抗",
+    "partOfSpeech": "v.",
+    "definition": "stand up or offer resistance to somebody or something; express opposition through action or words",
+    "explanation": "常用作動詞，表示「抵抗、反抗」。",
+    "exampleSentence": "In this lesson, \"resist\" is used with the meaning \"stand up or offer resistance to somebody or something; express opposition through action or words.\"",
+    "exampleTranslation": "在這堂課中，「resist」使用的是「抵抗、反抗」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "competition",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resistance",
+    "english": "resistance",
+    "chinese": "抵抗、反抗",
+    "partOfSpeech": "n.",
+    "definition": "the action of opposing something that you disapprove or disagree with; a material's opposition to the flow of electric current; measured in ohms",
+    "explanation": "常用作名詞，表示「抵抗、反抗」。",
+    "exampleSentence": "In this lesson, \"resistance\" is used with the meaning \"the action of opposing something that you disapprove or disagree with; a material's opposition to the flow of electric current; measured in ohms.\"",
+    "exampleTranslation": "在這堂課中，「resistance」使用的是「抵抗、反抗」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resistant",
+    "english": "resistant",
+    "chinese": "抵抗的、抗…的",
+    "partOfSpeech": "adj.",
+    "definition": "incapable of absorbing or mixing with",
+    "explanation": "常用作形容詞，表示「抵抗的、抗…的」。",
+    "exampleSentence": "In this lesson, \"resistant\" is used with the meaning \"incapable of absorbing or mixing with.\"",
+    "exampleTranslation": "在這堂課中，「resistant」使用的是「抵抗的、抗…的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resolute",
+    "english": "resolute",
+    "chinese": "堅決的、有決心的",
+    "partOfSpeech": "adj.",
+    "definition": "firm in purpose or belief; characterized by firmness and determination",
+    "explanation": "常用作形容詞，表示「堅決的、有決心的」。",
+    "exampleSentence": "In this lesson, \"resolute\" is used with the meaning \"firm in purpose or belief; characterized by firmness and determination.\"",
+    "exampleTranslation": "在這堂課中，「resolute」使用的是「堅決的、有決心的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resolution",
+    "english": "resolution",
+    "chinese": "決心、決議、解決",
+    "partOfSpeech": "n.",
+    "definition": "something settled or resolved; the outcome of decision making; the trait of being resolute",
+    "explanation": "常用作名詞，表示「決心、決議、解決」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"resolution\" is used with the meaning \"something settled or resolved; the outcome of decision making; the trait of being resolute.\"",
+    "exampleTranslation": "在這堂課中，「resolution」使用的是「決心、決議、解決」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resolve",
+    "english": "resolve",
+    "chinese": "解決、決心",
+    "partOfSpeech": "v.",
+    "definition": "reach a decision; bring to an end; settle conclusively",
+    "explanation": "常用作動詞，表示「解決、決心」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"resolve\" is used with the meaning \"reach a decision; bring to an end; settle conclusively.\"",
+    "exampleTranslation": "在這堂課中，「resolve」使用的是「解決、決心」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resonance",
+    "english": "resonance",
+    "chinese": "宏亮、引起共鳴",
+    "partOfSpeech": "n.",
+    "definition": "an excited state of a stable particle causing a sharp maximum in the probability of absorption of electromagnetic radiation",
+    "explanation": "常用作名詞，表示「宏亮、引起共鳴」。",
+    "exampleSentence": "In this lesson, \"resonance\" is used with the meaning \"an excited state of a stable particle causing a sharp maximum in the probability of absorption of electromagnetic radiation.\"",
+    "exampleTranslation": "在這堂課中，「resonance」使用的是「宏亮、引起共鳴」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "phenomena",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resonant",
+    "english": "resonant",
+    "chinese": "宏亮的、響遍的、產生共鳴的",
+    "partOfSpeech": "adj.",
+    "definition": "characterized by resonance",
+    "explanation": "常用作形容詞，表示「宏亮的、響遍的、產生共鳴的」。",
+    "exampleSentence": "In this lesson, \"resonant\" is used with the meaning \"characterized by resonance.\"",
+    "exampleTranslation": "在這堂課中，「resonant」使用的是「宏亮的、響遍的、產生共鳴的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resort",
+    "english": "resort",
+    "chinese": "訴諸於、憑藉、採用",
+    "partOfSpeech": "v.",
+    "definition": "have recourse to",
+    "explanation": "常用作動詞，表示「訴諸於、憑藉、採用」。",
+    "exampleSentence": "In this lesson, \"resort\" is used with the meaning \"have recourse to.\"",
+    "exampleTranslation": "在這堂課中，「resort」使用的是「訴諸於、憑藉、採用」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resort",
+    "english": "resort",
+    "chinese": "旅遊勝地",
+    "partOfSpeech": "n.",
+    "definition": "a hotel located in a resort area",
+    "explanation": "常用作名詞，表示「旅遊勝地」。",
+    "exampleSentence": "In this lesson, \"resort\" is used with the meaning \"a hotel located in a resort area.\"",
+    "exampleTranslation": "在這堂課中，「resort」使用的是「旅遊勝地」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resource",
+    "english": "resource",
+    "chinese": "資源",
+    "partOfSpeech": "n.",
+    "definition": "available source of wealth; a new or reserve supply that can be drawn upon when needed",
+    "explanation": "常用作名詞，表示「資源」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"resource\" is used with the meaning \"available source of wealth; a new or reserve supply that can be drawn upon when needed.\"",
+    "exampleTranslation": "在這堂課中，「resource」使用的是「資源」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respect",
+    "english": "respect",
+    "chinese": "尊重",
+    "partOfSpeech": "n./v.",
+    "definition": "a courteous expression (by word or deed) of esteem or regard; regard highly; think much of",
+    "explanation": "常用作名詞或動詞，表示「尊重」。",
+    "exampleSentence": "In this lesson, \"respect\" is used with the meaning \"a courteous expression (by word or deed) of esteem or regard; regard highly; think much of.\"",
+    "exampleTranslation": "在這堂課中，「respect」使用的是「尊重」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respectable",
+    "english": "respectable",
+    "chinese": "值得尊敬的、相當好的",
+    "partOfSpeech": "adj.",
+    "definition": "deserving of esteem and respect",
+    "explanation": "常用作形容詞，表示「值得尊敬的、相當好的」。",
+    "exampleSentence": "In this lesson, \"respectable\" is used with the meaning \"deserving of esteem and respect.\"",
+    "exampleTranslation": "在這堂課中，「respectable」使用的是「值得尊敬的、相當好的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respected",
+    "english": "respected",
+    "chinese": "受尊敬的、被認為重要的",
+    "partOfSpeech": "adj.",
+    "definition": "receiving deferential regard",
+    "explanation": "常用作形容詞，表示「受尊敬的、被認為重要的」。",
+    "exampleSentence": "In this lesson, \"respected\" is used with the meaning \"receiving deferential regard.\"",
+    "exampleTranslation": "在這堂課中，「respected」使用的是「受尊敬的、被認為重要的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respectful",
+    "english": "respectful",
+    "chinese": "表示敬意的、尊敬的",
+    "partOfSpeech": "adj.",
+    "definition": "feeling or manifesting veneration",
+    "explanation": "常用作形容詞，表示「表示敬意的、尊敬的」。",
+    "exampleSentence": "In this lesson, \"respectful\" is used with the meaning \"feeling or manifesting veneration.\"",
+    "exampleTranslation": "在這堂課中，「respectful」使用的是「表示敬意的、尊敬的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respective",
+    "english": "respective",
+    "chinese": "分別的、各自的",
+    "partOfSpeech": "adj.",
+    "definition": "considered individually",
+    "explanation": "常用作形容詞，表示「分別的、各自的」。",
+    "exampleSentence": "In this lesson, \"respective\" is used with the meaning \"considered individually.\"",
+    "exampleTranslation": "在這堂課中，「respective」使用的是「分別的、各自的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respectively",
+    "english": "respectively",
+    "chinese": "分別、各自、依序是",
+    "partOfSpeech": "adv.",
+    "definition": "in the order given",
+    "explanation": "常用作副詞，表示「分別、各自、依序是」。",
+    "exampleSentence": "In this lesson, \"respectively\" is used with the meaning \"in the order given.\"",
+    "exampleTranslation": "在這堂課中，「respectively」使用的是「分別、各自、依序是」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "respond",
+    "english": "respond",
+    "chinese": "回應、回答",
+    "partOfSpeech": "v.",
+    "definition": "react verbally",
+    "explanation": "常用作動詞，表示「回應、回答」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"respond\" is used with the meaning \"react verbally.\"",
+    "exampleTranslation": "在這堂課中，「respond」使用的是「回應、回答」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "response",
+    "english": "response",
+    "chinese": "回應、答覆",
+    "partOfSpeech": "n.",
+    "definition": "a statement (either spoken or written) that is made to reply to a question or request or criticism or accusation; the speech act of continuing a conversational exchange",
+    "explanation": "常用作名詞，表示「回應、答覆」。",
+    "exampleSentence": "In this lesson, \"response\" is used with the meaning \"a statement (either spoken or written) that is made to reply to a question or request or criticism or accusation; the speech act of continuing a….\"",
+    "exampleTranslation": "在這堂課中，「response」使用的是「回應、答覆」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "responsibility",
+    "english": "responsibility",
+    "chinese": "責任",
+    "partOfSpeech": "n.",
+    "definition": "the social force that binds you to the courses of action demanded by that force",
+    "explanation": "常用作名詞，表示「責任」。",
+    "exampleSentence": "In this lesson, \"responsibility\" is used with the meaning \"the social force that binds you to the courses of action demanded by that force.\"",
+    "exampleTranslation": "在這堂課中，「responsibility」使用的是「責任」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "responsible",
+    "english": "responsible",
+    "chinese": "負責的、掌管…",
+    "partOfSpeech": "adj.",
+    "definition": "worthy of or requiring responsibility or trust; or held accountable",
+    "explanation": "常用作形容詞，表示「負責的、掌管…」。",
+    "exampleSentence": "In this lesson, \"responsible\" is used with the meaning \"worthy of or requiring responsibility or trust; or held accountable.\"",
+    "exampleTranslation": "在這堂課中，「responsible」使用的是「負責的、掌管…」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rest",
+    "english": "rest",
+    "chinese": "剩下；剩餘部分、其餘",
+    "partOfSpeech": "v./n.",
+    "definition": "not move; be in a resting position; something left after other parts have been taken away",
+    "explanation": "常用作動詞或名詞，表示「剩下；剩餘部分、其餘」。",
+    "exampleSentence": "In this lesson, \"rest\" is used with the meaning \"not move; be in a resting position; something left after other parts have been taken away.\"",
+    "exampleTranslation": "在這堂課中，「rest」使用的是「剩下；剩餘部分、其餘」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rest",
+    "english": "rest",
+    "chinese": "休息",
+    "partOfSpeech": "n.",
+    "definition": "freedom from activity (work or strain or responsibility)",
+    "explanation": "常用作名詞，表示「休息」。",
+    "exampleSentence": "In this lesson, \"rest\" is used with the meaning \"freedom from activity (work or strain or responsibility).\"",
+    "exampleTranslation": "在這堂課中，「rest」使用的是「休息」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restaurant",
+    "english": "restaurant",
+    "chinese": "餐館",
+    "partOfSpeech": "n.",
+    "definition": "a building where people go to eat",
+    "explanation": "常用作名詞，表示「餐館」。",
+    "exampleSentence": "In this lesson, \"restaurant\" is used with the meaning \"a building where people go to eat.\"",
+    "exampleTranslation": "在這堂課中，「restaurant」使用的是「餐館」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restless",
+    "english": "restless",
+    "chinese": "煩躁的",
+    "partOfSpeech": "adj.",
+    "definition": "worried and uneasy",
+    "explanation": "常用作形容詞，表示「煩躁的」。",
+    "exampleSentence": "In this lesson, \"restless\" is used with the meaning \"worried and uneasy.\"",
+    "exampleTranslation": "在這堂課中，「restless」使用的是「煩躁的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restore",
+    "english": "restore",
+    "chinese": "恢復、復原",
+    "partOfSpeech": "v.",
+    "definition": "restore by replacing a part or putting together what is torn or broken; return to its original or usable and functioning condition",
+    "explanation": "常用作動詞，表示「恢復、復原」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"restore\" is used with the meaning \"restore by replacing a part or putting together what is torn or broken; return to its original or usable and functioning condition.\"",
+    "exampleTranslation": "在這堂課中，「restore」使用的是「恢復、復原」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restrain",
+    "english": "restrain",
+    "chinese": "阻止、約束(自己)",
+    "partOfSpeech": "v.",
+    "definition": "prevent the action or expression of; prevent (someone or something) from doing something",
+    "explanation": "常用作動詞，表示「阻止、約束(自己)」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"restrain\" is used with the meaning \"prevent the action or expression of; prevent (someone or something) from doing something.\"",
+    "exampleTranslation": "在這堂課中，「restrain」使用的是「阻止、約束(自己)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restrained",
+    "english": "restrained",
+    "chinese": "克制的、樸素的",
+    "partOfSpeech": "adj.",
+    "definition": "not showy or obtrusive",
+    "explanation": "常用作形容詞，表示「克制的、樸素的」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"restrained\" is used with the meaning \"not showy or obtrusive.\"",
+    "exampleTranslation": "在這堂課中，「restrained」使用的是「克制的、樸素的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restraint",
+    "english": "restraint",
+    "chinese": "約束力、控制、克制",
+    "partOfSpeech": "n.",
+    "definition": "the act of controlling by restraining someone or something; discipline in personal and social activities",
+    "explanation": "常用作名詞，表示「約束力、控制、克制」。",
+    "exampleSentence": "In this lesson, \"restraint\" is used with the meaning \"the act of controlling by restraining someone or something; discipline in personal and social activities.\"",
+    "exampleTranslation": "在這堂課中，「restraint」使用的是「約束力、控制、克制」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restrict",
+    "english": "restrict",
+    "chinese": "限制、束縛",
+    "partOfSpeech": "v.",
+    "definition": "place limits on (extent or amount or access); place under restrictions; limit access to by law",
+    "explanation": "常用作動詞，表示「限制、束縛」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"restrict\" is used with the meaning \"place limits on (extent or amount or access); place under restrictions; limit access to by law.\"",
+    "exampleTranslation": "在這堂課中，「restrict」使用的是「限制、束縛」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restriction",
+    "english": "restriction",
+    "chinese": "限制",
+    "partOfSpeech": "n.",
+    "definition": "a principle that limits the extent of something",
+    "explanation": "常用作名詞，表示「限制」。",
+    "exampleSentence": "In this lesson, \"restriction\" is used with the meaning \"a principle that limits the extent of something.\"",
+    "exampleTranslation": "在這堂課中，「restriction」使用的是「限制」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restroom",
+    "english": "restroom",
+    "chinese": "洗手間",
+    "partOfSpeech": "n.",
+    "definition": "a toilet that is available to the public",
+    "explanation": "常用作名詞，表示「洗手間」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rest room。",
+    "exampleSentence": "In this lesson, \"restroom\" is used with the meaning \"a toilet that is available to the public.\"",
+    "exampleTranslation": "在這堂課中，「restroom」使用的是「洗手間」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "restructure",
+    "english": "restructure",
+    "chinese": "調整結構、改組",
+    "partOfSpeech": "v.",
+    "definition": "construct or form anew or provide with a new structure",
+    "explanation": "常用作動詞，表示「調整結構、改組」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"restructure\" is used with the meaning \"construct or form anew or provide with a new structure.\"",
+    "exampleTranslation": "在這堂課中，「restructure」使用的是「調整結構、改組」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "result",
+    "english": "result",
+    "chinese": "結果",
+    "partOfSpeech": "n./v.",
+    "definition": "a phenomenon that follows and is caused by some previous phenomenon; come about or follow as a consequence",
+    "explanation": "常用作名詞或動詞，表示「結果」。",
+    "exampleSentence": "In this lesson, \"result\" is used with the meaning \"a phenomenon that follows and is caused by some previous phenomenon; come about or follow as a consequence.\"",
+    "exampleTranslation": "在這堂課中，「result」使用的是「結果」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "phenomena",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resultant",
+    "english": "resultant",
+    "chinese": "因而發生的",
+    "partOfSpeech": "adj.",
+    "definition": "occurring with or following as a consequence",
+    "explanation": "常用作形容詞，表示「因而發生的」。",
+    "exampleSentence": "In this lesson, \"resultant\" is used with the meaning \"occurring with or following as a consequence.\"",
+    "exampleTranslation": "在這堂課中，「resultant」使用的是「因而發生的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "resume",
+    "english": "resume",
+    "chinese": "(中斷後)繼續、恢復",
+    "partOfSpeech": "v.",
+    "definition": "take up or begin anew; return to a previous location or condition",
+    "explanation": "常用作動詞，表示「(中斷後)繼續、恢復」。",
+    "exampleSentence": "In this lesson, \"resume\" is used with the meaning \"take up or begin anew; return to a previous location or condition.\"",
+    "exampleTranslation": "在這堂課中，「resume」使用的是「(中斷後)繼續、恢復」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "résumé",
+    "english": "résumé",
+    "chinese": "概述、(求職)簡歷",
+    "partOfSpeech": "n.",
+    "definition": "a summary of your academic and work history",
+    "explanation": "常用作名詞，表示「概述、(求職)簡歷」。",
+    "exampleSentence": "In this lesson, \"résumé\" is used with the meaning \"a summary of your academic and work history.\"",
+    "exampleTranslation": "在這堂課中，「résumé」使用的是「概述、(求職)簡歷」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retail",
+    "english": "retail",
+    "chinese": "零售；以零售方式；零售",
+    "partOfSpeech": "n./adv./v.",
+    "definition": "the selling of goods to consumers; usually in small quantities and not for resale; at a retail price; be sold at the retail level",
+    "explanation": "常用作名詞、副詞或動詞，表示「零售；以零售方式；零售」。",
+    "exampleSentence": "In this lesson, \"retail\" is used with the meaning \"the selling of goods to consumers; usually in small quantities and not for resale; at a retail price; be sold at the retail level.\"",
+    "exampleTranslation": "在這堂課中，「retail」使用的是「零售；以零售方式；零售」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retailer",
+    "english": "retailer",
+    "chinese": "零售商、零售店",
+    "partOfSpeech": "n.",
+    "definition": "a merchant who sells goods at retail",
+    "explanation": "常用作名詞，表示「零售商、零售店」。",
+    "exampleSentence": "In this lesson, \"retailer\" is used with the meaning \"a merchant who sells goods at retail.\"",
+    "exampleTranslation": "在這堂課中，「retailer」使用的是「零售商、零售店」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retain",
+    "english": "retain",
+    "chinese": "保留、留住",
+    "partOfSpeech": "v.",
+    "definition": "hold back within; secure and keep for possible future use or application",
+    "explanation": "常用作動詞，表示「保留、留住」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"retain\" is used with the meaning \"hold back within; secure and keep for possible future use or application.\"",
+    "exampleTranslation": "在這堂課中，「retain」使用的是「保留、留住」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retaliate",
+    "english": "retaliate",
+    "chinese": "報復、反擊",
+    "partOfSpeech": "v.",
+    "definition": "take revenge for a perceived wrong; make a counterattack and return like for like, especially evil for evil",
+    "explanation": "常用作動詞，表示「報復、反擊」。",
+    "exampleSentence": "In this lesson, \"retaliate\" is used with the meaning \"take revenge for a perceived wrong; make a counterattack and return like for like, especially evil for evil.\"",
+    "exampleTranslation": "在這堂課中，「retaliate」使用的是「報復、反擊」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "competition",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retention",
+    "english": "retention",
+    "chinese": "保持、維持、記憶力",
+    "partOfSpeech": "n.",
+    "definition": "the act of retaining something; the power of retaining and recalling past experience",
+    "explanation": "常用作名詞，表示「保持、維持、記憶力」。",
+    "exampleSentence": "In this lesson, \"retention\" is used with the meaning \"the act of retaining something; the power of retaining and recalling past experience.\"",
+    "exampleTranslation": "在這堂課中，「retention」使用的是「保持、維持、記憶力」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retire",
+    "english": "retire",
+    "chinese": "退休、退回",
+    "partOfSpeech": "v.",
+    "definition": "go into retirement; stop performing one's work or withdraw from one's position",
+    "explanation": "常用作動詞，表示「退休、退回」。",
+    "exampleSentence": "In this lesson, \"retire\" is used with the meaning \"go into retirement; stop performing one's work or withdraw from one's position.\"",
+    "exampleTranslation": "在這堂課中，「retire」使用的是「退休、退回」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retirement",
+    "english": "retirement",
+    "chinese": "退休、退休生活",
+    "partOfSpeech": "n.",
+    "definition": "the state of being retired from one's business or occupation; withdrawal for prayer and study and meditation",
+    "explanation": "常用作名詞，表示「退休、退休生活」。",
+    "exampleSentence": "In this lesson, \"retirement\" is used with the meaning \"the state of being retired from one's business or occupation; withdrawal for prayer and study and meditation.\"",
+    "exampleTranslation": "在這堂課中，「retirement」使用的是「退休、退休生活」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retort",
+    "english": "retort",
+    "chinese": "反擊、反駁、頂嘴",
+    "partOfSpeech": "v./n.",
+    "definition": "answer back; a quick reply to a question or remark (especially a witty or critical one)",
+    "explanation": "常用作動詞或名詞，表示「反擊、反駁、頂嘴」。",
+    "exampleSentence": "In this lesson, \"retort\" is used with the meaning \"answer back; a quick reply to a question or remark (especially a witty or critical one).\"",
+    "exampleTranslation": "在這堂課中，「retort」使用的是「反擊、反駁、頂嘴」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retreat",
+    "english": "retreat",
+    "chinese": "僻靜處；撤退、躲避",
+    "partOfSpeech": "n./v.",
+    "definition": "withdrawal of troops to a more favorable position to escape the enemy's superior forces or after a defeat; pull back or move away or backward",
+    "explanation": "常用作名詞或動詞，表示「僻靜處；撤退、躲避」。",
+    "exampleSentence": "In this lesson, \"retreat\" is used with the meaning \"withdrawal of troops to a more favorable position to escape the enemy's superior forces or after a defeat; pull back or move away or backward.\"",
+    "exampleTranslation": "在這堂課中，「retreat」使用的是「僻靜處；撤退、躲避」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retrieval",
+    "english": "retrieval",
+    "chinese": "取回、索回",
+    "partOfSpeech": "n.",
+    "definition": "the operation of accessing information from the computer's memory",
+    "explanation": "常用作名詞，表示「取回、索回」。",
+    "exampleSentence": "In this lesson, \"retrieval\" is used with the meaning \"the operation of accessing information from the computer's memory.\"",
+    "exampleTranslation": "在這堂課中，「retrieval」使用的是「取回、索回」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "processes",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retrieve",
+    "english": "retrieve",
+    "chinese": "取回、(電腦)檢索資料",
+    "partOfSpeech": "v.",
+    "definition": "get or find back; recover the use of",
+    "explanation": "常用作動詞，表示「取回、(電腦)檢索資料」。",
+    "exampleSentence": "In this lesson, \"retrieve\" is used with the meaning \"get or find back; recover the use of.\"",
+    "exampleTranslation": "在這堂課中，「retrieve」使用的是「取回、(電腦)檢索資料」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retrospect",
+    "english": "retrospect",
+    "chinese": "回顧、回憶",
+    "partOfSpeech": "n.",
+    "definition": "contemplation of things past",
+    "explanation": "常用作名詞，表示「回顧、回憶」。",
+    "exampleSentence": "In this lesson, \"retrospect\" is used with the meaning \"contemplation of things past.\"",
+    "exampleTranslation": "在這堂課中，「retrospect」使用的是「回顧、回憶」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retrospection",
+    "english": "retrospection",
+    "chinese": "回顧、回憶",
+    "partOfSpeech": "n.",
+    "definition": "memory for experiences that are past; reference to things past",
+    "explanation": "常用作名詞，表示「回顧、回憶」。",
+    "exampleSentence": "In this lesson, \"retrospection\" is used with the meaning \"memory for experiences that are past; reference to things past.\"",
+    "exampleTranslation": "在這堂課中，「retrospection」使用的是「回顧、回憶」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "retrospective",
+    "english": "retrospective",
+    "chinese": "回顧的、溯及既往的",
+    "partOfSpeech": "adj.",
+    "definition": "concerned with or related to the past",
+    "explanation": "常用作形容詞，表示「回顧的、溯及既往的」。",
+    "exampleSentence": "In this lesson, \"retrospective\" is used with the meaning \"concerned with or related to the past.\"",
+    "exampleTranslation": "在這堂課中，「retrospective」使用的是「回顧的、溯及既往的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "return",
+    "english": "return",
+    "chinese": "返回",
+    "partOfSpeech": "v./n.",
+    "definition": "go or come back to place, condition, or activity where one has been before; a coming to or returning home",
+    "explanation": "常用作動詞或名詞，表示「返回」。",
+    "exampleSentence": "In this lesson, \"return\" is used with the meaning \"go or come back to place, condition, or activity where one has been before; a coming to or returning home.\"",
+    "exampleTranslation": "在這堂課中，「return」使用的是「返回」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "reunion",
+    "english": "reunion",
+    "chinese": "重聚、團聚",
+    "partOfSpeech": "n.",
+    "definition": "a party of former associates who have come together again",
+    "explanation": "常用作名詞，表示「重聚、團聚」。",
+    "exampleSentence": "In this lesson, \"reunion\" is used with the meaning \"a party of former associates who have come together again.\"",
+    "exampleTranslation": "在這堂課中，「reunion」使用的是「重聚、團聚」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "reunite",
+    "english": "reunite",
+    "chinese": "重逢、再結合",
+    "partOfSpeech": "v.",
+    "definition": "have a reunion; unite again",
+    "explanation": "常用作動詞，表示「重逢、再結合」。",
+    "exampleSentence": "In this lesson, \"reunite\" is used with the meaning \"have a reunion; unite again.\"",
+    "exampleTranslation": "在這堂課中，「reunite」使用的是「重逢、再結合」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "reveal",
+    "english": "reveal",
+    "chinese": "顯示、透漏",
+    "partOfSpeech": "v.",
+    "definition": "make visible",
+    "explanation": "常用作動詞，表示「顯示、透漏」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"reveal\" is used with the meaning \"make visible.\"",
+    "exampleTranslation": "在這堂課中，「reveal」使用的是「顯示、透漏」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revealing",
+    "english": "revealing",
+    "chinese": "揭露真相的、過分暴露的",
+    "partOfSpeech": "adj.",
+    "definition": "disclosing unintentionally something concealed",
+    "explanation": "常用作形容詞，表示「揭露真相的、過分暴露的」。",
+    "exampleSentence": "In this lesson, \"revealing\" is used with the meaning \"disclosing unintentionally something concealed.\"",
+    "exampleTranslation": "在這堂課中，「revealing」使用的是「揭露真相的、過分暴露的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revelation",
+    "english": "revelation",
+    "chinese": "被揭露的真相、揭露、天啟",
+    "partOfSpeech": "n.",
+    "definition": "the speech act of making something evident; the last book of the New Testament; contains visionary descriptions of heaven and of conflicts between good and evil and of the end of the world; attributed to Saint John the Apostle",
+    "explanation": "常用作名詞，表示「被揭露的真相、揭露、天啟」。",
+    "exampleSentence": "In this lesson, \"revelation\" is used with the meaning \"the speech act of making something evident; the last book of the New Testament; contains visionary descriptions of heaven and of conflicts between….\"",
+    "exampleTranslation": "在這堂課中，「revelation」使用的是「被揭露的真相、揭露、天啟」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revenge",
+    "english": "revenge",
+    "chinese": "復仇(行動)；替...報仇、報復",
+    "partOfSpeech": "n./v.",
+    "definition": "action taken in return for an injury or offense; take revenge for a perceived wrong",
+    "explanation": "常用作名詞或動詞，表示「復仇(行動)；替...報仇、報復」。",
+    "exampleSentence": "In this lesson, \"revenge\" is used with the meaning \"action taken in return for an injury or offense; take revenge for a perceived wrong.\"",
+    "exampleTranslation": "在這堂課中，「revenge」使用的是「復仇(行動)；替...報仇、報復」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revenue",
+    "english": "revenue",
+    "chinese": "財政收入、收益",
+    "partOfSpeech": "n.",
+    "definition": "the entire amount of income before any deductions are made; government income due to taxation",
+    "explanation": "常用作名詞，表示「財政收入、收益」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"revenue\" is used with the meaning \"the entire amount of income before any deductions are made; government income due to taxation.\"",
+    "exampleTranslation": "在這堂課中，「revenue」使用的是「財政收入、收益」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "reverse",
+    "english": "reverse",
+    "chinese": "顛倒、轉向；相反、反面；反面的、逆轉的",
+    "partOfSpeech": "v./n./adj.",
+    "definition": "change to the contrary; rule against; a relation of direct opposition; reversed (turned backward) in order or nature or effect",
+    "explanation": "常用作動詞、名詞或形容詞，表示「顛倒、轉向；相反、反面；反面的、逆轉的」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"reverse\" is used with the meaning \"change to the contrary; rule against; a relation of direct opposition; reversed (turned backward) in order or nature or effect.\"",
+    "exampleTranslation": "在這堂課中，「reverse」使用的是「顛倒、轉向；相反、反面；反面的、逆轉的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "review",
+    "english": "review",
+    "chinese": "複習",
+    "partOfSpeech": "n./v.",
+    "definition": "a new appraisal or evaluation; refresh one's memory",
+    "explanation": "常用作名詞或動詞，表示「複習」。",
+    "exampleSentence": "In this lesson, \"review\" is used with the meaning \"a new appraisal or evaluation; refresh one's memory.\"",
+    "exampleTranslation": "在這堂課中，「review」使用的是「複習」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revise",
+    "english": "revise",
+    "chinese": "修訂",
+    "partOfSpeech": "v.",
+    "definition": "make revisions in",
+    "explanation": "常用作動詞，表示「修訂」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"revise\" is used with the meaning \"make revisions in.\"",
+    "exampleTranslation": "在這堂課中，「revise」使用的是「修訂」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revision",
+    "english": "revision",
+    "chinese": "修訂、修正",
+    "partOfSpeech": "n.",
+    "definition": "the act of rewriting something; the act of revising or altering (involving reconsideration and modification)",
+    "explanation": "常用作名詞，表示「修訂、修正」。",
+    "exampleSentence": "In this lesson, \"revision\" is used with the meaning \"the act of rewriting something; the act of revising or altering (involving reconsideration and modification).\"",
+    "exampleTranslation": "在這堂課中，「revision」使用的是「修訂、修正」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revival",
+    "english": "revival",
+    "chinese": "振興、復興",
+    "partOfSpeech": "n.",
+    "definition": "bringing again into activity and prominence",
+    "explanation": "常用作名詞，表示「振興、復興」。",
+    "exampleSentence": "In this lesson, \"revival\" is used with the meaning \"bringing again into activity and prominence.\"",
+    "exampleTranslation": "在這堂課中，「revival」使用的是「振興、復興」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revive",
+    "english": "revive",
+    "chinese": "甦醒、復活、使重做",
+    "partOfSpeech": "v.",
+    "definition": "give new life or energy to; return to consciousness",
+    "explanation": "常用作動詞，表示「甦醒、復活、使重做」。",
+    "exampleSentence": "In this lesson, \"revive\" is used with the meaning \"give new life or energy to; return to consciousness.\"",
+    "exampleTranslation": "在這堂課中，「revive」使用的是「甦醒、復活、使重做」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revolt",
+    "english": "revolt",
+    "chinese": "反叛、厭惡；造反、嫌惡",
+    "partOfSpeech": "n./v.",
+    "definition": "organized opposition to authority; a conflict in which one faction tries to wrest control from another; fill with distaste; cause aversion in; offend the moral sense of",
+    "explanation": "常用作名詞或動詞，表示「反叛、厭惡；造反、嫌惡」。",
+    "exampleSentence": "In this lesson, \"revolt\" is used with the meaning \"organized opposition to authority; a conflict in which one faction tries to wrest control from another; fill with distaste; cause aversion in; offend….\"",
+    "exampleTranslation": "在這堂課中，「revolt」使用的是「反叛、厭惡；造反、嫌惡」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revolution",
+    "english": "revolution",
+    "chinese": "革命",
+    "partOfSpeech": "n.",
+    "definition": "a drastic and far-reaching change in ways of thinking and behaving",
+    "explanation": "常用作名詞，表示「革命」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"revolution\" is used with the meaning \"a drastic and far-reaching change in ways of thinking and behaving.\"",
+    "exampleTranslation": "在這堂課中，「revolution」使用的是「革命」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revolutionary",
+    "english": "revolutionary",
+    "chinese": "革命(性)的",
+    "partOfSpeech": "adj.",
+    "definition": "markedly new or introducing radical change",
+    "explanation": "常用作形容詞，表示「革命(性)的」。",
+    "exampleSentence": "In this lesson, \"revolutionary\" is used with the meaning \"markedly new or introducing radical change.\"",
+    "exampleTranslation": "在這堂課中，「revolutionary」使用的是「革命(性)的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "revolve",
+    "english": "revolve",
+    "chinese": "旋轉、(天體)公轉",
+    "partOfSpeech": "v.",
+    "definition": "turn on or around an axis or a center; cause to move by turning over or in a circular manner of as if on an axis",
+    "explanation": "常用作動詞，表示「旋轉、(天體)公轉」。",
+    "exampleSentence": "In this lesson, \"revolve\" is used with the meaning \"turn on or around an axis or a center; cause to move by turning over or in a circular manner of as if on an axis.\"",
+    "exampleTranslation": "在這堂課中，「revolve」使用的是「旋轉、(天體)公轉」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "reward",
+    "english": "reward",
+    "chinese": "報答；酬賞",
+    "partOfSpeech": "n./v.",
+    "definition": "payment made in return for a service rendered; bestow honor or rewards upon",
+    "explanation": "常用作名詞或動詞，表示「報答；酬賞」。",
+    "exampleSentence": "In this lesson, \"reward\" is used with the meaning \"payment made in return for a service rendered; bestow honor or rewards upon.\"",
+    "exampleTranslation": "在這堂課中，「reward」使用的是「報答；酬賞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rewrite",
+    "english": "rewrite",
+    "chinese": "重寫、改寫；修改",
+    "partOfSpeech": "v./n.",
+    "definition": "write differently; alter the writing of; rewrite so as to make fit to suit a new or different purpose; something that has been written again",
+    "explanation": "常用作動詞或名詞，表示「重寫、改寫；修改」。",
+    "exampleSentence": "In this lesson, \"rewrite\" is used with the meaning \"write differently; alter the writing of; rewrite so as to make fit to suit a new or different purpose; something that has been written again.\"",
+    "exampleTranslation": "在這堂課中，「rewrite」使用的是「重寫、改寫；修改」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rhetoric",
+    "english": "rhetoric",
+    "chinese": "修辭學、華而不實的言語",
+    "partOfSpeech": "n.",
+    "definition": "using language effectively to please or persuade",
+    "explanation": "常用作名詞，表示「修辭學、華而不實的言語」。",
+    "exampleSentence": "In this lesson, \"rhetoric\" is used with the meaning \"using language effectively to please or persuade.\"",
+    "exampleTranslation": "在這堂課中，「rhetoric」使用的是「修辭學、華而不實的言語」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rhetorical",
+    "english": "rhetorical",
+    "chinese": "修辭學的、反詰的、誇張的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to rhetoric",
+    "explanation": "常用作形容詞，表示「修辭學的、反詰的、誇張的」。",
+    "exampleSentence": "In this lesson, \"rhetorical\" is used with the meaning \"of or relating to rhetoric.\"",
+    "exampleTranslation": "在這堂課中，「rhetorical」使用的是「修辭學的、反詰的、誇張的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rhinoceros",
+    "english": "rhinoceros",
+    "chinese": "犀牛",
+    "partOfSpeech": "n.",
+    "definition": "massive powerful herbivorous odd-toed ungulate of southeast Asia and Africa having very thick skin and one or two horns on the snout",
+    "explanation": "常用作名詞，表示「犀牛」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rhino。",
+    "exampleSentence": "In this lesson, \"rhinoceros\" is used with the meaning \"massive powerful herbivorous odd-toed ungulate of southeast Asia and Africa having very thick skin and one or two horns on the snout.\"",
+    "exampleTranslation": "在這堂課中，「rhinoceros」使用的是「犀牛」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rhyme",
+    "english": "rhyme",
+    "chinese": "押韻；押韻詞",
+    "partOfSpeech": "v./n.",
+    "definition": "compose rhymes; correspondence in the sounds of two or more lines (especially final sounds)",
+    "explanation": "常用作動詞或名詞，表示「押韻；押韻詞」。",
+    "exampleSentence": "In this lesson, \"rhyme\" is used with the meaning \"compose rhymes; correspondence in the sounds of two or more lines (especially final sounds).\"",
+    "exampleTranslation": "在這堂課中，「rhyme」使用的是「押韻；押韻詞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rhythm",
+    "english": "rhythm",
+    "chinese": "節奏、律動",
+    "partOfSpeech": "n.",
+    "definition": "the basic rhythmic unit in a piece of music",
+    "explanation": "常用作名詞，表示「節奏、律動」。",
+    "exampleSentence": "In this lesson, \"rhythm\" is used with the meaning \"the basic rhythmic unit in a piece of music.\"",
+    "exampleTranslation": "在這堂課中，「rhythm」使用的是「節奏、律動」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rhythmic",
+    "english": "rhythmic",
+    "chinese": "有節奏的、節奏規律的",
+    "partOfSpeech": "adj.",
+    "definition": "recurring with measured regularity",
+    "explanation": "常用作形容詞，表示「有節奏的、節奏規律的」。",
+    "exampleSentence": "In this lesson, \"rhythmic\" is used with the meaning \"recurring with measured regularity.\"",
+    "exampleTranslation": "在這堂課中，「rhythmic」使用的是「有節奏的、節奏規律的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rib",
+    "english": "rib",
+    "chinese": "肋骨；嘲笑",
+    "partOfSpeech": "n./v.",
+    "definition": "any of the 12 pairs of curved arches of bone extending from the spine to or toward the sternum in humans (and similar bones in most vertebrates); subject to laughter or ridicule",
+    "explanation": "常用作名詞或動詞，表示「肋骨；嘲笑」。",
+    "exampleSentence": "In this lesson, \"rib\" is used with the meaning \"any of the 12 pairs of curved arches of bone extending from the spine to or toward the sternum in humans (and similar bones in most vertebrates)….\"",
+    "exampleTranslation": "在這堂課中，「rib」使用的是「肋骨；嘲笑」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "body",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ribbon",
+    "english": "ribbon",
+    "chinese": "緞帶、絲帶",
+    "partOfSpeech": "n.",
+    "definition": "any long object resembling a thin line",
+    "explanation": "常用作名詞，表示「緞帶、絲帶」。",
+    "exampleSentence": "In this lesson, \"ribbon\" is used with the meaning \"any long object resembling a thin line.\"",
+    "exampleTranslation": "在這堂課中，「ribbon」使用的是「緞帶、絲帶」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rice",
+    "english": "rice",
+    "chinese": "米飯",
+    "partOfSpeech": "n.",
+    "definition": "grains used as food either unpolished or more often polished",
+    "explanation": "常用作名詞，表示「米飯」。",
+    "exampleSentence": "In this lesson, \"rice\" is used with the meaning \"grains used as food either unpolished or more often polished.\"",
+    "exampleTranslation": "在這堂課中，「rice」使用的是「米飯」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rich",
+    "english": "rich",
+    "chinese": "富有的；富人",
+    "partOfSpeech": "adj./n.",
+    "definition": "possessing material wealth; people who have possessions and wealth (considered as a group)",
+    "explanation": "常用作形容詞或名詞，表示「富有的；富人」。",
+    "exampleSentence": "In this lesson, \"rich\" is used with the meaning \"possessing material wealth; people who have possessions and wealth (considered as a group).\"",
+    "exampleTranslation": "在這堂課中，「rich」使用的是「富有的；富人」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "riches",
+    "english": "riches",
+    "chinese": "財富",
+    "partOfSpeech": "n.",
+    "definition": "an abundance of material possessions and resources",
+    "explanation": "常用作名詞，表示「財富」。",
+    "exampleSentence": "In this lesson, \"riches\" is used with the meaning \"an abundance of material possessions and resources.\"",
+    "exampleTranslation": "在這堂課中，「riches」使用的是「財富」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rid",
+    "english": "rid",
+    "chinese": "使...免除；擺脫",
+    "partOfSpeech": "v./adj.",
+    "definition": "relieve from",
+    "explanation": "常用作動詞或形容詞，表示「使...免除；擺脫」。",
+    "exampleSentence": "In this lesson, \"rid\" is used with the meaning \"relieve from.\"",
+    "exampleTranslation": "在這堂課中，「rid」使用的是「使...免除；擺脫」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "riddle",
+    "english": "riddle",
+    "chinese": "謎語；使佈滿",
+    "partOfSpeech": "n./v.",
+    "definition": "a difficult problem; pierce with many holes",
+    "explanation": "常用作名詞或動詞，表示「謎語；使佈滿」。",
+    "exampleSentence": "In this lesson, \"riddle\" is used with the meaning \"a difficult problem; pierce with many holes.\"",
+    "exampleTranslation": "在這堂課中，「riddle」使用的是「謎語；使佈滿」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ride",
+    "english": "ride",
+    "chinese": "騎乘、搭乘；搭車",
+    "partOfSpeech": "v./n.",
+    "definition": "sit and travel on the back of animal, usually while controlling its motions; a journey in a vehicle (usually an automobile)",
+    "explanation": "常用作動詞或名詞，表示「騎乘、搭乘；搭車」。",
+    "exampleSentence": "In this lesson, \"ride\" is used with the meaning \"sit and travel on the back of animal, usually while controlling its motions; a journey in a vehicle (usually an automobile).\"",
+    "exampleTranslation": "在這堂課中，「ride」使用的是「騎乘、搭乘；搭車」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rider",
+    "english": "rider",
+    "chinese": "騎士",
+    "partOfSpeech": "n.",
+    "definition": "a traveler who actively rides an animal (as a horse or camel)",
+    "explanation": "常用作名詞，表示「騎士」。",
+    "exampleSentence": "In this lesson, \"rider\" is used with the meaning \"a traveler who actively rides an animal (as a horse or camel).\"",
+    "exampleTranslation": "在這堂課中，「rider」使用的是「騎士」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ridge",
+    "english": "ridge",
+    "chinese": "山脊、隆起；隆起、成脊狀",
+    "partOfSpeech": "n./v.",
+    "definition": "a long narrow natural elevation or striation; extend in ridges",
+    "explanation": "常用作名詞或動詞，表示「山脊、隆起；隆起、成脊狀」。",
+    "exampleSentence": "In this lesson, \"ridge\" is used with the meaning \"a long narrow natural elevation or striation; extend in ridges.\"",
+    "exampleTranslation": "在這堂課中，「ridge」使用的是「山脊、隆起；隆起、成脊狀」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ridicule",
+    "english": "ridicule",
+    "chinese": "揶揄(的話)；嘲笑、奚落",
+    "partOfSpeech": "n./v.",
+    "definition": "language or behavior intended to mock or humiliate; subject to laughter or ridicule",
+    "explanation": "常用作名詞或動詞，表示「揶揄(的話)；嘲笑、奚落」。",
+    "exampleSentence": "In this lesson, \"ridicule\" is used with the meaning \"language or behavior intended to mock or humiliate; subject to laughter or ridicule.\"",
+    "exampleTranslation": "在這堂課中，「ridicule」使用的是「揶揄(的話)；嘲笑、奚落」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ridiculous",
+    "english": "ridiculous",
+    "chinese": "荒謬的、可笑的",
+    "partOfSpeech": "adj.",
+    "definition": "so unreasonable as to invite derision",
+    "explanation": "常用作形容詞，表示「荒謬的、可笑的」。",
+    "exampleSentence": "In this lesson, \"ridiculous\" is used with the meaning \"so unreasonable as to invite derision.\"",
+    "exampleTranslation": "在這堂課中，「ridiculous」使用的是「荒謬的、可笑的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rifle",
+    "english": "rifle",
+    "chinese": "來福槍；匆忙翻找",
+    "partOfSpeech": "n./v.",
+    "definition": "a shoulder firearm with a long barrel and a rifled bore; steal goods; take as spoils",
+    "explanation": "常用作名詞或動詞，表示「來福槍；匆忙翻找」。",
+    "exampleSentence": "In this lesson, \"rifle\" is used with the meaning \"a shoulder firearm with a long barrel and a rifled bore; steal goods; take as spoils.\"",
+    "exampleTranslation": "在這堂課中，「rifle」使用的是「來福槍；匆忙翻找」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rig",
+    "english": "rig",
+    "chinese": "(以不正當手段)操縱、裝配；裝備、鑽井設備",
+    "partOfSpeech": "v./n.",
+    "definition": "manipulate in a fraudulent manner; gear used in fishing; formation of masts, spars, sails, etc., on a vessel",
+    "explanation": "常用作動詞或名詞，表示「(以不正當手段)操縱、裝配；裝備、鑽井設備」。",
+    "exampleSentence": "In this lesson, \"rig\" is used with the meaning \"manipulate in a fraudulent manner; gear used in fishing; formation of masts, spars, sails, etc., on a vessel.\"",
+    "exampleTranslation": "在這堂課中，「rig」使用的是「(以不正當手段)操縱、裝配；裝備、鑽井設備」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "right",
+    "english": "right",
+    "chinese": "右邊的、正確的；向右、正確地、立刻",
+    "partOfSpeech": "adj./adv.",
+    "definition": "precisely accurate; free from error; especially conforming to fact or truth; immediately",
+    "explanation": "常用作形容詞或副詞，表示「右邊的、正確的；向右、正確地、立刻」。",
+    "exampleSentence": "In this lesson, \"right\" is used with the meaning \"precisely accurate; free from error; especially conforming to fact or truth; immediately.\"",
+    "exampleTranslation": "在這堂課中，「right」使用的是「右邊的、正確的；向右、正確地、立刻」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "right",
+    "english": "right",
+    "chinese": "右方；權利",
+    "partOfSpeech": "n.",
+    "definition": "anything in accord with principles of justice",
+    "explanation": "常用作名詞，表示「右方；權利」。",
+    "exampleSentence": "In this lesson, \"right\" is used with the meaning \"anything in accord with principles of justice.\"",
+    "exampleTranslation": "在這堂課中，「right」使用的是「右方；權利」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "right-hand",
+    "english": "right-hand",
+    "chinese": "右手的、右側的、供右手用的",
+    "partOfSpeech": "adj.",
+    "definition": "located on or directed toward the right",
+    "explanation": "常用作形容詞，表示「右手的、右側的、供右手用的」。",
+    "exampleSentence": "In this lesson, \"right-hand\" is used with the meaning \"located on or directed toward the right.\"",
+    "exampleTranslation": "在這堂課中，「right-hand」使用的是「右手的、右側的、供右手用的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "right-wing",
+    "english": "right-wing",
+    "chinese": "右翼的、右派的；右派",
+    "partOfSpeech": "adj./n.",
+    "definition": "believing in or supporting tenets of the political right; those who support political or social or economic conservatism; those who believe that things are better left unchanged",
+    "explanation": "常用作形容詞或名詞，表示「右翼的、右派的；右派」。 特殊用法：原表補充為「名詞為right wing」。",
+    "exampleSentence": "In this lesson, \"right-wing\" is used with the meaning \"believing in or supporting tenets of the political right; those who support political or social or economic conservatism; those who believe that….\"",
+    "exampleTranslation": "在這堂課中，「right-wing」使用的是「右翼的、右派的；右派」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rigid",
+    "english": "rigid",
+    "chinese": "死板的、僵硬的、堅硬的",
+    "partOfSpeech": "adj.",
+    "definition": "incapable of or resistant to bending; designating an airship or dirigible having a form maintained by a stiff unyielding frame or structure",
+    "explanation": "常用作形容詞，表示「死板的、僵硬的、堅硬的」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"rigid\" is used with the meaning \"incapable of or resistant to bending; designating an airship or dirigible having a form maintained by a stiff unyielding frame or structure.\"",
+    "exampleTranslation": "在這堂課中，「rigid」使用的是「死板的、僵硬的、堅硬的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rigor",
+    "english": "rigor",
+    "chinese": "嚴酷、艱苦、嚴謹",
+    "partOfSpeech": "n.",
+    "definition": "something hard to endure; excessive sternness",
+    "explanation": "常用作名詞，表示「嚴酷、艱苦、嚴謹」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rigour。",
+    "exampleSentence": "In this lesson, \"rigor\" is used with the meaning \"something hard to endure; excessive sternness.\"",
+    "exampleTranslation": "在這堂課中，「rigor」使用的是「嚴酷、艱苦、嚴謹」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rigorous",
+    "english": "rigorous",
+    "chinese": "嚴格的、嚴密的、嚴酷的",
+    "partOfSpeech": "adj.",
+    "definition": "rigidly accurate; allowing no deviation from a standard; demanding strict attention to rules and procedures",
+    "explanation": "常用作形容詞，表示「嚴格的、嚴密的、嚴酷的」。",
+    "exampleSentence": "In this lesson, \"rigorous\" is used with the meaning \"rigidly accurate; allowing no deviation from a standard; demanding strict attention to rules and procedures.\"",
+    "exampleTranslation": "在這堂課中，「rigorous」使用的是「嚴格的、嚴密的、嚴酷的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rim",
+    "english": "rim",
+    "chinese": "(圓形物的)邊緣",
+    "partOfSpeech": "n.",
+    "definition": "the top edge of a vessel or other container",
+    "explanation": "常用作名詞，表示「(圓形物的)邊緣」。",
+    "exampleSentence": "In this lesson, \"rim\" is used with the meaning \"the top edge of a vessel or other container.\"",
+    "exampleTranslation": "在這堂課中，「rim」使用的是「(圓形物的)邊緣」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ring",
+    "english": "ring",
+    "chinese": "打電話、按門鈴、(鈴聲)響起",
+    "partOfSpeech": "v.",
+    "definition": "get or try to get into communication (with someone) by telephone",
+    "explanation": "常用作動詞，表示「打電話、按門鈴、(鈴聲)響起」。",
+    "exampleSentence": "In this lesson, \"ring\" is used with the meaning \"get or try to get into communication (with someone) by telephone.\"",
+    "exampleTranslation": "在這堂課中，「ring」使用的是「打電話、按門鈴、(鈴聲)響起」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ring",
+    "english": "ring",
+    "chinese": "戒指、環；鈴聲",
+    "partOfSpeech": "n.",
+    "definition": "a chain of atoms in a molecule that forms a closed loop; a toroidal shape",
+    "explanation": "常用作名詞，表示「戒指、環；鈴聲」。",
+    "exampleSentence": "In this lesson, \"ring\" is used with the meaning \"a chain of atoms in a molecule that forms a closed loop; a toroidal shape.\"",
+    "exampleTranslation": "在這堂課中，「ring」使用的是「戒指、環；鈴聲」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "riot",
+    "english": "riot",
+    "chinese": "暴亂、騷動；掀起暴動",
+    "partOfSpeech": "n./v.",
+    "definition": "a state of disorder involving group violence; a public act of violence by an unruly mob; take part in a riot; disturb the public peace by engaging in a riot",
+    "explanation": "常用作名詞或動詞，表示「暴亂、騷動；掀起暴動」。",
+    "exampleSentence": "In this lesson, \"riot\" is used with the meaning \"a state of disorder involving group violence; a public act of violence by an unruly mob; take part in a riot; disturb the public peace by engaging in….\"",
+    "exampleTranslation": "在這堂課中，「riot」使用的是「暴亂、騷動；掀起暴動」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "riotous",
+    "english": "riotous",
+    "chinese": "暴亂的、狂歡的",
+    "partOfSpeech": "adj.",
+    "definition": "produced or growing in extreme abundance",
+    "explanation": "常用作形容詞，表示「暴亂的、狂歡的」。",
+    "exampleSentence": "In this lesson, \"riotous\" is used with the meaning \"produced or growing in extreme abundance.\"",
+    "exampleTranslation": "在這堂課中，「riotous」使用的是「暴亂的、狂歡的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rip",
+    "english": "rip",
+    "chinese": "撕裂、扯開；裂縫、破綻",
+    "partOfSpeech": "v./n.",
+    "definition": "tear or be torn violently; an opening made forcibly as by pulling apart; the act of rending or ripping or splitting something",
+    "explanation": "常用作動詞或名詞，表示「撕裂、扯開；裂縫、破綻」。",
+    "exampleSentence": "In this lesson, \"rip\" is used with the meaning \"tear or be torn violently; an opening made forcibly as by pulling apart; the act of rending or ripping or splitting something.\"",
+    "exampleTranslation": "在這堂課中，「rip」使用的是「撕裂、扯開；裂縫、破綻」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ripe",
+    "english": "ripe",
+    "chinese": "成熟的",
+    "partOfSpeech": "adj.",
+    "definition": "fully developed or matured and ready to be eaten or used",
+    "explanation": "常用作形容詞，表示「成熟的」。",
+    "exampleSentence": "In this lesson, \"ripe\" is used with the meaning \"fully developed or matured and ready to be eaten or used.\"",
+    "exampleTranslation": "在這堂課中，「ripe」使用的是「成熟的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ripple",
+    "english": "ripple",
+    "chinese": "漣漪；起漣漪",
+    "partOfSpeech": "n./v.",
+    "definition": "a small wave on the surface of a liquid; stir up (water) so as to form ripples",
+    "explanation": "常用作名詞或動詞，表示「漣漪；起漣漪」。",
+    "exampleSentence": "In this lesson, \"ripple\" is used with the meaning \"a small wave on the surface of a liquid; stir up (water) so as to form ripples.\"",
+    "exampleTranslation": "在這堂課中，「ripple」使用的是「漣漪；起漣漪」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rise",
+    "english": "rise",
+    "chinese": "上升",
+    "partOfSpeech": "v./n.",
+    "definition": "go up or advance; an upward slope or grade (as in a road)",
+    "explanation": "常用作動詞或名詞，表示「上升」。",
+    "exampleSentence": "In this lesson, \"rise\" is used with the meaning \"go up or advance; an upward slope or grade (as in a road).\"",
+    "exampleTranslation": "在這堂課中，「rise」使用的是「上升」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "risk",
+    "english": "risk",
+    "chinese": "風險、危險；冒…風險",
+    "partOfSpeech": "n./v.",
+    "definition": "a source of danger; a possibility of incurring loss or misfortune; a venture undertaken without regard to possible loss or injury; expose to a chance of loss or damage",
+    "explanation": "常用作名詞或動詞，表示「風險、危險；冒…風險」。",
+    "exampleSentence": "In this lesson, \"risk\" is used with the meaning \"a source of danger; a possibility of incurring loss or misfortune; a venture undertaken without regard to possible loss or injury; expose to a chance….\"",
+    "exampleTranslation": "在這堂課中，「risk」使用的是「風險、危險；冒…風險」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "risky",
+    "english": "risky",
+    "chinese": "有危險的、有風險的",
+    "partOfSpeech": "adj.",
+    "definition": "involving risk or danger",
+    "explanation": "常用作形容詞，表示「有危險的、有風險的」。",
+    "exampleSentence": "In this lesson, \"risky\" is used with the meaning \"involving risk or danger.\"",
+    "exampleTranslation": "在這堂課中，「risky」使用的是「有危險的、有風險的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rite",
+    "english": "rite",
+    "chinese": "(宗教)儀式",
+    "partOfSpeech": "n.",
+    "definition": "an established ceremony prescribed by a religion",
+    "explanation": "常用作名詞，表示「(宗教)儀式」。",
+    "exampleSentence": "In this lesson, \"rite\" is used with the meaning \"an established ceremony prescribed by a religion.\"",
+    "exampleTranslation": "在這堂課中，「rite」使用的是「(宗教)儀式」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ritual",
+    "english": "ritual",
+    "chinese": "儀式、慣例；儀式的、祭典的、老套的",
+    "partOfSpeech": "n./adj.",
+    "definition": "any customary observance or practice; of or relating to or characteristic of religious rituals",
+    "explanation": "常用作名詞或形容詞，表示「儀式、慣例；儀式的、祭典的、老套的」。",
+    "exampleSentence": "In this lesson, \"ritual\" is used with the meaning \"any customary observance or practice; of or relating to or characteristic of religious rituals.\"",
+    "exampleTranslation": "在這堂課中，「ritual」使用的是「儀式、慣例；儀式的、祭典的、老套的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rival",
+    "english": "rival",
+    "chinese": "競爭者；競爭的；與...競爭",
+    "partOfSpeech": "n./adj./v.",
+    "definition": "the contestant you hope to defeat; be equal to in quality or ability",
+    "explanation": "常用作名詞、形容詞或動詞，表示「競爭者；競爭的；與...競爭」。",
+    "exampleSentence": "In this lesson, \"rival\" is used with the meaning \"the contestant you hope to defeat; be equal to in quality or ability.\"",
+    "exampleTranslation": "在這堂課中，「rival」使用的是「競爭者；競爭的；與...競爭」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rivalry",
+    "english": "rivalry",
+    "chinese": "競爭、較量",
+    "partOfSpeech": "n.",
+    "definition": "the act of competing as for profit or a prize",
+    "explanation": "常用作名詞，表示「競爭、較量」。",
+    "exampleSentence": "In this lesson, \"rivalry\" is used with the meaning \"the act of competing as for profit or a prize.\"",
+    "exampleTranslation": "在這堂課中，「rivalry」使用的是「競爭、較量」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "river",
+    "english": "river",
+    "chinese": "河",
+    "partOfSpeech": "n.",
+    "definition": "a large natural stream of water (larger than a creek)",
+    "explanation": "常用作名詞，表示「河」。",
+    "exampleSentence": "In this lesson, \"river\" is used with the meaning \"a large natural stream of water (larger than a creek).\"",
+    "exampleTranslation": "在這堂課中，「river」使用的是「河」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roach",
+    "english": "roach",
+    "chinese": "蟑螂",
+    "partOfSpeech": "n.",
+    "definition": "any of numerous chiefly nocturnal insects; some are domestic pests",
+    "explanation": "常用作名詞，表示「蟑螂」。 特殊用法：原表補充為「蟑螂= cockroach」。",
+    "exampleSentence": "In this lesson, \"roach\" is used with the meaning \"any of numerous chiefly nocturnal insects; some are domestic pests.\"",
+    "exampleTranslation": "在這堂課中，「roach」使用的是「蟑螂」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage",
+      "abbreviation"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "road",
+    "english": "road",
+    "chinese": "道路",
+    "partOfSpeech": "n.",
+    "definition": "an open way (generally public) for travel or transportation",
+    "explanation": "常用作名詞，表示「道路」。",
+    "exampleSentence": "In this lesson, \"road\" is used with the meaning \"an open way (generally public) for travel or transportation.\"",
+    "exampleTranslation": "在這堂課中，「road」使用的是「道路」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roam",
+    "english": "roam",
+    "chinese": "閒逛、漫步；漫遊、閒逛",
+    "partOfSpeech": "v./n.",
+    "definition": "move about aimlessly or without any destination, often in search of food or employment",
+    "explanation": "常用作動詞或名詞，表示「閒逛、漫步；漫遊、閒逛」。",
+    "exampleSentence": "In this lesson, \"roam\" is used with the meaning \"move about aimlessly or without any destination, often in search of food or employment.\"",
+    "exampleTranslation": "在這堂課中，「roam」使用的是「閒逛、漫步；漫遊、閒逛」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roar",
+    "english": "roar",
+    "chinese": "吼叫、呼嘯",
+    "partOfSpeech": "v./n.",
+    "definition": "emit long loud cries; a deep prolonged loud noise",
+    "explanation": "常用作動詞或名詞，表示「吼叫、呼嘯」。",
+    "exampleSentence": "In this lesson, \"roar\" is used with the meaning \"emit long loud cries; a deep prolonged loud noise.\"",
+    "exampleTranslation": "在這堂課中，「roar」使用的是「吼叫、呼嘯」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roast",
+    "english": "roast",
+    "chinese": "烤；烘烤過的；烤肉",
+    "partOfSpeech": "v./adj./n.",
+    "definition": "cook with dry heat, usually in an oven; cooked by dry heat in an oven; a piece of meat roasted or for roasting and of a size for slicing into more than one portion",
+    "explanation": "常用作動詞、形容詞或名詞，表示「烤；烘烤過的；烤肉」。",
+    "exampleSentence": "In this lesson, \"roast\" is used with the meaning \"cook with dry heat, usually in an oven; cooked by dry heat in an oven; a piece of meat roasted or for roasting and of a size for slicing into more….\"",
+    "exampleTranslation": "在這堂課中，「roast」使用的是「烤；烘烤過的；烤肉」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rob",
+    "english": "rob",
+    "chinese": "搶劫",
+    "partOfSpeech": "v.",
+    "definition": "take something away by force or without the consent of the owner",
+    "explanation": "常用作動詞，表示「搶劫」。",
+    "exampleSentence": "In this lesson, \"rob\" is used with the meaning \"take something away by force or without the consent of the owner.\"",
+    "exampleTranslation": "在這堂課中，「rob」使用的是「搶劫」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "robber",
+    "english": "robber",
+    "chinese": "搶劫犯",
+    "partOfSpeech": "n.",
+    "definition": "a thief who steals from someone by threatening violence",
+    "explanation": "常用作名詞，表示「搶劫犯」。",
+    "exampleSentence": "In this lesson, \"robber\" is used with the meaning \"a thief who steals from someone by threatening violence.\"",
+    "exampleTranslation": "在這堂課中，「robber」使用的是「搶劫犯」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "robbery",
+    "english": "robbery",
+    "chinese": "搶劫",
+    "partOfSpeech": "n.",
+    "definition": "plundering during riots or in wartime",
+    "explanation": "常用作名詞，表示「搶劫」。",
+    "exampleSentence": "In this lesson, \"robbery\" is used with the meaning \"plundering during riots or in wartime.\"",
+    "exampleTranslation": "在這堂課中，「robbery」使用的是「搶劫」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "robe",
+    "english": "robe",
+    "chinese": "睡袍、禮袍",
+    "partOfSpeech": "n.",
+    "definition": "any loose flowing garment",
+    "explanation": "常用作名詞，表示「睡袍、禮袍」。",
+    "exampleSentence": "In this lesson, \"robe\" is used with the meaning \"any loose flowing garment.\"",
+    "exampleTranslation": "在這堂課中，「robe」使用的是「睡袍、禮袍」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "robin",
+    "english": "robin",
+    "chinese": "知更鳥",
+    "partOfSpeech": "n.",
+    "definition": "small Old World songbird with a reddish breast",
+    "explanation": "常用作名詞，表示「知更鳥」。",
+    "exampleSentence": "In this lesson, \"robin\" is used with the meaning \"small Old World songbird with a reddish breast.\"",
+    "exampleTranslation": "在這堂課中，「robin」使用的是「知更鳥」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "robot",
+    "english": "robot",
+    "chinese": "機器人",
+    "partOfSpeech": "n.",
+    "definition": "a mechanism that can move automatically",
+    "explanation": "常用作名詞，表示「機器人」。",
+    "exampleSentence": "In this lesson, \"robot\" is used with the meaning \"a mechanism that can move automatically.\"",
+    "exampleTranslation": "在這堂課中，「robot」使用的是「機器人」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "robust",
+    "english": "robust",
+    "chinese": "強健的、信心十足的",
+    "partOfSpeech": "adj.",
+    "definition": "sturdy and strong in form, constitution, or construction",
+    "explanation": "常用作形容詞，表示「強健的、信心十足的」。",
+    "exampleSentence": "In this lesson, \"robust\" is used with the meaning \"sturdy and strong in form, constitution, or construction.\"",
+    "exampleTranslation": "在這堂課中，「robust」使用的是「強健的、信心十足的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rock",
+    "english": "rock",
+    "chinese": "石頭、岩石、搖滾樂",
+    "partOfSpeech": "n.",
+    "definition": "a lump or mass of hard consolidated mineral matter; material consisting of the aggregate of minerals like those making up the Earth's crust",
+    "explanation": "常用作名詞，表示「石頭、岩石、搖滾樂」。",
+    "exampleSentence": "In this lesson, \"rock\" is used with the meaning \"a lump or mass of hard consolidated mineral matter; material consisting of the aggregate of minerals like those making up the Earth's crust.\"",
+    "exampleTranslation": "在這堂課中，「rock」使用的是「石頭、岩石、搖滾樂」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rock",
+    "english": "rock",
+    "chinese": "搖晃、震動、跳舞(搖滾樂)",
+    "partOfSpeech": "v.",
+    "definition": "move back and forth or sideways",
+    "explanation": "常用作動詞，表示「搖晃、震動、跳舞(搖滾樂)」。",
+    "exampleSentence": "In this lesson, \"rock\" is used with the meaning \"move back and forth or sideways.\"",
+    "exampleTranslation": "在這堂課中，「rock」使用的是「搖晃、震動、跳舞(搖滾樂)」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rocket",
+    "english": "rocket",
+    "chinese": "火箭；快速增長",
+    "partOfSpeech": "n./v.",
+    "definition": "any vehicle self-propelled by a rocket engine; shoot up abruptly, like a rocket",
+    "explanation": "常用作名詞或動詞，表示「火箭；快速增長」。",
+    "exampleSentence": "In this lesson, \"rocket\" is used with the meaning \"any vehicle self-propelled by a rocket engine; shoot up abruptly, like a rocket.\"",
+    "exampleTranslation": "在這堂課中，「rocket」使用的是「火箭；快速增長」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rocky",
+    "english": "rocky",
+    "chinese": "岩石的；困難的",
+    "partOfSpeech": "adj.",
+    "definition": "full of hardship or trials",
+    "explanation": "常用作形容詞，表示「岩石的；困難的」。",
+    "exampleSentence": "In this lesson, \"rocky\" is used with the meaning \"full of hardship or trials.\"",
+    "exampleTranslation": "在這堂課中，「rocky」使用的是「岩石的；困難的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rod",
+    "english": "rod",
+    "chinese": "竿、棒",
+    "partOfSpeech": "n.",
+    "definition": "a linear measure of 16.5 feet; a square rod of land",
+    "explanation": "常用作名詞，表示「竿、棒」。",
+    "exampleSentence": "In this lesson, \"rod\" is used with the meaning \"a linear measure of 16.5 feet; a square rod of land.\"",
+    "exampleTranslation": "在這堂課中，「rod」使用的是「竿、棒」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "quantity",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "role",
+    "english": "role",
+    "chinese": "角色",
+    "partOfSpeech": "n.",
+    "definition": "an actor's portrayal of someone in a play",
+    "explanation": "常用作名詞，表示「角色」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"role\" is used with the meaning \"an actor's portrayal of someone in a play.\"",
+    "exampleTranslation": "在這堂課中，「role」使用的是「角色」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roll",
+    "english": "roll",
+    "chinese": "捲；(一)捲",
+    "partOfSpeech": "v./n.",
+    "definition": "arrange or or coil around; a round shape formed by a series of concentric circles (as formed by leaves or flower petals)",
+    "explanation": "常用作動詞或名詞，表示「捲；(一)捲」。",
+    "exampleSentence": "In this lesson, \"roll\" is used with the meaning \"arrange or or coil around; a round shape formed by a series of concentric circles (as formed by leaves or flower petals).\"",
+    "exampleTranslation": "在這堂課中，「roll」使用的是「捲；(一)捲」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roller",
+    "english": "roller",
+    "chinese": "滾筒、捲髮器",
+    "partOfSpeech": "n.",
+    "definition": "pigeon that executes backward somersaults in flight or on the ground",
+    "explanation": "常用作名詞，表示「滾筒、捲髮器」。",
+    "exampleSentence": "In this lesson, \"roller\" is used with the meaning \"pigeon that executes backward somersaults in flight or on the ground.\"",
+    "exampleTranslation": "在這堂課中，「roller」使用的是「滾筒、捲髮器」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roller blade",
+    "english": "roller blade",
+    "chinese": "直排輪鞋",
+    "partOfSpeech": "n.",
+    "definition": "an in-line skate",
+    "explanation": "常用作名詞，表示「直排輪鞋」。 特殊用法：原表補充為「動詞：roller-blade= rollerblade」。",
+    "exampleSentence": "In this lesson, \"roller blade\" is used with the meaning \"an in-line skate.\"",
+    "exampleTranslation": "在這堂課中，「roller blade」使用的是「直排輪鞋」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary",
+      "special usage",
+      "abbreviation"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roller skate",
+    "english": "roller skate",
+    "chinese": "輪式溜冰鞋",
+    "partOfSpeech": "n.",
+    "definition": "a shoe with pairs of rollers fixed to the sole",
+    "explanation": "常用作名詞，表示「輪式溜冰鞋」。 特殊用法：原表補充為「動詞：roller-skate」。",
+    "exampleSentence": "In this lesson, \"roller skate\" is used with the meaning \"a shoe with pairs of rollers fixed to the sole.\"",
+    "exampleTranslation": "在這堂課中，「roller skate」使用的是「輪式溜冰鞋」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "romance",
+    "english": "romance",
+    "chinese": "浪漫史；虛構(故事)",
+    "partOfSpeech": "n./v.",
+    "definition": "a relationship between two lovers; make amorous advances towards",
+    "explanation": "常用作名詞或動詞，表示「浪漫史；虛構(故事)」。",
+    "exampleSentence": "In this lesson, \"romance\" is used with the meaning \"a relationship between two lovers; make amorous advances towards.\"",
+    "exampleTranslation": "在這堂課中，「romance」使用的是「浪漫史；虛構(故事)」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "romantic",
+    "english": "romantic",
+    "chinese": "浪漫的、愛情的；浪漫的人",
+    "partOfSpeech": "adj./n.",
+    "definition": "belonging to or characteristic of Romanticism or the Romantic Movement in the arts; a soulful or amorous idealist",
+    "explanation": "常用作形容詞或名詞，表示「浪漫的、愛情的；浪漫的人」。",
+    "exampleSentence": "In this lesson, \"romantic\" is used with the meaning \"belonging to or characteristic of Romanticism or the Romantic Movement in the arts; a soulful or amorous idealist.\"",
+    "exampleTranslation": "在這堂課中，「romantic」使用的是「浪漫的、愛情的；浪漫的人」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roof",
+    "english": "roof",
+    "chinese": "屋頂",
+    "partOfSpeech": "n.",
+    "definition": "a protective covering that covers or forms the top of a building",
+    "explanation": "常用作名詞，表示「屋頂」。",
+    "exampleSentence": "In this lesson, \"roof\" is used with the meaning \"a protective covering that covers or forms the top of a building.\"",
+    "exampleTranslation": "在這堂課中，「roof」使用的是「屋頂」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "room",
+    "english": "room",
+    "chinese": "房間",
+    "partOfSpeech": "n.",
+    "definition": "an area within a building enclosed by walls and floor and ceiling",
+    "explanation": "常用作名詞，表示「房間」。",
+    "exampleSentence": "In this lesson, \"room\" is used with the meaning \"an area within a building enclosed by walls and floor and ceiling.\"",
+    "exampleTranslation": "在這堂課中，「room」使用的是「房間」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roommate",
+    "english": "roommate",
+    "chinese": "室友",
+    "partOfSpeech": "n.",
+    "definition": "an associate who shares a room with you",
+    "explanation": "常用作名詞，表示「室友」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 room-mate。",
+    "exampleSentence": "In this lesson, \"roommate\" is used with the meaning \"an associate who shares a room with you.\"",
+    "exampleTranslation": "在這堂課中，「roommate」使用的是「室友」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rooster",
+    "english": "rooster",
+    "chinese": "公雞",
+    "partOfSpeech": "n.",
+    "definition": "adult male chicken",
+    "explanation": "常用作名詞，表示「公雞」。 特殊用法：英式英語的相關形式或拼法為 cock (British English)。",
+    "exampleSentence": "In this lesson, \"rooster\" is used with the meaning \"adult male chicken.\"",
+    "exampleTranslation": "在這堂課中，「rooster」使用的是「公雞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT intermediate",
+      "special usage",
+      "British English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "root",
+    "english": "root",
+    "chinese": "根、根源；生根、紥根",
+    "partOfSpeech": "n./v.",
+    "definition": "someone from whom you are descended (but usually more remote than a grandparent); the place where something begins, where it springs into being; take root and begin to grow",
+    "explanation": "常用作名詞或動詞，表示「根、根源；生根、紥根」。",
+    "exampleSentence": "In this lesson, \"root\" is used with the meaning \"someone from whom you are descended (but usually more remote than a grandparent); the place where something begins, where it springs into being; take….\"",
+    "exampleTranslation": "在這堂課中，「root」使用的是「根、根源；生根、紥根」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rope",
+    "english": "rope",
+    "chinese": "繩子",
+    "partOfSpeech": "n.",
+    "definition": "a strong line",
+    "explanation": "常用作名詞，表示「繩子」。",
+    "exampleSentence": "In this lesson, \"rope\" is used with the meaning \"a strong line.\"",
+    "exampleTranslation": "在這堂課中，「rope」使用的是「繩子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rose",
+    "english": "rose",
+    "chinese": "玫瑰",
+    "partOfSpeech": "n.",
+    "definition": "any of many shrubs of the genus Rosa that bear roses",
+    "explanation": "常用作名詞，表示「玫瑰」。",
+    "exampleSentence": "In this lesson, \"rose\" is used with the meaning \"any of many shrubs of the genus Rosa that bear roses.\"",
+    "exampleTranslation": "在這堂課中，「rose」使用的是「玫瑰」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rot",
+    "english": "rot",
+    "chinese": "腐爛；腐朽",
+    "partOfSpeech": "v./n.",
+    "definition": "break down; a state of decay usually accompanied by an offensive odor",
+    "explanation": "常用作動詞或名詞，表示「腐爛；腐朽」。",
+    "exampleSentence": "In this lesson, \"rot\" is used with the meaning \"break down; a state of decay usually accompanied by an offensive odor.\"",
+    "exampleTranslation": "在這堂課中，「rot」使用的是「腐爛；腐朽」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rotary",
+    "english": "rotary",
+    "chinese": "旋轉的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or characterized by rotation",
+    "explanation": "常用作形容詞，表示「旋轉的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rotatory。",
+    "exampleSentence": "In this lesson, \"rotary\" is used with the meaning \"relating to or characterized by rotation.\"",
+    "exampleTranslation": "在這堂課中，「rotary」使用的是「旋轉的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rotate",
+    "english": "rotate",
+    "chinese": "旋轉、(天體)自轉、輪班",
+    "partOfSpeech": "v.",
+    "definition": "turn on or around an axis or a center; turn outward",
+    "explanation": "常用作動詞，表示「旋轉、(天體)自轉、輪班」。",
+    "exampleSentence": "In this lesson, \"rotate\" is used with the meaning \"turn on or around an axis or a center; turn outward.\"",
+    "exampleTranslation": "在這堂課中，「rotate」使用的是「旋轉、(天體)自轉、輪班」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rotation",
+    "english": "rotation",
+    "chinese": "(天體)自轉、輪換",
+    "partOfSpeech": "n.",
+    "definition": "the act of rotating as if on an axis",
+    "explanation": "常用作名詞，表示「(天體)自轉、輪換」。",
+    "exampleSentence": "In this lesson, \"rotation\" is used with the meaning \"the act of rotating as if on an axis.\"",
+    "exampleTranslation": "在這堂課中，「rotation」使用的是「(天體)自轉、輪換」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rotten",
+    "english": "rotten",
+    "chinese": "腐爛的",
+    "partOfSpeech": "adj.",
+    "definition": "damaged by decay; hence unsound and useless",
+    "explanation": "常用作形容詞，表示「腐爛的」。",
+    "exampleSentence": "In this lesson, \"rotten\" is used with the meaning \"damaged by decay; hence unsound and useless.\"",
+    "exampleTranslation": "在這堂課中，「rotten」使用的是「腐爛的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rouge",
+    "english": "rouge",
+    "chinese": "胭脂、口紅；擦胭脂、塗口紅",
+    "partOfSpeech": "n./v.",
+    "definition": "makeup consisting of a pink or red powder applied to the cheeks; redden by applying rouge to",
+    "explanation": "常用作名詞或動詞，表示「胭脂、口紅；擦胭脂、塗口紅」。",
+    "exampleSentence": "In this lesson, \"rouge\" is used with the meaning \"makeup consisting of a pink or red powder applied to the cheeks; redden by applying rouge to.\"",
+    "exampleTranslation": "在這堂課中，「rouge」使用的是「胭脂、口紅；擦胭脂、塗口紅」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rough",
+    "english": "rough",
+    "chinese": "粗糙的、粗略的、粗暴的、艱難的；粗野地、大略地；艱難度日",
+    "partOfSpeech": "adj./adv./v.",
+    "definition": "unpleasantly harsh or grating in sound; unpleasantly stern; with roughness or violence (`rough' is an informal variant for `roughly'); prepare in preliminary or sketchy form",
+    "explanation": "常用作形容詞、副詞或動詞，表示「粗糙的、粗略的、粗暴的、艱難的；粗野地、大略地；艱難度日」。",
+    "exampleSentence": "In this lesson, \"rough\" is used with the meaning \"unpleasantly harsh or grating in sound; unpleasantly stern; with roughness or violence (`rough' is an informal variant for `roughly'); prepare in….\"",
+    "exampleTranslation": "在這堂課中，「rough」使用的是「粗糙的、粗略的、粗暴的、艱難的；粗野地、大略地；艱難度日」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "roughly",
+    "english": "roughly",
+    "chinese": "大約、大致、粗暴地",
+    "partOfSpeech": "adv.",
+    "definition": "imprecise but fairly close to correct",
+    "explanation": "常用作副詞，表示「大約、大致、粗暴地」。",
+    "exampleSentence": "In this lesson, \"roughly\" is used with the meaning \"imprecise but fairly close to correct.\"",
+    "exampleTranslation": "在這堂課中，「roughly」使用的是「大約、大致、粗暴地」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "round",
+    "english": "round",
+    "chinese": "環繞地、周而復始地；圍繞、環繞",
+    "partOfSpeech": "adv./prep.",
+    "definition": "from beginning to end; throughout",
+    "explanation": "常用作副詞或介系詞，表示「環繞地、周而復始地；圍繞、環繞」。",
+    "exampleSentence": "In this lesson, \"round\" is used with the meaning \"from beginning to end; throughout.\"",
+    "exampleTranslation": "在這堂課中，「round」使用的是「環繞地、周而復始地；圍繞、環繞」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "round",
+    "english": "round",
+    "chinese": "一輪、一回合",
+    "partOfSpeech": "n.",
+    "definition": "a charge of ammunition for a single shot",
+    "explanation": "常用作名詞，表示「一輪、一回合」。",
+    "exampleSentence": "In this lesson, \"round\" is used with the meaning \"a charge of ammunition for a single shot.\"",
+    "exampleTranslation": "在這堂課中，「round」使用的是「一輪、一回合」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "round",
+    "english": "round",
+    "chinese": "圓形的",
+    "partOfSpeech": "adj.",
+    "definition": "having the shape or form of a circle",
+    "explanation": "常用作形容詞，表示「圓形的」。",
+    "exampleSentence": "In this lesson, \"round\" is used with the meaning \"having the shape or form of a circle.\"",
+    "exampleTranslation": "在這堂課中，「round」使用的是「圓形的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rouse",
+    "english": "rouse",
+    "chinese": "喚醒、鼓舞",
+    "partOfSpeech": "v.",
+    "definition": "cause to become awake or conscious; cause to be agitated, excited, or roused",
+    "explanation": "常用作動詞，表示「喚醒、鼓舞」。",
+    "exampleSentence": "In this lesson, \"rouse\" is used with the meaning \"cause to become awake or conscious; cause to be agitated, excited, or roused.\"",
+    "exampleTranslation": "在這堂課中，「rouse」使用的是「喚醒、鼓舞」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "route",
+    "english": "route",
+    "chinese": "路線；按路線發送",
+    "partOfSpeech": "n./v.",
+    "definition": "an established line of travel or access; send documents or materials to appropriate destinations",
+    "explanation": "常用作名詞或動詞，表示「路線；按路線發送」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"route\" is used with the meaning \"an established line of travel or access; send documents or materials to appropriate destinations.\"",
+    "exampleTranslation": "在這堂課中，「route」使用的是「路線；按路線發送」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "routine",
+    "english": "routine",
+    "chinese": "常規；例行公事的",
+    "partOfSpeech": "n./adj.",
+    "definition": "an unvarying or habitual method or procedure; found in the ordinary course of events",
+    "explanation": "常用作名詞或形容詞，表示「常規；例行公事的」。",
+    "exampleSentence": "In this lesson, \"routine\" is used with the meaning \"an unvarying or habitual method or procedure; found in the ordinary course of events.\"",
+    "exampleTranslation": "在這堂課中，「routine」使用的是「常規；例行公事的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "row",
+    "english": "row",
+    "chinese": "吵架、口角；爭吵、吵鬧",
+    "partOfSpeech": "n./v.",
+    "definition": "an angry dispute; propel with oars",
+    "explanation": "常用作名詞或動詞，表示「吵架、口角；爭吵、吵鬧」。",
+    "exampleSentence": "In this lesson, \"row\" is used with the meaning \"an angry dispute; propel with oars.\"",
+    "exampleTranslation": "在這堂課中，「row」使用的是「吵架、口角；爭吵、吵鬧」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "row",
+    "english": "row",
+    "chinese": "排、行、列",
+    "partOfSpeech": "n.",
+    "definition": "an arrangement of objects or people side by side in a line; a linear array of numbers, letters, or symbols side by side",
+    "explanation": "常用作名詞，表示「排、行、列」。",
+    "exampleSentence": "In this lesson, \"row\" is used with the meaning \"an arrangement of objects or people side by side in a line; a linear array of numbers, letters, or symbols side by side.\"",
+    "exampleTranslation": "在這堂課中，「row」使用的是「排、行、列」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "row",
+    "english": "row",
+    "chinese": "划(船)",
+    "partOfSpeech": "v.",
+    "definition": "propel with oars",
+    "explanation": "常用作動詞，表示「划(船)」。",
+    "exampleSentence": "In this lesson, \"row\" is used with the meaning \"propel with oars.\"",
+    "exampleTranslation": "在這堂課中，「row」使用的是「划(船)」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "royal",
+    "english": "royal",
+    "chinese": "皇家的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to or indicative of or issued or performed by a king or queen or other monarch",
+    "explanation": "常用作形容詞，表示「皇家的」。",
+    "exampleSentence": "In this lesson, \"royal\" is used with the meaning \"of or relating to or indicative of or issued or performed by a king or queen or other monarch.\"",
+    "exampleTranslation": "在這堂課中，「royal」使用的是「皇家的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "royalty",
+    "english": "royalty",
+    "chinese": "王室成員；版稅",
+    "partOfSpeech": "n.",
+    "definition": "payment to the holder of a patent or copyright or resource for the right to use their property",
+    "explanation": "常用作名詞，表示「王室成員；版稅」。",
+    "exampleSentence": "In this lesson, \"royalty\" is used with the meaning \"payment to the holder of a patent or copyright or resource for the right to use their property.\"",
+    "exampleTranslation": "在這堂課中，「royalty」使用的是「王室成員；版稅」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rub",
+    "english": "rub",
+    "chinese": "摩擦、揉",
+    "partOfSpeech": "v.",
+    "definition": "cause friction",
+    "explanation": "常用作動詞，表示「摩擦、揉」。",
+    "exampleSentence": "In this lesson, \"rub\" is used with the meaning \"cause friction.\"",
+    "exampleTranslation": "在這堂課中，「rub」使用的是「摩擦、揉」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rubber",
+    "english": "rubber",
+    "chinese": "橡膠的；橡膠",
+    "partOfSpeech": "adj./n.",
+    "definition": "returned for lack of funds; an elastic material obtained from the latex sap of trees (especially trees of the genera Hevea and Ficus) that can be vulcanized and finished into a variety of products",
+    "explanation": "常用作形容詞或名詞，表示「橡膠的；橡膠」。",
+    "exampleSentence": "In this lesson, \"rubber\" is used with the meaning \"returned for lack of funds; an elastic material obtained from the latex sap of trees (especially trees of the genera Hevea and Ficus) that can be….\"",
+    "exampleTranslation": "在這堂課中，「rubber」使用的是「橡膠的；橡膠」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rubbish",
+    "english": "rubbish",
+    "chinese": "垃圾；糟透的",
+    "partOfSpeech": "n./adj.",
+    "definition": "worthless material that is to be disposed of",
+    "explanation": "常用作名詞或形容詞，表示「垃圾；糟透的」。 特殊用法：原表補充為「(used mainly in British English)」。",
+    "exampleSentence": "In this lesson, \"rubbish\" is used with the meaning \"worthless material that is to be disposed of.\"",
+    "exampleTranslation": "在這堂課中，「rubbish」使用的是「垃圾；糟透的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate",
+      "special usage",
+      "British English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ruby",
+    "english": "ruby",
+    "chinese": "紅寶石、深紅色",
+    "partOfSpeech": "n.",
+    "definition": "a deep and vivid red color",
+    "explanation": "常用作名詞，表示「紅寶石、深紅色」。",
+    "exampleSentence": "In this lesson, \"ruby\" is used with the meaning \"a deep and vivid red color.\"",
+    "exampleTranslation": "在這堂課中，「ruby」使用的是「紅寶石、深紅色」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rude",
+    "english": "rude",
+    "chinese": "無禮的",
+    "partOfSpeech": "adj.",
+    "definition": "socially incorrect in behavior",
+    "explanation": "常用作形容詞，表示「無禮的」。",
+    "exampleSentence": "In this lesson, \"rude\" is used with the meaning \"socially incorrect in behavior.\"",
+    "exampleTranslation": "在這堂課中，「rude」使用的是「無禮的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rug",
+    "english": "rug",
+    "chinese": "小地毯",
+    "partOfSpeech": "n.",
+    "definition": "floor covering consisting of a piece of thick heavy fabric (usually with nap or pile)",
+    "explanation": "常用作名詞，表示「小地毯」。",
+    "exampleSentence": "In this lesson, \"rug\" is used with the meaning \"floor covering consisting of a piece of thick heavy fabric (usually with nap or pile).\"",
+    "exampleTranslation": "在這堂課中，「rug」使用的是「小地毯」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rugby",
+    "english": "rugby",
+    "chinese": "橄欖球運動",
+    "partOfSpeech": "n.",
+    "definition": "a form of football played with an oval ball",
+    "explanation": "常用作名詞，表示「橄欖球運動」。",
+    "exampleSentence": "In this lesson, \"rugby\" is used with the meaning \"a form of football played with an oval ball.\"",
+    "exampleTranslation": "在這堂課中，「rugby」使用的是「橄欖球運動」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rugged",
+    "english": "rugged",
+    "chinese": "崎嶇的、粗獷的、耐用的",
+    "partOfSpeech": "adj.",
+    "definition": "sturdy and strong in constitution or construction; enduring",
+    "explanation": "常用作形容詞，表示「崎嶇的、粗獷的、耐用的」。",
+    "exampleSentence": "In this lesson, \"rugged\" is used with the meaning \"sturdy and strong in constitution or construction; enduring.\"",
+    "exampleTranslation": "在這堂課中，「rugged」使用的是「崎嶇的、粗獷的、耐用的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ruin",
+    "english": "ruin",
+    "chinese": "廢墟；毀壞",
+    "partOfSpeech": "n./v.",
+    "definition": "an irrecoverable state of devastation and destruction; destroy completely; damage irreparably",
+    "explanation": "常用作名詞或動詞，表示「廢墟；毀壞」。",
+    "exampleSentence": "In this lesson, \"ruin\" is used with the meaning \"an irrecoverable state of devastation and destruction; destroy completely; damage irreparably.\"",
+    "exampleTranslation": "在這堂課中，「ruin」使用的是「廢墟；毀壞」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rule",
+    "english": "rule",
+    "chinese": "規則；統治",
+    "partOfSpeech": "n./v.",
+    "definition": "any one of a systematic body of regulations defining the way of life of members of a religious order; be larger in number, quantity, power, status or importance",
+    "explanation": "常用作名詞或動詞，表示「規則；統治」。",
+    "exampleSentence": "In this lesson, \"rule\" is used with the meaning \"any one of a systematic body of regulations defining the way of life of members of a religious order; be larger in number, quantity, power, status or….\"",
+    "exampleTranslation": "在這堂課中，「rule」使用的是「規則；統治」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ruler",
+    "english": "ruler",
+    "chinese": "尺、統治者",
+    "partOfSpeech": "n.",
+    "definition": "a person who rules or commands",
+    "explanation": "常用作名詞，表示「尺、統治者」。",
+    "exampleSentence": "In this lesson, \"ruler\" is used with the meaning \"a person who rules or commands.\"",
+    "exampleTranslation": "在這堂課中，「ruler」使用的是「尺、統治者」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ruling",
+    "english": "ruling",
+    "chinese": "統治的、占優勢的；裁決",
+    "partOfSpeech": "adj./n.",
+    "definition": "exercising power or authority; the reason for a court's judgment (as opposed to the decision itself)",
+    "explanation": "常用作形容詞或名詞，表示「統治的、占優勢的；裁決」。",
+    "exampleSentence": "In this lesson, \"ruling\" is used with the meaning \"exercising power or authority; the reason for a court's judgment (as opposed to the decision itself).\"",
+    "exampleTranslation": "在這堂課中，「ruling」使用的是「統治的、占優勢的；裁決」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rumble",
+    "english": "rumble",
+    "chinese": "隆隆響、發出低沉聲；轟隆聲",
+    "partOfSpeech": "v./n.",
+    "definition": "make a low noise; a loud low dull continuous noise",
+    "explanation": "常用作動詞或名詞，表示「隆隆響、發出低沉聲；轟隆聲」。",
+    "exampleSentence": "In this lesson, \"rumble\" is used with the meaning \"make a low noise; a loud low dull continuous noise.\"",
+    "exampleTranslation": "在這堂課中，「rumble」使用的是「隆隆響、發出低沉聲；轟隆聲」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rumor",
+    "english": "rumor",
+    "chinese": "謠言",
+    "partOfSpeech": "n.",
+    "definition": "gossip (usually a mixture of truth and untruth) passed around by word of mouth",
+    "explanation": "常用作名詞，表示「謠言」。 特殊用法：英式英語的相關形式或拼法為 rumour (British English)。",
+    "exampleSentence": "In this lesson, \"rumor\" is used with the meaning \"gossip (usually a mixture of truth and untruth) passed around by word of mouth.\"",
+    "exampleTranslation": "在這堂課中，「rumor」使用的是「謠言」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate",
+      "special usage",
+      "British English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "run",
+    "english": "run",
+    "chinese": "跑、行駛、運轉",
+    "partOfSpeech": "v./n.",
+    "definition": "perform as expected when applied; a play in which a player attempts to carry the ball through or past the opposing team; the act of running; traveling on foot at a fast pace",
+    "explanation": "常用作動詞或名詞，表示「跑、行駛、運轉」。",
+    "exampleSentence": "In this lesson, \"run\" is used with the meaning \"perform as expected when applied; a play in which a player attempts to carry the ball through or past the opposing team; the act of running….\"",
+    "exampleTranslation": "在這堂課中，「run」使用的是「跑、行駛、運轉」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "runner",
+    "english": "runner",
+    "chinese": "跑者",
+    "partOfSpeech": "n.",
+    "definition": "someone who imports or exports without paying duties",
+    "explanation": "常用作名詞，表示「跑者」。",
+    "exampleSentence": "In this lesson, \"runner\" is used with the meaning \"someone who imports or exports without paying duties.\"",
+    "exampleTranslation": "在這堂課中，「runner」使用的是「跑者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "runner-up",
+    "english": "runner-up",
+    "chinese": "亞軍",
+    "partOfSpeech": "n.",
+    "definition": "the competitor who finishes second",
+    "explanation": "常用作名詞，表示「亞軍」。",
+    "exampleSentence": "In this lesson, \"runner-up\" is used with the meaning \"the competitor who finishes second.\"",
+    "exampleTranslation": "在這堂課中，「runner-up」使用的是「亞軍」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "running",
+    "english": "running",
+    "chinese": "連續的",
+    "partOfSpeech": "adj.",
+    "definition": "continually repeated over a period of time",
+    "explanation": "常用作形容詞，表示「連續的」。",
+    "exampleSentence": "In this lesson, \"running\" is used with the meaning \"continually repeated over a period of time.\"",
+    "exampleTranslation": "在這堂課中，「running」使用的是「連續的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "run-up",
+    "english": "run-up",
+    "chinese": "(重要事情的)準備、助跑",
+    "partOfSpeech": "n.",
+    "definition": "a substantial increase over a relatively short period of time",
+    "explanation": "常用作名詞，表示「(重要事情的)準備、助跑」。",
+    "exampleSentence": "In this lesson, \"run-up\" is used with the meaning \"a substantial increase over a relatively short period of time.\"",
+    "exampleTranslation": "在這堂課中，「run-up」使用的是「(重要事情的)準備、助跑」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rupture",
+    "english": "rupture",
+    "chinese": "破裂；使破裂",
+    "partOfSpeech": "n./v.",
+    "definition": "a personal or social separation (as between opposing factions); separate or cause to separate abruptly",
+    "explanation": "常用作名詞或動詞，表示「破裂；使破裂」。",
+    "exampleSentence": "In this lesson, \"rupture\" is used with the meaning \"a personal or social separation (as between opposing factions); separate or cause to separate abruptly.\"",
+    "exampleTranslation": "在這堂課中，「rupture」使用的是「破裂；使破裂」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rural",
+    "english": "rural",
+    "chinese": "農村的",
+    "partOfSpeech": "adj.",
+    "definition": "living in or characteristic of farming or country life",
+    "explanation": "常用作形容詞，表示「農村的」。",
+    "exampleSentence": "In this lesson, \"rural\" is used with the meaning \"living in or characteristic of farming or country life.\"",
+    "exampleTranslation": "在這堂課中，「rural」使用的是「農村的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rush",
+    "english": "rush",
+    "chinese": "趕緊；匆忙",
+    "partOfSpeech": "v./n.",
+    "definition": "move hurridly; the act of moving hurriedly and in a careless manner",
+    "explanation": "常用作動詞或名詞，表示「趕緊；匆忙」。",
+    "exampleSentence": "In this lesson, \"rush\" is used with the meaning \"move hurridly; the act of moving hurriedly and in a careless manner.\"",
+    "exampleTranslation": "在這堂課中，「rush」使用的是「趕緊；匆忙」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "Russia",
+    "english": "Russia",
+    "chinese": "俄國",
+    "partOfSpeech": "n.",
+    "definition": "a former communist country in eastern Europe and northern Asia; established in 1922; included Russia and 14 other soviet socialist republics (Ukraine and Byelorussia and others); officially dissolved 31 December 1991",
+    "explanation": "常用作名詞，表示「俄國」。",
+    "exampleSentence": "In this lesson, \"Russia\" is used with the meaning \"a former communist country in eastern Europe and northern Asia; established in 1922; included Russia and 14 other soviet socialist republics (Ukraine….\"",
+    "exampleTranslation": "在這堂課中，「Russia」使用的是「俄國」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rust",
+    "english": "rust",
+    "chinese": "(鐵)銹；生鏽",
+    "partOfSpeech": "n./v.",
+    "definition": "a red or brown oxide coating on iron or steel caused by the action of oxygen and moisture; become coated with oxide",
+    "explanation": "常用作名詞或動詞，表示「(鐵)銹；生鏽」。",
+    "exampleSentence": "In this lesson, \"rust\" is used with the meaning \"a red or brown oxide coating on iron or steel caused by the action of oxygen and moisture; become coated with oxide.\"",
+    "exampleTranslation": "在這堂課中，「rust」使用的是「(鐵)銹；生鏽」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rustle",
+    "english": "rustle",
+    "chinese": "(使)沙沙作響；窸窣聲",
+    "partOfSpeech": "v./n.",
+    "definition": "make a dry crackling sound; a light noise, like the noise of silk clothing or leaves blowing in the wind",
+    "explanation": "常用作動詞或名詞，表示「(使)沙沙作響；窸窣聲」。",
+    "exampleSentence": "In this lesson, \"rustle\" is used with the meaning \"make a dry crackling sound; a light noise, like the noise of silk clothing or leaves blowing in the wind.\"",
+    "exampleTranslation": "在這堂課中，「rustle」使用的是「(使)沙沙作響；窸窣聲」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rustle",
+    "english": "rustle",
+    "chinese": "急忙行動",
+    "partOfSpeech": "v.",
+    "definition": "take illegally",
+    "explanation": "常用作動詞，表示「急忙行動」。",
+    "exampleSentence": "In this lesson, \"rustle\" is used with the meaning \"take illegally.\"",
+    "exampleTranslation": "在這堂課中，「rustle」使用的是「急忙行動」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "rusty",
+    "english": "rusty",
+    "chinese": "生鏽的",
+    "partOfSpeech": "adj.",
+    "definition": "covered with or consisting of rust",
+    "explanation": "常用作形容詞，表示「生鏽的」。",
+    "exampleSentence": "In this lesson, \"rusty\" is used with the meaning \"covered with or consisting of rust.\"",
+    "exampleTranslation": "在這堂課中，「rusty」使用的是「生鏽的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ruthless",
+    "english": "ruthless",
+    "chinese": "殘酷無情的",
+    "partOfSpeech": "adj.",
+    "definition": "without mercy or pity",
+    "explanation": "常用作形容詞，表示「殘酷無情的」。",
+    "exampleSentence": "In this lesson, \"ruthless\" is used with the meaning \"without mercy or pity.\"",
+    "exampleTranslation": "在這堂課中，「ruthless」使用的是「殘酷無情的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sack",
+    "english": "sack",
+    "chinese": "麻布袋、一袋；解雇",
+    "partOfSpeech": "n./v.",
+    "definition": "a bag made of paper or plastic for holding customer's purchases; terminate the employment of; discharge from an office or position",
+    "explanation": "常用作名詞或動詞，表示「麻布袋、一袋；解雇」。",
+    "exampleSentence": "In this lesson, \"sack\" is used with the meaning \"a bag made of paper or plastic for holding customer's purchases; terminate the employment of; discharge from an office or position.\"",
+    "exampleTranslation": "在這堂課中，「sack」使用的是「麻布袋、一袋；解雇」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sacred",
+    "english": "sacred",
+    "chinese": "神聖的、受崇敬的",
+    "partOfSpeech": "adj.",
+    "definition": "made or declared or believed to be holy; devoted to a deity or some religious ceremony or use; worthy of religious veneration",
+    "explanation": "常用作形容詞，表示「神聖的、受崇敬的」。",
+    "exampleSentence": "In this lesson, \"sacred\" is used with the meaning \"made or declared or believed to be holy; devoted to a deity or some religious ceremony or use; worthy of religious veneration.\"",
+    "exampleTranslation": "在這堂課中，「sacred」使用的是「神聖的、受崇敬的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sacrifice",
+    "english": "sacrifice",
+    "chinese": "犧牲、奉獻；獻祭品",
+    "partOfSpeech": "v./n.",
+    "definition": "endure the loss of; the act of losing or surrendering something as a penalty for a mistake or fault or failure to perform etc",
+    "explanation": "常用作動詞或名詞，表示「犧牲、奉獻；獻祭品」。",
+    "exampleSentence": "In this lesson, \"sacrifice\" is used with the meaning \"endure the loss of; the act of losing or surrendering something as a penalty for a mistake or fault or failure to perform etc.\"",
+    "exampleTranslation": "在這堂課中，「sacrifice」使用的是「犧牲、奉獻；獻祭品」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sad",
+    "english": "sad",
+    "chinese": "悲傷的",
+    "partOfSpeech": "adj.",
+    "definition": "experiencing or showing sorrow or unhappiness",
+    "explanation": "常用作形容詞，表示「悲傷的」。",
+    "exampleSentence": "In this lesson, \"sad\" is used with the meaning \"experiencing or showing sorrow or unhappiness.\"",
+    "exampleTranslation": "在這堂課中，「sad」使用的是「悲傷的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sadden",
+    "english": "sadden",
+    "chinese": "使難過",
+    "partOfSpeech": "v.",
+    "definition": "make unhappy",
+    "explanation": "常用作動詞，表示「使難過」。",
+    "exampleSentence": "In this lesson, \"sadden\" is used with the meaning \"make unhappy.\"",
+    "exampleTranslation": "在這堂課中，「sadden」使用的是「使難過」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "saddle",
+    "english": "saddle",
+    "chinese": "馬鞍；肩負重任",
+    "partOfSpeech": "n./v.",
+    "definition": "a seat for the rider of a horse or other animal; put a saddle on",
+    "explanation": "常用作名詞或動詞，表示「馬鞍；肩負重任」。",
+    "exampleSentence": "In this lesson, \"saddle\" is used with the meaning \"a seat for the rider of a horse or other animal; put a saddle on.\"",
+    "exampleTranslation": "在這堂課中，「saddle」使用的是「馬鞍；肩負重任」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  }
+]

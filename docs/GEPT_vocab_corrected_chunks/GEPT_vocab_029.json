@@ -1,0 +1,3638 @@
+[
+  {
+    "contentType": "word",
+    "title": "post office",
+    "english": "post office",
+    "chinese": "郵局",
+    "partOfSpeech": "n.",
+    "definition": "an independent agency of the federal government responsible for mail delivery (and sometimes telecommunications) between individuals and businesses in the United States",
+    "explanation": "常用作名詞，表示「郵局」。",
+    "exampleSentence": "In this lesson, \"post office\" is used with the meaning \"an independent agency of the federal government responsible for mail delivery (and sometimes telecommunications) between individuals and businesses….\"",
+    "exampleTranslation": "在這堂課中，「post office」使用的是「郵局」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "postage",
+    "english": "postage",
+    "chinese": "郵資",
+    "partOfSpeech": "n.",
+    "definition": "the charge for mailing something",
+    "explanation": "常用作名詞，表示「郵資」。",
+    "exampleSentence": "In this lesson, \"postage\" is used with the meaning \"the charge for mailing something.\"",
+    "exampleTranslation": "在這堂課中，「postage」使用的是「郵資」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "postal",
+    "english": "postal",
+    "chinese": "郵政的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to the system for delivering mail",
+    "explanation": "常用作形容詞，表示「郵政的」。",
+    "exampleSentence": "In this lesson, \"postal\" is used with the meaning \"of or relating to the system for delivering mail.\"",
+    "exampleTranslation": "在這堂課中，「postal」使用的是「郵政的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "postcard",
+    "english": "postcard",
+    "chinese": "明信片",
+    "partOfSpeech": "n.",
+    "definition": "a card for sending messages by post without an envelope",
+    "explanation": "常用作名詞，表示「明信片」。",
+    "exampleSentence": "In this lesson, \"postcard\" is used with the meaning \"a card for sending messages by post without an envelope.\"",
+    "exampleTranslation": "在這堂課中，「postcard」使用的是「明信片」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "poster",
+    "english": "poster",
+    "chinese": "海報",
+    "partOfSpeech": "n.",
+    "definition": "a sign posted in a public place as an advertisement",
+    "explanation": "常用作名詞，表示「海報」。",
+    "exampleSentence": "In this lesson, \"poster\" is used with the meaning \"a sign posted in a public place as an advertisement.\"",
+    "exampleTranslation": "在這堂課中，「poster」使用的是「海報」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "postpone",
+    "english": "postpone",
+    "chinese": "延遲、暫緩",
+    "partOfSpeech": "v.",
+    "definition": "hold back to a later time",
+    "explanation": "常用作動詞，表示「延遲、暫緩」。",
+    "exampleSentence": "In this lesson, \"postpone\" is used with the meaning \"hold back to a later time.\"",
+    "exampleTranslation": "在這堂課中，「postpone」使用的是「延遲、暫緩」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "postulate",
+    "english": "postulate",
+    "chinese": "假定、假設",
+    "partOfSpeech": "v./n.",
+    "definition": "take as a given; assume as a postulate or axiom; a proposition that is accepted as true in order to provide a basis for logical reasoning",
+    "explanation": "常用作動詞或名詞，表示「假定、假設」。",
+    "exampleSentence": "In this lesson, \"postulate\" is used with the meaning \"take as a given; assume as a postulate or axiom; a proposition that is accepted as true in order to provide a basis for logical reasoning.\"",
+    "exampleTranslation": "在這堂課中，「postulate」使用的是「假定、假設」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "posture",
+    "english": "posture",
+    "chinese": "姿勢、立場；故作姿態",
+    "partOfSpeech": "n./v.",
+    "definition": "a rationalized mental attitude; the arrangement of the body and its limbs; behave affectedly or unnaturally in order to impress others",
+    "explanation": "常用作名詞或動詞，表示「姿勢、立場；故作姿態」。",
+    "exampleSentence": "In this lesson, \"posture\" is used with the meaning \"a rationalized mental attitude; the arrangement of the body and its limbs; behave affectedly or unnaturally in order to impress others.\"",
+    "exampleTranslation": "在這堂課中，「posture」使用的是「姿勢、立場；故作姿態」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "postwar",
+    "english": "postwar",
+    "chinese": "(尤指)第二次世界大戰以後的",
+    "partOfSpeech": "adj.",
+    "definition": "belonging to the period after a war",
+    "explanation": "常用作形容詞，表示「(尤指)第二次世界大戰以後的」。",
+    "exampleSentence": "In this lesson, \"postwar\" is used with the meaning \"belonging to the period after a war.\"",
+    "exampleTranslation": "在這堂課中，「postwar」使用的是「(尤指)第二次世界大戰以後的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pot",
+    "english": "pot",
+    "chinese": "鍋、壺",
+    "partOfSpeech": "n.",
+    "definition": "metal or earthenware cooking vessel that is usually round and deep; often has a handle and lid",
+    "explanation": "常用作名詞，表示「鍋、壺」。",
+    "exampleSentence": "In this lesson, \"pot\" is used with the meaning \"metal or earthenware cooking vessel that is usually round and deep; often has a handle and lid.\"",
+    "exampleTranslation": "在這堂課中，「pot」使用的是「鍋、壺」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "potato",
+    "english": "potato",
+    "chinese": "馬鈴薯",
+    "partOfSpeech": "n.",
+    "definition": "an edible tuber native to South America; a staple food of Ireland",
+    "explanation": "常用作名詞，表示「馬鈴薯」。",
+    "exampleSentence": "In this lesson, \"potato\" is used with the meaning \"an edible tuber native to South America; a staple food of Ireland.\"",
+    "exampleTranslation": "在這堂課中，「potato」使用的是「馬鈴薯」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "potent",
+    "english": "potent",
+    "chinese": "有強效的、有力的",
+    "partOfSpeech": "adj.",
+    "definition": "having a strong physiological or chemical effect; having or wielding force or authority",
+    "explanation": "常用作形容詞，表示「有強效的、有力的」。",
+    "exampleSentence": "In this lesson, \"potent\" is used with the meaning \"having a strong physiological or chemical effect; having or wielding force or authority.\"",
+    "exampleTranslation": "在這堂課中，「potent」使用的是「有強效的、有力的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "potential",
+    "english": "potential",
+    "chinese": "潛在的、可能的；潛力、可能性",
+    "partOfSpeech": "adj./n.",
+    "definition": "existing in possibility; the inherent capacity for coming into being",
+    "explanation": "常用作形容詞或名詞，表示「潛在的、可能的；潛力、可能性」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"potential\" is used with the meaning \"existing in possibility; the inherent capacity for coming into being.\"",
+    "exampleTranslation": "在這堂課中，「potential」使用的是「潛在的、可能的；潛力、可能性」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "potter",
+    "english": "potter",
+    "chinese": "陶工",
+    "partOfSpeech": "n.",
+    "definition": "a craftsman who shapes pottery on a potter's wheel and bakes them it a kiln",
+    "explanation": "常用作名詞，表示「陶工」。",
+    "exampleSentence": "In this lesson, \"potter\" is used with the meaning \"a craftsman who shapes pottery on a potter's wheel and bakes them it a kiln.\"",
+    "exampleTranslation": "在這堂課中，「potter」使用的是「陶工」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pottery",
+    "english": "pottery",
+    "chinese": "陶器",
+    "partOfSpeech": "n.",
+    "definition": "the craft of making earthenware",
+    "explanation": "常用作名詞，表示「陶器」。",
+    "exampleSentence": "In this lesson, \"pottery\" is used with the meaning \"the craft of making earthenware.\"",
+    "exampleTranslation": "在這堂課中，「pottery」使用的是「陶器」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "poultry",
+    "english": "poultry",
+    "chinese": "家禽",
+    "partOfSpeech": "n.",
+    "definition": "a domesticated gallinaceous bird thought to be descended from the red jungle fowl",
+    "explanation": "常用作名詞，表示「家禽」。",
+    "exampleSentence": "In this lesson, \"poultry\" is used with the meaning \"a domesticated gallinaceous bird thought to be descended from the red jungle fowl.\"",
+    "exampleTranslation": "在這堂課中，「poultry」使用的是「家禽」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pound",
+    "english": "pound",
+    "chinese": "猛擊、(心)怦怦跳、猛烈敲擊",
+    "partOfSpeech": "v.",
+    "definition": "strike or drive against with a heavy impact",
+    "explanation": "常用作動詞，表示「猛擊、(心)怦怦跳、猛烈敲擊」。",
+    "exampleSentence": "In this lesson, \"pound\" is used with the meaning \"strike or drive against with a heavy impact.\"",
+    "exampleTranslation": "在這堂課中，「pound」使用的是「猛擊、(心)怦怦跳、猛烈敲擊」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pound",
+    "english": "pound",
+    "chinese": "磅、英鎊",
+    "partOfSpeech": "n.",
+    "definition": "16 ounces avoirdupois; a nontechnical unit of force equal to the mass of 1 pound with an acceleration of free fall equal to 32 feet/sec/sec",
+    "explanation": "常用作名詞，表示「磅、英鎊」。",
+    "exampleSentence": "In this lesson, \"pound\" is used with the meaning \"16 ounces avoirdupois; a nontechnical unit of force equal to the mass of 1 pound with an acceleration of free fall equal to 32 feet/sec/sec.\"",
+    "exampleTranslation": "在這堂課中，「pound」使用的是「磅、英鎊」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "quantity",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pour",
+    "english": "pour",
+    "chinese": "倒(出)、湧現",
+    "partOfSpeech": "v.",
+    "definition": "cause to run",
+    "explanation": "常用作動詞，表示「倒(出)、湧現」。",
+    "exampleSentence": "In this lesson, \"pour\" is used with the meaning \"cause to run.\"",
+    "exampleTranslation": "在這堂課中，「pour」使用的是「倒(出)、湧現」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "poverty",
+    "english": "poverty",
+    "chinese": "貧窮",
+    "partOfSpeech": "n.",
+    "definition": "the state of having little or no money and few or no material possessions",
+    "explanation": "常用作名詞，表示「貧窮」。",
+    "exampleSentence": "In this lesson, \"poverty\" is used with the meaning \"the state of having little or no money and few or no material possessions.\"",
+    "exampleTranslation": "在這堂課中，「poverty」使用的是「貧窮」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "powder",
+    "english": "powder",
+    "chinese": "粉末；灑粉末",
+    "partOfSpeech": "n./v.",
+    "definition": "a solid substance in the form of tiny loose particles; a solid that has been pulverized; make into a powder by breaking up or cause to become dust",
+    "explanation": "常用作名詞或動詞，表示「粉末；灑粉末」。",
+    "exampleSentence": "In this lesson, \"powder\" is used with the meaning \"a solid substance in the form of tiny loose particles; a solid that has been pulverized; make into a powder by breaking up or cause to become dust.\"",
+    "exampleTranslation": "在這堂課中，「powder」使用的是「粉末；灑粉末」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "power",
+    "english": "power",
+    "chinese": "力量、權力",
+    "partOfSpeech": "n.",
+    "definition": "physical strength; one possessing or exercising power or influence or authority",
+    "explanation": "常用作名詞，表示「力量、權力」。",
+    "exampleSentence": "In this lesson, \"power\" is used with the meaning \"physical strength; one possessing or exercising power or influence or authority.\"",
+    "exampleTranslation": "在這堂課中，「power」使用的是「力量、權力」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "powerful",
+    "english": "powerful",
+    "chinese": "強有力的",
+    "partOfSpeech": "adj.",
+    "definition": "having great power or force or potency or effect",
+    "explanation": "常用作形容詞，表示「強有力的」。",
+    "exampleSentence": "In this lesson, \"powerful\" is used with the meaning \"having great power or force or potency or effect.\"",
+    "exampleTranslation": "在這堂課中，「powerful」使用的是「強有力的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "powerless",
+    "english": "powerless",
+    "chinese": "無力量的、無權力的",
+    "partOfSpeech": "adj.",
+    "definition": "lacking power",
+    "explanation": "常用作形容詞，表示「無力量的、無權力的」。",
+    "exampleSentence": "In this lesson, \"powerless\" is used with the meaning \"lacking power.\"",
+    "exampleTranslation": "在這堂課中，「powerless」使用的是「無力量的、無權力的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "practicable",
+    "english": "practicable",
+    "chinese": "可行的",
+    "partOfSpeech": "adj.",
+    "definition": "capable of being done with means at hand and circumstances as they are",
+    "explanation": "常用作形容詞，表示「可行的」。",
+    "exampleSentence": "In this lesson, \"practicable\" is used with the meaning \"capable of being done with means at hand and circumstances as they are.\"",
+    "exampleTranslation": "在這堂課中，「practicable」使用的是「可行的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "practical",
+    "english": "practical",
+    "chinese": "實際的、實用的；實驗課",
+    "partOfSpeech": "adj./n.",
+    "definition": "concerned with actual use or practice; guided by practical experience and observation rather than theory",
+    "explanation": "常用作形容詞或名詞，表示「實際的、實用的；實驗課」。",
+    "exampleSentence": "In this lesson, \"practical\" is used with the meaning \"concerned with actual use or practice; guided by practical experience and observation rather than theory.\"",
+    "exampleTranslation": "在這堂課中，「practical」使用的是「實際的、實用的；實驗課」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "practice",
+    "english": "practice",
+    "chinese": "練習、慣例；練習、訓練",
+    "partOfSpeech": "n./v.",
+    "definition": "systematic training by multiple repetitions; the exercise of a profession; learn by repetition; engage in a rehearsal (of)",
+    "explanation": "常用作名詞或動詞，表示「練習、慣例；練習、訓練」。 特殊用法：英式英語通常以 practice 作名詞、practise 作動詞；美式英語兩者皆拼作 practice。",
+    "exampleSentence": "In this lesson, \"practice\" is used with the meaning \"systematic training by multiple repetitions; the exercise of a profession; learn by repetition; engage in a rehearsal (of).\"",
+    "exampleTranslation": "在這堂課中，「practice」使用的是「練習、慣例；練習、訓練」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary",
+      "special usage",
+      "British English",
+      "American English",
+      "spelling"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "practitioner",
+    "english": "practitioner",
+    "chinese": "(尤指醫學或法律的)從業人員",
+    "partOfSpeech": "n.",
+    "definition": "someone who practices a learned profession",
+    "explanation": "常用作名詞，表示「(尤指醫學或法律的)從業人員」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"practitioner\" is used with the meaning \"someone who practices a learned profession.\"",
+    "exampleTranslation": "在這堂課中，「practitioner」使用的是「(尤指醫學或法律的)從業人員」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prairie",
+    "english": "prairie",
+    "chinese": "北美草原、新大陸北部草原",
+    "partOfSpeech": "n.",
+    "definition": "a treeless grassy plain",
+    "explanation": "常用作名詞，表示「北美草原、新大陸北部草原」。",
+    "exampleSentence": "In this lesson, \"prairie\" is used with the meaning \"a treeless grassy plain.\"",
+    "exampleTranslation": "在這堂課中，「prairie」使用的是「北美草原、新大陸北部草原」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "praise",
+    "english": "praise",
+    "chinese": "稱讚",
+    "partOfSpeech": "v./n.",
+    "definition": "express approval of; an expression of approval and commendation",
+    "explanation": "常用作動詞或名詞，表示「稱讚」。",
+    "exampleSentence": "In this lesson, \"praise\" is used with the meaning \"express approval of; an expression of approval and commendation.\"",
+    "exampleTranslation": "在這堂課中，「praise」使用的是「稱讚」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pray",
+    "english": "pray",
+    "chinese": "祈禱",
+    "partOfSpeech": "v.",
+    "definition": "address a deity, a prophet, a saint or an object of worship; say a prayer",
+    "explanation": "常用作動詞，表示「祈禱」。",
+    "exampleSentence": "In this lesson, \"pray\" is used with the meaning \"address a deity, a prophet, a saint or an object of worship; say a prayer.\"",
+    "exampleTranslation": "在這堂課中，「pray」使用的是「祈禱」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prayer",
+    "english": "prayer",
+    "chinese": "禱告、祈禱文",
+    "partOfSpeech": "n.",
+    "definition": "a fixed text used in praying",
+    "explanation": "常用作名詞，表示「禱告、祈禱文」。",
+    "exampleSentence": "In this lesson, \"prayer\" is used with the meaning \"a fixed text used in praying.\"",
+    "exampleTranslation": "在這堂課中，「prayer」使用的是「禱告、祈禱文」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preach",
+    "english": "preach",
+    "chinese": "講道、宣揚教義",
+    "partOfSpeech": "v.",
+    "definition": "deliver a sermon",
+    "explanation": "常用作動詞，表示「講道、宣揚教義」。",
+    "exampleSentence": "In this lesson, \"preach\" is used with the meaning \"deliver a sermon.\"",
+    "exampleTranslation": "在這堂課中，「preach」使用的是「講道、宣揚教義」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precaution",
+    "english": "precaution",
+    "chinese": "預防措施、預防",
+    "partOfSpeech": "n.",
+    "definition": "a precautionary measure warding off impending danger or damage or injury etc",
+    "explanation": "常用作名詞，表示「預防措施、預防」。",
+    "exampleSentence": "In this lesson, \"precaution\" is used with the meaning \"a precautionary measure warding off impending danger or damage or injury etc.\"",
+    "exampleTranslation": "在這堂課中，「precaution」使用的是「預防措施、預防」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precede",
+    "english": "precede",
+    "chinese": "在…之前發生、先於",
+    "partOfSpeech": "v.",
+    "definition": "be earlier in time; go back further",
+    "explanation": "常用作動詞，表示「在…之前發生、先於」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"precede\" is used with the meaning \"be earlier in time; go back further.\"",
+    "exampleTranslation": "在這堂課中，「precede」使用的是「在…之前發生、先於」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precedent",
+    "english": "precedent",
+    "chinese": "先前出現的事例、前例",
+    "partOfSpeech": "n.",
+    "definition": "an example that is used to justify similar occurrences at a later time",
+    "explanation": "常用作名詞，表示「先前出現的事例、前例」。",
+    "exampleSentence": "In this lesson, \"precedent\" is used with the meaning \"an example that is used to justify similar occurrences at a later time.\"",
+    "exampleTranslation": "在這堂課中，「precedent」使用的是「先前出現的事例、前例」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precious",
+    "english": "precious",
+    "chinese": "珍貴的",
+    "partOfSpeech": "adj.",
+    "definition": "characterized by feeling or showing fond affection for",
+    "explanation": "常用作形容詞，表示「珍貴的」。",
+    "exampleSentence": "In this lesson, \"precious\" is used with the meaning \"characterized by feeling or showing fond affection for.\"",
+    "exampleTranslation": "在這堂課中，「precious」使用的是「珍貴的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precipitate",
+    "english": "precipitate",
+    "chinese": "使突然降臨、加速；魯莽的",
+    "partOfSpeech": "v./adj.",
+    "definition": "bring about abruptly; done with very great haste and without due deliberation",
+    "explanation": "常用作動詞或形容詞，表示「使突然降臨、加速；魯莽的」。",
+    "exampleSentence": "In this lesson, \"precipitate\" is used with the meaning \"bring about abruptly; done with very great haste and without due deliberation.\"",
+    "exampleTranslation": "在這堂課中，「precipitate」使用的是「使突然降臨、加速；魯莽的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precise",
+    "english": "precise",
+    "chinese": "精確的",
+    "partOfSpeech": "adj.",
+    "definition": "characterized by perfect conformity to fact or truth; strictly correct",
+    "explanation": "常用作形容詞，表示「精確的」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"precise\" is used with the meaning \"characterized by perfect conformity to fact or truth; strictly correct.\"",
+    "exampleTranslation": "在這堂課中，「precise」使用的是「精確的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precisely",
+    "english": "precisely",
+    "chinese": "準確地、仔細地、的確如此",
+    "partOfSpeech": "adv.",
+    "definition": "indicating exactness or preciseness",
+    "explanation": "常用作副詞，表示「準確地、仔細地、的確如此」。",
+    "exampleSentence": "In this lesson, \"precisely\" is used with the meaning \"indicating exactness or preciseness.\"",
+    "exampleTranslation": "在這堂課中，「precisely」使用的是「準確地、仔細地、的確如此」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "precision",
+    "english": "precision",
+    "chinese": "精確、準確、細緻",
+    "partOfSpeech": "n.",
+    "definition": "the quality of being reproducible in amount or performance",
+    "explanation": "常用作名詞，表示「精確、準確、細緻」。",
+    "exampleSentence": "In this lesson, \"precision\" is used with the meaning \"the quality of being reproducible in amount or performance.\"",
+    "exampleTranslation": "在這堂課中，「precision」使用的是「精確、準確、細緻」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preclude",
+    "english": "preclude",
+    "chinese": "使行不通、防止、排除",
+    "partOfSpeech": "v.",
+    "definition": "keep from happening or arising; make impossible",
+    "explanation": "常用作動詞，表示「使行不通、防止、排除」。",
+    "exampleSentence": "In this lesson, \"preclude\" is used with the meaning \"keep from happening or arising; make impossible.\"",
+    "exampleTranslation": "在這堂課中，「preclude」使用的是「使行不通、防止、排除」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "predator",
+    "english": "predator",
+    "chinese": "掠食者、食肉動物",
+    "partOfSpeech": "n.",
+    "definition": "someone who attacks in search of booty",
+    "explanation": "常用作名詞，表示「掠食者、食肉動物」。",
+    "exampleSentence": "In this lesson, \"predator\" is used with the meaning \"someone who attacks in search of booty.\"",
+    "exampleTranslation": "在這堂課中，「predator」使用的是「掠食者、食肉動物」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "predecessor",
+    "english": "predecessor",
+    "chinese": "前任、前身",
+    "partOfSpeech": "n.",
+    "definition": "something that precedes and indicates the approach of something or someone",
+    "explanation": "常用作名詞，表示「前任、前身」。",
+    "exampleSentence": "In this lesson, \"predecessor\" is used with the meaning \"something that precedes and indicates the approach of something or someone.\"",
+    "exampleTranslation": "在這堂課中，「predecessor」使用的是「前任、前身」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "predict",
+    "english": "predict",
+    "chinese": "預言、預測",
+    "partOfSpeech": "v.",
+    "definition": "indicate, as with a sign or an omen; make a prediction about; tell in advance",
+    "explanation": "常用作動詞，表示「預言、預測」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"predict\" is used with the meaning \"indicate, as with a sign or an omen; make a prediction about; tell in advance.\"",
+    "exampleTranslation": "在這堂課中，「predict」使用的是「預言、預測」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "predictable",
+    "english": "predictable",
+    "chinese": "可預料的、老套乏味的",
+    "partOfSpeech": "adj.",
+    "definition": "capable of being foretold",
+    "explanation": "常用作形容詞，表示「可預料的、老套乏味的」。",
+    "exampleSentence": "In this lesson, \"predictable\" is used with the meaning \"capable of being foretold.\"",
+    "exampleTranslation": "在這堂課中，「predictable」使用的是「可預料的、老套乏味的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prediction",
+    "english": "prediction",
+    "chinese": "預言、預測",
+    "partOfSpeech": "n.",
+    "definition": "a statement made about the future",
+    "explanation": "常用作名詞，表示「預言、預測」。",
+    "exampleSentence": "In this lesson, \"prediction\" is used with the meaning \"a statement made about the future.\"",
+    "exampleTranslation": "在這堂課中，「prediction」使用的是「預言、預測」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "predominant",
+    "english": "predominant",
+    "chinese": "顯著的、盛行的、主導的",
+    "partOfSpeech": "adj.",
+    "definition": "most frequent or common",
+    "explanation": "常用作形容詞，表示「顯著的、盛行的、主導的」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"predominant\" is used with the meaning \"most frequent or common.\"",
+    "exampleTranslation": "在這堂課中，「predominant」使用的是「顯著的、盛行的、主導的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "predominantly",
+    "english": "predominantly",
+    "chinese": "主要地、多數情況下",
+    "partOfSpeech": "adv.",
+    "definition": "much greater in number or influence",
+    "explanation": "常用作副詞，表示「主要地、多數情況下」。",
+    "exampleSentence": "In this lesson, \"predominantly\" is used with the meaning \"much greater in number or influence.\"",
+    "exampleTranslation": "在這堂課中，「predominantly」使用的是「主要地、多數情況下」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preface",
+    "english": "preface",
+    "chinese": "書的前言；為…寫序言",
+    "partOfSpeech": "n./v.",
+    "definition": "a short introductory essay preceding the text of a book; furnish with a preface or introduction",
+    "explanation": "常用作名詞或動詞，表示「書的前言；為…寫序言」。",
+    "exampleSentence": "In this lesson, \"preface\" is used with the meaning \"a short introductory essay preceding the text of a book; furnish with a preface or introduction.\"",
+    "exampleTranslation": "在這堂課中，「preface」使用的是「書的前言；為…寫序言」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prefer",
+    "english": "prefer",
+    "chinese": "較喜歡、偏好",
+    "partOfSpeech": "v.",
+    "definition": "like better; value more highly",
+    "explanation": "常用作動詞，表示「較喜歡、偏好」。",
+    "exampleSentence": "In this lesson, \"prefer\" is used with the meaning \"like better; value more highly.\"",
+    "exampleTranslation": "在這堂課中，「prefer」使用的是「較喜歡、偏好」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preferable",
+    "english": "preferable",
+    "chinese": "更好的",
+    "partOfSpeech": "adj.",
+    "definition": "more desirable than another",
+    "explanation": "常用作形容詞，表示「更好的」。",
+    "exampleSentence": "In this lesson, \"preferable\" is used with the meaning \"more desirable than another.\"",
+    "exampleTranslation": "在這堂課中，「preferable」使用的是「更好的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preference",
+    "english": "preference",
+    "chinese": "偏愛、愛好",
+    "partOfSpeech": "n.",
+    "definition": "a strong liking; a predisposition in favor of something",
+    "explanation": "常用作名詞，表示「偏愛、愛好」。",
+    "exampleSentence": "In this lesson, \"preference\" is used with the meaning \"a strong liking; a predisposition in favor of something.\"",
+    "exampleTranslation": "在這堂課中，「preference」使用的是「偏愛、愛好」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pregnancy",
+    "english": "pregnancy",
+    "chinese": "懷孕",
+    "partOfSpeech": "n.",
+    "definition": "the state of being pregnant; the period from conception to birth when a woman carries a developing fetus in her uterus",
+    "explanation": "常用作名詞，表示「懷孕」。",
+    "exampleSentence": "In this lesson, \"pregnancy\" is used with the meaning \"the state of being pregnant; the period from conception to birth when a woman carries a developing fetus in her uterus.\"",
+    "exampleTranslation": "在這堂課中，「pregnancy」使用的是「懷孕」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pregnant",
+    "english": "pregnant",
+    "chinese": "懷孕的",
+    "partOfSpeech": "adj.",
+    "definition": "carrying developing offspring within the body or being about to produce new life",
+    "explanation": "常用作形容詞，表示「懷孕的」。",
+    "exampleSentence": "In this lesson, \"pregnant\" is used with the meaning \"carrying developing offspring within the body or being about to produce new life.\"",
+    "exampleTranslation": "在這堂課中，「pregnant」使用的是「懷孕的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prehistoric",
+    "english": "prehistoric",
+    "chinese": "史前的、有文字記載以前的",
+    "partOfSpeech": "adj.",
+    "definition": "belonging to or existing in times before recorded history",
+    "explanation": "常用作形容詞，表示「史前的、有文字記載以前的」。",
+    "exampleSentence": "In this lesson, \"prehistoric\" is used with the meaning \"belonging to or existing in times before recorded history.\"",
+    "exampleTranslation": "在這堂課中，「prehistoric」使用的是「史前的、有文字記載以前的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prejudice",
+    "english": "prejudice",
+    "chinese": "偏見、歧視；使有成見",
+    "partOfSpeech": "n./v.",
+    "definition": "a partiality that prevents objective consideration of an issue or situation; disadvantage by prejudice",
+    "explanation": "常用作名詞或動詞，表示「偏見、歧視；使有成見」。",
+    "exampleSentence": "In this lesson, \"prejudice\" is used with the meaning \"a partiality that prevents objective consideration of an issue or situation; disadvantage by prejudice.\"",
+    "exampleTranslation": "在這堂課中，「prejudice」使用的是「偏見、歧視；使有成見」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preliminary",
+    "english": "preliminary",
+    "chinese": "初步的；預備性措施",
+    "partOfSpeech": "adj./n.",
+    "definition": "denoting an action or event preceding or in preparation for something more important; a minor match preceding the main event",
+    "explanation": "常用作形容詞或名詞，表示「初步的；預備性措施」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"preliminary\" is used with the meaning \"denoting an action or event preceding or in preparation for something more important; a minor match preceding the main event.\"",
+    "exampleTranslation": "在這堂課中，「preliminary」使用的是「初步的；預備性措施」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premature",
+    "english": "premature",
+    "chinese": "未成熟的、早產的、草率的",
+    "partOfSpeech": "adj.",
+    "definition": "born after a gestation period of less than the normal time",
+    "explanation": "常用作形容詞，表示「未成熟的、早產的、草率的」。",
+    "exampleSentence": "In this lesson, \"premature\" is used with the meaning \"born after a gestation period of less than the normal time.\"",
+    "exampleTranslation": "在這堂課中，「premature」使用的是「未成熟的、早產的、草率的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premier",
+    "english": "premier",
+    "chinese": "總理、首相 ；最高的、首位的",
+    "partOfSpeech": "n./adj.",
+    "definition": "the person who is head of government (in several countries); preceding all others in time",
+    "explanation": "常用作名詞或形容詞，表示「總理、首相 ；最高的、首位的」。",
+    "exampleSentence": "In this lesson, \"premier\" is used with the meaning \"the person who is head of government (in several countries); preceding all others in time.\"",
+    "exampleTranslation": "在這堂課中，「premier」使用的是「總理、首相 ；最高的、首位的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premiere",
+    "english": "premiere",
+    "chinese": "(電影的)首映、(戲劇的)首演",
+    "partOfSpeech": "n./v.",
+    "definition": "the first public performance of a play or movie; be performed for the first time",
+    "explanation": "常用作名詞或動詞，表示「(電影的)首映、(戲劇的)首演」。",
+    "exampleSentence": "In this lesson, \"premiere\" is used with the meaning \"the first public performance of a play or movie; be performed for the first time.\"",
+    "exampleTranslation": "在這堂課中，「premiere」使用的是「(電影的)首映、(戲劇的)首演」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premise",
+    "english": "premise",
+    "chinese": "（作為先決條件的）假定、前提; 假定、以…為前提",
+    "partOfSpeech": "n./v.",
+    "definition": "a statement that is assumed to be true and from which a conclusion can be drawn; set forth beforehand, often as an explanation",
+    "explanation": "常用作名詞或動詞，表示「（作為先決條件的）假定、前提; 假定、以…為前提」。",
+    "exampleSentence": "In this lesson, \"premise\" is used with the meaning \"a statement that is assumed to be true and from which a conclusion can be drawn; set forth beforehand, often as an explanation.\"",
+    "exampleTranslation": "在這堂課中，「premise」使用的是「（作為先決條件的）假定、前提; 假定、以…為前提」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premise",
+    "english": "premise",
+    "chinese": "(法律用語)房屋、土地；經營場地",
+    "partOfSpeech": "n.",
+    "definition": "a statement that is assumed to be true and from which a conclusion can be drawn",
+    "explanation": "常用作名詞，表示「(法律用語)房屋、土地；經營場地」。",
+    "exampleSentence": "In this lesson, \"premise\" is used with the meaning \"a statement that is assumed to be true and from which a conclusion can be drawn.\"",
+    "exampleTranslation": "在這堂課中，「premise」使用的是「(法律用語)房屋、土地；經營場地」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premium",
+    "english": "premium",
+    "chinese": "保險費",
+    "partOfSpeech": "n.",
+    "definition": "payment for insurance",
+    "explanation": "常用作名詞，表示「保險費」。",
+    "exampleSentence": "In this lesson, \"premium\" is used with the meaning \"payment for insurance.\"",
+    "exampleTranslation": "在這堂課中，「premium」使用的是「保險費」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "premium",
+    "english": "premium",
+    "chinese": "稀少、優質的",
+    "partOfSpeech": "adj.",
+    "definition": "having or reflecting superior quality or value",
+    "explanation": "常用作形容詞，表示「稀少、優質的」。",
+    "exampleSentence": "In this lesson, \"premium\" is used with the meaning \"having or reflecting superior quality or value.\"",
+    "exampleTranslation": "在這堂課中，「premium」使用的是「稀少、優質的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preparation",
+    "english": "preparation",
+    "chinese": "準備",
+    "partOfSpeech": "n.",
+    "definition": "the cognitive process of thinking about what you will do in the event of something happening",
+    "explanation": "常用作名詞，表示「準備」。",
+    "exampleSentence": "In this lesson, \"preparation\" is used with the meaning \"the cognitive process of thinking about what you will do in the event of something happening.\"",
+    "exampleTranslation": "在這堂課中，「preparation」使用的是「準備」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prepare",
+    "english": "prepare",
+    "chinese": "準備",
+    "partOfSpeech": "v.",
+    "definition": "prepare for eating by applying heat",
+    "explanation": "常用作動詞，表示「準備」。",
+    "exampleSentence": "In this lesson, \"prepare\" is used with the meaning \"prepare for eating by applying heat.\"",
+    "exampleTranslation": "在這堂課中，「prepare」使用的是「準備」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preposition",
+    "english": "preposition",
+    "chinese": "介係詞",
+    "partOfSpeech": "n.",
+    "definition": "a function word that combines with a noun or pronoun or noun phrase to form a prepositional phrase that can have an adverbial or adjectival relation to some other word",
+    "explanation": "常用作名詞，表示「介係詞」。",
+    "exampleSentence": "In this lesson, \"preposition\" is used with the meaning \"a function word that combines with a noun or pronoun or noun phrase to form a prepositional phrase that can have an adverbial or adjectival relation….\"",
+    "exampleTranslation": "在這堂課中，「preposition」使用的是「介係詞」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prescribe",
+    "english": "prescribe",
+    "chinese": "给…開處方、規定、命令",
+    "partOfSpeech": "v.",
+    "definition": "issue commands or orders for; order the use of (a treatment, medicine, etc.), usually by written prescription",
+    "explanation": "常用作動詞，表示「给…開處方、規定、命令」。",
+    "exampleSentence": "In this lesson, \"prescribe\" is used with the meaning \"issue commands or orders for; order the use of (a treatment, medicine, etc.), usually by written prescription.\"",
+    "exampleTranslation": "在這堂課中，「prescribe」使用的是「给…開處方、規定、命令」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prescription",
+    "english": "prescription",
+    "chinese": "處方、醫生開的藥",
+    "partOfSpeech": "n.",
+    "definition": "directions prescribed beforehand; the action of prescribing authoritative rules or directions",
+    "explanation": "常用作名詞，表示「處方、醫生開的藥」。",
+    "exampleSentence": "In this lesson, \"prescription\" is used with the meaning \"directions prescribed beforehand; the action of prescribing authoritative rules or directions.\"",
+    "exampleTranslation": "在這堂課中，「prescription」使用的是「處方、醫生開的藥」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presence",
+    "english": "presence",
+    "chinese": "出席、出現",
+    "partOfSpeech": "n.",
+    "definition": "the state of being present; current existence",
+    "explanation": "常用作名詞，表示「出席、出現」。",
+    "exampleSentence": "In this lesson, \"presence\" is used with the meaning \"the state of being present; current existence.\"",
+    "exampleTranslation": "在這堂課中，「presence」使用的是「出席、出現」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "present",
+    "english": "present",
+    "chinese": "贈送、頒發",
+    "partOfSpeech": "v.",
+    "definition": "give an exhibition of to an interested audience",
+    "explanation": "常用作動詞，表示「贈送、頒發」。",
+    "exampleSentence": "In this lesson, \"present\" is used with the meaning \"give an exhibition of to an interested audience.\"",
+    "exampleTranslation": "在這堂課中，「present」使用的是「贈送、頒發」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "present",
+    "english": "present",
+    "chinese": "出席的、現在的",
+    "partOfSpeech": "adj.",
+    "definition": "temporal sense; intermediate between past and future; now existing or happening or in consideration",
+    "explanation": "常用作形容詞，表示「出席的、現在的」。",
+    "exampleSentence": "In this lesson, \"present\" is used with the meaning \"temporal sense; intermediate between past and future; now existing or happening or in consideration.\"",
+    "exampleTranslation": "在這堂課中，「present」使用的是「出席的、現在的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "present",
+    "english": "present",
+    "chinese": "禮物；現在",
+    "partOfSpeech": "n.",
+    "definition": "something presented as a gift; the period of time that is happening now; any continuous stretch of time including the moment of speech",
+    "explanation": "常用作名詞，表示「禮物；現在」。",
+    "exampleSentence": "In this lesson, \"present\" is used with the meaning \"something presented as a gift; the period of time that is happening now; any continuous stretch of time including the moment of speech.\"",
+    "exampleTranslation": "在這堂課中，「present」使用的是「禮物；現在」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presentation",
+    "english": "presentation",
+    "chinese": "授予、報告、演講",
+    "partOfSpeech": "n.",
+    "definition": "the activity of formally presenting something (as a prize or reward)",
+    "explanation": "常用作名詞，表示「授予、報告、演講」。",
+    "exampleSentence": "In this lesson, \"presentation\" is used with the meaning \"the activity of formally presenting something (as a prize or reward).\"",
+    "exampleTranslation": "在這堂課中，「presentation」使用的是「授予、報告、演講」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presently",
+    "english": "presently",
+    "chinese": "此刻、現在",
+    "partOfSpeech": "adv.",
+    "definition": "at this time or period; now; in the near future",
+    "explanation": "常用作副詞，表示「此刻、現在」。",
+    "exampleSentence": "In this lesson, \"presently\" is used with the meaning \"at this time or period; now; in the near future.\"",
+    "exampleTranslation": "在這堂課中，「presently」使用的是「此刻、現在」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preservation",
+    "english": "preservation",
+    "chinese": "保存、保護",
+    "partOfSpeech": "n.",
+    "definition": "an occurrence of improvement by virtue of preventing loss or injury or other change; the activity of protecting something from loss or danger",
+    "explanation": "常用作名詞，表示「保存、保護」。",
+    "exampleSentence": "In this lesson, \"preservation\" is used with the meaning \"an occurrence of improvement by virtue of preventing loss or injury or other change; the activity of protecting something from loss or danger.\"",
+    "exampleTranslation": "在這堂課中，「preservation」使用的是「保存、保護」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preserve",
+    "english": "preserve",
+    "chinese": "保存、維護；保護區、蜜餞",
+    "partOfSpeech": "v./n.",
+    "definition": "to keep up and reserve for personal or special use; keep in safety and protect from harm, decay, loss, or destruction; fruit preserved by cooking with sugar",
+    "explanation": "常用作動詞或名詞，表示「保存、維護；保護區、蜜餞」。",
+    "exampleSentence": "In this lesson, \"preserve\" is used with the meaning \"to keep up and reserve for personal or special use; keep in safety and protect from harm, decay, loss, or destruction; fruit preserved by cooking….\"",
+    "exampleTranslation": "在這堂課中，「preserve」使用的是「保存、維護；保護區、蜜餞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preside",
+    "english": "preside",
+    "chinese": "主持會議、擔任主席",
+    "partOfSpeech": "v.",
+    "definition": "act as president",
+    "explanation": "常用作動詞，表示「主持會議、擔任主席」。",
+    "exampleSentence": "In this lesson, \"preside\" is used with the meaning \"act as president.\"",
+    "exampleTranslation": "在這堂課中，「preside」使用的是「主持會議、擔任主席」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presidency",
+    "english": "presidency",
+    "chinese": "主席、總統的職位(任期)",
+    "partOfSpeech": "n.",
+    "definition": "the tenure of a president",
+    "explanation": "常用作名詞，表示「主席、總統的職位(任期)」。",
+    "exampleSentence": "In this lesson, \"presidency\" is used with the meaning \"the tenure of a president.\"",
+    "exampleTranslation": "在這堂課中，「presidency」使用的是「主席、總統的職位(任期)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "president",
+    "english": "president",
+    "chinese": "總統",
+    "partOfSpeech": "n.",
+    "definition": "an executive officer of a firm or corporation",
+    "explanation": "常用作名詞，表示「總統」。",
+    "exampleSentence": "In this lesson, \"president\" is used with the meaning \"an executive officer of a firm or corporation.\"",
+    "exampleTranslation": "在這堂課中，「president」使用的是「總統」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "president-elect",
+    "english": "president-elect",
+    "chinese": "候任總統",
+    "partOfSpeech": "n.",
+    "definition": "a person elected president who has not yet taken office",
+    "explanation": "常用作名詞，表示「候任總統」。",
+    "exampleSentence": "In this lesson, \"president-elect\" is used with the meaning \"a person elected president who has not yet taken office.\"",
+    "exampleTranslation": "在這堂課中，「president-elect」使用的是「候任總統」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "general vocabulary",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presidential",
+    "english": "presidential",
+    "chinese": "總統(制)的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to a president or presidency",
+    "explanation": "常用作形容詞，表示「總統(制)的」。",
+    "exampleSentence": "In this lesson, \"presidential\" is used with the meaning \"relating to a president or presidency.\"",
+    "exampleTranslation": "在這堂課中，「presidential」使用的是「總統(制)的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "press",
+    "english": "press",
+    "chinese": "新聞界、印刷出版業",
+    "partOfSpeech": "n.",
+    "definition": "the state of demanding notice or attention",
+    "explanation": "常用作名詞，表示「新聞界、印刷出版業」。",
+    "exampleSentence": "In this lesson, \"press\" is used with the meaning \"the state of demanding notice or attention.\"",
+    "exampleTranslation": "在這堂課中，「press」使用的是「新聞界、印刷出版業」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "press",
+    "english": "press",
+    "chinese": "按、壓、催迫",
+    "partOfSpeech": "v.",
+    "definition": "exert pressure or force to or upon; place between two surfaces and apply weight or pressure",
+    "explanation": "常用作動詞，表示「按、壓、催迫」。",
+    "exampleSentence": "In this lesson, \"press\" is used with the meaning \"exert pressure or force to or upon; place between two surfaces and apply weight or pressure.\"",
+    "exampleTranslation": "在這堂課中，「press」使用的是「按、壓、催迫」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pressure",
+    "english": "pressure",
+    "chinese": "壓力；對…施壓",
+    "partOfSpeech": "n./v.",
+    "definition": "an oppressive condition of physical or mental or social or economic distress; to cause to do through pressure or necessity, by physical, moral or intellectual means",
+    "explanation": "常用作名詞或動詞，表示「壓力；對…施壓」。",
+    "exampleSentence": "In this lesson, \"pressure\" is used with the meaning \"an oppressive condition of physical or mental or social or economic distress; to cause to do through pressure or necessity, by physical, moral or….\"",
+    "exampleTranslation": "在這堂課中，「pressure」使用的是「壓力；對…施壓」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prestige",
+    "english": "prestige",
+    "chinese": "聲望；受尊重的、令人敬仰的",
+    "partOfSpeech": "n./adj.",
+    "definition": "a high standing achieved through success or influence or wealth etc",
+    "explanation": "常用作名詞或形容詞，表示「聲望；受尊重的、令人敬仰的」。",
+    "exampleSentence": "In this lesson, \"prestige\" is used with the meaning \"a high standing achieved through success or influence or wealth etc.\"",
+    "exampleTranslation": "在這堂課中，「prestige」使用的是「聲望；受尊重的、令人敬仰的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prestigious",
+    "english": "prestigious",
+    "chinese": "有威望的",
+    "partOfSpeech": "adj.",
+    "definition": "having an illustrious reputation; respected",
+    "explanation": "常用作形容詞，表示「有威望的」。",
+    "exampleSentence": "In this lesson, \"prestigious\" is used with the meaning \"having an illustrious reputation; respected.\"",
+    "exampleTranslation": "在這堂課中，「prestigious」使用的是「有威望的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presumably",
+    "english": "presumably",
+    "chinese": "很可能、大概",
+    "partOfSpeech": "adv.",
+    "definition": "by reasonable assumption",
+    "explanation": "常用作副詞，表示「很可能、大概」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"presumably\" is used with the meaning \"by reasonable assumption.\"",
+    "exampleTranslation": "在這堂課中，「presumably」使用的是「很可能、大概」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "presume",
+    "english": "presume",
+    "chinese": "假設、推定",
+    "partOfSpeech": "v.",
+    "definition": "take to be the case or to be true; accept without verification or proof",
+    "explanation": "常用作動詞，表示「假設、推定」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"presume\" is used with the meaning \"take to be the case or to be true; accept without verification or proof.\"",
+    "exampleTranslation": "在這堂課中，「presume」使用的是「假設、推定」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pretend",
+    "english": "pretend",
+    "chinese": "假裝、扮作",
+    "partOfSpeech": "v.",
+    "definition": "represent fictitiously, as in a play, or pretend to be or act like; behave unnaturally or affectedly",
+    "explanation": "常用作動詞，表示「假裝、扮作」。",
+    "exampleSentence": "In this lesson, \"pretend\" is used with the meaning \"represent fictitiously, as in a play, or pretend to be or act like; behave unnaturally or affectedly.\"",
+    "exampleTranslation": "在這堂課中，「pretend」使用的是「假裝、扮作」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pretext",
+    "english": "pretext",
+    "chinese": "藉口、託辭",
+    "partOfSpeech": "n.",
+    "definition": "an artful or simulated semblance",
+    "explanation": "常用作名詞，表示「藉口、託辭」。",
+    "exampleSentence": "In this lesson, \"pretext\" is used with the meaning \"an artful or simulated semblance.\"",
+    "exampleTranslation": "在這堂課中，「pretext」使用的是「藉口、託辭」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pretty",
+    "english": "pretty",
+    "chinese": "漂亮的",
+    "partOfSpeech": "adj.",
+    "definition": "pleasing by delicacy or grace; not imposing",
+    "explanation": "常用作形容詞，表示「漂亮的」。",
+    "exampleSentence": "In this lesson, \"pretty\" is used with the meaning \"pleasing by delicacy or grace; not imposing.\"",
+    "exampleTranslation": "在這堂課中，「pretty」使用的是「漂亮的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pretty",
+    "english": "pretty",
+    "chinese": "相當、頗",
+    "partOfSpeech": "adv.",
+    "definition": "to certain extent or degree",
+    "explanation": "常用作副詞，表示「相當、頗」。",
+    "exampleSentence": "In this lesson, \"pretty\" is used with the meaning \"to certain extent or degree.\"",
+    "exampleTranslation": "在這堂課中，「pretty」使用的是「相當、頗」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prevail",
+    "english": "prevail",
+    "chinese": "普遍存在、流行、戰勝",
+    "partOfSpeech": "v.",
+    "definition": "be larger in number, quantity, power, status or importance",
+    "explanation": "常用作動詞，表示「普遍存在、流行、戰勝」。",
+    "exampleSentence": "In this lesson, \"prevail\" is used with the meaning \"be larger in number, quantity, power, status or importance.\"",
+    "exampleTranslation": "在這堂課中，「prevail」使用的是「普遍存在、流行、戰勝」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prevailing",
+    "english": "prevailing",
+    "chinese": "普遍的、盛行的",
+    "partOfSpeech": "adj.",
+    "definition": "most frequent or common",
+    "explanation": "常用作形容詞，表示「普遍的、盛行的」。",
+    "exampleSentence": "In this lesson, \"prevailing\" is used with the meaning \"most frequent or common.\"",
+    "exampleTranslation": "在這堂課中，「prevailing」使用的是「普遍的、盛行的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prevalent",
+    "english": "prevalent",
+    "chinese": "普遍的、流行的",
+    "partOfSpeech": "adj.",
+    "definition": "most frequent or common",
+    "explanation": "常用作形容詞，表示「普遍的、流行的」。",
+    "exampleSentence": "In this lesson, \"prevalent\" is used with the meaning \"most frequent or common.\"",
+    "exampleTranslation": "在這堂課中，「prevalent」使用的是「普遍的、流行的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prevent",
+    "english": "prevent",
+    "chinese": "阻礙、防止",
+    "partOfSpeech": "v.",
+    "definition": "keep from happening or arising; make impossible",
+    "explanation": "常用作動詞，表示「阻礙、防止」。",
+    "exampleSentence": "In this lesson, \"prevent\" is used with the meaning \"keep from happening or arising; make impossible.\"",
+    "exampleTranslation": "在這堂課中，「prevent」使用的是「阻礙、防止」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prevention",
+    "english": "prevention",
+    "chinese": "預防、阻止",
+    "partOfSpeech": "n.",
+    "definition": "the act of preventing",
+    "explanation": "常用作名詞，表示「預防、阻止」。",
+    "exampleSentence": "In this lesson, \"prevention\" is used with the meaning \"the act of preventing.\"",
+    "exampleTranslation": "在這堂課中，「prevention」使用的是「預防、阻止」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preventive",
+    "english": "preventive",
+    "chinese": "預防性的、防備的；預防措施或藥物",
+    "partOfSpeech": "adj./n.",
+    "definition": "preventing or contributing to the prevention of disease; remedy that prevents or slows the course of an illness or disease",
+    "explanation": "常用作形容詞或名詞，表示「預防性的、防備的；預防措施或藥物」。",
+    "exampleSentence": "In this lesson, \"preventive\" is used with the meaning \"preventing or contributing to the prevention of disease; remedy that prevents or slows the course of an illness or disease.\"",
+    "exampleTranslation": "在這堂課中，「preventive」使用的是「預防性的、防備的；預防措施或藥物」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "preview",
+    "english": "preview",
+    "chinese": "（電影或節目等的）預告；預習",
+    "partOfSpeech": "n./v.",
+    "definition": "an advertisement consisting of short scenes from a motion picture that will appear in the near future; watch (a movie or play) before it is released to the general public",
+    "explanation": "常用作名詞或動詞，表示「（電影或節目等的）預告；預習」。",
+    "exampleSentence": "In this lesson, \"preview\" is used with the meaning \"an advertisement consisting of short scenes from a motion picture that will appear in the near future; watch (a movie or play) before it is released….\"",
+    "exampleTranslation": "在這堂課中，「preview」使用的是「（電影或節目等的）預告；預習」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "previous",
+    "english": "previous",
+    "chinese": "先前的",
+    "partOfSpeech": "adj.",
+    "definition": "just preceding something else in time or order",
+    "explanation": "常用作形容詞，表示「先前的」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"previous\" is used with the meaning \"just preceding something else in time or order.\"",
+    "exampleTranslation": "在這堂課中，「previous」使用的是「先前的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prey",
+    "english": "prey",
+    "chinese": "獵物；捕食",
+    "partOfSpeech": "n./v.",
+    "definition": "a person who is the aim of an attack (especially a victim of ridicule or exploitation) by some hostile person or influence; profit from in an exploitatory manner",
+    "explanation": "常用作名詞或動詞，表示「獵物；捕食」。",
+    "exampleSentence": "In this lesson, \"prey\" is used with the meaning \"a person who is the aim of an attack (especially a victim of ridicule or exploitation) by some hostile person or influence; profit from in an….\"",
+    "exampleTranslation": "在這堂課中，「prey」使用的是「獵物；捕食」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "price",
+    "english": "price",
+    "chinese": "價格；訂價",
+    "partOfSpeech": "n./v.",
+    "definition": "the property of having material worth (often indicated by the amount of money something would bring if sold); determine the price of",
+    "explanation": "常用作名詞或動詞，表示「價格；訂價」。",
+    "exampleSentence": "In this lesson, \"price\" is used with the meaning \"the property of having material worth (often indicated by the amount of money something would bring if sold); determine the price of.\"",
+    "exampleTranslation": "在這堂課中，「price」使用的是「價格；訂價」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "priceless",
+    "english": "priceless",
+    "chinese": "極其貴重的、無價的",
+    "partOfSpeech": "adj.",
+    "definition": "having incalculable monetary, intellectual, or spiritual worth",
+    "explanation": "常用作形容詞，表示「極其貴重的、無價的」。",
+    "exampleSentence": "In this lesson, \"priceless\" is used with the meaning \"having incalculable monetary, intellectual, or spiritual worth.\"",
+    "exampleTranslation": "在這堂課中，「priceless」使用的是「極其貴重的、無價的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prick",
+    "english": "prick",
+    "chinese": "刺、扎；針刺感",
+    "partOfSpeech": "v./n.",
+    "definition": "make a small hole into, as with a needle or a thorn; cause a prickling sensation; insulting terms of address for people who are stupid or irritating or ridiculous",
+    "explanation": "常用作動詞或名詞，表示「刺、扎；針刺感」。",
+    "exampleSentence": "In this lesson, \"prick\" is used with the meaning \"make a small hole into, as with a needle or a thorn; cause a prickling sensation; insulting terms of address for people who are stupid or irritating….\"",
+    "exampleTranslation": "在這堂課中，「prick」使用的是「刺、扎；針刺感」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pride",
+    "english": "pride",
+    "chinese": "自豪、驕傲；以…而自豪",
+    "partOfSpeech": "n./v.",
+    "definition": "a feeling of self-respect and personal worth; be proud of",
+    "explanation": "常用作名詞或動詞，表示「自豪、驕傲；以…而自豪」。",
+    "exampleSentence": "In this lesson, \"pride\" is used with the meaning \"a feeling of self-respect and personal worth; be proud of.\"",
+    "exampleTranslation": "在這堂課中，「pride」使用的是「自豪、驕傲；以…而自豪」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "priest",
+    "english": "priest",
+    "chinese": "教士、牧師",
+    "partOfSpeech": "n.",
+    "definition": "a clergyman in Christian churches who has the authority to perform or administer various religious rites; one of the Holy Orders",
+    "explanation": "常用作名詞，表示「教士、牧師」。",
+    "exampleSentence": "In this lesson, \"priest\" is used with the meaning \"a clergyman in Christian churches who has the authority to perform or administer various religious rites; one of the Holy Orders.\"",
+    "exampleTranslation": "在這堂課中，「priest」使用的是「教士、牧師」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "primarily",
+    "english": "primarily",
+    "chinese": "主要地",
+    "partOfSpeech": "adv.",
+    "definition": "for the most part",
+    "explanation": "常用作副詞，表示「主要地」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"primarily\" is used with the meaning \"for the most part.\"",
+    "exampleTranslation": "在這堂課中，「primarily」使用的是「主要地」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "primary",
+    "english": "primary",
+    "chinese": "初級的、初等的",
+    "partOfSpeech": "adj.",
+    "definition": "of or being the essential or basic part",
+    "explanation": "常用作形容詞，表示「初級的、初等的」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"primary\" is used with the meaning \"of or being the essential or basic part.\"",
+    "exampleTranslation": "在這堂課中，「primary」使用的是「初級的、初等的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "primary",
+    "english": "primary",
+    "chinese": "(美國推舉黨內候選人的)初選",
+    "partOfSpeech": "n.",
+    "definition": "a preliminary election where delegates or nominees are chosen",
+    "explanation": "常用作名詞，表示「(美國推舉黨內候選人的)初選」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"primary\" is used with the meaning \"a preliminary election where delegates or nominees are chosen.\"",
+    "exampleTranslation": "在這堂課中，「primary」使用的是「(美國推舉黨內候選人的)初選」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "primary",
+    "english": "primary",
+    "chinese": "首要的、主要的、基本的",
+    "partOfSpeech": "adj.",
+    "definition": "most important element; of or being the essential or basic part",
+    "explanation": "常用作形容詞，表示「首要的、主要的、基本的」。",
+    "exampleSentence": "In this lesson, \"primary\" is used with the meaning \"most important element; of or being the essential or basic part.\"",
+    "exampleTranslation": "在這堂課中，「primary」使用的是「首要的、主要的、基本的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prime",
+    "english": "prime",
+    "chinese": "原始的、首位的",
+    "partOfSpeech": "adj.",
+    "definition": "first in rank or degree",
+    "explanation": "常用作形容詞，表示「原始的、首位的」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"prime\" is used with the meaning \"first in rank or degree.\"",
+    "exampleTranslation": "在這堂課中，「prime」使用的是「原始的、首位的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prime",
+    "english": "prime",
+    "chinese": "全盛時期",
+    "partOfSpeech": "n.",
+    "definition": "a natural number that has exactly two distinct natural number divisors: 1 and itself",
+    "explanation": "常用作名詞，表示「全盛時期」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"prime\" is used with the meaning \"a natural number that has exactly two distinct natural number divisors: 1 and itself.\"",
+    "exampleTranslation": "在這堂課中，「prime」使用的是「全盛時期」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "quantity",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prime",
+    "english": "prime",
+    "chinese": "使準備好",
+    "partOfSpeech": "v.",
+    "definition": "insert a primer into (a gun, mine, or charge) preparatory to detonation or firing",
+    "explanation": "常用作動詞，表示「使準備好」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"prime\" is used with the meaning \"insert a primer into (a gun, mine, or charge) preparatory to detonation or firing.\"",
+    "exampleTranslation": "在這堂課中，「prime」使用的是「使準備好」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "primitive",
+    "english": "primitive",
+    "chinese": "原始的",
+    "partOfSpeech": "adj.",
+    "definition": "of or created by one without formal training; simple or naive in style",
+    "explanation": "常用作形容詞，表示「原始的」。",
+    "exampleSentence": "In this lesson, \"primitive\" is used with the meaning \"of or created by one without formal training; simple or naive in style.\"",
+    "exampleTranslation": "在這堂課中，「primitive」使用的是「原始的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prince",
+    "english": "prince",
+    "chinese": "王子",
+    "partOfSpeech": "n.",
+    "definition": "a male member of a royal family other than the sovereign (especially the son of a sovereign)",
+    "explanation": "常用作名詞，表示「王子」。",
+    "exampleSentence": "In this lesson, \"prince\" is used with the meaning \"a male member of a royal family other than the sovereign (especially the son of a sovereign).\"",
+    "exampleTranslation": "在這堂課中，「prince」使用的是「王子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "princess",
+    "english": "princess",
+    "chinese": "公主",
+    "partOfSpeech": "n.",
+    "definition": "a female member of a royal family other than the queen (especially the daughter of a sovereign)",
+    "explanation": "常用作名詞，表示「公主」。",
+    "exampleSentence": "In this lesson, \"princess\" is used with the meaning \"a female member of a royal family other than the queen (especially the daughter of a sovereign).\"",
+    "exampleTranslation": "在這堂課中，「princess」使用的是「公主」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "principal",
+    "english": "principal",
+    "chinese": "最重要的、主要的",
+    "partOfSpeech": "adj.",
+    "definition": "most important element",
+    "explanation": "常用作形容詞，表示「最重要的、主要的」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"principal\" is used with the meaning \"most important element.\"",
+    "exampleTranslation": "在這堂課中，「principal」使用的是「最重要的、主要的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "principal",
+    "english": "principal",
+    "chinese": "校長、首長",
+    "partOfSpeech": "n.",
+    "definition": "the educator who has executive authority for a school",
+    "explanation": "常用作名詞，表示「校長、首長」。",
+    "exampleSentence": "In this lesson, \"principal\" is used with the meaning \"the educator who has executive authority for a school.\"",
+    "exampleTranslation": "在這堂課中，「principal」使用的是「校長、首長」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "principle",
+    "english": "principle",
+    "chinese": "原則",
+    "partOfSpeech": "n.",
+    "definition": "an explanation of the fundamental reasons (especially an explanation of the working of some device in terms of laws of nature)",
+    "explanation": "常用作名詞，表示「原則」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"principle\" is used with the meaning \"an explanation of the fundamental reasons (especially an explanation of the working of some device in terms of laws of nature).\"",
+    "exampleTranslation": "在這堂課中，「principle」使用的是「原則」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "print",
+    "english": "print",
+    "chinese": "印刷、用印刷體寫；印刷字體、印刷品",
+    "partOfSpeech": "v./n.",
+    "definition": "reproduce by printing; the text appearing in a book, newspaper, or other printed publication",
+    "explanation": "常用作動詞或名詞，表示「印刷、用印刷體寫；印刷字體、印刷品」。",
+    "exampleSentence": "In this lesson, \"print\" is used with the meaning \"reproduce by printing; the text appearing in a book, newspaper, or other printed publication.\"",
+    "exampleTranslation": "在這堂課中，「print」使用的是「印刷、用印刷體寫；印刷字體、印刷品」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "printer",
+    "english": "printer",
+    "chinese": "印表機",
+    "partOfSpeech": "n.",
+    "definition": "someone whose occupation is printing",
+    "explanation": "常用作名詞，表示「印表機」。",
+    "exampleSentence": "In this lesson, \"printer\" is used with the meaning \"someone whose occupation is printing.\"",
+    "exampleTranslation": "在這堂課中，「printer」使用的是「印表機」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prior",
+    "english": "prior",
+    "chinese": "先前的；小修道院男院長",
+    "partOfSpeech": "adj./n.",
+    "definition": "earlier in time; the head of a religious order; in an abbey the prior is next below the abbot",
+    "explanation": "常用作形容詞或名詞，表示「先前的；小修道院男院長」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"prior\" is used with the meaning \"earlier in time; the head of a religious order; in an abbey the prior is next below the abbot.\"",
+    "exampleTranslation": "在這堂課中，「prior」使用的是「先前的；小修道院男院長」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "priority",
+    "english": "priority",
+    "chinese": "優先處理的事、優先權",
+    "partOfSpeech": "n.",
+    "definition": "status established in order of importance or urgency",
+    "explanation": "常用作名詞，表示「優先處理的事、優先權」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"priority\" is used with the meaning \"status established in order of importance or urgency.\"",
+    "exampleTranslation": "在這堂課中，「priority」使用的是「優先處理的事、優先權」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prison",
+    "english": "prison",
+    "chinese": "監獄",
+    "partOfSpeech": "n.",
+    "definition": "a correctional institution where persons are confined while on trial or for punishment",
+    "explanation": "常用作名詞，表示「監獄」。",
+    "exampleSentence": "In this lesson, \"prison\" is used with the meaning \"a correctional institution where persons are confined while on trial or for punishment.\"",
+    "exampleTranslation": "在這堂課中，「prison」使用的是「監獄」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prisoner",
+    "english": "prisoner",
+    "chinese": "囚犯",
+    "partOfSpeech": "n.",
+    "definition": "a person who is confined; especially a prisoner of war",
+    "explanation": "常用作名詞，表示「囚犯」。",
+    "exampleSentence": "In this lesson, \"prisoner\" is used with the meaning \"a person who is confined; especially a prisoner of war.\"",
+    "exampleTranslation": "在這堂課中，「prisoner」使用的是「囚犯」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "privacy",
+    "english": "privacy",
+    "chinese": "隱私",
+    "partOfSpeech": "n.",
+    "definition": "the quality of being secluded from the presence or view of others",
+    "explanation": "常用作名詞，表示「隱私」。",
+    "exampleSentence": "In this lesson, \"privacy\" is used with the meaning \"the quality of being secluded from the presence or view of others.\"",
+    "exampleTranslation": "在這堂課中，「privacy」使用的是「隱私」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "private",
+    "english": "private",
+    "chinese": "私人的",
+    "partOfSpeech": "adj.",
+    "definition": "concerning things deeply private and personal",
+    "explanation": "常用作形容詞，表示「私人的」。",
+    "exampleSentence": "In this lesson, \"private\" is used with the meaning \"concerning things deeply private and personal.\"",
+    "exampleTranslation": "在這堂課中，「private」使用的是「私人的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "privatize",
+    "english": "privatize",
+    "chinese": "使私有化、將…私營化",
+    "partOfSpeech": "v.",
+    "definition": "change from governmental to private control or ownership",
+    "explanation": "常用作動詞，表示「使私有化、將…私營化」。",
+    "exampleSentence": "In this lesson, \"privatize\" is used with the meaning \"change from governmental to private control or ownership.\"",
+    "exampleTranslation": "在這堂課中，「privatize」使用的是「使私有化、將…私營化」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "privilege",
+    "english": "privilege",
+    "chinese": "特權、特殊待遇；優待",
+    "partOfSpeech": "n./v.",
+    "definition": "a right reserved exclusively by a particular person or group (especially a hereditary or official right); bestow a privilege upon",
+    "explanation": "常用作名詞或動詞，表示「特權、特殊待遇；優待」。",
+    "exampleSentence": "In this lesson, \"privilege\" is used with the meaning \"a right reserved exclusively by a particular person or group (especially a hereditary or official right); bestow a privilege upon.\"",
+    "exampleTranslation": "在這堂課中，「privilege」使用的是「特權、特殊待遇；優待」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prize",
+    "english": "prize",
+    "chinese": "獎",
+    "partOfSpeech": "n.",
+    "definition": "something given for victory or superiority in a contest or competition or for winning a lottery",
+    "explanation": "常用作名詞，表示「獎」。",
+    "exampleSentence": "In this lesson, \"prize\" is used with the meaning \"something given for victory or superiority in a contest or competition or for winning a lottery.\"",
+    "exampleTranslation": "在這堂課中，「prize」使用的是「獎」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pro",
+    "english": "pro",
+    "chinese": "職業選手； 職業的、專業的",
+    "partOfSpeech": "n./adj.",
+    "definition": "an athlete who plays for pay; in favor of (an action or proposal etc.)",
+    "explanation": "常用作名詞或形容詞，表示「職業選手； 職業的、專業的」。",
+    "exampleSentence": "In this lesson, \"pro\" is used with the meaning \"an athlete who plays for pay; in favor of (an action or proposal etc.).\"",
+    "exampleTranslation": "在這堂課中，「pro」使用的是「職業選手； 職業的、專業的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pro",
+    "english": "pro",
+    "chinese": "擁護、支持",
+    "partOfSpeech": "prep.",
+    "definition": "in favor of or supporting someone or something",
+    "explanation": "常用作介系詞，表示「擁護、支持」。",
+    "exampleSentence": "The teacher showed how to use \"pro\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「pro」。",
+    "difficulty": "B2",
+    "tags": [
+      "general vocabulary",
+      "preposition",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "probability",
+    "english": "probability",
+    "chinese": "可能性、很可能發生的事、機率",
+    "partOfSpeech": "n.",
+    "definition": "a measure of how likely it is that some event will occur; a number expressing the ratio of favorable cases to the whole number of cases possible",
+    "explanation": "常用作名詞，表示「可能性、很可能發生的事、機率」。",
+    "exampleSentence": "In this lesson, \"probability\" is used with the meaning \"a measure of how likely it is that some event will occur; a number expressing the ratio of favorable cases to the whole number of cases possible.\"",
+    "exampleTranslation": "在這堂課中，「probability」使用的是「可能性、很可能發生的事、機率」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "probable",
+    "english": "probable",
+    "chinese": "可能的",
+    "partOfSpeech": "adj.",
+    "definition": "likely but not certain to be or become true or real",
+    "explanation": "常用作形容詞，表示「可能的」。",
+    "exampleSentence": "In this lesson, \"probable\" is used with the meaning \"likely but not certain to be or become true or real.\"",
+    "exampleTranslation": "在這堂課中，「probable」使用的是「可能的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "probably",
+    "english": "probably",
+    "chinese": "大概、有可能",
+    "partOfSpeech": "adv.",
+    "definition": "with considerable certainty; without much doubt; easy to believe on the basis of available evidence",
+    "explanation": "常用作副詞，表示「大概、有可能」。",
+    "exampleSentence": "In this lesson, \"probably\" is used with the meaning \"with considerable certainty; without much doubt; easy to believe on the basis of available evidence.\"",
+    "exampleTranslation": "在這堂課中，「probably」使用的是「大概、有可能」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "probe",
+    "english": "probe",
+    "chinese": "追問、詳盡； 調查、探針",
+    "partOfSpeech": "v./n.",
+    "definition": "question or examine thoroughly and closely; an inquiry into unfamiliar or questionable activities; an investigation conducted using a flexible surgical instrument to explore an injury or a body cavity",
+    "explanation": "常用作動詞或名詞，表示「追問、詳盡； 調查、探針」。",
+    "exampleSentence": "In this lesson, \"probe\" is used with the meaning \"question or examine thoroughly and closely; an inquiry into unfamiliar or questionable activities; an investigation conducted using a flexible….\"",
+    "exampleTranslation": "在這堂課中，「probe」使用的是「追問、詳盡； 調查、探針」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "problem",
+    "english": "problem",
+    "chinese": "問題",
+    "partOfSpeech": "n.",
+    "definition": "a question raised for consideration or solution",
+    "explanation": "常用作名詞，表示「問題」。",
+    "exampleSentence": "In this lesson, \"problem\" is used with the meaning \"a question raised for consideration or solution.\"",
+    "exampleTranslation": "在這堂課中，「problem」使用的是「問題」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "procedure",
+    "english": "procedure",
+    "chinese": "程序、步驟",
+    "partOfSpeech": "n.",
+    "definition": "a set sequence of steps, part of larger computer program; a particular course of action intended to achieve a result",
+    "explanation": "常用作名詞，表示「程序、步驟」。",
+    "exampleSentence": "In this lesson, \"procedure\" is used with the meaning \"a set sequence of steps, part of larger computer program; a particular course of action intended to achieve a result.\"",
+    "exampleTranslation": "在這堂課中，「procedure」使用的是「程序、步驟」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proceed",
+    "english": "proceed",
+    "chinese": "繼續進行、前進",
+    "partOfSpeech": "v.",
+    "definition": "move ahead; travel onward in time or space",
+    "explanation": "常用作動詞，表示「繼續進行、前進」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"proceed\" is used with the meaning \"move ahead; travel onward in time or space.\"",
+    "exampleTranslation": "在這堂課中，「proceed」使用的是「繼續進行、前進」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proceeds",
+    "english": "proceeds",
+    "chinese": "收益",
+    "partOfSpeech": "n.",
+    "definition": "the income or profit arising from such transactions as the sale of land or other property",
+    "explanation": "常用作名詞，表示「收益」。",
+    "exampleSentence": "In this lesson, \"proceeds\" is used with the meaning \"the income or profit arising from such transactions as the sale of land or other property.\"",
+    "exampleTranslation": "在這堂課中，「proceeds」使用的是「收益」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proceeding",
+    "english": "proceeding",
+    "chinese": "訴訟、事件",
+    "partOfSpeech": "n.",
+    "definition": "the institution of a sequence of steps by which legal judgments are invoked",
+    "explanation": "常用作名詞，表示「訴訟、事件」。",
+    "exampleSentence": "In this lesson, \"proceeding\" is used with the meaning \"the institution of a sequence of steps by which legal judgments are invoked.\"",
+    "exampleTranslation": "在這堂課中，「proceeding」使用的是「訴訟、事件」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "process",
+    "english": "process",
+    "chinese": "過程；處理、加工",
+    "partOfSpeech": "n./v.",
+    "definition": "a particular course of action intended to achieve a result; subject to a process or treatment, with the aim of readying for some purpose, improving, or remedying a condition",
+    "explanation": "常用作名詞或動詞，表示「過程；處理、加工」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"process\" is used with the meaning \"a particular course of action intended to achieve a result; subject to a process or treatment, with the aim of readying for some purpose, improving….\"",
+    "exampleTranslation": "在這堂課中，「process」使用的是「過程；處理、加工」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "procession",
+    "english": "procession",
+    "chinese": "(人或車)行列、一隊人",
+    "partOfSpeech": "n.",
+    "definition": "an organized line of people or vehicles moving forward, especially as part of a ceremony",
+    "explanation": "常用作名詞，表示「(人或車)行列、一隊人」。",
+    "exampleSentence": "A long procession moved slowly through the town.",
+    "exampleTranslation": "一列長長的隊伍緩慢穿過城鎮。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "processor",
+    "english": "processor",
+    "chinese": "加工機、處理器",
+    "partOfSpeech": "n.",
+    "definition": "a business engaged in processing agricultural products and preparing them for market",
+    "explanation": "常用作名詞，表示「加工機、處理器」。",
+    "exampleSentence": "In this lesson, \"processor\" is used with the meaning \"a business engaged in processing agricultural products and preparing them for market.\"",
+    "exampleTranslation": "在這堂課中，「processor」使用的是「加工機、處理器」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proclaim",
+    "english": "proclaim",
+    "chinese": "宣佈、聲明",
+    "partOfSpeech": "v.",
+    "definition": "affirm or declare as an attribute or quality of; declare formally; declare someone to be something; of titles",
+    "explanation": "常用作動詞，表示「宣佈、聲明」。",
+    "exampleSentence": "In this lesson, \"proclaim\" is used with the meaning \"affirm or declare as an attribute or quality of; declare formally; declare someone to be something; of titles.\"",
+    "exampleTranslation": "在這堂課中，「proclaim」使用的是「宣佈、聲明」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "produce",
+    "english": "produce",
+    "chinese": "(尤指)農產品",
+    "partOfSpeech": "n.",
+    "definition": "fresh fruits and vegetable grown for the market",
+    "explanation": "常用作名詞，表示「(尤指)農產品」。",
+    "exampleSentence": "In this lesson, \"produce\" is used with the meaning \"fresh fruits and vegetable grown for the market.\"",
+    "exampleTranslation": "在這堂課中，「produce」使用的是「(尤指)農產品」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "produce",
+    "english": "produce",
+    "chinese": "製造、生產",
+    "partOfSpeech": "v.",
+    "definition": "create or manufacture a man-made product",
+    "explanation": "常用作動詞，表示「製造、生產」。",
+    "exampleSentence": "In this lesson, \"produce\" is used with the meaning \"create or manufacture a man-made product.\"",
+    "exampleTranslation": "在這堂課中，「produce」使用的是「製造、生產」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "producer",
+    "english": "producer",
+    "chinese": "生產者、製造商",
+    "partOfSpeech": "n.",
+    "definition": "someone who manufactures something",
+    "explanation": "常用作名詞，表示「生產者、製造商」。",
+    "exampleSentence": "In this lesson, \"producer\" is used with the meaning \"someone who manufactures something.\"",
+    "exampleTranslation": "在這堂課中，「producer」使用的是「生產者、製造商」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "product",
+    "english": "product",
+    "chinese": "產品",
+    "partOfSpeech": "n.",
+    "definition": "commodities offered for sale",
+    "explanation": "常用作名詞，表示「產品」。",
+    "exampleSentence": "In this lesson, \"product\" is used with the meaning \"commodities offered for sale.\"",
+    "exampleTranslation": "在這堂課中，「product」使用的是「產品」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "production",
+    "english": "production",
+    "chinese": "生產",
+    "partOfSpeech": "n.",
+    "definition": "the act or process of producing something",
+    "explanation": "常用作名詞，表示「生產」。",
+    "exampleSentence": "In this lesson, \"production\" is used with the meaning \"the act or process of producing something.\"",
+    "exampleTranslation": "在這堂課中，「production」使用的是「生產」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "productive",
+    "english": "productive",
+    "chinese": "生產的、多產的、有效益的",
+    "partOfSpeech": "adj.",
+    "definition": "yielding positive results; having the ability to produce or originate",
+    "explanation": "常用作形容詞，表示「生產的、多產的、有效益的」。",
+    "exampleSentence": "In this lesson, \"productive\" is used with the meaning \"yielding positive results; having the ability to produce or originate.\"",
+    "exampleTranslation": "在這堂課中，「productive」使用的是「生產的、多產的、有效益的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "productivity",
+    "english": "productivity",
+    "chinese": "生產率、生產量",
+    "partOfSpeech": "n.",
+    "definition": "the quality of being productive or having the power to produce",
+    "explanation": "常用作名詞，表示「生產率、生產量」。",
+    "exampleSentence": "In this lesson, \"productivity\" is used with the meaning \"the quality of being productive or having the power to produce.\"",
+    "exampleTranslation": "在這堂課中，「productivity」使用的是「生產率、生產量」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "profession",
+    "english": "profession",
+    "chinese": "職業",
+    "partOfSpeech": "n.",
+    "definition": "the body of people in a learned occupation",
+    "explanation": "常用作名詞，表示「職業」。",
+    "exampleSentence": "In this lesson, \"profession\" is used with the meaning \"the body of people in a learned occupation.\"",
+    "exampleTranslation": "在這堂課中，「profession」使用的是「職業」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "professional",
+    "english": "professional",
+    "chinese": "職業的、專業的；專家",
+    "partOfSpeech": "adj./n.",
+    "definition": "engaged in a profession or engaging in as a profession or means of livelihood; an authority qualified to teach apprentices",
+    "explanation": "常用作形容詞或名詞，表示「職業的、專業的；專家」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"professional\" is used with the meaning \"engaged in a profession or engaging in as a profession or means of livelihood; an authority qualified to teach apprentices.\"",
+    "exampleTranslation": "在這堂課中，「professional」使用的是「職業的、專業的；專家」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "professor",
+    "english": "professor",
+    "chinese": "教授",
+    "partOfSpeech": "n.",
+    "definition": "someone who is a member of the faculty at a college or university",
+    "explanation": "常用作名詞，表示「教授」。",
+    "exampleSentence": "In this lesson, \"professor\" is used with the meaning \"someone who is a member of the faculty at a college or university.\"",
+    "exampleTranslation": "在這堂課中，「professor」使用的是「教授」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proficiency",
+    "english": "proficiency",
+    "chinese": "熟練、精通",
+    "partOfSpeech": "n.",
+    "definition": "skillfulness in the command of fundamentals deriving from practice and familiarity",
+    "explanation": "常用作名詞，表示「熟練、精通」。",
+    "exampleSentence": "In this lesson, \"proficiency\" is used with the meaning \"skillfulness in the command of fundamentals deriving from practice and familiarity.\"",
+    "exampleTranslation": "在這堂課中，「proficiency」使用的是「熟練、精通」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proficient",
+    "english": "proficient",
+    "chinese": "熟練的、精通的",
+    "partOfSpeech": "adj.",
+    "definition": "having or showing knowledge and skill and aptitude",
+    "explanation": "常用作形容詞，表示「熟練的、精通的」。",
+    "exampleSentence": "In this lesson, \"proficient\" is used with the meaning \"having or showing knowledge and skill and aptitude.\"",
+    "exampleTranslation": "在這堂課中，「proficient」使用的是「熟練的、精通的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "profile",
+    "english": "profile",
+    "chinese": "側面像、人物簡介；寫…的概況",
+    "partOfSpeech": "n./v.",
+    "definition": "an analysis (often in graphical form) representing the extent to which something exhibits various characteristics; write about",
+    "explanation": "常用作名詞或動詞，表示「側面像、人物簡介；寫…的概況」。",
+    "exampleSentence": "In this lesson, \"profile\" is used with the meaning \"an analysis (often in graphical form) representing the extent to which something exhibits various characteristics; write about.\"",
+    "exampleTranslation": "在這堂課中，「profile」使用的是「側面像、人物簡介；寫…的概況」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "profit",
+    "english": "profit",
+    "chinese": "利潤、好處；獲益",
+    "partOfSpeech": "n./v.",
+    "definition": "the advantageous quality of being beneficial; derive a benefit from",
+    "explanation": "常用作名詞或動詞，表示「利潤、好處；獲益」。",
+    "exampleSentence": "In this lesson, \"profit\" is used with the meaning \"the advantageous quality of being beneficial; derive a benefit from.\"",
+    "exampleTranslation": "在這堂課中，「profit」使用的是「利潤、好處；獲益」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "profitable",
+    "english": "profitable",
+    "chinese": "獲利的、有益的",
+    "partOfSpeech": "adj.",
+    "definition": "yielding material gain or profit",
+    "explanation": "常用作形容詞，表示「獲利的、有益的」。",
+    "exampleSentence": "In this lesson, \"profitable\" is used with the meaning \"yielding material gain or profit.\"",
+    "exampleTranslation": "在這堂課中，「profitable」使用的是「獲利的、有益的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "profound",
+    "english": "profound",
+    "chinese": "深遠的、知識淵博的、艱深的",
+    "partOfSpeech": "adj.",
+    "definition": "showing intellectual penetration or emotional depth",
+    "explanation": "常用作形容詞，表示「深遠的、知識淵博的、艱深的」。",
+    "exampleSentence": "In this lesson, \"profound\" is used with the meaning \"showing intellectual penetration or emotional depth.\"",
+    "exampleTranslation": "在這堂課中，「profound」使用的是「深遠的、知識淵博的、艱深的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "program",
+    "english": "program",
+    "chinese": "節目；計畫",
+    "partOfSpeech": "n./v.",
+    "definition": "a series of steps to be carried out or goals to be accomplished; arrange a program of or for",
+    "explanation": "常用作名詞或動詞，表示「節目；計畫」。 特殊用法：英式英語一般寫作 programme，但電腦程式通常仍寫作 program；美式英語普遍使用 program。",
+    "exampleSentence": "In this lesson, \"program\" is used with the meaning \"a series of steps to be carried out or goals to be accomplished; arrange a program of or for.\"",
+    "exampleTranslation": "在這堂課中，「program」使用的是「節目；計畫」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary",
+      "special usage",
+      "British English",
+      "American English",
+      "spelling"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "progress",
+    "english": "progress",
+    "chinese": "進步",
+    "partOfSpeech": "n./v.",
+    "definition": "gradual improvement or growth or development; develop in a positive way",
+    "explanation": "常用作名詞或動詞，表示「進步」。",
+    "exampleSentence": "In this lesson, \"progress\" is used with the meaning \"gradual improvement or growth or development; develop in a positive way.\"",
+    "exampleTranslation": "在這堂課中，「progress」使用的是「進步」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "progressive",
+    "english": "progressive",
+    "chinese": "進步的、逐漸的；改革派",
+    "partOfSpeech": "adj./n.",
+    "definition": "gradually advancing in extent; a tense of verbs used in describing action that is on-going",
+    "explanation": "常用作形容詞或名詞，表示「進步的、逐漸的；改革派」。",
+    "exampleSentence": "In this lesson, \"progressive\" is used with the meaning \"gradually advancing in extent; a tense of verbs used in describing action that is on-going.\"",
+    "exampleTranslation": "在這堂課中，「progressive」使用的是「進步的、逐漸的；改革派」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prohibit",
+    "english": "prohibit",
+    "chinese": "(以法令)禁止",
+    "partOfSpeech": "v.",
+    "definition": "command against",
+    "explanation": "常用作動詞，表示「(以法令)禁止」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"prohibit\" is used with the meaning \"command against.\"",
+    "exampleTranslation": "在這堂課中，「prohibit」使用的是「(以法令)禁止」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prohibition",
+    "english": "prohibition",
+    "chinese": "(尤指通過法律的)禁止、禁令",
+    "partOfSpeech": "n.",
+    "definition": "the action of prohibiting or inhibiting or forbidding (or an instance thereof); a decree that prohibits something",
+    "explanation": "常用作名詞，表示「(尤指通過法律的)禁止、禁令」。",
+    "exampleSentence": "In this lesson, \"prohibition\" is used with the meaning \"the action of prohibiting or inhibiting or forbidding (or an instance thereof); a decree that prohibits something.\"",
+    "exampleTranslation": "在這堂課中，「prohibition」使用的是「(尤指通過法律的)禁止、禁令」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "project",
+    "english": "project",
+    "chinese": "計畫、估計、投射、展現",
+    "partOfSpeech": "v.",
+    "definition": "make or work out a plan for; devise; imagine; conceive of; see in one's mind",
+    "explanation": "常用作動詞，表示「計畫、估計、投射、展現」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"project\" is used with the meaning \"make or work out a plan for; devise; imagine; conceive of; see in one's mind.\"",
+    "exampleTranslation": "在這堂課中，「project」使用的是「計畫、估計、投射、展現」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "project",
+    "english": "project",
+    "chinese": "方案、計畫、(學生)研究",
+    "partOfSpeech": "n.",
+    "definition": "a planned undertaking",
+    "explanation": "常用作名詞，表示「方案、計畫、(學生)研究」。",
+    "exampleSentence": "In this lesson, \"project\" is used with the meaning \"a planned undertaking.\"",
+    "exampleTranslation": "在這堂課中，「project」使用的是「方案、計畫、(學生)研究」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "projection",
+    "english": "projection",
+    "chinese": "預測、投射",
+    "partOfSpeech": "n.",
+    "definition": "a prediction made by extrapolating from past observations",
+    "explanation": "常用作名詞，表示「預測、投射」。",
+    "exampleSentence": "In this lesson, \"projection\" is used with the meaning \"a prediction made by extrapolating from past observations.\"",
+    "exampleTranslation": "在這堂課中，「projection」使用的是「預測、投射」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proliferate",
+    "english": "proliferate",
+    "chinese": "迅速繁殖、猛增",
+    "partOfSpeech": "v.",
+    "definition": "grow rapidly",
+    "explanation": "常用作動詞，表示「迅速繁殖、猛增」。",
+    "exampleSentence": "In this lesson, \"proliferate\" is used with the meaning \"grow rapidly.\"",
+    "exampleTranslation": "在這堂課中，「proliferate」使用的是「迅速繁殖、猛增」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prolong",
+    "english": "prolong",
+    "chinese": "延長",
+    "partOfSpeech": "v.",
+    "definition": "lengthen in time; cause to be or last longer",
+    "explanation": "常用作動詞，表示「延長」。",
+    "exampleSentence": "In this lesson, \"prolong\" is used with the meaning \"lengthen in time; cause to be or last longer.\"",
+    "exampleTranslation": "在這堂課中，「prolong」使用的是「延長」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prominent",
+    "english": "prominent",
+    "chinese": "重要的、著名的",
+    "partOfSpeech": "adj.",
+    "definition": "conspicuous in position or importance",
+    "explanation": "常用作形容詞，表示「重要的、著名的」。",
+    "exampleSentence": "In this lesson, \"prominent\" is used with the meaning \"conspicuous in position or importance.\"",
+    "exampleTranslation": "在這堂課中，「prominent」使用的是「重要的、著名的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "promise",
+    "english": "promise",
+    "chinese": "承諾、答應",
+    "partOfSpeech": "v./n.",
+    "definition": "promise to undertake or give; give grounds for expectations; a verbal commitment by one person to another agreeing to do (or not to do) something in the future",
+    "explanation": "常用作動詞或名詞，表示「承諾、答應」。",
+    "exampleSentence": "In this lesson, \"promise\" is used with the meaning \"promise to undertake or give; give grounds for expectations; a verbal commitment by one person to another agreeing to do (or not to do) something in….\"",
+    "exampleTranslation": "在這堂課中，「promise」使用的是「承諾、答應」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "promising",
+    "english": "promising",
+    "chinese": "有希望的、有前途的",
+    "partOfSpeech": "adj.",
+    "definition": "likely to turn out well in the future",
+    "explanation": "常用作形容詞，表示「有希望的、有前途的」。",
+    "exampleSentence": "In this lesson, \"promising\" is used with the meaning \"likely to turn out well in the future.\"",
+    "exampleTranslation": "在這堂課中，「promising」使用的是「有希望的、有前途的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "promote",
+    "english": "promote",
+    "chinese": "促進、推動",
+    "partOfSpeech": "v.",
+    "definition": "make publicity for; try to sell (a product); give a promotion to or assign to a higher position",
+    "explanation": "常用作動詞，表示「促進、推動」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"promote\" is used with the meaning \"make publicity for; try to sell (a product); give a promotion to or assign to a higher position.\"",
+    "exampleTranslation": "在這堂課中，「promote」使用的是「促進、推動」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "promotion",
+    "english": "promotion",
+    "chinese": "提升、晉升、促銷活動",
+    "partOfSpeech": "n.",
+    "definition": "encouragement of the progress or growth or acceptance of something; the advancement of some enterprise",
+    "explanation": "常用作名詞，表示「提升、晉升、促銷活動」。",
+    "exampleSentence": "In this lesson, \"promotion\" is used with the meaning \"encouragement of the progress or growth or acceptance of something; the advancement of some enterprise.\"",
+    "exampleTranslation": "在這堂課中，「promotion」使用的是「提升、晉升、促銷活動」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prompt",
+    "english": "prompt",
+    "chinese": "促使",
+    "partOfSpeech": "v.",
+    "definition": "give an incentive for action",
+    "explanation": "常用作動詞，表示「促使」。",
+    "exampleSentence": "In this lesson, \"prompt\" is used with the meaning \"give an incentive for action.\"",
+    "exampleTranslation": "在這堂課中，「prompt」使用的是「促使」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prompt",
+    "english": "prompt",
+    "chinese": "迅速的",
+    "partOfSpeech": "adj.",
+    "definition": "ready and willing or quick to act",
+    "explanation": "常用作形容詞，表示「迅速的」。",
+    "exampleSentence": "In this lesson, \"prompt\" is used with the meaning \"ready and willing or quick to act.\"",
+    "exampleTranslation": "在這堂課中，「prompt」使用的是「迅速的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prompt",
+    "english": "prompt",
+    "chinese": "提示",
+    "partOfSpeech": "n.",
+    "definition": "a cue given to a performer (usually the beginning of the next line to be spoken)",
+    "explanation": "常用作名詞，表示「提示」。",
+    "exampleSentence": "In this lesson, \"prompt\" is used with the meaning \"a cue given to a performer (usually the beginning of the next line to be spoken).\"",
+    "exampleTranslation": "在這堂課中，「prompt」使用的是「提示」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prone",
+    "english": "prone",
+    "chinese": "易於遭受、有做(壞事)的傾向",
+    "partOfSpeech": "adj.",
+    "definition": "having a tendency (to); often used in combination",
+    "explanation": "常用作形容詞，表示「易於遭受、有做(壞事)的傾向」。",
+    "exampleSentence": "In this lesson, \"prone\" is used with the meaning \"having a tendency (to); often used in combination.\"",
+    "exampleTranslation": "在這堂課中，「prone」使用的是「易於遭受、有做(壞事)的傾向」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pronoun",
+    "english": "pronoun",
+    "chinese": "代名詞",
+    "partOfSpeech": "n.",
+    "definition": "a function word that is used in place of a noun or noun phrase",
+    "explanation": "常用作名詞，表示「代名詞」。",
+    "exampleSentence": "In this lesson, \"pronoun\" is used with the meaning \"a function word that is used in place of a noun or noun phrase.\"",
+    "exampleTranslation": "在這堂課中，「pronoun」使用的是「代名詞」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pronounce",
+    "english": "pronounce",
+    "chinese": "宣告、發音",
+    "partOfSpeech": "v.",
+    "definition": "speak, pronounce, or utter in a certain way; pronounce judgment on",
+    "explanation": "常用作動詞，表示「宣告、發音」。",
+    "exampleSentence": "In this lesson, \"pronounce\" is used with the meaning \"speak, pronounce, or utter in a certain way; pronounce judgment on.\"",
+    "exampleTranslation": "在這堂課中，「pronounce」使用的是「宣告、發音」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "pronunciation",
+    "english": "pronunciation",
+    "chinese": "發音",
+    "partOfSpeech": "n.",
+    "definition": "the manner in which someone utters a word",
+    "explanation": "常用作名詞，表示「發音」。",
+    "exampleSentence": "In this lesson, \"pronunciation\" is used with the meaning \"the manner in which someone utters a word.\"",
+    "exampleTranslation": "在這堂課中，「pronunciation」使用的是「發音」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proof",
+    "english": "proof",
+    "chinese": "證據、證實",
+    "partOfSpeech": "n.",
+    "definition": "any factual evidence that helps to establish the truth of something; the act of validating; finding or testing the truth of something",
+    "explanation": "常用作名詞，表示「證據、證實」。",
+    "exampleSentence": "In this lesson, \"proof\" is used with the meaning \"any factual evidence that helps to establish the truth of something; the act of validating; finding or testing the truth of something.\"",
+    "exampleTranslation": "在這堂課中，「proof」使用的是「證據、證實」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proof",
+    "english": "proof",
+    "chinese": "防…的",
+    "partOfSpeech": "adj.",
+    "definition": "able to withstand",
+    "explanation": "常用作形容詞，表示「防…的」。",
+    "exampleSentence": "In this lesson, \"proof\" is used with the meaning \"able to withstand.\"",
+    "exampleTranslation": "在這堂課中，「proof」使用的是「防…的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prop",
+    "english": "prop",
+    "chinese": "支撐",
+    "partOfSpeech": "v.",
+    "definition": "support by placing against something solid or rigid",
+    "explanation": "常用作動詞，表示「支撐」。",
+    "exampleSentence": "In this lesson, \"prop\" is used with the meaning \"support by placing against something solid or rigid.\"",
+    "exampleTranslation": "在這堂課中，「prop」使用的是「支撐」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prop",
+    "english": "prop",
+    "chinese": "(戲劇或電影中的)道具",
+    "partOfSpeech": "n.",
+    "definition": "a support placed beneath or against something to keep it from shaking or falling",
+    "explanation": "常用作名詞，表示「(戲劇或電影中的)道具」。",
+    "exampleSentence": "In this lesson, \"prop\" is used with the meaning \"a support placed beneath or against something to keep it from shaking or falling.\"",
+    "exampleTranslation": "在這堂課中，「prop」使用的是「(戲劇或電影中的)道具」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "propaganda",
+    "english": "propaganda",
+    "chinese": "宣傳、鼓吹",
+    "partOfSpeech": "n.",
+    "definition": "information that is spread for the purpose of promoting some cause",
+    "explanation": "常用作名詞，表示「宣傳、鼓吹」。",
+    "exampleSentence": "In this lesson, \"propaganda\" is used with the meaning \"information that is spread for the purpose of promoting some cause.\"",
+    "exampleTranslation": "在這堂課中，「propaganda」使用的是「宣傳、鼓吹」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "propagate",
+    "english": "propagate",
+    "chinese": "宣傳、繁殖",
+    "partOfSpeech": "v.",
+    "definition": "multiply sexually or asexually; cause to become widely known",
+    "explanation": "常用作動詞，表示「宣傳、繁殖」。",
+    "exampleSentence": "In this lesson, \"propagate\" is used with the meaning \"multiply sexually or asexually; cause to become widely known.\"",
+    "exampleTranslation": "在這堂課中，「propagate」使用的是「宣傳、繁殖」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "propel",
+    "english": "propel",
+    "chinese": "推動、驅使",
+    "partOfSpeech": "v.",
+    "definition": "cause to move forward with force; give an incentive for action",
+    "explanation": "常用作動詞，表示「推動、驅使」。",
+    "exampleSentence": "In this lesson, \"propel\" is used with the meaning \"cause to move forward with force; give an incentive for action.\"",
+    "exampleTranslation": "在這堂課中，「propel」使用的是「推動、驅使」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "propeller",
+    "english": "propeller",
+    "chinese": "螺旋槳",
+    "partOfSpeech": "n.",
+    "definition": "a mechanical device that rotates to push against air or water",
+    "explanation": "常用作名詞，表示「螺旋槳」。",
+    "exampleSentence": "In this lesson, \"propeller\" is used with the meaning \"a mechanical device that rotates to push against air or water.\"",
+    "exampleTranslation": "在這堂課中，「propeller」使用的是「螺旋槳」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proper",
+    "english": "proper",
+    "chinese": "正確的、恰當的",
+    "partOfSpeech": "adj.",
+    "definition": "appropriate for a condition or purpose or occasion or a person's character, needs; marked by suitability or rightness or appropriateness",
+    "explanation": "常用作形容詞，表示「正確的、恰當的」。",
+    "exampleSentence": "In this lesson, \"proper\" is used with the meaning \"appropriate for a condition or purpose or occasion or a person's character, needs; marked by suitability or rightness or appropriateness.\"",
+    "exampleTranslation": "在這堂課中，「proper」使用的是「正確的、恰當的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "property",
+    "english": "property",
+    "chinese": "財產、房地產",
+    "partOfSpeech": "n.",
+    "definition": "something owned; any tangible or intangible possession that is owned by someone",
+    "explanation": "常用作名詞，表示「財產、房地產」。",
+    "exampleSentence": "In this lesson, \"property\" is used with the meaning \"something owned; any tangible or intangible possession that is owned by someone.\"",
+    "exampleTranslation": "在這堂課中，「property」使用的是「財產、房地產」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "prophet",
+    "english": "prophet",
+    "chinese": "先知、預言者、倡導者",
+    "partOfSpeech": "n.",
+    "definition": "an authoritative person who divines the future",
+    "explanation": "常用作名詞，表示「先知、預言者、倡導者」。",
+    "exampleSentence": "In this lesson, \"prophet\" is used with the meaning \"an authoritative person who divines the future.\"",
+    "exampleTranslation": "在這堂課中，「prophet」使用的是「先知、預言者、倡導者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proportion",
+    "english": "proportion",
+    "chinese": "部分、比例",
+    "partOfSpeech": "n.",
+    "definition": "harmonious arrangement or relation of parts or elements within a whole (as in a design); the relation between things (or parts of things) with respect to their comparative quantity, magnitude, or degree",
+    "explanation": "常用作名詞，表示「部分、比例」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"proportion\" is used with the meaning \"harmonious arrangement or relation of parts or elements within a whole (as in a design); the relation between things (or parts of things) with….\"",
+    "exampleTranslation": "在這堂課中，「proportion」使用的是「部分、比例」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proportional",
+    "english": "proportional",
+    "chinese": "相稱的、成比例的",
+    "partOfSpeech": "adj.",
+    "definition": "properly related in size or degree or other measurable characteristics; usually followed by `to'",
+    "explanation": "常用作形容詞，表示「相稱的、成比例的」。",
+    "exampleSentence": "In this lesson, \"proportional\" is used with the meaning \"properly related in size or degree or other measurable characteristics; usually followed by `to'.\"",
+    "exampleTranslation": "在這堂課中，「proportional」使用的是「相稱的、成比例的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "proposal",
+    "english": "proposal",
+    "chinese": "提案、求婚",
+    "partOfSpeech": "n.",
+    "definition": "an offer of marriage; something proposed (such as a plan or assumption)",
+    "explanation": "常用作名詞，表示「提案、求婚」。",
+    "exampleSentence": "In this lesson, \"proposal\" is used with the meaning \"an offer of marriage; something proposed (such as a plan or assumption).\"",
+    "exampleTranslation": "在這堂課中，「proposal」使用的是「提案、求婚」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "propose",
+    "english": "propose",
+    "chinese": "提出建議、求婚",
+    "partOfSpeech": "v.",
+    "definition": "ask (someone) to marry you; make a proposal, declare a plan for something",
+    "explanation": "常用作動詞，表示「提出建議、求婚」。",
+    "exampleSentence": "In this lesson, \"propose\" is used with the meaning \"ask (someone) to marry you; make a proposal, declare a plan for something.\"",
+    "exampleTranslation": "在這堂課中，「propose」使用的是「提出建議、求婚」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  }
+]

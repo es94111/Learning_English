@@ -1,0 +1,3640 @@
+[
+  {
+    "contentType": "word",
+    "title": "entertain",
+    "english": "entertain",
+    "chinese": "娛樂、款待",
+    "partOfSpeech": "v.",
+    "definition": "provide entertainment for",
+    "explanation": "常用作動詞，表示「娛樂、款待」。",
+    "exampleSentence": "In this lesson, \"entertain\" is used with the meaning \"provide entertainment for.\"",
+    "exampleTranslation": "在這堂課中，「entertain」使用的是「娛樂、款待」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entertainer",
+    "english": "entertainer",
+    "chinese": "藝人、表演者",
+    "partOfSpeech": "n.",
+    "definition": "a person who tries to please or amuse",
+    "explanation": "常用作名詞，表示「藝人、表演者」。",
+    "exampleSentence": "In this lesson, \"entertainer\" is used with the meaning \"a person who tries to please or amuse.\"",
+    "exampleTranslation": "在這堂課中，「entertainer」使用的是「藝人、表演者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entertainment",
+    "english": "entertainment",
+    "chinese": "娛樂(活動)",
+    "partOfSpeech": "n.",
+    "definition": "an activity that is diverting and that holds the attention",
+    "explanation": "常用作名詞，表示「娛樂(活動)」。",
+    "exampleSentence": "In this lesson, \"entertainment\" is used with the meaning \"an activity that is diverting and that holds the attention.\"",
+    "exampleTranslation": "在這堂課中，「entertainment」使用的是「娛樂(活動)」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "enthusiasm",
+    "english": "enthusiasm",
+    "chinese": "熱忱",
+    "partOfSpeech": "n.",
+    "definition": "a feeling of excitement",
+    "explanation": "常用作名詞，表示「熱忱」。",
+    "exampleSentence": "In this lesson, \"enthusiasm\" is used with the meaning \"a feeling of excitement.\"",
+    "exampleTranslation": "在這堂課中，「enthusiasm」使用的是「熱忱」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "enthusiast",
+    "english": "enthusiast",
+    "chinese": "熱衷…的人",
+    "partOfSpeech": "n.",
+    "definition": "an ardent and enthusiastic supporter of some person or activity",
+    "explanation": "常用作名詞，表示「熱衷…的人」。",
+    "exampleSentence": "In this lesson, \"enthusiast\" is used with the meaning \"an ardent and enthusiastic supporter of some person or activity.\"",
+    "exampleTranslation": "在這堂課中，「enthusiast」使用的是「熱衷…的人」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "enthusiastic",
+    "english": "enthusiastic",
+    "chinese": "有熱忱的",
+    "partOfSpeech": "adj.",
+    "definition": "having or showing great excitement and interest",
+    "explanation": "常用作形容詞，表示「有熱忱的」。",
+    "exampleSentence": "In this lesson, \"enthusiastic\" is used with the meaning \"having or showing great excitement and interest.\"",
+    "exampleTranslation": "在這堂課中，「enthusiastic」使用的是「有熱忱的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entire",
+    "english": "entire",
+    "chinese": "全部的",
+    "partOfSpeech": "adj.",
+    "definition": "constituting the undiminished entirety; lacking nothing essential especially not damaged",
+    "explanation": "常用作形容詞，表示「全部的」。",
+    "exampleSentence": "In this lesson, \"entire\" is used with the meaning \"constituting the undiminished entirety; lacking nothing essential especially not damaged.\"",
+    "exampleTranslation": "在這堂課中，「entire」使用的是「全部的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entitle",
+    "english": "entitle",
+    "chinese": "使有資格、權利；命名",
+    "partOfSpeech": "v.",
+    "definition": "give the right to; give a title to",
+    "explanation": "常用作動詞，表示「使有資格、權利；命名」。",
+    "exampleSentence": "In this lesson, \"entitle\" is used with the meaning \"give the right to; give a title to.\"",
+    "exampleTranslation": "在這堂課中，「entitle」使用的是「使有資格、權利；命名」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entity",
+    "english": "entity",
+    "chinese": "實體、獨立存在體",
+    "partOfSpeech": "n.",
+    "definition": "that which is perceived or known or inferred to have its own distinct existence (living or nonliving)",
+    "explanation": "常用作名詞，表示「實體、獨立存在體」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"entity\" is used with the meaning \"that which is perceived or known or inferred to have its own distinct existence (living or nonliving).\"",
+    "exampleTranslation": "在這堂課中，「entity」使用的是「實體、獨立存在體」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "general",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entrance",
+    "english": "entrance",
+    "chinese": "入口",
+    "partOfSpeech": "n.",
+    "definition": "something that provides access (to get in or get out)",
+    "explanation": "常用作名詞，表示「入口」。",
+    "exampleSentence": "In this lesson, \"entrance\" is used with the meaning \"something that provides access (to get in or get out).\"",
+    "exampleTranslation": "在這堂課中，「entrance」使用的是「入口」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entrepreneur",
+    "english": "entrepreneur",
+    "chinese": "企業家、創業者",
+    "partOfSpeech": "n.",
+    "definition": "someone who organizes a business venture and assumes the risk for it",
+    "explanation": "常用作名詞，表示「企業家、創業者」。",
+    "exampleSentence": "In this lesson, \"entrepreneur\" is used with the meaning \"someone who organizes a business venture and assumes the risk for it.\"",
+    "exampleTranslation": "在這堂課中，「entrepreneur」使用的是「企業家、創業者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "entry",
+    "english": "entry",
+    "chinese": "進入、入口；條目",
+    "partOfSpeech": "n.",
+    "definition": "something that provides access (to get in or get out); the act of entering",
+    "explanation": "常用作名詞，表示「進入、入口；條目」。",
+    "exampleSentence": "In this lesson, \"entry\" is used with the meaning \"something that provides access (to get in or get out); the act of entering.\"",
+    "exampleTranslation": "在這堂課中，「entry」使用的是「進入、入口；條目」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "envelope",
+    "english": "envelope",
+    "chinese": "信封",
+    "partOfSpeech": "n.",
+    "definition": "a flat (usually rectangular) container for a letter, thin package, etc",
+    "explanation": "常用作名詞，表示「信封」。",
+    "exampleSentence": "In this lesson, \"envelope\" is used with the meaning \"a flat (usually rectangular) container for a letter, thin package, etc.\"",
+    "exampleTranslation": "在這堂課中，「envelope」使用的是「信封」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "envious",
+    "english": "envious",
+    "chinese": "羨慕的、嫉妒的",
+    "partOfSpeech": "adj.",
+    "definition": "showing extreme cupidity; painfully desirous of another's advantages",
+    "explanation": "常用作形容詞，表示「羨慕的、嫉妒的」。",
+    "exampleSentence": "In this lesson, \"envious\" is used with the meaning \"showing extreme cupidity; painfully desirous of another's advantages.\"",
+    "exampleTranslation": "在這堂課中，「envious」使用的是「羨慕的、嫉妒的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "environment",
+    "english": "environment",
+    "chinese": "環境",
+    "partOfSpeech": "n.",
+    "definition": "the area in which something exists or lives",
+    "explanation": "常用作名詞，表示「環境」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"environment\" is used with the meaning \"the area in which something exists or lives.\"",
+    "exampleTranslation": "在這堂課中，「environment」使用的是「環境」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "environmental",
+    "english": "environmental",
+    "chinese": "環境的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to the external conditions or surroundings",
+    "explanation": "常用作形容詞，表示「環境的」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"environmental\" is used with the meaning \"of or relating to the external conditions or surroundings.\"",
+    "exampleTranslation": "在這堂課中，「environmental」使用的是「環境的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "environmentalist",
+    "english": "environmentalist",
+    "chinese": "環保主義者、環保人士",
+    "partOfSpeech": "n.",
+    "definition": "someone who works to protect the environment from destruction or pollution",
+    "explanation": "常用作名詞，表示「環保主義者、環保人士」。",
+    "exampleSentence": "In this lesson, \"environmentalist\" is used with the meaning \"someone who works to protect the environment from destruction or pollution.\"",
+    "exampleTranslation": "在這堂課中，「environmentalist」使用的是「環保主義者、環保人士」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "envisage",
+    "english": "envisage",
+    "chinese": "想像、設想",
+    "partOfSpeech": "v.",
+    "definition": "form a mental image of something that is not present or that is not the case",
+    "explanation": "常用作動詞，表示「想像、設想」。",
+    "exampleSentence": "In this lesson, \"envisage\" is used with the meaning \"form a mental image of something that is not present or that is not the case.\"",
+    "exampleTranslation": "在這堂課中，「envisage」使用的是「想像、設想」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "envoy",
+    "english": "envoy",
+    "chinese": "外交使節",
+    "partOfSpeech": "n.",
+    "definition": "a diplomat having less authority than an ambassador",
+    "explanation": "常用作名詞，表示「外交使節」。",
+    "exampleSentence": "In this lesson, \"envoy\" is used with the meaning \"a diplomat having less authority than an ambassador.\"",
+    "exampleTranslation": "在這堂課中，「envoy」使用的是「外交使節」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "envy",
+    "english": "envy",
+    "chinese": "羨慕、妒忌",
+    "partOfSpeech": "n./v.",
+    "definition": "a feeling of grudging admiration and desire to have something that is possessed by another; be envious of; set one's heart on",
+    "explanation": "常用作名詞或動詞，表示「羨慕、妒忌」。",
+    "exampleSentence": "In this lesson, \"envy\" is used with the meaning \"a feeling of grudging admiration and desire to have something that is possessed by another; be envious of; set one's heart on.\"",
+    "exampleTranslation": "在這堂課中，「envy」使用的是「羨慕、妒忌」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "enzyme",
+    "english": "enzyme",
+    "chinese": "酶、酵素",
+    "partOfSpeech": "n.",
+    "definition": "any of several complex proteins that are produced by cells and act as catalysts in specific biochemical reactions",
+    "explanation": "常用作名詞，表示「酶、酵素」。",
+    "exampleSentence": "In this lesson, \"enzyme\" is used with the meaning \"any of several complex proteins that are produced by cells and act as catalysts in specific biochemical reactions.\"",
+    "exampleTranslation": "在這堂課中，「enzyme」使用的是「酶、酵素」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "epic",
+    "english": "epic",
+    "chinese": "史詩；史詩的、壯麗的",
+    "partOfSpeech": "n./adj.",
+    "definition": "a long narrative poem telling of a hero's deeds; very imposing or impressive; surpassing the ordinary (especially in size or scale)",
+    "explanation": "常用作名詞或形容詞，表示「史詩；史詩的、壯麗的」。",
+    "exampleSentence": "In this lesson, \"epic\" is used with the meaning \"a long narrative poem telling of a hero's deeds; very imposing or impressive; surpassing the ordinary (especially in size or scale).\"",
+    "exampleTranslation": "在這堂課中，「epic」使用的是「史詩；史詩的、壯麗的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "epidemic",
+    "english": "epidemic",
+    "chinese": "流行疾病；氾濫的",
+    "partOfSpeech": "n./adj.",
+    "definition": "a widespread outbreak of an infectious disease; many people are infected at the same time; of disease or anything resembling a disease; attacking or affecting many individuals in a community or a population simultaneously",
+    "explanation": "常用作名詞或形容詞，表示「流行疾病；氾濫的」。",
+    "exampleSentence": "In this lesson, \"epidemic\" is used with the meaning \"a widespread outbreak of an infectious disease; many people are infected at the same time; of disease or anything resembling a disease; attacking or….\"",
+    "exampleTranslation": "在這堂課中，「epidemic」使用的是「流行疾病；氾濫的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "episode",
+    "english": "episode",
+    "chinese": "一個事件、一集(劇)",
+    "partOfSpeech": "n.",
+    "definition": "a happening that is distinctive in a series of related events",
+    "explanation": "常用作名詞，表示「一個事件、一集(劇)」。",
+    "exampleSentence": "In this lesson, \"episode\" is used with the meaning \"a happening that is distinctive in a series of related events.\"",
+    "exampleTranslation": "在這堂課中，「episode」使用的是「一個事件、一集(劇)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "epoch",
+    "english": "epoch",
+    "chinese": "時代、紀元",
+    "partOfSpeech": "n.",
+    "definition": "a period marked by distinctive character or reckoned from a fixed point or event; a unit of geological time that is a subdivision of a period and is itself divided into ages",
+    "explanation": "常用作名詞，表示「時代、紀元」。",
+    "exampleSentence": "In this lesson, \"epoch\" is used with the meaning \"a period marked by distinctive character or reckoned from a fixed point or event; a unit of geological time that is a subdivision of a period and is….\"",
+    "exampleTranslation": "在這堂課中，「epoch」使用的是「時代、紀元」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "EQ",
+    "english": "EQ",
+    "chinese": "情緒商數",
+    "partOfSpeech": "n.",
+    "definition": "the atomic weight of an element that has the same combining capacity as a given weight of another element; the standard is 8 for oxygen",
+    "explanation": "常用作名詞，表示「情緒商數」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 emotional quotient。",
+    "exampleSentence": "In this lesson, \"EQ\" is used with the meaning \"the atomic weight of an element that has the same combining capacity as a given weight of another element; the standard is 8 for oxygen.\"",
+    "exampleTranslation": "在這堂課中，「EQ」使用的是「情緒商數」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equal",
+    "english": "equal",
+    "chinese": "相等的；相等；相等的人事物",
+    "partOfSpeech": "adj./v./n.",
+    "definition": "having the same quantity, value, or measure as another; be identical or equivalent to; a person who is of equal standing with another in a group",
+    "explanation": "常用作形容詞、動詞或名詞，表示「相等的；相等；相等的人事物」。",
+    "exampleSentence": "In this lesson, \"equal\" is used with the meaning \"having the same quantity, value, or measure as another; be identical or equivalent to; a person who is of equal standing with another in a group.\"",
+    "exampleTranslation": "在這堂課中，「equal」使用的是「相等的；相等；相等的人事物」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equality",
+    "english": "equality",
+    "chinese": "平等",
+    "partOfSpeech": "n.",
+    "definition": "the quality of being the same in quantity or measure or value or status",
+    "explanation": "常用作名詞，表示「平等」。",
+    "exampleSentence": "In this lesson, \"equality\" is used with the meaning \"the quality of being the same in quantity or measure or value or status.\"",
+    "exampleTranslation": "在這堂課中，「equality」使用的是「平等」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equate",
+    "english": "equate",
+    "chinese": "等於、使相等",
+    "partOfSpeech": "v.",
+    "definition": "consider or describe as similar, equal, or analogous",
+    "explanation": "常用作動詞，表示「等於、使相等」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"equate\" is used with the meaning \"consider or describe as similar, equal, or analogous.\"",
+    "exampleTranslation": "在這堂課中，「equate」使用的是「等於、使相等」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equation",
+    "english": "equation",
+    "chinese": "方程式、平衡",
+    "partOfSpeech": "n.",
+    "definition": "a state of being essentially equal or equivalent; equally balanced",
+    "explanation": "常用作名詞，表示「方程式、平衡」。",
+    "exampleSentence": "In this lesson, \"equation\" is used with the meaning \"a state of being essentially equal or equivalent; equally balanced.\"",
+    "exampleTranslation": "在這堂課中，「equation」使用的是「方程式、平衡」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equator",
+    "english": "equator",
+    "chinese": "赤道",
+    "partOfSpeech": "n.",
+    "definition": "an imaginary line around the Earth forming the great circle that is equidistant from the north and south poles",
+    "explanation": "常用作名詞，表示「赤道」。",
+    "exampleSentence": "In this lesson, \"equator\" is used with the meaning \"an imaginary line around the Earth forming the great circle that is equidistant from the north and south poles.\"",
+    "exampleTranslation": "在這堂課中，「equator」使用的是「赤道」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equilibrium",
+    "english": "equilibrium",
+    "chinese": "平衡、均勢",
+    "partOfSpeech": "n.",
+    "definition": "equality of distribution; a sensory system located in structures of the inner ear that registers the orientation of the head",
+    "explanation": "常用作名詞，表示「平衡、均勢」。",
+    "exampleSentence": "In this lesson, \"equilibrium\" is used with the meaning \"equality of distribution; a sensory system located in structures of the inner ear that registers the orientation of the head.\"",
+    "exampleTranslation": "在這堂課中，「equilibrium」使用的是「平衡、均勢」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "shapes",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equip",
+    "english": "equip",
+    "chinese": "裝備、配備；使有能力",
+    "partOfSpeech": "v.",
+    "definition": "provide with (something) usually for a specific purpose",
+    "explanation": "常用作動詞，表示「裝備、配備；使有能力」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"equip\" is used with the meaning \"provide with (something) usually for a specific purpose.\"",
+    "exampleTranslation": "在這堂課中，「equip」使用的是「裝備、配備；使有能力」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equipment",
+    "english": "equipment",
+    "chinese": "設備、器材",
+    "partOfSpeech": "n.",
+    "definition": "an instrumentality needed for an undertaking or to perform a service",
+    "explanation": "常用作名詞，表示「設備、器材」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"equipment\" is used with the meaning \"an instrumentality needed for an undertaking or to perform a service.\"",
+    "exampleTranslation": "在這堂課中，「equipment」使用的是「設備、器材」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equity",
+    "english": "equity",
+    "chinese": "公平、公正",
+    "partOfSpeech": "n.",
+    "definition": "conformity with rules or standards",
+    "explanation": "常用作名詞，表示「公平、公正」。",
+    "exampleSentence": "In this lesson, \"equity\" is used with the meaning \"conformity with rules or standards.\"",
+    "exampleTranslation": "在這堂課中，「equity」使用的是「公平、公正」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "equivalent",
+    "english": "equivalent",
+    "chinese": "相等的；相等物",
+    "partOfSpeech": "adj./n.",
+    "definition": "being essentially equal to something; a person or thing equal to another in value or measure or force or effect or significance etc",
+    "explanation": "常用作形容詞或名詞，表示「相等的；相等物」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"equivalent\" is used with the meaning \"being essentially equal to something; a person or thing equal to another in value or measure or force or effect or significance etc.\"",
+    "exampleTranslation": "在這堂課中，「equivalent」使用的是「相等的；相等物」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "era",
+    "english": "era",
+    "chinese": "年代",
+    "partOfSpeech": "n.",
+    "definition": "a period marked by distinctive character or reckoned from a fixed point or event",
+    "explanation": "常用作名詞，表示「年代」。",
+    "exampleSentence": "In this lesson, \"era\" is used with the meaning \"a period marked by distinctive character or reckoned from a fixed point or event.\"",
+    "exampleTranslation": "在這堂課中，「era」使用的是「年代」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erase",
+    "english": "erase",
+    "chinese": "消除、擦掉",
+    "partOfSpeech": "v.",
+    "definition": "remove by or as if by rubbing or erasing",
+    "explanation": "常用作動詞，表示「消除、擦掉」。",
+    "exampleSentence": "In this lesson, \"erase\" is used with the meaning \"remove by or as if by rubbing or erasing.\"",
+    "exampleTranslation": "在這堂課中，「erase」使用的是「消除、擦掉」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "eraser",
+    "english": "eraser",
+    "chinese": "橡皮擦",
+    "partOfSpeech": "n.",
+    "definition": "an implement used to erase something",
+    "explanation": "常用作名詞，表示「橡皮擦」。",
+    "exampleSentence": "In this lesson, \"eraser\" is used with the meaning \"an implement used to erase something.\"",
+    "exampleTranslation": "在這堂課中，「eraser」使用的是「橡皮擦」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erect",
+    "english": "erect",
+    "chinese": "建造、豎立",
+    "partOfSpeech": "v.",
+    "definition": "construct, build, or erect",
+    "explanation": "常用作動詞，表示「建造、豎立」。",
+    "exampleSentence": "In this lesson, \"erect\" is used with the meaning \"construct, build, or erect.\"",
+    "exampleTranslation": "在這堂課中，「erect」使用的是「建造、豎立」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erode",
+    "english": "erode",
+    "chinese": "腐蝕、侵蝕",
+    "partOfSpeech": "v.",
+    "definition": "remove soil or rock; become ground down or deteriorate",
+    "explanation": "常用作動詞，表示「腐蝕、侵蝕」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"erode\" is used with the meaning \"remove soil or rock; become ground down or deteriorate.\"",
+    "exampleTranslation": "在這堂課中，「erode」使用的是「腐蝕、侵蝕」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erosion",
+    "english": "erosion",
+    "chinese": "腐蝕、侵蝕",
+    "partOfSpeech": "n.",
+    "definition": "erosion by chemical action; the mechanical process of wearing or grinding something down (as by particles washing over it)",
+    "explanation": "常用作名詞，表示「腐蝕、侵蝕」。",
+    "exampleSentence": "In this lesson, \"erosion\" is used with the meaning \"erosion by chemical action; the mechanical process of wearing or grinding something down (as by particles washing over it).\"",
+    "exampleTranslation": "在這堂課中，「erosion」使用的是「腐蝕、侵蝕」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "processes",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erotic",
+    "english": "erotic",
+    "chinese": "色情的",
+    "partOfSpeech": "adj.",
+    "definition": "giving sexual pleasure; sexually arousing",
+    "explanation": "常用作形容詞，表示「色情的」。",
+    "exampleSentence": "In this lesson, \"erotic\" is used with the meaning \"giving sexual pleasure; sexually arousing.\"",
+    "exampleTranslation": "在這堂課中，「erotic」使用的是「色情的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "errand",
+    "english": "errand",
+    "chinese": "差事、跑腿",
+    "partOfSpeech": "n.",
+    "definition": "a short trip that is taken in the performance of a necessary task or mission",
+    "explanation": "常用作名詞，表示「差事、跑腿」。",
+    "exampleSentence": "In this lesson, \"errand\" is used with the meaning \"a short trip that is taken in the performance of a necessary task or mission.\"",
+    "exampleTranslation": "在這堂課中，「errand」使用的是「差事、跑腿」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erroneous",
+    "english": "erroneous",
+    "chinese": "錯誤的",
+    "partOfSpeech": "adj.",
+    "definition": "containing or characterized by error",
+    "explanation": "常用作形容詞，表示「錯誤的」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"erroneous\" is used with the meaning \"containing or characterized by error.\"",
+    "exampleTranslation": "在這堂課中，「erroneous」使用的是「錯誤的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "error",
+    "english": "error",
+    "chinese": "錯誤",
+    "partOfSpeech": "n.",
+    "definition": "a wrong action attributable to bad judgment or ignorance or inattention",
+    "explanation": "常用作名詞，表示「錯誤」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"error\" is used with the meaning \"a wrong action attributable to bad judgment or ignorance or inattention.\"",
+    "exampleTranslation": "在這堂課中，「error」使用的是「錯誤」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "erupt",
+    "english": "erupt",
+    "chinese": "(火山)爆發、突然發生",
+    "partOfSpeech": "v.",
+    "definition": "start to burn or burst into flames; erupt or intensify suddenly",
+    "explanation": "常用作動詞，表示「(火山)爆發、突然發生」。",
+    "exampleSentence": "In this lesson, \"erupt\" is used with the meaning \"start to burn or burst into flames; erupt or intensify suddenly.\"",
+    "exampleTranslation": "在這堂課中，「erupt」使用的是「(火山)爆發、突然發生」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "weather",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "eruption",
+    "english": "eruption",
+    "chinese": "爆發",
+    "partOfSpeech": "n.",
+    "definition": "a sudden violent spontaneous occurrence (usually of some undesirable condition)",
+    "explanation": "常用作名詞，表示「爆發」。",
+    "exampleSentence": "In this lesson, \"eruption\" is used with the meaning \"a sudden violent spontaneous occurrence (usually of some undesirable condition).\"",
+    "exampleTranslation": "在這堂課中，「eruption」使用的是「爆發」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "escalate",
+    "english": "escalate",
+    "chinese": "逐步擴大、惡化",
+    "partOfSpeech": "v.",
+    "definition": "increase in extent or intensity",
+    "explanation": "常用作動詞，表示「逐步擴大、惡化」。",
+    "exampleSentence": "In this lesson, \"escalate\" is used with the meaning \"increase in extent or intensity.\"",
+    "exampleTranslation": "在這堂課中，「escalate」使用的是「逐步擴大、惡化」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "escalator",
+    "english": "escalator",
+    "chinese": "電扶梯",
+    "partOfSpeech": "n.",
+    "definition": "a clause in a contract that provides for an increase or a decrease in wages or prices or benefits etc. depending on certain conditions (as a change in the cost of living index)",
+    "explanation": "常用作名詞，表示「電扶梯」。",
+    "exampleSentence": "In this lesson, \"escalator\" is used with the meaning \"a clause in a contract that provides for an increase or a decrease in wages or prices or benefits etc. depending on certain conditions (as a change….\"",
+    "exampleTranslation": "在這堂課中，「escalator」使用的是「電扶梯」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "escape",
+    "english": "escape",
+    "chinese": "逃脫、退出",
+    "partOfSpeech": "v./n.",
+    "definition": "fail to experience; flee; take to one's heels; cut and run; the act of escaping physically",
+    "explanation": "常用作動詞或名詞，表示「逃脫、退出」。",
+    "exampleSentence": "In this lesson, \"escape\" is used with the meaning \"fail to experience; flee; take to one's heels; cut and run; the act of escaping physically.\"",
+    "exampleTranslation": "在這堂課中，「escape」使用的是「逃脫、退出」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "escort",
+    "english": "escort",
+    "chinese": "護衛者；護送",
+    "partOfSpeech": "n./v.",
+    "definition": "someone who escorts and protects a prominent person; accompany as an escort",
+    "explanation": "常用作名詞或動詞，表示「護衛者；護送」。",
+    "exampleSentence": "In this lesson, \"escort\" is used with the meaning \"someone who escorts and protects a prominent person; accompany as an escort.\"",
+    "exampleTranslation": "在這堂課中，「escort」使用的是「護衛者；護送」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "especially",
+    "english": "especially",
+    "chinese": "尤其",
+    "partOfSpeech": "adv.",
+    "definition": "to a distinctly greater extent or degree than is common",
+    "explanation": "常用作副詞，表示「尤其」。",
+    "exampleSentence": "In this lesson, \"especially\" is used with the meaning \"to a distinctly greater extent or degree than is common.\"",
+    "exampleTranslation": "在這堂課中，「especially」使用的是「尤其」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "essay",
+    "english": "essay",
+    "chinese": "論說文、文章",
+    "partOfSpeech": "n.",
+    "definition": "an analytic or interpretive literary composition",
+    "explanation": "常用作名詞，表示「論說文、文章」。",
+    "exampleSentence": "In this lesson, \"essay\" is used with the meaning \"an analytic or interpretive literary composition.\"",
+    "exampleTranslation": "在這堂課中，「essay」使用的是「論說文、文章」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "essence",
+    "english": "essence",
+    "chinese": "本質；精油",
+    "partOfSpeech": "n.",
+    "definition": "the choicest or most essential or most vital part of some idea or experience",
+    "explanation": "常用作名詞，表示「本質；精油」。",
+    "exampleSentence": "In this lesson, \"essence\" is used with the meaning \"the choicest or most essential or most vital part of some idea or experience.\"",
+    "exampleTranslation": "在這堂課中，「essence」使用的是「本質；精油」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "essential",
+    "english": "essential",
+    "chinese": "不可或缺的、本質的",
+    "partOfSpeech": "adj.",
+    "definition": "absolutely necessary; vitally necessary",
+    "explanation": "常用作形容詞，表示「不可或缺的、本質的」。",
+    "exampleSentence": "In this lesson, \"essential\" is used with the meaning \"absolutely necessary; vitally necessary.\"",
+    "exampleTranslation": "在這堂課中，「essential」使用的是「不可或缺的、本質的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "essentially",
+    "english": "essentially",
+    "chinese": "本質上、基本上",
+    "partOfSpeech": "adv.",
+    "definition": "in essence; at bottom or by one's (or its) very nature",
+    "explanation": "常用作副詞，表示「本質上、基本上」。",
+    "exampleSentence": "In this lesson, \"essentially\" is used with the meaning \"in essence; at bottom or by one's (or its) very nature.\"",
+    "exampleTranslation": "在這堂課中，「essentially」使用的是「本質上、基本上」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "establish",
+    "english": "establish",
+    "chinese": "建立",
+    "partOfSpeech": "v.",
+    "definition": "build or establish something abstract",
+    "explanation": "常用作動詞，表示「建立」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"establish\" is used with the meaning \"build or establish something abstract.\"",
+    "exampleTranslation": "在這堂課中，「establish」使用的是「建立」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "established",
+    "english": "established",
+    "chinese": "已確立的、著名的",
+    "partOfSpeech": "adj.",
+    "definition": "brought about or set up or accepted; especially long established",
+    "explanation": "常用作形容詞，表示「已確立的、著名的」。",
+    "exampleSentence": "In this lesson, \"established\" is used with the meaning \"brought about or set up or accepted; especially long established.\"",
+    "exampleTranslation": "在這堂課中，「established」使用的是「已確立的、著名的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "establishment",
+    "english": "establishment",
+    "chinese": "建立、機構",
+    "partOfSpeech": "n.",
+    "definition": "an organization founded and united for a specific purpose; the act of forming or establishing something",
+    "explanation": "常用作名詞，表示「建立、機構」。",
+    "exampleSentence": "In this lesson, \"establishment\" is used with the meaning \"an organization founded and united for a specific purpose; the act of forming or establishing something.\"",
+    "exampleTranslation": "在這堂課中，「establishment」使用的是「建立、機構」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "estate",
+    "english": "estate",
+    "chinese": "地產、資產、莊園",
+    "partOfSpeech": "n.",
+    "definition": "extensive landed property (especially in the country) retained by the owner for his own use; everything you own; all of your assets (whether real property or personal property) and liabilities",
+    "explanation": "常用作名詞，表示「地產、資產、莊園」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"estate\" is used with the meaning \"extensive landed property (especially in the country) retained by the owner for his own use; everything you own; all of your assets (whether real….\"",
+    "exampleTranslation": "在這堂課中，「estate」使用的是「地產、資產、莊園」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "esteem",
+    "english": "esteem",
+    "chinese": "尊敬",
+    "partOfSpeech": "n./v.",
+    "definition": "the condition of being honored (esteemed or respected or well regarded); regard highly; think much of",
+    "explanation": "常用作名詞或動詞，表示「尊敬」。",
+    "exampleSentence": "In this lesson, \"esteem\" is used with the meaning \"the condition of being honored (esteemed or respected or well regarded); regard highly; think much of.\"",
+    "exampleTranslation": "在這堂課中，「esteem」使用的是「尊敬」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "estimate",
+    "english": "estimate",
+    "chinese": "估計、估算",
+    "partOfSpeech": "v./n.",
+    "definition": "judge to be probable; an approximate calculation of quantity or degree or worth; a document appraising the value of something (as for insurance or taxation)",
+    "explanation": "常用作動詞或名詞，表示「估計、估算」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"estimate\" is used with the meaning \"judge to be probable; an approximate calculation of quantity or degree or worth; a document appraising the value of something (as for insurance or….\"",
+    "exampleTranslation": "在這堂課中，「estimate」使用的是「估計、估算」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "etc.",
+    "english": "etc.",
+    "chinese": "等等",
+    "partOfSpeech": "adv.",
+    "definition": "continuing in the same way",
+    "explanation": "常用作副詞，表示「等等」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 et cetera。",
+    "exampleSentence": "In this lesson, \"etc.\" is used with the meaning \"continuing in the same way.\"",
+    "exampleTranslation": "在這堂課中，「etc.」使用的是「等等」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "eternal",
+    "english": "eternal",
+    "chinese": "永恆的、永不停止的",
+    "partOfSpeech": "adj.",
+    "definition": "continuing forever or indefinitely",
+    "explanation": "常用作形容詞，表示「永恆的、永不停止的」。",
+    "exampleSentence": "In this lesson, \"eternal\" is used with the meaning \"continuing forever or indefinitely.\"",
+    "exampleTranslation": "在這堂課中，「eternal」使用的是「永恆的、永不停止的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "eternity",
+    "english": "eternity",
+    "chinese": "永恆、永生、漫長時間",
+    "partOfSpeech": "n.",
+    "definition": "time without end",
+    "explanation": "常用作名詞，表示「永恆、永生、漫長時間」。",
+    "exampleSentence": "In this lesson, \"eternity\" is used with the meaning \"time without end.\"",
+    "exampleTranslation": "在這堂課中，「eternity」使用的是「永恆、永生、漫長時間」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ethic",
+    "english": "ethic",
+    "chinese": "倫理準則",
+    "partOfSpeech": "n.",
+    "definition": "the principles of right and wrong that are accepted by an individual or a social group",
+    "explanation": "常用作名詞，表示「倫理準則」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"ethic\" is used with the meaning \"the principles of right and wrong that are accepted by an individual or a social group.\"",
+    "exampleTranslation": "在這堂課中，「ethic」使用的是「倫理準則」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ethical",
+    "english": "ethical",
+    "chinese": "倫理的、道德的",
+    "partOfSpeech": "adj.",
+    "definition": "adhering to ethical and moral principles",
+    "explanation": "常用作形容詞，表示「倫理的、道德的」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"ethical\" is used with the meaning \"adhering to ethical and moral principles.\"",
+    "exampleTranslation": "在這堂課中，「ethical」使用的是「倫理的、道德的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ethics",
+    "english": "ethics",
+    "chinese": "倫理(學)、倫理觀",
+    "partOfSpeech": "n.",
+    "definition": "motivation based on ideas of right and wrong; the philosophical study of moral values and rules",
+    "explanation": "常用作名詞，表示「倫理(學)、倫理觀」。",
+    "exampleSentence": "In this lesson, \"ethics\" is used with the meaning \"motivation based on ideas of right and wrong; the philosophical study of moral values and rules.\"",
+    "exampleTranslation": "在這堂課中，「ethics」使用的是「倫理(學)、倫理觀」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "motivation",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ethnic",
+    "english": "ethnic",
+    "chinese": "種族的、民族的",
+    "partOfSpeech": "adj.",
+    "definition": "denoting or deriving from or distinctive of the ways of living built up by a group of people",
+    "explanation": "常用作形容詞，表示「種族的、民族的」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"ethnic\" is used with the meaning \"denoting or deriving from or distinctive of the ways of living built up by a group of people.\"",
+    "exampleTranslation": "在這堂課中，「ethnic」使用的是「種族的、民族的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "Europe",
+    "english": "Europe",
+    "chinese": "歐洲",
+    "partOfSpeech": "n.",
+    "definition": "the 2nd smallest continent (actually a vast peninsula of Eurasia); the British use `Europe' to refer to all of the continent except the British Isles",
+    "explanation": "常用作名詞，表示「歐洲」。",
+    "exampleSentence": "In this lesson, \"Europe\" is used with the meaning \"the 2nd smallest continent (actually a vast peninsula of Eurasia); the British use `Europe' to refer to all of the continent except the British Isles.\"",
+    "exampleTranslation": "在這堂課中，「Europe」使用的是「歐洲」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "European",
+    "english": "European",
+    "chinese": "歐洲(人)的；歐洲人",
+    "partOfSpeech": "adj./n.",
+    "definition": "of or relating to or characteristic of Europe or the people of Europe; a native or inhabitant of Europe",
+    "explanation": "常用作形容詞或名詞，表示「歐洲(人)的；歐洲人」。",
+    "exampleSentence": "In this lesson, \"European\" is used with the meaning \"of or relating to or characteristic of Europe or the people of Europe; a native or inhabitant of Europe.\"",
+    "exampleTranslation": "在這堂課中，「European」使用的是「歐洲(人)的；歐洲人」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evacuate",
+    "english": "evacuate",
+    "chinese": "撤離、疏散",
+    "partOfSpeech": "v.",
+    "definition": "move out of an unsafe location into safety",
+    "explanation": "常用作動詞，表示「撤離、疏散」。",
+    "exampleSentence": "In this lesson, \"evacuate\" is used with the meaning \"move out of an unsafe location into safety.\"",
+    "exampleTranslation": "在這堂課中，「evacuate」使用的是「撤離、疏散」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evacuation",
+    "english": "evacuation",
+    "chinese": "撤離、疏散",
+    "partOfSpeech": "n.",
+    "definition": "the act of evacuating; leaving a place in an orderly fashion; especially for protection",
+    "explanation": "常用作名詞，表示「撤離、疏散」。",
+    "exampleSentence": "In this lesson, \"evacuation\" is used with the meaning \"the act of evacuating; leaving a place in an orderly fashion; especially for protection.\"",
+    "exampleTranslation": "在這堂課中，「evacuation」使用的是「撤離、疏散」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evaluate",
+    "english": "evaluate",
+    "chinese": "評估、評價",
+    "partOfSpeech": "v.",
+    "definition": "evaluate or estimate the nature, quality, ability, extent, or significance of",
+    "explanation": "常用作動詞，表示「評估、評價」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"evaluate\" is used with the meaning \"evaluate or estimate the nature, quality, ability, extent, or significance of.\"",
+    "exampleTranslation": "在這堂課中，「evaluate」使用的是「評估、評價」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evaluation",
+    "english": "evaluation",
+    "chinese": "評估、評價",
+    "partOfSpeech": "n.",
+    "definition": "an appraisal of the value of something; act of ascertaining or fixing the value or worth of",
+    "explanation": "常用作名詞，表示「評估、評價」。",
+    "exampleSentence": "In this lesson, \"evaluation\" is used with the meaning \"an appraisal of the value of something; act of ascertaining or fixing the value or worth of.\"",
+    "exampleTranslation": "在這堂課中，「evaluation」使用的是「評估、評價」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evaporate",
+    "english": "evaporate",
+    "chinese": "蒸發、消失",
+    "partOfSpeech": "v.",
+    "definition": "lose or cause to lose liquid by vaporization leaving a more concentrated residue; become less intense and fade away gradually",
+    "explanation": "常用作動詞，表示「蒸發、消失」。",
+    "exampleSentence": "In this lesson, \"evaporate\" is used with the meaning \"lose or cause to lose liquid by vaporization leaving a more concentrated residue; become less intense and fade away gradually.\"",
+    "exampleTranslation": "在這堂課中，「evaporate」使用的是「蒸發、消失」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evaporation",
+    "english": "evaporation",
+    "chinese": "蒸發、消失",
+    "partOfSpeech": "n.",
+    "definition": "the process of becoming a vapor",
+    "explanation": "常用作名詞，表示「蒸發、消失」。",
+    "exampleSentence": "In this lesson, \"evaporation\" is used with the meaning \"the process of becoming a vapor.\"",
+    "exampleTranslation": "在這堂課中，「evaporation」使用的是「蒸發、消失」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "processes",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "eve",
+    "english": "eve",
+    "chinese": "前夕",
+    "partOfSpeech": "n.",
+    "definition": "Adam's wife in Judeo-Christian mythology: the first woman and mother of the human race; God created Eve from Adam's rib and placed Adam and Eve in the Garden of Eden",
+    "explanation": "常用作名詞，表示「前夕」。",
+    "exampleSentence": "In this lesson, \"eve\" is used with the meaning \"Adam's wife in Judeo-Christian mythology: the first woman and mother of the human race; God created Eve from Adam's rib and placed Adam and Eve in….\"",
+    "exampleTranslation": "在這堂課中，「eve」使用的是「前夕」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "even",
+    "english": "even",
+    "chinese": "平坦的、均等的",
+    "partOfSpeech": "adj.",
+    "definition": "being level or straight or regular and without variation as e.g. in shape or texture; or being in the same plane or at the same height as something else (i.e. even with); of the score in a contest",
+    "explanation": "常用作形容詞，表示「平坦的、均等的」。",
+    "exampleSentence": "In this lesson, \"even\" is used with the meaning \"being level or straight or regular and without variation as e.g. in shape or texture; or being in the same plane or at the same height as something….\"",
+    "exampleTranslation": "在這堂課中，「even」使用的是「平坦的、均等的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "even",
+    "english": "even",
+    "chinese": "甚至、更加",
+    "partOfSpeech": "adv.",
+    "definition": "used as an intensive especially to indicate something unexpected",
+    "explanation": "常用作副詞，表示「甚至、更加」。",
+    "exampleSentence": "In this lesson, \"even\" is used with the meaning \"used as an intensive especially to indicate something unexpected.\"",
+    "exampleTranslation": "在這堂課中，「even」使用的是「甚至、更加」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evening",
+    "english": "evening",
+    "chinese": "傍晚、晚上",
+    "partOfSpeech": "n.",
+    "definition": "the latter part of the day (the period of decreasing daylight from late afternoon until nightfall); the early part of night (from dinner until bedtime) spent in a special way",
+    "explanation": "常用作名詞，表示「傍晚、晚上」。",
+    "exampleSentence": "In this lesson, \"evening\" is used with the meaning \"the latter part of the day (the period of decreasing daylight from late afternoon until nightfall); the early part of night (from dinner until….\"",
+    "exampleTranslation": "在這堂課中，「evening」使用的是「傍晚、晚上」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "event",
+    "english": "event",
+    "chinese": "事件、活動",
+    "partOfSpeech": "n.",
+    "definition": "a special set of circumstances; something that happens at a given place and time",
+    "explanation": "常用作名詞，表示「事件、活動」。",
+    "exampleSentence": "In this lesson, \"event\" is used with the meaning \"a special set of circumstances; something that happens at a given place and time.\"",
+    "exampleTranslation": "在這堂課中，「event」使用的是「事件、活動」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "eventual",
+    "english": "eventual",
+    "chinese": "最終的",
+    "partOfSpeech": "adj.",
+    "definition": "expected to follow in the indefinite future from causes already operating",
+    "explanation": "常用作形容詞，表示「最終的」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"eventual\" is used with the meaning \"expected to follow in the indefinite future from causes already operating.\"",
+    "exampleTranslation": "在這堂課中，「eventual」使用的是「最終的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ever",
+    "english": "ever",
+    "chinese": "從來、在任何時候",
+    "partOfSpeech": "adv.",
+    "definition": "at any time",
+    "explanation": "常用作副詞，表示「從來、在任何時候」。",
+    "exampleSentence": "In this lesson, \"ever\" is used with the meaning \"at any time.\"",
+    "exampleTranslation": "在這堂課中，「ever」使用的是「從來、在任何時候」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evergreen",
+    "english": "evergreen",
+    "chinese": "常青的；常青植物",
+    "partOfSpeech": "adj./n.",
+    "definition": "bearing foliage throughout the year; a plant having foliage that persists and remains green throughout the year",
+    "explanation": "常用作形容詞或名詞，表示「常青的；常青植物」。",
+    "exampleSentence": "In this lesson, \"evergreen\" is used with the meaning \"bearing foliage throughout the year; a plant having foliage that persists and remains green throughout the year.\"",
+    "exampleTranslation": "在這堂課中，「evergreen」使用的是「常青的；常青植物」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "every",
+    "english": "every",
+    "chinese": "每個",
+    "partOfSpeech": "adj.",
+    "definition": "each and all of the members of a group considered singly and without exception",
+    "explanation": "常用作形容詞，表示「每個」。",
+    "exampleSentence": "In this lesson, \"every\" is used with the meaning \"each and all of the members of a group considered singly and without exception.\"",
+    "exampleTranslation": "在這堂課中，「every」使用的是「每個」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "everybody",
+    "english": "everybody",
+    "chinese": "每個人",
+    "partOfSpeech": "pron.",
+    "definition": "every person in a group",
+    "explanation": "常用作代名詞，表示「每個人」。",
+    "exampleSentence": "The teacher showed how to use \"everybody\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「everybody」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "pronoun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "everyday",
+    "english": "everyday",
+    "chinese": "每天的、日常的",
+    "partOfSpeech": "adj.",
+    "definition": "appropriate for ordinary or routine occasions; found in the ordinary course of events",
+    "explanation": "常用作形容詞，表示「每天的、日常的」。",
+    "exampleSentence": "In this lesson, \"everyday\" is used with the meaning \"appropriate for ordinary or routine occasions; found in the ordinary course of events.\"",
+    "exampleTranslation": "在這堂課中，「everyday」使用的是「每天的、日常的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "everyone",
+    "english": "everyone",
+    "chinese": "每人",
+    "partOfSpeech": "pron.",
+    "definition": "every person in a group",
+    "explanation": "常用作代名詞，表示「每人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 everybody。",
+    "exampleSentence": "The teacher showed how to use \"everyone\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「everyone」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "pronoun",
+      "GEPT elementary",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "everything",
+    "english": "everything",
+    "chinese": "每件事",
+    "partOfSpeech": "pron.",
+    "definition": "all things, matters, or events",
+    "explanation": "常用作代名詞，表示「每件事」。",
+    "exampleSentence": "The teacher showed how to use \"everything\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「everything」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "pronoun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "everywhere",
+    "english": "everywhere",
+    "chinese": "到處",
+    "partOfSpeech": "adv.",
+    "definition": "to or in any or all places",
+    "explanation": "常用作副詞，表示「到處」。",
+    "exampleSentence": "In this lesson, \"everywhere\" is used with the meaning \"to or in any or all places.\"",
+    "exampleTranslation": "在這堂課中，「everywhere」使用的是「到處」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evidence",
+    "english": "evidence",
+    "chinese": "證據；作為證據、證明",
+    "partOfSpeech": "n./v.",
+    "definition": "your basis for belief or disbelief; knowledge on which to base belief; provide evidence for; stand as proof of; show by one's behavior, attitude, or external attributes; provide evidence for",
+    "explanation": "常用作名詞或動詞，表示「證據；作為證據、證明」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"evidence\" is used with the meaning \"your basis for belief or disbelief; knowledge on which to base belief; provide evidence for; stand as proof of; show by one's behavior, attitude, or….\"",
+    "exampleTranslation": "在這堂課中，「evidence」使用的是「證據；作為證據、證明」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evident",
+    "english": "evident",
+    "chinese": "顯而易見的",
+    "partOfSpeech": "adj.",
+    "definition": "clearly revealed to the mind or the senses or judgment",
+    "explanation": "常用作形容詞，表示「顯而易見的」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"evident\" is used with the meaning \"clearly revealed to the mind or the senses or judgment.\"",
+    "exampleTranslation": "在這堂課中，「evident」使用的是「顯而易見的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evil",
+    "english": "evil",
+    "chinese": "邪惡；邪惡的",
+    "partOfSpeech": "n./adj.",
+    "definition": "morally objectionable behavior; having the nature of vice",
+    "explanation": "常用作名詞或形容詞，表示「邪惡；邪惡的」。",
+    "exampleSentence": "In this lesson, \"evil\" is used with the meaning \"morally objectionable behavior; having the nature of vice.\"",
+    "exampleTranslation": "在這堂課中，「evil」使用的是「邪惡；邪惡的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evoke",
+    "english": "evoke",
+    "chinese": "喚起、引起",
+    "partOfSpeech": "v.",
+    "definition": "summon into action or bring into existence, often as if by magic; call forth (emotions, feelings, and responses)",
+    "explanation": "常用作動詞，表示「喚起、引起」。",
+    "exampleSentence": "In this lesson, \"evoke\" is used with the meaning \"summon into action or bring into existence, often as if by magic; call forth (emotions, feelings, and responses).\"",
+    "exampleTranslation": "在這堂課中，「evoke」使用的是「喚起、引起」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evolution",
+    "english": "evolution",
+    "chinese": "演化、演變",
+    "partOfSpeech": "n.",
+    "definition": "a process in which something passes by degrees to a different stage (especially a more advanced or mature stage)",
+    "explanation": "常用作名詞，表示「演化、演變」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"evolution\" is used with the meaning \"a process in which something passes by degrees to a different stage (especially a more advanced or mature stage).\"",
+    "exampleTranslation": "在這堂課中，「evolution」使用的是「演化、演變」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "processes",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "evolve",
+    "english": "evolve",
+    "chinese": "演化、演變",
+    "partOfSpeech": "v.",
+    "definition": "undergo development or evolution",
+    "explanation": "常用作動詞，表示「演化、演變」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"evolve\" is used with the meaning \"undergo development or evolution.\"",
+    "exampleTranslation": "在這堂課中，「evolve」使用的是「演化、演變」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exact",
+    "english": "exact",
+    "chinese": "確切的",
+    "partOfSpeech": "adj.",
+    "definition": "marked by strict and particular and complete accordance with fact",
+    "explanation": "常用作形容詞，表示「確切的」。",
+    "exampleSentence": "In this lesson, \"exact\" is used with the meaning \"marked by strict and particular and complete accordance with fact.\"",
+    "exampleTranslation": "在這堂課中，「exact」使用的是「確切的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exactly",
+    "english": "exactly",
+    "chinese": "準確地、完全、確實如此",
+    "partOfSpeech": "adv.",
+    "definition": "indicating exactness or preciseness; just as it should be",
+    "explanation": "常用作副詞，表示「準確地、完全、確實如此」。",
+    "exampleSentence": "In this lesson, \"exactly\" is used with the meaning \"indicating exactness or preciseness; just as it should be.\"",
+    "exampleTranslation": "在這堂課中，「exactly」使用的是「準確地、完全、確實如此」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exaggerate",
+    "english": "exaggerate",
+    "chinese": "誇張、誇大",
+    "partOfSpeech": "v.",
+    "definition": "to enlarge beyond bounds or the truth; do something to an excessive degree",
+    "explanation": "常用作動詞，表示「誇張、誇大」。",
+    "exampleSentence": "In this lesson, \"exaggerate\" is used with the meaning \"to enlarge beyond bounds or the truth; do something to an excessive degree.\"",
+    "exampleTranslation": "在這堂課中，「exaggerate」使用的是「誇張、誇大」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exaggeration",
+    "english": "exaggeration",
+    "chinese": "誇張、誇大",
+    "partOfSpeech": "n.",
+    "definition": "making to seem more important than it really is",
+    "explanation": "常用作名詞，表示「誇張、誇大」。",
+    "exampleSentence": "In this lesson, \"exaggeration\" is used with the meaning \"making to seem more important than it really is.\"",
+    "exampleTranslation": "在這堂課中，「exaggeration」使用的是「誇張、誇大」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exam",
+    "english": "exam",
+    "chinese": "考試",
+    "partOfSpeech": "n.",
+    "definition": "a set of questions or exercises evaluating skill or knowledge",
+    "explanation": "常用作名詞，表示「考試」。",
+    "exampleSentence": "In this lesson, \"exam\" is used with the meaning \"a set of questions or exercises evaluating skill or knowledge.\"",
+    "exampleTranslation": "在這堂課中，「exam」使用的是「考試」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "examination",
+    "english": "examination",
+    "chinese": "考試；檢查、審查、調查",
+    "partOfSpeech": "n.",
+    "definition": "a detailed inspection of your conscience (as done daily by Jesuits); a set of questions or exercises evaluating skill or knowledge; formal systematic questioning",
+    "explanation": "常用作名詞，表示「考試；檢查、審查、調查」。",
+    "exampleSentence": "In this lesson, \"examination\" is used with the meaning \"a detailed inspection of your conscience (as done daily by Jesuits); a set of questions or exercises evaluating skill or knowledge; formal systematic….\"",
+    "exampleTranslation": "在這堂課中，「examination」使用的是「考試；檢查、審查、調查」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "examine",
+    "english": "examine",
+    "chinese": "檢查",
+    "partOfSpeech": "v.",
+    "definition": "observe, check out, and look over carefully or inspect",
+    "explanation": "常用作動詞，表示「檢查」。",
+    "exampleSentence": "In this lesson, \"examine\" is used with the meaning \"observe, check out, and look over carefully or inspect.\"",
+    "exampleTranslation": "在這堂課中，「examine」使用的是「檢查」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "examinee",
+    "english": "examinee",
+    "chinese": "應試者、受檢者",
+    "partOfSpeech": "n.",
+    "definition": "someone who is tested (as by an intelligence test or an academic examination)",
+    "explanation": "常用作名詞，表示「應試者、受檢者」。",
+    "exampleSentence": "In this lesson, \"examinee\" is used with the meaning \"someone who is tested (as by an intelligence test or an academic examination).\"",
+    "exampleTranslation": "在這堂課中，「examinee」使用的是「應試者、受檢者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "examiner",
+    "english": "examiner",
+    "chinese": "考官",
+    "partOfSpeech": "n.",
+    "definition": "someone who administers a test to determine your qualifications",
+    "explanation": "常用作名詞，表示「考官」。",
+    "exampleSentence": "In this lesson, \"examiner\" is used with the meaning \"someone who administers a test to determine your qualifications.\"",
+    "exampleTranslation": "在這堂課中，「examiner」使用的是「考官」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "example",
+    "english": "example",
+    "chinese": "例子",
+    "partOfSpeech": "n.",
+    "definition": "an item of information that is typical of a class or group",
+    "explanation": "常用作名詞，表示「例子」。",
+    "exampleSentence": "In this lesson, \"example\" is used with the meaning \"an item of information that is typical of a class or group.\"",
+    "exampleTranslation": "在這堂課中，「example」使用的是「例子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exceed",
+    "english": "exceed",
+    "chinese": "超出",
+    "partOfSpeech": "v.",
+    "definition": "be greater in scope or size than some standard",
+    "explanation": "常用作動詞，表示「超出」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"exceed\" is used with the meaning \"be greater in scope or size than some standard.\"",
+    "exampleTranslation": "在這堂課中，「exceed」使用的是「超出」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exceedingly",
+    "english": "exceedingly",
+    "chinese": "極度地",
+    "partOfSpeech": "adv.",
+    "definition": "to an extreme degree",
+    "explanation": "常用作副詞，表示「極度地」。",
+    "exampleSentence": "In this lesson, \"exceedingly\" is used with the meaning \"to an extreme degree.\"",
+    "exampleTranslation": "在這堂課中，「exceedingly」使用的是「極度地」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excel",
+    "english": "excel",
+    "chinese": "勝過、優於",
+    "partOfSpeech": "v.",
+    "definition": "distinguish oneself",
+    "explanation": "常用作動詞，表示「勝過、優於」。",
+    "exampleSentence": "In this lesson, \"excel\" is used with the meaning \"distinguish oneself.\"",
+    "exampleTranslation": "在這堂課中，「excel」使用的是「勝過、優於」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excellence",
+    "english": "excellence",
+    "chinese": "卓越",
+    "partOfSpeech": "n.",
+    "definition": "the quality of excelling; possessing good qualities in high degree",
+    "explanation": "常用作名詞，表示「卓越」。",
+    "exampleSentence": "In this lesson, \"excellence\" is used with the meaning \"the quality of excelling; possessing good qualities in high degree.\"",
+    "exampleTranslation": "在這堂課中，「excellence」使用的是「卓越」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excellent",
+    "english": "excellent",
+    "chinese": "傑出的",
+    "partOfSpeech": "adj.",
+    "definition": "very good; of the highest quality",
+    "explanation": "常用作形容詞，表示「傑出的」。",
+    "exampleSentence": "In this lesson, \"excellent\" is used with the meaning \"very good; of the highest quality.\"",
+    "exampleTranslation": "在這堂課中，「excellent」使用的是「傑出的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "except",
+    "english": "except",
+    "chinese": "除…之外",
+    "partOfSpeech": "conj./prep.",
+    "definition": "not including a particular person or thing, or apart from the fact that",
+    "explanation": "常用作連接詞或介系詞，表示「除…之外」。",
+    "exampleSentence": "The teacher showed how to use \"except\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「except」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "conjunction",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exception",
+    "english": "exception",
+    "chinese": "例外",
+    "partOfSpeech": "n.",
+    "definition": "a deliberate act of omission",
+    "explanation": "常用作名詞，表示「例外」。",
+    "exampleSentence": "In this lesson, \"exception\" is used with the meaning \"a deliberate act of omission.\"",
+    "exampleTranslation": "在這堂課中，「exception」使用的是「例外」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exceptional",
+    "english": "exceptional",
+    "chinese": "卓越的、非比尋常的",
+    "partOfSpeech": "adj.",
+    "definition": "far beyond what is usual in magnitude or degree; surpassing what is common or usual or expected",
+    "explanation": "常用作形容詞，表示「卓越的、非比尋常的」。",
+    "exampleSentence": "In this lesson, \"exceptional\" is used with the meaning \"far beyond what is usual in magnitude or degree; surpassing what is common or usual or expected.\"",
+    "exampleTranslation": "在這堂課中，「exceptional」使用的是「卓越的、非比尋常的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excerpt",
+    "english": "excerpt",
+    "chinese": "摘錄",
+    "partOfSpeech": "n./v.",
+    "definition": "a passage selected from a larger work; take out of a literary work in order to cite or copy",
+    "explanation": "常用作名詞或動詞，表示「摘錄」。",
+    "exampleSentence": "In this lesson, \"excerpt\" is used with the meaning \"a passage selected from a larger work; take out of a literary work in order to cite or copy.\"",
+    "exampleTranslation": "在這堂課中，「excerpt」使用的是「摘錄」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excess",
+    "english": "excess",
+    "chinese": "過量的",
+    "partOfSpeech": "adj.",
+    "definition": "more than is needed, desired, or required",
+    "explanation": "常用作形容詞，表示「過量的」。",
+    "exampleSentence": "In this lesson, \"excess\" is used with the meaning \"more than is needed, desired, or required.\"",
+    "exampleTranslation": "在這堂課中，「excess」使用的是「過量的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excess",
+    "english": "excess",
+    "chinese": "過量、超過",
+    "partOfSpeech": "n.",
+    "definition": "immoderation as a consequence of going beyond sufficient or permitted limits",
+    "explanation": "常用作名詞，表示「過量、超過」。",
+    "exampleSentence": "In this lesson, \"excess\" is used with the meaning \"immoderation as a consequence of going beyond sufficient or permitted limits.\"",
+    "exampleTranslation": "在這堂課中，「excess」使用的是「過量、超過」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excessive",
+    "english": "excessive",
+    "chinese": "過度的、過量的",
+    "partOfSpeech": "adj.",
+    "definition": "beyond normal limits; unrestrained, especially with regard to feelings",
+    "explanation": "常用作形容詞，表示「過度的、過量的」。",
+    "exampleSentence": "In this lesson, \"excessive\" is used with the meaning \"beyond normal limits; unrestrained, especially with regard to feelings.\"",
+    "exampleTranslation": "在這堂課中，「excessive」使用的是「過度的、過量的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exchange",
+    "english": "exchange",
+    "chinese": "交換、兌換",
+    "partOfSpeech": "n./v.",
+    "definition": "the act of changing one thing for another thing; the act of giving something in return for something received; exchange or replace with another, usually of the same kind or category; exchange a penalty for a less severe one",
+    "explanation": "常用作名詞或動詞，表示「交換、兌換」。",
+    "exampleSentence": "In this lesson, \"exchange\" is used with the meaning \"the act of changing one thing for another thing; the act of giving something in return for something received; exchange or replace with another….\"",
+    "exampleTranslation": "在這堂課中，「exchange」使用的是「交換、兌換」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excite",
+    "english": "excite",
+    "chinese": "使興奮",
+    "partOfSpeech": "v.",
+    "definition": "arouse or elicit a feeling",
+    "explanation": "常用作動詞，表示「使興奮」。",
+    "exampleSentence": "In this lesson, \"excite\" is used with the meaning \"arouse or elicit a feeling.\"",
+    "exampleTranslation": "在這堂課中，「excite」使用的是「使興奮」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excitement",
+    "english": "excitement",
+    "chinese": "興奮",
+    "partOfSpeech": "n.",
+    "definition": "the state of being emotionally aroused and worked up",
+    "explanation": "常用作名詞，表示「興奮」。",
+    "exampleSentence": "In this lesson, \"excitement\" is used with the meaning \"the state of being emotionally aroused and worked up.\"",
+    "exampleTranslation": "在這堂課中，「excitement」使用的是「興奮」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exclaim",
+    "english": "exclaim",
+    "chinese": "驚呼、大聲叫嚷",
+    "partOfSpeech": "v.",
+    "definition": "utter aloud; often with surprise, horror, or joy",
+    "explanation": "常用作動詞，表示「驚呼、大聲叫嚷」。",
+    "exampleSentence": "In this lesson, \"exclaim\" is used with the meaning \"utter aloud; often with surprise, horror, or joy.\"",
+    "exampleTranslation": "在這堂課中，「exclaim」使用的是「驚呼、大聲叫嚷」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exclude",
+    "english": "exclude",
+    "chinese": "拒絕在外、排除",
+    "partOfSpeech": "v.",
+    "definition": "put out or expel from a place; prevent from entering; keep out",
+    "explanation": "常用作動詞，表示「拒絕在外、排除」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"exclude\" is used with the meaning \"put out or expel from a place; prevent from entering; keep out.\"",
+    "exampleTranslation": "在這堂課中，「exclude」使用的是「拒絕在外、排除」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exclusion",
+    "english": "exclusion",
+    "chinese": "排除(之事物)",
+    "partOfSpeech": "n.",
+    "definition": "the state of being excluded",
+    "explanation": "常用作名詞，表示「排除(之事物)」。",
+    "exampleSentence": "In this lesson, \"exclusion\" is used with the meaning \"the state of being excluded.\"",
+    "exampleTranslation": "在這堂課中，「exclusion」使用的是「排除(之事物)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exclusive",
+    "english": "exclusive",
+    "chinese": "除外的；專用的、獨有的",
+    "partOfSpeech": "adj.",
+    "definition": "excluding much or all; especially all but a particular group or minority",
+    "explanation": "常用作形容詞，表示「除外的；專用的、獨有的」。",
+    "exampleSentence": "In this lesson, \"exclusive\" is used with the meaning \"excluding much or all; especially all but a particular group or minority.\"",
+    "exampleTranslation": "在這堂課中，「exclusive」使用的是「除外的；專用的、獨有的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exclusive",
+    "english": "exclusive",
+    "chinese": "獨家新聞",
+    "partOfSpeech": "n.",
+    "definition": "a news report that is reported first by one news organization",
+    "explanation": "常用作名詞，表示「獨家新聞」。",
+    "exampleSentence": "In this lesson, \"exclusive\" is used with the meaning \"a news report that is reported first by one news organization.\"",
+    "exampleTranslation": "在這堂課中，「exclusive」使用的是「獨家新聞」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excursion",
+    "english": "excursion",
+    "chinese": "遠足、短途旅行",
+    "partOfSpeech": "n.",
+    "definition": "a journey taken for pleasure",
+    "explanation": "常用作名詞，表示「遠足、短途旅行」。",
+    "exampleSentence": "In this lesson, \"excursion\" is used with the meaning \"a journey taken for pleasure.\"",
+    "exampleTranslation": "在這堂課中，「excursion」使用的是「遠足、短途旅行」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excuse",
+    "english": "excuse",
+    "chinese": "藉口",
+    "partOfSpeech": "n.",
+    "definition": "a defense of some offensive behavior or some failure to keep a promise etc",
+    "explanation": "常用作名詞，表示「藉口」。",
+    "exampleSentence": "In this lesson, \"excuse\" is used with the meaning \"a defense of some offensive behavior or some failure to keep a promise etc.\"",
+    "exampleTranslation": "在這堂課中，「excuse」使用的是「藉口」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "excuse",
+    "english": "excuse",
+    "chinese": "原諒",
+    "partOfSpeech": "v.",
+    "definition": "accept an excuse for",
+    "explanation": "常用作動詞，表示「原諒」。",
+    "exampleSentence": "In this lesson, \"excuse\" is used with the meaning \"accept an excuse for.\"",
+    "exampleTranslation": "在這堂課中，「excuse」使用的是「原諒」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "execute",
+    "english": "execute",
+    "chinese": "執行；處死",
+    "partOfSpeech": "v.",
+    "definition": "carry out or perform an action",
+    "explanation": "常用作動詞，表示「執行；處死」。",
+    "exampleSentence": "In this lesson, \"execute\" is used with the meaning \"carry out or perform an action.\"",
+    "exampleTranslation": "在這堂課中，「execute」使用的是「執行；處死」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "execution",
+    "english": "execution",
+    "chinese": "執行；處以死刑",
+    "partOfSpeech": "n.",
+    "definition": "the act of performing; of doing something successfully; using knowledge as distinguished from merely possessing it",
+    "explanation": "常用作名詞，表示「執行；處以死刑」。",
+    "exampleSentence": "In this lesson, \"execution\" is used with the meaning \"the act of performing; of doing something successfully; using knowledge as distinguished from merely possessing it.\"",
+    "exampleTranslation": "在這堂課中，「execution」使用的是「執行；處以死刑」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "executive",
+    "english": "executive",
+    "chinese": "高層主管、執行委員會",
+    "partOfSpeech": "n.",
+    "definition": "a person responsible for the administration of a business",
+    "explanation": "常用作名詞，表示「高層主管、執行委員會」。",
+    "exampleSentence": "In this lesson, \"executive\" is used with the meaning \"a person responsible for the administration of a business.\"",
+    "exampleTranslation": "在這堂課中，「executive」使用的是「高層主管、執行委員會」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "executive",
+    "english": "executive",
+    "chinese": "執行的、行政的",
+    "partOfSpeech": "adj.",
+    "definition": "having the function of carrying out plans or orders etc",
+    "explanation": "常用作形容詞，表示「執行的、行政的」。",
+    "exampleSentence": "In this lesson, \"executive\" is used with the meaning \"having the function of carrying out plans or orders etc.\"",
+    "exampleTranslation": "在這堂課中，「executive」使用的是「執行的、行政的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exemplify",
+    "english": "exemplify",
+    "chinese": "為…典型、舉例說明",
+    "partOfSpeech": "v.",
+    "definition": "clarify by giving an example of",
+    "explanation": "常用作動詞，表示「為…典型、舉例說明」。",
+    "exampleSentence": "In this lesson, \"exemplify\" is used with the meaning \"clarify by giving an example of.\"",
+    "exampleTranslation": "在這堂課中，「exemplify」使用的是「為…典型、舉例說明」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exempt",
+    "english": "exempt",
+    "chinese": "豁免的、免除的；豁免、免除",
+    "partOfSpeech": "adj./v.",
+    "definition": "freed from or not subject to an obligation or liability (as e.g. taxes) to which others or other things are subject; grant exemption or release to",
+    "explanation": "常用作形容詞或動詞，表示「豁免的、免除的；豁免、免除」。",
+    "exampleSentence": "In this lesson, \"exempt\" is used with the meaning \"freed from or not subject to an obligation or liability (as e.g. taxes) to which others or other things are subject; grant exemption or release to.\"",
+    "exampleTranslation": "在這堂課中，「exempt」使用的是「豁免的、免除的；豁免、免除」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exercise",
+    "english": "exercise",
+    "chinese": "運動、練習；運動",
+    "partOfSpeech": "n./v.",
+    "definition": "systematic training by multiple repetitions; put to use",
+    "explanation": "常用作名詞或動詞，表示「運動、練習；運動」。",
+    "exampleSentence": "In this lesson, \"exercise\" is used with the meaning \"systematic training by multiple repetitions; put to use.\"",
+    "exampleTranslation": "在這堂課中，「exercise」使用的是「運動、練習；運動」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exert",
+    "english": "exert",
+    "chinese": "施加、行使",
+    "partOfSpeech": "v.",
+    "definition": "have and exercise; put to use",
+    "explanation": "常用作動詞，表示「施加、行使」。",
+    "exampleSentence": "In this lesson, \"exert\" is used with the meaning \"have and exercise; put to use.\"",
+    "exampleTranslation": "在這堂課中，「exert」使用的是「施加、行使」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exhaust",
+    "english": "exhaust",
+    "chinese": "使精疲力盡、用光",
+    "partOfSpeech": "v.",
+    "definition": "wear out completely",
+    "explanation": "常用作動詞，表示「使精疲力盡、用光」。",
+    "exampleSentence": "In this lesson, \"exhaust\" is used with the meaning \"wear out completely.\"",
+    "exampleTranslation": "在這堂課中，「exhaust」使用的是「使精疲力盡、用光」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exhaust",
+    "english": "exhaust",
+    "chinese": "廢氣",
+    "partOfSpeech": "n.",
+    "definition": "gases ejected from an engine as waste products",
+    "explanation": "常用作名詞，表示「廢氣」。",
+    "exampleSentence": "In this lesson, \"exhaust\" is used with the meaning \"gases ejected from an engine as waste products.\"",
+    "exampleTranslation": "在這堂課中，「exhaust」使用的是「廢氣」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exhibit",
+    "english": "exhibit",
+    "chinese": "展覽；表現出",
+    "partOfSpeech": "v.",
+    "definition": "give an exhibition of to an interested audience",
+    "explanation": "常用作動詞，表示「展覽；表現出」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"exhibit\" is used with the meaning \"give an exhibition of to an interested audience.\"",
+    "exampleTranslation": "在這堂課中，「exhibit」使用的是「展覽；表現出」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exhibit",
+    "english": "exhibit",
+    "chinese": "展覽(品)",
+    "partOfSpeech": "n.",
+    "definition": "something shown to the public",
+    "explanation": "常用作名詞，表示「展覽(品)」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"exhibit\" is used with the meaning \"something shown to the public.\"",
+    "exampleTranslation": "在這堂課中，「exhibit」使用的是「展覽(品)」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exhibition",
+    "english": "exhibition",
+    "chinese": "展覽；表現",
+    "partOfSpeech": "n.",
+    "definition": "the act of exhibiting; a collection of things (goods or works of art etc.) for public display",
+    "explanation": "常用作名詞，表示「展覽；表現」。",
+    "exampleSentence": "In this lesson, \"exhibition\" is used with the meaning \"the act of exhibiting; a collection of things (goods or works of art etc.) for public display.\"",
+    "exampleTranslation": "在這堂課中，「exhibition」使用的是「展覽；表現」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exile",
+    "english": "exile",
+    "chinese": "流亡(者)、放逐",
+    "partOfSpeech": "n./v.",
+    "definition": "the act of expelling a person from their native land; a person who is voluntarily absent from home or country; expel from a country",
+    "explanation": "常用作名詞或動詞，表示「流亡(者)、放逐」。",
+    "exampleSentence": "In this lesson, \"exile\" is used with the meaning \"the act of expelling a person from their native land; a person who is voluntarily absent from home or country; expel from a country.\"",
+    "exampleTranslation": "在這堂課中，「exile」使用的是「流亡(者)、放逐」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exist",
+    "english": "exist",
+    "chinese": "存在",
+    "partOfSpeech": "v.",
+    "definition": "have an existence, be extant",
+    "explanation": "常用作動詞，表示「存在」。",
+    "exampleSentence": "In this lesson, \"exist\" is used with the meaning \"have an existence, be extant.\"",
+    "exampleTranslation": "在這堂課中，「exist」使用的是「存在」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "existence",
+    "english": "existence",
+    "chinese": "存在",
+    "partOfSpeech": "n.",
+    "definition": "the state or fact of existing",
+    "explanation": "常用作名詞，表示「存在」。",
+    "exampleSentence": "In this lesson, \"existence\" is used with the meaning \"the state or fact of existing.\"",
+    "exampleTranslation": "在這堂課中，「existence」使用的是「存在」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "existing",
+    "english": "existing",
+    "chinese": "現行的、現存的",
+    "partOfSpeech": "adj.",
+    "definition": "having existence or being or actuality",
+    "explanation": "常用作形容詞，表示「現行的、現存的」。",
+    "exampleSentence": "In this lesson, \"existing\" is used with the meaning \"having existence or being or actuality.\"",
+    "exampleTranslation": "在這堂課中，「existing」使用的是「現行的、現存的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exit",
+    "english": "exit",
+    "chinese": "出口；離開",
+    "partOfSpeech": "n./v.",
+    "definition": "an opening that permits escape or release; move out of or depart from",
+    "explanation": "常用作名詞或動詞，表示「出口；離開」。",
+    "exampleSentence": "In this lesson, \"exit\" is used with the meaning \"an opening that permits escape or release; move out of or depart from.\"",
+    "exampleTranslation": "在這堂課中，「exit」使用的是「出口；離開」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exotic",
+    "english": "exotic",
+    "chinese": "異國的、奇特的",
+    "partOfSpeech": "adj.",
+    "definition": "being or from or characteristic of another place or part of the world",
+    "explanation": "常用作形容詞，表示「異國的、奇特的」。",
+    "exampleSentence": "In this lesson, \"exotic\" is used with the meaning \"being or from or characteristic of another place or part of the world.\"",
+    "exampleTranslation": "在這堂課中，「exotic」使用的是「異國的、奇特的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expand",
+    "english": "expand",
+    "chinese": "擴展、擴大",
+    "partOfSpeech": "v.",
+    "definition": "extend in one or more directions; expand the influence of",
+    "explanation": "常用作動詞，表示「擴展、擴大」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"expand\" is used with the meaning \"extend in one or more directions; expand the influence of.\"",
+    "exampleTranslation": "在這堂課中，「expand」使用的是「擴展、擴大」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expansion",
+    "english": "expansion",
+    "chinese": "擴展、擴大",
+    "partOfSpeech": "n.",
+    "definition": "the act of increasing (something) in size or volume or quantity or scope; a discussion that provides additional information",
+    "explanation": "常用作名詞，表示「擴展、擴大」。",
+    "exampleSentence": "In this lesson, \"expansion\" is used with the meaning \"the act of increasing (something) in size or volume or quantity or scope; a discussion that provides additional information.\"",
+    "exampleTranslation": "在這堂課中，「expansion」使用的是「擴展、擴大」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expect",
+    "english": "expect",
+    "chinese": "預料、期待",
+    "partOfSpeech": "v.",
+    "definition": "look forward to the probable occurrence of; look forward to the birth of a child",
+    "explanation": "常用作動詞，表示「預料、期待」。",
+    "exampleSentence": "In this lesson, \"expect\" is used with the meaning \"look forward to the probable occurrence of; look forward to the birth of a child.\"",
+    "exampleTranslation": "在這堂課中，「expect」使用的是「預料、期待」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expectation",
+    "english": "expectation",
+    "chinese": "期望",
+    "partOfSpeech": "n.",
+    "definition": "belief about (or mental picture of) the future",
+    "explanation": "常用作名詞，表示「期望」。",
+    "exampleSentence": "In this lesson, \"expectation\" is used with the meaning \"belief about (or mental picture of) the future.\"",
+    "exampleTranslation": "在這堂課中，「expectation」使用的是「期望」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expedition",
+    "english": "expedition",
+    "chinese": "遠征(隊)、探險(隊)",
+    "partOfSpeech": "n.",
+    "definition": "a military campaign designed to achieve a specific objective in a foreign country",
+    "explanation": "常用作名詞，表示「遠征(隊)、探險(隊)」。",
+    "exampleSentence": "In this lesson, \"expedition\" is used with the meaning \"a military campaign designed to achieve a specific objective in a foreign country.\"",
+    "exampleTranslation": "在這堂課中，「expedition」使用的是「遠征(隊)、探險(隊)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expel",
+    "english": "expel",
+    "chinese": "驅逐、開除；排出",
+    "partOfSpeech": "v.",
+    "definition": "remove from a position or office; eliminate (a substance)",
+    "explanation": "常用作動詞，表示「驅逐、開除；排出」。",
+    "exampleSentence": "In this lesson, \"expel\" is used with the meaning \"remove from a position or office; eliminate (a substance).\"",
+    "exampleTranslation": "在這堂課中，「expel」使用的是「驅逐、開除；排出」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expend",
+    "english": "expend",
+    "chinese": "花費、耗費",
+    "partOfSpeech": "v.",
+    "definition": "use up, consume fully",
+    "explanation": "常用作動詞，表示「花費、耗費」。",
+    "exampleSentence": "In this lesson, \"expend\" is used with the meaning \"use up, consume fully.\"",
+    "exampleTranslation": "在這堂課中，「expend」使用的是「花費、耗費」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "consumption",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expenditure",
+    "english": "expenditure",
+    "chinese": "支出、耗費",
+    "partOfSpeech": "n.",
+    "definition": "money paid out; an amount spent",
+    "explanation": "常用作名詞，表示「支出、耗費」。",
+    "exampleSentence": "In this lesson, \"expenditure\" is used with the meaning \"money paid out; an amount spent.\"",
+    "exampleTranslation": "在這堂課中，「expenditure」使用的是「支出、耗費」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expense",
+    "english": "expense",
+    "chinese": "費用、開銷",
+    "partOfSpeech": "n.",
+    "definition": "amounts paid for goods and services that may be currently tax deductible (as opposed to capital expenditures)",
+    "explanation": "常用作名詞，表示「費用、開銷」。",
+    "exampleSentence": "In this lesson, \"expense\" is used with the meaning \"amounts paid for goods and services that may be currently tax deductible (as opposed to capital expenditures).\"",
+    "exampleTranslation": "在這堂課中，「expense」使用的是「費用、開銷」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expensive",
+    "english": "expensive",
+    "chinese": "昂貴的",
+    "partOfSpeech": "adj.",
+    "definition": "high in price or charging high prices",
+    "explanation": "常用作形容詞，表示「昂貴的」。",
+    "exampleSentence": "In this lesson, \"expensive\" is used with the meaning \"high in price or charging high prices.\"",
+    "exampleTranslation": "在這堂課中，「expensive」使用的是「昂貴的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "experience",
+    "english": "experience",
+    "chinese": "經驗；體驗",
+    "partOfSpeech": "n./v.",
+    "definition": "the accumulation of knowledge or skill that results from direct participation in events or activities; undergo or live through a difficult experience",
+    "explanation": "常用作名詞或動詞，表示「經驗；體驗」。",
+    "exampleSentence": "In this lesson, \"experience\" is used with the meaning \"the accumulation of knowledge or skill that results from direct participation in events or activities; undergo or live through a difficult experience.\"",
+    "exampleTranslation": "在這堂課中，「experience」使用的是「經驗；體驗」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "experienced",
+    "english": "experienced",
+    "chinese": "有經驗的",
+    "partOfSpeech": "adj.",
+    "definition": "having experience; having knowledge or skill from observation or participation",
+    "explanation": "常用作形容詞，表示「有經驗的」。",
+    "exampleSentence": "In this lesson, \"experienced\" is used with the meaning \"having experience; having knowledge or skill from observation or participation.\"",
+    "exampleTranslation": "在這堂課中，「experienced」使用的是「有經驗的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "experiment",
+    "english": "experiment",
+    "chinese": "實驗、試驗",
+    "partOfSpeech": "n./v.",
+    "definition": "the act of conducting a controlled test or investigation; the testing of an idea; to conduct a test or investigation; try something new, as in order to gain experience",
+    "explanation": "常用作名詞或動詞，表示「實驗、試驗」。",
+    "exampleSentence": "In this lesson, \"experiment\" is used with the meaning \"the act of conducting a controlled test or investigation; the testing of an idea; to conduct a test or investigation; try something new, as in order….\"",
+    "exampleTranslation": "在這堂課中，「experiment」使用的是「實驗、試驗」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "experimental",
+    "english": "experimental",
+    "chinese": "實驗性的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or based on experiment",
+    "explanation": "常用作形容詞，表示「實驗性的」。",
+    "exampleSentence": "In this lesson, \"experimental\" is used with the meaning \"relating to or based on experiment.\"",
+    "exampleTranslation": "在這堂課中，「experimental」使用的是「實驗性的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expert",
+    "english": "expert",
+    "chinese": "專家",
+    "partOfSpeech": "n.",
+    "definition": "a person with special knowledge or ability who performs skillfully",
+    "explanation": "常用作名詞，表示「專家」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"expert\" is used with the meaning \"a person with special knowledge or ability who performs skillfully.\"",
+    "exampleTranslation": "在這堂課中，「expert」使用的是「專家」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expertise",
+    "english": "expertise",
+    "chinese": "專業知識、專門技術",
+    "partOfSpeech": "n.",
+    "definition": "skillfulness by virtue of possessing special knowledge",
+    "explanation": "常用作名詞，表示「專業知識、專門技術」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"expertise\" is used with the meaning \"skillfulness by virtue of possessing special knowledge.\"",
+    "exampleTranslation": "在這堂課中，「expertise」使用的是「專業知識、專門技術」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expiration",
+    "english": "expiration",
+    "chinese": "到期、期滿",
+    "partOfSpeech": "n.",
+    "definition": "a coming to an end of a contract period",
+    "explanation": "常用作名詞，表示「到期、期滿」。",
+    "exampleSentence": "In this lesson, \"expiration\" is used with the meaning \"a coming to an end of a contract period.\"",
+    "exampleTranslation": "在這堂課中，「expiration」使用的是「到期、期滿」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expire",
+    "english": "expire",
+    "chinese": "到期、(期限)終止",
+    "partOfSpeech": "v.",
+    "definition": "pass from physical life and lose all bodily attributes and functions necessary to sustain life",
+    "explanation": "常用作動詞，表示「到期、(期限)終止」。",
+    "exampleSentence": "In this lesson, \"expire\" is used with the meaning \"pass from physical life and lose all bodily attributes and functions necessary to sustain life.\"",
+    "exampleTranslation": "在這堂課中，「expire」使用的是「到期、(期限)終止」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explain",
+    "english": "explain",
+    "chinese": "解釋",
+    "partOfSpeech": "v.",
+    "definition": "make plain and comprehensible",
+    "explanation": "常用作動詞，表示「解釋」。",
+    "exampleSentence": "In this lesson, \"explain\" is used with the meaning \"make plain and comprehensible.\"",
+    "exampleTranslation": "在這堂課中，「explain」使用的是「解釋」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explanation",
+    "english": "explanation",
+    "chinese": "解釋",
+    "partOfSpeech": "n.",
+    "definition": "the act of explaining; making something plain or intelligible",
+    "explanation": "常用作名詞，表示「解釋」。",
+    "exampleSentence": "In this lesson, \"explanation\" is used with the meaning \"the act of explaining; making something plain or intelligible.\"",
+    "exampleTranslation": "在這堂課中，「explanation」使用的是「解釋」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explicit",
+    "english": "explicit",
+    "chinese": "詳盡的、明確的；露骨的、赤裸的",
+    "partOfSpeech": "adj.",
+    "definition": "precisely and clearly expressed or readily observable; leaving nothing to implication",
+    "explanation": "常用作形容詞，表示「詳盡的、明確的；露骨的、赤裸的」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"explicit\" is used with the meaning \"precisely and clearly expressed or readily observable; leaving nothing to implication.\"",
+    "exampleTranslation": "在這堂課中，「explicit」使用的是「詳盡的、明確的；露骨的、赤裸的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explode",
+    "english": "explode",
+    "chinese": "爆炸",
+    "partOfSpeech": "v.",
+    "definition": "destroy by exploding",
+    "explanation": "常用作動詞，表示「爆炸」。",
+    "exampleSentence": "In this lesson, \"explode\" is used with the meaning \"destroy by exploding.\"",
+    "exampleTranslation": "在這堂課中，「explode」使用的是「爆炸」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exploit",
+    "english": "exploit",
+    "chinese": "剝削、利用、開採",
+    "partOfSpeech": "v.",
+    "definition": "use or manipulate to one's advantage; draw from; make good use of",
+    "explanation": "常用作動詞，表示「剝削、利用、開採」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"exploit\" is used with the meaning \"use or manipulate to one's advantage; draw from; make good use of.\"",
+    "exampleTranslation": "在這堂課中，「exploit」使用的是「剝削、利用、開採」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "consumption",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exploration",
+    "english": "exploration",
+    "chinese": "探索、研究調查",
+    "partOfSpeech": "n.",
+    "definition": "to travel for the purpose of discovery",
+    "explanation": "常用作名詞，表示「探索、研究調查」。",
+    "exampleSentence": "In this lesson, \"exploration\" is used with the meaning \"to travel for the purpose of discovery.\"",
+    "exampleTranslation": "在這堂課中，「exploration」使用的是「探索、研究調查」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explore",
+    "english": "explore",
+    "chinese": "探索",
+    "partOfSpeech": "v.",
+    "definition": "inquire into",
+    "explanation": "常用作動詞，表示「探索」。",
+    "exampleSentence": "In this lesson, \"explore\" is used with the meaning \"inquire into.\"",
+    "exampleTranslation": "在這堂課中，「explore」使用的是「探索」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explorer",
+    "english": "explorer",
+    "chinese": "探險者",
+    "partOfSpeech": "n.",
+    "definition": "someone who travels into little known regions (especially for some scientific purpose)",
+    "explanation": "常用作名詞，表示「探險者」。",
+    "exampleSentence": "In this lesson, \"explorer\" is used with the meaning \"someone who travels into little known regions (especially for some scientific purpose).\"",
+    "exampleTranslation": "在這堂課中，「explorer」使用的是「探險者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explosion",
+    "english": "explosion",
+    "chinese": "爆炸",
+    "partOfSpeech": "n.",
+    "definition": "a violent release of energy caused by a chemical or nuclear reaction",
+    "explanation": "常用作名詞，表示「爆炸」。",
+    "exampleSentence": "In this lesson, \"explosion\" is used with the meaning \"a violent release of energy caused by a chemical or nuclear reaction.\"",
+    "exampleTranslation": "在這堂課中，「explosion」使用的是「爆炸」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "explosive",
+    "english": "explosive",
+    "chinese": "易爆的、爆炸性的；爆炸物",
+    "partOfSpeech": "adj./n.",
+    "definition": "liable to lead to sudden change or violence; a chemical substance that undergoes a rapid chemical change (with the production of gas) on being heated or struck",
+    "explanation": "常用作形容詞或名詞，表示「易爆的、爆炸性的；爆炸物」。",
+    "exampleSentence": "In this lesson, \"explosive\" is used with the meaning \"liable to lead to sudden change or violence; a chemical substance that undergoes a rapid chemical change (with the production of gas) on being heated….\"",
+    "exampleTranslation": "在這堂課中，「explosive」使用的是「易爆的、爆炸性的；爆炸物」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "export",
+    "english": "export",
+    "chinese": "出口、輸出",
+    "partOfSpeech": "n./v.",
+    "definition": "commodities (goods or services) sold to a foreign country; transfer (electronic data) out of a database or document in a format that can be used by other programs; sell or transfer abroad",
+    "explanation": "常用作名詞或動詞，表示「出口、輸出」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"export\" is used with the meaning \"commodities (goods or services) sold to a foreign country; transfer (electronic data) out of a database or document in a format that can be used by….\"",
+    "exampleTranslation": "在這堂課中，「export」使用的是「出口、輸出」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expose",
+    "english": "expose",
+    "chinese": "暴露、揭露",
+    "partOfSpeech": "v.",
+    "definition": "make known to the public information that was previously known only to a few people or that was meant to be kept a secret; reveal to view as by removing a cover",
+    "explanation": "常用作動詞，表示「暴露、揭露」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"expose\" is used with the meaning \"make known to the public information that was previously known only to a few people or that was meant to be kept a secret; reveal to view as by….\"",
+    "exampleTranslation": "在這堂課中，「expose」使用的是「暴露、揭露」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exposition",
+    "english": "exposition",
+    "chinese": "闡述；博覽會",
+    "partOfSpeech": "n.",
+    "definition": "a systematic interpretation or explanation (usually written) of a specific topic",
+    "explanation": "常用作名詞，表示「闡述；博覽會」。",
+    "exampleSentence": "In this lesson, \"exposition\" is used with the meaning \"a systematic interpretation or explanation (usually written) of a specific topic.\"",
+    "exampleTranslation": "在這堂課中，「exposition」使用的是「闡述；博覽會」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exposure",
+    "english": "exposure",
+    "chinese": "暴露、揭露；曝光、宣傳",
+    "partOfSpeech": "n.",
+    "definition": "the state of being vulnerable or exposed; presentation to view in an open or public manner",
+    "explanation": "常用作名詞，表示「暴露、揭露；曝光、宣傳」。",
+    "exampleSentence": "In this lesson, \"exposure\" is used with the meaning \"the state of being vulnerable or exposed; presentation to view in an open or public manner.\"",
+    "exampleTranslation": "在這堂課中，「exposure」使用的是「暴露、揭露；曝光、宣傳」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "express",
+    "english": "express",
+    "chinese": "表達",
+    "partOfSpeech": "v.",
+    "definition": "give expression to",
+    "explanation": "常用作動詞，表示「表達」。",
+    "exampleSentence": "In this lesson, \"express\" is used with the meaning \"give expression to.\"",
+    "exampleTranslation": "在這堂課中，「express」使用的是「表達」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "express",
+    "english": "express",
+    "chinese": "快車、快遞",
+    "partOfSpeech": "n.",
+    "definition": "mail that is distributed by a rapid and efficient system",
+    "explanation": "常用作名詞，表示「快車、快遞」。",
+    "exampleSentence": "In this lesson, \"express\" is used with the meaning \"mail that is distributed by a rapid and efficient system.\"",
+    "exampleTranslation": "在這堂課中，「express」使用的是「快車、快遞」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "express",
+    "english": "express",
+    "chinese": "快的",
+    "partOfSpeech": "adj.",
+    "definition": "not tacit or implied",
+    "explanation": "常用作形容詞，表示「快的」。",
+    "exampleSentence": "In this lesson, \"express\" is used with the meaning \"not tacit or implied.\"",
+    "exampleTranslation": "在這堂課中，「express」使用的是「快的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expression",
+    "english": "expression",
+    "chinese": "表達；表情；措詞",
+    "partOfSpeech": "n.",
+    "definition": "the feelings expressed on a person's face; a word or phrase that particular people use in particular situations",
+    "explanation": "常用作名詞，表示「表達；表情；措詞」。",
+    "exampleSentence": "In this lesson, \"expression\" is used with the meaning \"the feelings expressed on a person's face; a word or phrase that particular people use in particular situations.\"",
+    "exampleTranslation": "在這堂課中，「expression」使用的是「表達；表情；措詞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expressive",
+    "english": "expressive",
+    "chinese": "表現…的、富有表情的",
+    "partOfSpeech": "adj.",
+    "definition": "characterized by expression",
+    "explanation": "常用作形容詞，表示「表現…的、富有表情的」。",
+    "exampleSentence": "In this lesson, \"expressive\" is used with the meaning \"characterized by expression.\"",
+    "exampleTranslation": "在這堂課中，「expressive」使用的是「表現…的、富有表情的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "expulsion",
+    "english": "expulsion",
+    "chinese": "驅逐、排出",
+    "partOfSpeech": "n.",
+    "definition": "the act of expelling or projecting or ejecting; the act of forcing out someone or something",
+    "explanation": "常用作名詞，表示「驅逐、排出」。",
+    "exampleSentence": "In this lesson, \"expulsion\" is used with the meaning \"the act of expelling or projecting or ejecting; the act of forcing out someone or something.\"",
+    "exampleTranslation": "在這堂課中，「expulsion」使用的是「驅逐、排出」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exquisite",
+    "english": "exquisite",
+    "chinese": "精美的、精緻的",
+    "partOfSpeech": "adj.",
+    "definition": "intense or sharp",
+    "explanation": "常用作形容詞，表示「精美的、精緻的」。",
+    "exampleSentence": "In this lesson, \"exquisite\" is used with the meaning \"intense or sharp.\"",
+    "exampleTranslation": "在這堂課中，「exquisite」使用的是「精美的、精緻的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extend",
+    "english": "extend",
+    "chinese": "擴大、延長",
+    "partOfSpeech": "v.",
+    "definition": "extend in scope or range or area; span an interval of distance, space or time",
+    "explanation": "常用作動詞，表示「擴大、延長」。",
+    "exampleSentence": "In this lesson, \"extend\" is used with the meaning \"extend in scope or range or area; span an interval of distance, space or time.\"",
+    "exampleTranslation": "在這堂課中，「extend」使用的是「擴大、延長」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extension",
+    "english": "extension",
+    "chinese": "延長、擴大、延伸；電話分機",
+    "partOfSpeech": "n.",
+    "definition": "amount or degree or range to which something extends; the spreading of something (a belief or practice) into new regions",
+    "explanation": "常用作名詞，表示「延長、擴大、延伸；電話分機」。",
+    "exampleSentence": "In this lesson, \"extension\" is used with the meaning \"amount or degree or range to which something extends; the spreading of something (a belief or practice) into new regions.\"",
+    "exampleTranslation": "在這堂課中，「extension」使用的是「延長、擴大、延伸；電話分機」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extensive",
+    "english": "extensive",
+    "chinese": "廣闊的、廣泛的",
+    "partOfSpeech": "adj.",
+    "definition": "broad in scope or content",
+    "explanation": "常用作形容詞，表示「廣闊的、廣泛的」。",
+    "exampleSentence": "In this lesson, \"extensive\" is used with the meaning \"broad in scope or content.\"",
+    "exampleTranslation": "在這堂課中，「extensive」使用的是「廣闊的、廣泛的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extent",
+    "english": "extent",
+    "chinese": "程度、範圍",
+    "partOfSpeech": "n.",
+    "definition": "the point or degree to which something extends; the distance or area or volume over which something extends",
+    "explanation": "常用作名詞，表示「程度、範圍」。",
+    "exampleSentence": "In this lesson, \"extent\" is used with the meaning \"the point or degree to which something extends; the distance or area or volume over which something extends.\"",
+    "exampleTranslation": "在這堂課中，「extent」使用的是「程度、範圍」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "exterior",
+    "english": "exterior",
+    "chinese": "外表；外部的、外面的",
+    "partOfSpeech": "n./adj.",
+    "definition": "the outer side or surface of something; situated in or suitable for the outdoors or outside of a building",
+    "explanation": "常用作名詞或形容詞，表示「外表；外部的、外面的」。",
+    "exampleSentence": "In this lesson, \"exterior\" is used with the meaning \"the outer side or surface of something; situated in or suitable for the outdoors or outside of a building.\"",
+    "exampleTranslation": "在這堂課中，「exterior」使用的是「外表；外部的、外面的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "external",
+    "english": "external",
+    "chinese": "外部的、外面的",
+    "partOfSpeech": "adj.",
+    "definition": "coming from the outside; happening or arising or located outside or beyond some limits or especially surface",
+    "explanation": "常用作形容詞，表示「外部的、外面的」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"external\" is used with the meaning \"coming from the outside; happening or arising or located outside or beyond some limits or especially surface.\"",
+    "exampleTranslation": "在這堂課中，「external」使用的是「外部的、外面的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "externals",
+    "english": "externals",
+    "chinese": "外貌、外觀",
+    "partOfSpeech": "n.",
+    "definition": "outward features",
+    "explanation": "常用作名詞，表示「外貌、外觀」。",
+    "exampleSentence": "In this lesson, \"externals\" is used with the meaning \"outward features.\"",
+    "exampleTranslation": "在這堂課中，「externals」使用的是「外貌、外觀」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extinct",
+    "english": "extinct",
+    "chinese": "絕種的",
+    "partOfSpeech": "adj.",
+    "definition": "no longer in existence; lost or especially having died out leaving no living representatives",
+    "explanation": "常用作形容詞，表示「絕種的」。",
+    "exampleSentence": "In this lesson, \"extinct\" is used with the meaning \"no longer in existence; lost or especially having died out leaving no living representatives.\"",
+    "exampleTranslation": "在這堂課中，「extinct」使用的是「絕種的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extinguish",
+    "english": "extinguish",
+    "chinese": "熄滅、使破滅",
+    "partOfSpeech": "v.",
+    "definition": "put out, as of fires, flames, or lights; extinguish by crushing",
+    "explanation": "常用作動詞，表示「熄滅、使破滅」。",
+    "exampleSentence": "In this lesson, \"extinguish\" is used with the meaning \"put out, as of fires, flames, or lights; extinguish by crushing.\"",
+    "exampleTranslation": "在這堂課中，「extinguish」使用的是「熄滅、使破滅」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "weather",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extra",
+    "english": "extra",
+    "chinese": "額外的",
+    "partOfSpeech": "adj.",
+    "definition": "added to a regular schedule",
+    "explanation": "常用作形容詞，表示「額外的」。",
+    "exampleSentence": "In this lesson, \"extra\" is used with the meaning \"added to a regular schedule.\"",
+    "exampleTranslation": "在這堂課中，「extra」使用的是「額外的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "extract",
+    "english": "extract",
+    "chinese": "抽出、提取",
+    "partOfSpeech": "v.",
+    "definition": "remove, usually with some force or effort; also used in an abstract sense; deduce (a principle) or construe (a meaning)",
+    "explanation": "常用作動詞，表示「抽出、提取」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"extract\" is used with the meaning \"remove, usually with some force or effort; also used in an abstract sense; deduce (a principle) or construe (a meaning).\"",
+    "exampleTranslation": "在這堂課中，「extract」使用的是「抽出、提取」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  }
+]

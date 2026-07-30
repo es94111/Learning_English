@@ -1,0 +1,3620 @@
+[
+  {
+    "contentType": "word",
+    "title": "sport",
+    "english": "sport",
+    "chinese": "運動",
+    "partOfSpeech": "n.",
+    "definition": "verbal wit or mockery (often at another's expense but not to be taken seriously)",
+    "explanation": "常用作名詞，表示「運動」。",
+    "exampleSentence": "In this lesson, \"sport\" is used with the meaning \"verbal wit or mockery (often at another's expense but not to be taken seriously).\"",
+    "exampleTranslation": "在這堂課中，「sport」使用的是「運動」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sporting",
+    "english": "sporting",
+    "chinese": "體育運動的、有運動員風範的",
+    "partOfSpeech": "adj.",
+    "definition": "exhibiting or calling for sportsmanship or fair play",
+    "explanation": "常用作形容詞，表示「體育運動的、有運動員風範的」。",
+    "exampleSentence": "In this lesson, \"sporting\" is used with the meaning \"exhibiting or calling for sportsmanship or fair play.\"",
+    "exampleTranslation": "在這堂課中，「sporting」使用的是「體育運動的、有運動員風範的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sportsmanship",
+    "english": "sportsmanship",
+    "chinese": "運動精神",
+    "partOfSpeech": "n.",
+    "definition": "fairness in following the rules of the game",
+    "explanation": "常用作名詞，表示「運動精神」。",
+    "exampleSentence": "In this lesson, \"sportsmanship\" is used with the meaning \"fairness in following the rules of the game.\"",
+    "exampleTranslation": "在這堂課中，「sportsmanship」使用的是「運動精神」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sportsperson",
+    "english": "sportsperson",
+    "chinese": "運動員",
+    "partOfSpeech": "n.",
+    "definition": "a person who takes part in sports, especially at a skilled or competitive level",
+    "explanation": "常用作名詞，表示「運動員」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 sportsman, sportswoman。",
+    "exampleSentence": "In this lesson, \"sportsperson\" is used with the meaning \"a person who takes part in sports, especially at a skilled or competitive level.\"",
+    "exampleTranslation": "在這堂課中，「sportsperson」使用的是「運動員」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "general vocabulary",
+      "noun",
+      "GEPT intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spot",
+    "english": "spot",
+    "chinese": "斑點、地點",
+    "partOfSpeech": "n.",
+    "definition": "a point located with respect to surface features of some region; a small contrasting part of something",
+    "explanation": "常用作名詞，表示「斑點、地點」。",
+    "exampleSentence": "In this lesson, \"spot\" is used with the meaning \"a point located with respect to surface features of some region; a small contrasting part of something.\"",
+    "exampleTranslation": "在這堂課中，「spot」使用的是「斑點、地點」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spot",
+    "english": "spot",
+    "chinese": "看出、注意到",
+    "partOfSpeech": "v.",
+    "definition": "catch sight of",
+    "explanation": "常用作動詞，表示「看出、注意到」。",
+    "exampleSentence": "In this lesson, \"spot\" is used with the meaning \"catch sight of.\"",
+    "exampleTranslation": "在這堂課中，「spot」使用的是「看出、注意到」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spotlight",
+    "english": "spotlight",
+    "chinese": "聚光燈、(大眾的)注目；特別關注",
+    "partOfSpeech": "n./v.",
+    "definition": "a focus of public attention; move into the foreground to make more visible or prominent",
+    "explanation": "常用作名詞或動詞，表示「聚光燈、(大眾的)注目；特別關注」。",
+    "exampleSentence": "In this lesson, \"spotlight\" is used with the meaning \"a focus of public attention; move into the foreground to make more visible or prominent.\"",
+    "exampleTranslation": "在這堂課中，「spotlight」使用的是「聚光燈、(大眾的)注目；特別關注」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spouse",
+    "english": "spouse",
+    "chinese": "配偶",
+    "partOfSpeech": "n.",
+    "definition": "a person's partner in marriage",
+    "explanation": "常用作名詞，表示「配偶」。",
+    "exampleSentence": "In this lesson, \"spouse\" is used with the meaning \"a person's partner in marriage.\"",
+    "exampleTranslation": "在這堂課中，「spouse」使用的是「配偶」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sprain",
+    "english": "sprain",
+    "chinese": "扭傷",
+    "partOfSpeech": "v./n.",
+    "definition": "twist suddenly so as to sprain; a painful injury to a joint caused by a sudden wrenching of its ligaments",
+    "explanation": "常用作動詞或名詞，表示「扭傷」。",
+    "exampleSentence": "In this lesson, \"sprain\" is used with the meaning \"twist suddenly so as to sprain; a painful injury to a joint caused by a sudden wrenching of its ligaments.\"",
+    "exampleTranslation": "在這堂課中，「sprain」使用的是「扭傷」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sprawl",
+    "english": "sprawl",
+    "chinese": "(伸開四肢)躺臥、蔓延；隨意擴展",
+    "partOfSpeech": "v./n.",
+    "definition": "go, come, or spread in a rambling or irregular way; an aggregation or continuous network of urban communities",
+    "explanation": "常用作動詞或名詞，表示「(伸開四肢)躺臥、蔓延；隨意擴展」。",
+    "exampleSentence": "In this lesson, \"sprawl\" is used with the meaning \"go, come, or spread in a rambling or irregular way; an aggregation or continuous network of urban communities.\"",
+    "exampleTranslation": "在這堂課中，「sprawl」使用的是「(伸開四肢)躺臥、蔓延；隨意擴展」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spray",
+    "english": "spray",
+    "chinese": "水花、噴霧；噴灑",
+    "partOfSpeech": "n./v.",
+    "definition": "a pesticide in suspension or solution; intended for spraying; a quantity of small objects flying through the air; be discharged in sprays of liquid",
+    "explanation": "常用作名詞或動詞，表示「水花、噴霧；噴灑」。",
+    "exampleSentence": "In this lesson, \"spray\" is used with the meaning \"a pesticide in suspension or solution; intended for spraying; a quantity of small objects flying through the air; be discharged in sprays of liquid.\"",
+    "exampleTranslation": "在這堂課中，「spray」使用的是「水花、噴霧；噴灑」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spread",
+    "english": "spread",
+    "chinese": "延伸；散布",
+    "partOfSpeech": "v./n.",
+    "definition": "distribute or disperse widely; a haphazard distribution in all directions",
+    "explanation": "常用作動詞或名詞，表示「延伸；散布」。",
+    "exampleSentence": "In this lesson, \"spread\" is used with the meaning \"distribute or disperse widely; a haphazard distribution in all directions.\"",
+    "exampleTranslation": "在這堂課中，「spread」使用的是「延伸；散布」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spring",
+    "english": "spring",
+    "chinese": "跳躍起、反彈、湧出",
+    "partOfSpeech": "v.",
+    "definition": "spring back; spring away from an impact",
+    "explanation": "常用作動詞，表示「跳躍起、反彈、湧出」。",
+    "exampleSentence": "In this lesson, \"spring\" is used with the meaning \"spring back; spring away from an impact.\"",
+    "exampleTranslation": "在這堂課中，「spring」使用的是「跳躍起、反彈、湧出」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spring",
+    "english": "spring",
+    "chinese": "春天、泉水",
+    "partOfSpeech": "n.",
+    "definition": "a natural flow of ground water; the season of growth",
+    "explanation": "常用作名詞，表示「春天、泉水」。",
+    "exampleSentence": "In this lesson, \"spring\" is used with the meaning \"a natural flow of ground water; the season of growth.\"",
+    "exampleTranslation": "在這堂課中，「spring」使用的是「春天、泉水」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sprinkle",
+    "english": "sprinkle",
+    "chinese": "撒上",
+    "partOfSpeech": "v./n.",
+    "definition": "distribute loosely; a light shower that falls in some locations and not others nearby",
+    "explanation": "常用作動詞或名詞，表示「撒上」。",
+    "exampleSentence": "In this lesson, \"sprinkle\" is used with the meaning \"distribute loosely; a light shower that falls in some locations and not others nearby.\"",
+    "exampleTranslation": "在這堂課中，「sprinkle」使用的是「撒上」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sprint",
+    "english": "sprint",
+    "chinese": "短跑；全速衝刺",
+    "partOfSpeech": "n./v.",
+    "definition": "a quick run; run very fast, usually for a short distance",
+    "explanation": "常用作名詞或動詞，表示「短跑；全速衝刺」。",
+    "exampleSentence": "In this lesson, \"sprint\" is used with the meaning \"a quick run; run very fast, usually for a short distance.\"",
+    "exampleTranslation": "在這堂課中，「sprint」使用的是「短跑；全速衝刺」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spur",
+    "english": "spur",
+    "chinese": "激勵鼓舞；馬刺、靴刺",
+    "partOfSpeech": "v./n.",
+    "definition": "incite or stimulate; a verbalization that encourages you to attempt something",
+    "explanation": "常用作動詞或名詞，表示「激勵鼓舞；馬刺、靴刺」。",
+    "exampleSentence": "In this lesson, \"spur\" is used with the meaning \"incite or stimulate; a verbalization that encourages you to attempt something.\"",
+    "exampleTranslation": "在這堂課中，「spur」使用的是「激勵鼓舞；馬刺、靴刺」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "spy",
+    "english": "spy",
+    "chinese": "間諜；當間諜、暗中監視",
+    "partOfSpeech": "n./v.",
+    "definition": "a secret agent hired by a state to obtain information about its enemies or by a business to obtain industrial secrets from competitors; catch sight of",
+    "explanation": "常用作名詞或動詞，表示「間諜；當間諜、暗中監視」。",
+    "exampleSentence": "In this lesson, \"spy\" is used with the meaning \"a secret agent hired by a state to obtain information about its enemies or by a business to obtain industrial secrets from competitors; catch sight of.\"",
+    "exampleTranslation": "在這堂課中，「spy」使用的是「間諜；當間諜、暗中監視」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "squad",
+    "english": "squad",
+    "chinese": "(軍警)班、小組、(運動)代表隊",
+    "partOfSpeech": "n.",
+    "definition": "a smallest army unit",
+    "explanation": "常用作名詞，表示「(軍警)班、小組、(運動)代表隊」。",
+    "exampleSentence": "In this lesson, \"squad\" is used with the meaning \"a smallest army unit.\"",
+    "exampleTranslation": "在這堂課中，「squad」使用的是「(軍警)班、小組、(運動)代表隊」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "square",
+    "english": "square",
+    "chinese": "正方形、廣場；正方形的",
+    "partOfSpeech": "n./adj.",
+    "definition": "a plane rectangle with four equal sides and four right angles; a four-sided regular polygon; an open area at the meeting of two or more streets; having four equal sides and four right angles or forming a right angle",
+    "explanation": "常用作名詞或形容詞，表示「正方形、廣場；正方形的」。",
+    "exampleSentence": "In this lesson, \"square\" is used with the meaning \"a plane rectangle with four equal sides and four right angles; a four-sided regular polygon; an open area at the meeting of two or more streets….\"",
+    "exampleTranslation": "在這堂課中，「square」使用的是「正方形、廣場；正方形的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "shapes",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "squash",
+    "english": "squash",
+    "chinese": "壓扁、塞入；壁球",
+    "partOfSpeech": "v./n.",
+    "definition": "to compress with violence, out of natural shape or condition; any of numerous annual trailing plants of the genus Cucurbita grown for their fleshy edible fruits",
+    "explanation": "常用作動詞或名詞，表示「壓扁、塞入；壁球」。",
+    "exampleSentence": "In this lesson, \"squash\" is used with the meaning \"to compress with violence, out of natural shape or condition; any of numerous annual trailing plants of the genus Cucurbita grown for their fleshy….\"",
+    "exampleTranslation": "在這堂課中，「squash」使用的是「壓扁、塞入；壁球」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "squat",
+    "english": "squat",
+    "chinese": "蹲坐、占用(房子、地方)；矮胖的；蹲坐、偷住的房子",
+    "partOfSpeech": "v./adj./n.",
+    "definition": "sit on one's heels; short and thick; as e.g. having short legs and heavy musculature; exercising by repeatedly assuming a crouching position with the knees bent; strengthens the leg muscles",
+    "explanation": "常用作動詞、形容詞或名詞，表示「蹲坐、占用(房子、地方)；矮胖的；蹲坐、偷住的房子」。",
+    "exampleSentence": "In this lesson, \"squat\" is used with the meaning \"sit on one's heels; short and thick; as e.g. having short legs and heavy musculature; exercising by repeatedly assuming a crouching position with the….\"",
+    "exampleTranslation": "在這堂課中，「squat」使用的是「蹲坐、占用(房子、地方)；矮胖的；蹲坐、偷住的房子」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "squeeze",
+    "english": "squeeze",
+    "chinese": "榨、擠",
+    "partOfSpeech": "v./n.",
+    "definition": "to cause to do through pressure or necessity, by physical, moral or intellectual means; press or force; a twisting squeeze",
+    "explanation": "常用作動詞或名詞，表示「榨、擠」。",
+    "exampleSentence": "In this lesson, \"squeeze\" is used with the meaning \"to cause to do through pressure or necessity, by physical, moral or intellectual means; press or force; a twisting squeeze.\"",
+    "exampleTranslation": "在這堂課中，「squeeze」使用的是「榨、擠」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "squirrel",
+    "english": "squirrel",
+    "chinese": "松鼠",
+    "partOfSpeech": "n.",
+    "definition": "a kind of arboreal rodent having a long bushy tail",
+    "explanation": "常用作名詞，表示「松鼠」。",
+    "exampleSentence": "In this lesson, \"squirrel\" is used with the meaning \"a kind of arboreal rodent having a long bushy tail.\"",
+    "exampleTranslation": "在這堂課中，「squirrel」使用的是「松鼠」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stab",
+    "english": "stab",
+    "chinese": "(用刀)捅、刺",
+    "partOfSpeech": "v./n.",
+    "definition": "poke or thrust abruptly; a strong blow with a knife or other sharp pointed instrument",
+    "explanation": "常用作動詞或名詞，表示「(用刀)捅、刺」。",
+    "exampleSentence": "In this lesson, \"stab\" is used with the meaning \"poke or thrust abruptly; a strong blow with a knife or other sharp pointed instrument.\"",
+    "exampleTranslation": "在這堂課中，「stab」使用的是「(用刀)捅、刺」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stability",
+    "english": "stability",
+    "chinese": "穩定(性)",
+    "partOfSpeech": "n.",
+    "definition": "the quality or attribute of being firm and steadfast",
+    "explanation": "常用作名詞，表示「穩定(性)」。",
+    "exampleSentence": "In this lesson, \"stability\" is used with the meaning \"the quality or attribute of being firm and steadfast.\"",
+    "exampleTranslation": "在這堂課中，「stability」使用的是「穩定(性)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stabilize",
+    "english": "stabilize",
+    "chinese": "穩定、穩固",
+    "partOfSpeech": "v.",
+    "definition": "support or hold steady and make steadfast, with or as if with a brace",
+    "explanation": "常用作動詞，表示「穩定、穩固」。",
+    "exampleSentence": "In this lesson, \"stabilize\" is used with the meaning \"support or hold steady and make steadfast, with or as if with a brace.\"",
+    "exampleTranslation": "在這堂課中，「stabilize」使用的是「穩定、穩固」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stable",
+    "english": "stable",
+    "chinese": "穩定的、牢固的",
+    "partOfSpeech": "adj.",
+    "definition": "firm and dependable; subject to little fluctuation",
+    "explanation": "常用作形容詞，表示「穩定的、牢固的」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"stable\" is used with the meaning \"firm and dependable; subject to little fluctuation.\"",
+    "exampleTranslation": "在這堂課中，「stable」使用的是「穩定的、牢固的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stable",
+    "english": "stable",
+    "chinese": "馬廄",
+    "partOfSpeech": "n.",
+    "definition": "a farm building for housing horses or other livestock",
+    "explanation": "常用作名詞，表示「馬廄」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"stable\" is used with the meaning \"a farm building for housing horses or other livestock.\"",
+    "exampleTranslation": "在這堂課中，「stable」使用的是「馬廄」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stack",
+    "english": "stack",
+    "chinese": "一疊、大量；堆疊",
+    "partOfSpeech": "n./v.",
+    "definition": "a large number or amount or extent; arrange in stacks",
+    "explanation": "常用作名詞或動詞，表示「一疊、大量；堆疊」。",
+    "exampleSentence": "In this lesson, \"stack\" is used with the meaning \"a large number or amount or extent; arrange in stacks.\"",
+    "exampleTranslation": "在這堂課中，「stack」使用的是「一疊、大量；堆疊」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "quantity",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stadium",
+    "english": "stadium",
+    "chinese": "體育場",
+    "partOfSpeech": "n.",
+    "definition": "a large structure for open-air sports or entertainments",
+    "explanation": "常用作名詞，表示「體育場」。",
+    "exampleSentence": "In this lesson, \"stadium\" is used with the meaning \"a large structure for open-air sports or entertainments.\"",
+    "exampleTranslation": "在這堂課中，「stadium」使用的是「體育場」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "staff",
+    "english": "staff",
+    "chinese": "全體員工；成為員工、(為機構)提供人員",
+    "partOfSpeech": "n./v.",
+    "definition": "personnel who assist their superior in carrying out an assigned task; provide with staff",
+    "explanation": "常用作名詞或動詞，表示「全體員工；成為員工、(為機構)提供人員」。",
+    "exampleSentence": "In this lesson, \"staff\" is used with the meaning \"personnel who assist their superior in carrying out an assigned task; provide with staff.\"",
+    "exampleTranslation": "在這堂課中，「staff」使用的是「全體員工；成為員工、(為機構)提供人員」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stage",
+    "english": "stage",
+    "chinese": "舞台",
+    "partOfSpeech": "n.",
+    "definition": "any distinct time period in a sequence of events",
+    "explanation": "常用作名詞，表示「舞台」。",
+    "exampleSentence": "In this lesson, \"stage\" is used with the meaning \"any distinct time period in a sequence of events.\"",
+    "exampleTranslation": "在這堂課中，「stage」使用的是「舞台」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stagger",
+    "english": "stagger",
+    "chinese": "踉蹌、使動搖、使震驚；蹣跚",
+    "partOfSpeech": "v./n.",
+    "definition": "walk as if unable to control one's movements; an unsteady uneven gait",
+    "explanation": "常用作動詞或名詞，表示「踉蹌、使動搖、使震驚；蹣跚」。",
+    "exampleSentence": "In this lesson, \"stagger\" is used with the meaning \"walk as if unable to control one's movements; an unsteady uneven gait.\"",
+    "exampleTranslation": "在這堂課中，「stagger」使用的是「踉蹌、使動搖、使震驚；蹣跚」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stain",
+    "english": "stain",
+    "chinese": "汙漬；給…染色",
+    "partOfSpeech": "n./v.",
+    "definition": "a soiled or discolored appearance; color with a liquid dye or tint",
+    "explanation": "常用作名詞或動詞，表示「汙漬；給…染色」。",
+    "exampleSentence": "In this lesson, \"stain\" is used with the meaning \"a soiled or discolored appearance; color with a liquid dye or tint.\"",
+    "exampleTranslation": "在這堂課中，「stain」使用的是「汙漬；給…染色」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stainless",
+    "english": "stainless",
+    "chinese": "無汙點的、不生鏽的",
+    "partOfSpeech": "adj.",
+    "definition": "free from blemishes",
+    "explanation": "常用作形容詞，表示「無汙點的、不生鏽的」。",
+    "exampleSentence": "In this lesson, \"stainless\" is used with the meaning \"free from blemishes.\"",
+    "exampleTranslation": "在這堂課中，「stainless」使用的是「無汙點的、不生鏽的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "staircase",
+    "english": "staircase",
+    "chinese": "樓梯",
+    "partOfSpeech": "n.",
+    "definition": "a way of access (upward and downward) consisting of a set of steps",
+    "explanation": "常用作名詞，表示「樓梯」。",
+    "exampleSentence": "In this lesson, \"staircase\" is used with the meaning \"a way of access (upward and downward) consisting of a set of steps.\"",
+    "exampleTranslation": "在這堂課中，「staircase」使用的是「樓梯」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stair",
+    "english": "stair",
+    "chinese": "樓梯",
+    "partOfSpeech": "n.",
+    "definition": "support consisting of a place to rest the foot while ascending or descending a stairway",
+    "explanation": "常用作名詞，表示「樓梯」。",
+    "exampleSentence": "In this lesson, \"stair\" is used with the meaning \"support consisting of a place to rest the foot while ascending or descending a stairway.\"",
+    "exampleTranslation": "在這堂課中，「stair」使用的是「樓梯」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stake",
+    "english": "stake",
+    "chinese": "樁、股份、風險；打賭",
+    "partOfSpeech": "n./v.",
+    "definition": "a right or legal share of something; a financial involvement with something; place a bet on",
+    "explanation": "常用作名詞或動詞，表示「樁、股份、風險；打賭」。",
+    "exampleSentence": "In this lesson, \"stake\" is used with the meaning \"a right or legal share of something; a financial involvement with something; place a bet on.\"",
+    "exampleTranslation": "在這堂課中，「stake」使用的是「樁、股份、風險；打賭」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stale",
+    "english": "stale",
+    "chinese": "不新鮮的、陳腐的；變不新鮮",
+    "partOfSpeech": "adj./v.",
+    "definition": "lacking freshness, palatability, or showing deterioration from age; urinate, of cattle and horses",
+    "explanation": "常用作形容詞或動詞，表示「不新鮮的、陳腐的；變不新鮮」。",
+    "exampleSentence": "In this lesson, \"stale\" is used with the meaning \"lacking freshness, palatability, or showing deterioration from age; urinate, of cattle and horses.\"",
+    "exampleTranslation": "在這堂課中，「stale」使用的是「不新鮮的、陳腐的；變不新鮮」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stalk",
+    "english": "stalk",
+    "chinese": "葉柄、花梗、莖",
+    "partOfSpeech": "n.",
+    "definition": "material consisting of seed coverings and small pieces of stem or leaves that have been separated from the seeds; a slender or elongated structure that supports a plant or fungus or a plant part or plant organ",
+    "explanation": "常用作名詞，表示「葉柄、花梗、莖」。",
+    "exampleSentence": "In this lesson, \"stalk\" is used with the meaning \"material consisting of seed coverings and small pieces of stem or leaves that have been separated from the seeds; a slender or elongated structure….\"",
+    "exampleTranslation": "在這堂課中，「stalk」使用的是「葉柄、花梗、莖」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stalk",
+    "english": "stalk",
+    "chinese": "跟蹤、潛近",
+    "partOfSpeech": "v.",
+    "definition": "walk stiffly",
+    "explanation": "常用作動詞，表示「跟蹤、潛近」。",
+    "exampleSentence": "In this lesson, \"stalk\" is used with the meaning \"walk stiffly.\"",
+    "exampleTranslation": "在這堂課中，「stalk」使用的是「跟蹤、潛近」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stall",
+    "english": "stall",
+    "chinese": "貨攤、馬廄、牛棚",
+    "partOfSpeech": "n.",
+    "definition": "a compartment in a stable where a single animal is confined and fed; a booth where articles are displayed for sale",
+    "explanation": "常用作名詞，表示「貨攤、馬廄、牛棚」。",
+    "exampleSentence": "In this lesson, \"stall\" is used with the meaning \"a compartment in a stable where a single animal is confined and fed; a booth where articles are displayed for sale.\"",
+    "exampleTranslation": "在這堂課中，「stall」使用的是「貨攤、馬廄、牛棚」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stall",
+    "english": "stall",
+    "chinese": "熄火、拋錨、拖延時間",
+    "partOfSpeech": "v.",
+    "definition": "postpone doing what one should be doing",
+    "explanation": "常用作動詞，表示「熄火、拋錨、拖延時間」。",
+    "exampleSentence": "In this lesson, \"stall\" is used with the meaning \"postpone doing what one should be doing.\"",
+    "exampleTranslation": "在這堂課中，「stall」使用的是「熄火、拋錨、拖延時間」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stammer",
+    "english": "stammer",
+    "chinese": "口吃、結巴",
+    "partOfSpeech": "v./n.",
+    "definition": "speak haltingly; a speech disorder involving hesitations and involuntary repetitions of certain sounds",
+    "explanation": "常用作動詞或名詞，表示「口吃、結巴」。",
+    "exampleSentence": "In this lesson, \"stammer\" is used with the meaning \"speak haltingly; a speech disorder involving hesitations and involuntary repetitions of certain sounds.\"",
+    "exampleTranslation": "在這堂課中，「stammer」使用的是「口吃、結巴」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stamp",
+    "english": "stamp",
+    "chinese": "郵票、戳章；貼郵票、踩",
+    "partOfSpeech": "n./v.",
+    "definition": "the distinctive form in which a thing is made; walk heavily",
+    "explanation": "常用作名詞或動詞，表示「郵票、戳章；貼郵票、踩」。",
+    "exampleSentence": "In this lesson, \"stamp\" is used with the meaning \"the distinctive form in which a thing is made; walk heavily.\"",
+    "exampleTranslation": "在這堂課中，「stamp」使用的是「郵票、戳章；貼郵票、踩」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "shapes",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stance",
+    "english": "stance",
+    "chinese": "立場、站姿",
+    "partOfSpeech": "n.",
+    "definition": "a rationalized mental attitude; standing posture",
+    "explanation": "常用作名詞，表示「立場、站姿」。",
+    "exampleSentence": "In this lesson, \"stance\" is used with the meaning \"a rationalized mental attitude; standing posture.\"",
+    "exampleTranslation": "在這堂課中，「stance」使用的是「立場、站姿」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stand",
+    "english": "stand",
+    "chinese": "站立、忍受；站立",
+    "partOfSpeech": "v./n.",
+    "definition": "put up with something or somebody unpleasant; a support or foundation",
+    "explanation": "常用作動詞或名詞，表示「站立、忍受；站立」。",
+    "exampleSentence": "In this lesson, \"stand\" is used with the meaning \"put up with something or somebody unpleasant; a support or foundation.\"",
+    "exampleTranslation": "在這堂課中，「stand」使用的是「站立、忍受；站立」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "standard",
+    "english": "standard",
+    "chinese": "標準；標準的",
+    "partOfSpeech": "n./adj.",
+    "definition": "a basis for comparison; a reference point against which other things can be evaluated; conforming to or constituting a standard of measurement or value; or of the usual or regularized or accepted kind",
+    "explanation": "常用作名詞或形容詞，表示「標準；標準的」。",
+    "exampleSentence": "In this lesson, \"standard\" is used with the meaning \"a basis for comparison; a reference point against which other things can be evaluated; conforming to or constituting a standard of measurement or….\"",
+    "exampleTranslation": "在這堂課中，「standard」使用的是「標準；標準的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "standpoint",
+    "english": "standpoint",
+    "chinese": "立場、觀點",
+    "partOfSpeech": "n.",
+    "definition": "a mental position from which things are viewed",
+    "explanation": "常用作名詞，表示「立場、觀點」。",
+    "exampleSentence": "In this lesson, \"standpoint\" is used with the meaning \"a mental position from which things are viewed.\"",
+    "exampleTranslation": "在這堂課中，「standpoint」使用的是「立場、觀點」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stand-up",
+    "english": "stand-up",
+    "chinese": "直立的；(喜劇)單口表演",
+    "partOfSpeech": "adj./n.",
+    "definition": "requiring a standing position",
+    "explanation": "常用作形容詞或名詞，表示「直立的；(喜劇)單口表演」。",
+    "exampleSentence": "In this lesson, \"stand-up\" is used with the meaning \"requiring a standing position.\"",
+    "exampleTranslation": "在這堂課中，「stand-up」使用的是「直立的；(喜劇)單口表演」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stanza",
+    "english": "stanza",
+    "chinese": "(詩的)節、段",
+    "partOfSpeech": "n.",
+    "definition": "a fixed number of lines of verse forming a unit of a poem",
+    "explanation": "常用作名詞，表示「(詩的)節、段」。",
+    "exampleSentence": "In this lesson, \"stanza\" is used with the meaning \"a fixed number of lines of verse forming a unit of a poem.\"",
+    "exampleTranslation": "在這堂課中，「stanza」使用的是「(詩的)節、段」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "staple",
+    "english": "staple",
+    "chinese": "釘書針；用釘書針裝釘",
+    "partOfSpeech": "n./v.",
+    "definition": "a necessary commodity for which demand is constant; secure or fasten with a staple or staples",
+    "explanation": "常用作名詞或動詞，表示「釘書針；用釘書針裝釘」。",
+    "exampleSentence": "In this lesson, \"staple\" is used with the meaning \"a necessary commodity for which demand is constant; secure or fasten with a staple or staples.\"",
+    "exampleTranslation": "在這堂課中，「staple」使用的是「釘書針；用釘書針裝釘」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "staple",
+    "english": "staple",
+    "chinese": "基本的、主要的",
+    "partOfSpeech": "adj.",
+    "definition": "necessary or important, especially regarding food or commodities",
+    "explanation": "常用作形容詞，表示「基本的、主要的」。",
+    "exampleSentence": "In this lesson, \"staple\" is used with the meaning \"necessary or important, especially regarding food or commodities.\"",
+    "exampleTranslation": "在這堂課中，「staple」使用的是「基本的、主要的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stapler",
+    "english": "stapler",
+    "chinese": "釘書機",
+    "partOfSpeech": "n.",
+    "definition": "a machine that inserts staples into sheets of paper in order to fasten them together",
+    "explanation": "常用作名詞，表示「釘書機」。",
+    "exampleSentence": "In this lesson, \"stapler\" is used with the meaning \"a machine that inserts staples into sheets of paper in order to fasten them together.\"",
+    "exampleTranslation": "在這堂課中，「stapler」使用的是「釘書機」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "star",
+    "english": "star",
+    "chinese": "星星、明星；主演、擔任主角",
+    "partOfSpeech": "n./v.",
+    "definition": "a celestial body of hot gases that radiates energy derived from thermonuclear reactions in the interior; feature as the star",
+    "explanation": "常用作名詞或動詞，表示「星星、明星；主演、擔任主角」。",
+    "exampleSentence": "In this lesson, \"star\" is used with the meaning \"a celestial body of hot gases that radiates energy derived from thermonuclear reactions in the interior; feature as the star.\"",
+    "exampleTranslation": "在這堂課中，「star」使用的是「星星、明星；主演、擔任主角」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "starch",
+    "english": "starch",
+    "chinese": "澱粉；(衣服)上漿",
+    "partOfSpeech": "n./v.",
+    "definition": "a complex carbohydrate found chiefly in seeds, fruits, tubers, roots and stem pith of plants, notably in corn, potatoes, wheat, and rice; an important foodstuff and used otherwise especially in adhesives and as fillers and stiffeners for…; stiffen with starch",
+    "explanation": "常用作名詞或動詞，表示「澱粉；(衣服)上漿」。",
+    "exampleSentence": "In this lesson, \"starch\" is used with the meaning \"a complex carbohydrate found chiefly in seeds, fruits, tubers, roots and stem pith of plants, notably in corn, potatoes, wheat, and rice; an….\"",
+    "exampleTranslation": "在這堂課中，「starch」使用的是「澱粉；(衣服)上漿」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stare",
+    "english": "stare",
+    "chinese": "盯著看；凝視",
+    "partOfSpeech": "v./n.",
+    "definition": "look at with fixed eyes; a fixed look with eyes open wide",
+    "explanation": "常用作動詞或名詞，表示「盯著看；凝視」。",
+    "exampleSentence": "In this lesson, \"stare\" is used with the meaning \"look at with fixed eyes; a fixed look with eyes open wide.\"",
+    "exampleTranslation": "在這堂課中，「stare」使用的是「盯著看；凝視」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stark",
+    "english": "stark",
+    "chinese": "嚴酷的、鮮明的、赤裸的；完全地",
+    "partOfSpeech": "adj./adv.",
+    "definition": "providing no shelter or sustenance; completely",
+    "explanation": "常用作形容詞或副詞，表示「嚴酷的、鮮明的、赤裸的；完全地」。",
+    "exampleSentence": "In this lesson, \"stark\" is used with the meaning \"providing no shelter or sustenance; completely.\"",
+    "exampleTranslation": "在這堂課中，「stark」使用的是「嚴酷的、鮮明的、赤裸的；完全地」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "start",
+    "english": "start",
+    "chinese": "開始；開始、開端",
+    "partOfSpeech": "v./n.",
+    "definition": "take the first step or steps in carrying out an action; the time at which something is supposed to begin; the act of starting something",
+    "explanation": "常用作動詞或名詞，表示「開始；開始、開端」。",
+    "exampleSentence": "In this lesson, \"start\" is used with the meaning \"take the first step or steps in carrying out an action; the time at which something is supposed to begin; the act of starting something.\"",
+    "exampleTranslation": "在這堂課中，「start」使用的是「開始；開始、開端」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "starter",
+    "english": "starter",
+    "chinese": "開胃菜、起跑者、起步階段",
+    "partOfSpeech": "n.",
+    "definition": "an electric motor for starting an engine",
+    "explanation": "常用作名詞，表示「開胃菜、起跑者、起步階段」。",
+    "exampleSentence": "In this lesson, \"starter\" is used with the meaning \"an electric motor for starting an engine.\"",
+    "exampleTranslation": "在這堂課中，「starter」使用的是「開胃菜、起跑者、起步階段」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "startle",
+    "english": "startle",
+    "chinese": "使驚嚇",
+    "partOfSpeech": "v.",
+    "definition": "to stimulate to action",
+    "explanation": "常用作動詞，表示「使驚嚇」。",
+    "exampleSentence": "In this lesson, \"startle\" is used with the meaning \"to stimulate to action.\"",
+    "exampleTranslation": "在這堂課中，「startle」使用的是「使驚嚇」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "starvation",
+    "english": "starvation",
+    "chinese": "飢餓、餓死",
+    "partOfSpeech": "n.",
+    "definition": "a state of extreme hunger resulting from lack of essential nutrients over a prolonged period; the act of depriving of food or subjecting to famine",
+    "explanation": "常用作名詞，表示「飢餓、餓死」。",
+    "exampleSentence": "In this lesson, \"starvation\" is used with the meaning \"a state of extreme hunger resulting from lack of essential nutrients over a prolonged period; the act of depriving of food or subjecting to famine.\"",
+    "exampleTranslation": "在這堂課中，「starvation」使用的是「飢餓、餓死」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "starve",
+    "english": "starve",
+    "chinese": "捱餓、餓死",
+    "partOfSpeech": "v.",
+    "definition": "be hungry; go without food",
+    "explanation": "常用作動詞，表示「捱餓、餓死」。",
+    "exampleSentence": "In this lesson, \"starve\" is used with the meaning \"be hungry; go without food.\"",
+    "exampleTranslation": "在這堂課中，「starve」使用的是「捱餓、餓死」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "consumption",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "state",
+    "english": "state",
+    "chinese": "州、國家；狀態",
+    "partOfSpeech": "n.",
+    "definition": "a politically organized body of people under a single government; the territory occupied by a nation; the three traditional states of matter are solids (fixed shape and volume) and liquids (fixed volume and shaped by the container) and gases (filling the container)",
+    "explanation": "常用作名詞，表示「州、國家；狀態」。",
+    "exampleSentence": "In this lesson, \"state\" is used with the meaning \"a politically organized body of people under a single government; the territory occupied by a nation; the three traditional states of matter are….\"",
+    "exampleTranslation": "在這堂課中，「state」使用的是「州、國家；狀態」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "state",
+    "english": "state",
+    "chinese": "國家的、州的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to the government of a country or one of its political regions",
+    "explanation": "常用作形容詞，表示「國家的、州的」。",
+    "exampleSentence": "In this lesson, \"state\" is used with the meaning \"relating to the government of a country or one of its political regions.\"",
+    "exampleTranslation": "在這堂課中，「state」使用的是「國家的、州的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "general vocabulary",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "state",
+    "english": "state",
+    "chinese": "陳述、說明、宣布",
+    "partOfSpeech": "v.",
+    "definition": "express in words",
+    "explanation": "常用作動詞，表示「陳述、說明、宣布」。",
+    "exampleSentence": "In this lesson, \"state\" is used with the meaning \"express in words.\"",
+    "exampleTranslation": "在這堂課中，「state」使用的是「陳述、說明、宣布」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statement",
+    "english": "statement",
+    "chinese": "說法、聲明",
+    "partOfSpeech": "n.",
+    "definition": "a message that is stated or declared; a communication (oral or written) setting forth particulars or facts etc",
+    "explanation": "常用作名詞，表示「說法、聲明」。",
+    "exampleSentence": "In this lesson, \"statement\" is used with the meaning \"a message that is stated or declared; a communication (oral or written) setting forth particulars or facts etc.\"",
+    "exampleTranslation": "在這堂課中，「statement」使用的是「說法、聲明」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statesman",
+    "english": "statesman",
+    "chinese": "政治家",
+    "partOfSpeech": "n.",
+    "definition": "a man who is a respected leader in national or international affairs",
+    "explanation": "常用作名詞，表示「政治家」。",
+    "exampleSentence": "In this lesson, \"statesman\" is used with the meaning \"a man who is a respected leader in national or international affairs.\"",
+    "exampleTranslation": "在這堂課中，「statesman」使用的是「政治家」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stateswoman",
+    "english": "stateswoman",
+    "chinese": "女政治家",
+    "partOfSpeech": "n.",
+    "definition": "a woman statesman",
+    "explanation": "常用作名詞，表示「女政治家」。",
+    "exampleSentence": "In this lesson, \"stateswoman\" is used with the meaning \"a woman statesman.\"",
+    "exampleTranslation": "在這堂課中，「stateswoman」使用的是「女政治家」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "static",
+    "english": "static",
+    "chinese": "靜電、靜力學",
+    "partOfSpeech": "n.",
+    "definition": "a crackling or hissing noise caused by electrical interference",
+    "explanation": "常用作名詞，表示「靜電、靜力學」。",
+    "exampleSentence": "In this lesson, \"static\" is used with the meaning \"a crackling or hissing noise caused by electrical interference.\"",
+    "exampleTranslation": "在這堂課中，「static」使用的是「靜電、靜力學」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "static",
+    "english": "static",
+    "chinese": "靜止的、靜力的",
+    "partOfSpeech": "adj.",
+    "definition": "not in physical motion",
+    "explanation": "常用作形容詞，表示「靜止的、靜力的」。",
+    "exampleSentence": "In this lesson, \"static\" is used with the meaning \"not in physical motion.\"",
+    "exampleTranslation": "在這堂課中，「static」使用的是「靜止的、靜力的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "station",
+    "english": "station",
+    "chinese": "車站、(提供服務或進行某工作的)站、電視台",
+    "partOfSpeech": "n.",
+    "definition": "a facility equipped with special equipment and personnel for a particular purpose",
+    "explanation": "常用作名詞，表示「車站、(提供服務或進行某工作的)站、電視台」。",
+    "exampleSentence": "In this lesson, \"station\" is used with the meaning \"a facility equipped with special equipment and personnel for a particular purpose.\"",
+    "exampleTranslation": "在這堂課中，「station」使用的是「車站、(提供服務或進行某工作的)站、電視台」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "station",
+    "english": "station",
+    "chinese": "駐紮、部署、配置",
+    "partOfSpeech": "v.",
+    "definition": "assign to a station",
+    "explanation": "常用作動詞，表示「駐紮、部署、配置」。",
+    "exampleSentence": "In this lesson, \"station\" is used with the meaning \"assign to a station.\"",
+    "exampleTranslation": "在這堂課中，「station」使用的是「駐紮、部署、配置」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "competition",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stationary",
+    "english": "stationary",
+    "chinese": "靜止的、穩定的",
+    "partOfSpeech": "adj.",
+    "definition": "standing still",
+    "explanation": "常用作形容詞，表示「靜止的、穩定的」。",
+    "exampleSentence": "In this lesson, \"stationary\" is used with the meaning \"standing still.\"",
+    "exampleTranslation": "在這堂課中，「stationary」使用的是「靜止的、穩定的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stationery",
+    "english": "stationery",
+    "chinese": "文具",
+    "partOfSpeech": "n.",
+    "definition": "paper cut to an appropriate size for writing letters; usually with matching envelopes",
+    "explanation": "常用作名詞，表示「文具」。",
+    "exampleSentence": "In this lesson, \"stationery\" is used with the meaning \"paper cut to an appropriate size for writing letters; usually with matching envelopes.\"",
+    "exampleTranslation": "在這堂課中，「stationery」使用的是「文具」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statistic",
+    "english": "statistic",
+    "chinese": "統計數字、統計資料",
+    "partOfSpeech": "n.",
+    "definition": "a datum that can be represented numerically",
+    "explanation": "常用作名詞，表示「統計數字、統計資料」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"statistic\" is used with the meaning \"a datum that can be represented numerically.\"",
+    "exampleTranslation": "在這堂課中，「statistic」使用的是「統計數字、統計資料」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statistical",
+    "english": "statistical",
+    "chinese": "統計分析的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to statistics",
+    "explanation": "常用作形容詞，表示「統計分析的」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"statistical\" is used with the meaning \"of or relating to statistics.\"",
+    "exampleTranslation": "在這堂課中，「statistical」使用的是「統計分析的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statistician",
+    "english": "statistician",
+    "chinese": "統計學家",
+    "partOfSpeech": "n.",
+    "definition": "a mathematician who specializes in statistics",
+    "explanation": "常用作名詞，表示「統計學家」。",
+    "exampleSentence": "In this lesson, \"statistician\" is used with the meaning \"a mathematician who specializes in statistics.\"",
+    "exampleTranslation": "在這堂課中，「statistician」使用的是「統計學家」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statistics",
+    "english": "statistics",
+    "chinese": "統計資料、統計學",
+    "partOfSpeech": "n.",
+    "definition": "a branch of applied mathematics concerned with the collection and interpretation of quantitative data and the use of probability theory to estimate population parameters",
+    "explanation": "常用作名詞，表示「統計資料、統計學」。",
+    "exampleSentence": "In this lesson, \"statistics\" is used with the meaning \"a branch of applied mathematics concerned with the collection and interpretation of quantitative data and the use of probability theory to estimate….\"",
+    "exampleTranslation": "在這堂課中，「statistics」使用的是「統計資料、統計學」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statue",
+    "english": "statue",
+    "chinese": "雕像",
+    "partOfSpeech": "n.",
+    "definition": "a sculpture representing a human or animal",
+    "explanation": "常用作名詞，表示「雕像」。",
+    "exampleSentence": "In this lesson, \"statue\" is used with the meaning \"a sculpture representing a human or animal.\"",
+    "exampleTranslation": "在這堂課中，「statue」使用的是「雕像」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stature",
+    "english": "stature",
+    "chinese": "聲望、身高",
+    "partOfSpeech": "n.",
+    "definition": "high level of respect gained by impressive development or achievement",
+    "explanation": "常用作名詞，表示「聲望、身高」。",
+    "exampleSentence": "In this lesson, \"stature\" is used with the meaning \"high level of respect gained by impressive development or achievement.\"",
+    "exampleTranslation": "在這堂課中，「stature」使用的是「聲望、身高」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "status",
+    "english": "status",
+    "chinese": "地位、狀況",
+    "partOfSpeech": "n.",
+    "definition": "the relative position or standing of things or especially persons in a society",
+    "explanation": "常用作名詞，表示「地位、狀況」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"status\" is used with the meaning \"the relative position or standing of things or especially persons in a society.\"",
+    "exampleTranslation": "在這堂課中，「status」使用的是「地位、狀況」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "statutory",
+    "english": "statutory",
+    "chinese": "法定的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or created by statutes",
+    "explanation": "常用作形容詞，表示「法定的」。",
+    "exampleSentence": "In this lesson, \"statutory\" is used with the meaning \"relating to or created by statutes.\"",
+    "exampleTranslation": "在這堂課中，「statutory」使用的是「法定的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stay",
+    "english": "stay",
+    "chinese": "停留；停留時間",
+    "partOfSpeech": "v./n.",
+    "definition": "continue in a place, position, or situation; continuing or remaining in a place or state",
+    "explanation": "常用作動詞或名詞，表示「停留；停留時間」。",
+    "exampleSentence": "In this lesson, \"stay\" is used with the meaning \"continue in a place, position, or situation; continuing or remaining in a place or state.\"",
+    "exampleTranslation": "在這堂課中，「stay」使用的是「停留；停留時間」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steady",
+    "english": "steady",
+    "chinese": "穩固的、不變的；使穩固、穩定",
+    "partOfSpeech": "adj./v.",
+    "definition": "marked by firm determination or resolution; not shakable; support or hold steady and make steadfast, with or as if with a brace",
+    "explanation": "常用作形容詞或動詞，表示「穩固的、不變的；使穩固、穩定」。",
+    "exampleSentence": "In this lesson, \"steady\" is used with the meaning \"marked by firm determination or resolution; not shakable; support or hold steady and make steadfast, with or as if with a brace.\"",
+    "exampleTranslation": "在這堂課中，「steady」使用的是「穩固的、不變的；使穩固、穩定」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steak",
+    "english": "steak",
+    "chinese": "牛排",
+    "partOfSpeech": "n.",
+    "definition": "a slice of meat cut from the fleshy part of an animal or large fish",
+    "explanation": "常用作名詞，表示「牛排」。",
+    "exampleSentence": "In this lesson, \"steak\" is used with the meaning \"a slice of meat cut from the fleshy part of an animal or large fish.\"",
+    "exampleTranslation": "在這堂課中，「steak」使用的是「牛排」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steal",
+    "english": "steal",
+    "chinese": "偷",
+    "partOfSpeech": "v.",
+    "definition": "take without the owner's consent",
+    "explanation": "常用作動詞，表示「偷」。",
+    "exampleSentence": "In this lesson, \"steal\" is used with the meaning \"take without the owner's consent.\"",
+    "exampleTranslation": "在這堂課中，「steal」使用的是「偷」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steam",
+    "english": "steam",
+    "chinese": "蒸汽；蒸(食物)",
+    "partOfSpeech": "n./v.",
+    "definition": "water at boiling temperature diffused in the atmosphere; travel by means of steam power",
+    "explanation": "常用作名詞或動詞，表示「蒸汽；蒸(食物)」。",
+    "exampleSentence": "In this lesson, \"steam\" is used with the meaning \"water at boiling temperature diffused in the atmosphere; travel by means of steam power.\"",
+    "exampleTranslation": "在這堂課中，「steam」使用的是「蒸汽；蒸(食物)」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steamer",
+    "english": "steamer",
+    "chinese": "汽船、蒸鍋",
+    "partOfSpeech": "n.",
+    "definition": "a ship powered by one or more steam engines",
+    "explanation": "常用作名詞，表示「汽船、蒸鍋」。",
+    "exampleSentence": "In this lesson, \"steamer\" is used with the meaning \"a ship powered by one or more steam engines.\"",
+    "exampleTranslation": "在這堂課中，「steamer」使用的是「汽船、蒸鍋」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steel",
+    "english": "steel",
+    "chinese": "鋼、鋼鐵業；鋼的、鋼鐵業的",
+    "partOfSpeech": "n./adj.",
+    "definition": "an alloy of iron with small amounts of carbon; widely used in construction; mechanical properties can be varied over a wide range",
+    "explanation": "常用作名詞或形容詞，表示「鋼、鋼鐵業；鋼的、鋼鐵業的」。",
+    "exampleSentence": "In this lesson, \"steel\" is used with the meaning \"an alloy of iron with small amounts of carbon; widely used in construction; mechanical properties can be varied over a wide range.\"",
+    "exampleTranslation": "在這堂課中，「steel」使用的是「鋼、鋼鐵業；鋼的、鋼鐵業的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steel",
+    "english": "steel",
+    "chinese": "鋼化、給...包上鋼；使堅強、下決心應付",
+    "partOfSpeech": "v.",
+    "definition": "get ready for something difficult or unpleasant",
+    "explanation": "常用作動詞，表示「鋼化、給...包上鋼；使堅強、下決心應付」。",
+    "exampleSentence": "In this lesson, \"steel\" is used with the meaning \"get ready for something difficult or unpleasant.\"",
+    "exampleTranslation": "在這堂課中，「steel」使用的是「鋼化、給...包上鋼；使堅強、下決心應付」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steep",
+    "english": "steep",
+    "chinese": "浸泡",
+    "partOfSpeech": "v.",
+    "definition": "devote (oneself) fully to",
+    "explanation": "常用作動詞，表示「浸泡」。",
+    "exampleSentence": "In this lesson, \"steep\" is used with the meaning \"devote (oneself) fully to.\"",
+    "exampleTranslation": "在這堂課中，「steep」使用的是「浸泡」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steep",
+    "english": "steep",
+    "chinese": "陡峭的",
+    "partOfSpeech": "adj.",
+    "definition": "having a sharp inclination",
+    "explanation": "常用作形容詞，表示「陡峭的」。",
+    "exampleSentence": "In this lesson, \"steep\" is used with the meaning \"having a sharp inclination.\"",
+    "exampleTranslation": "在這堂課中，「steep」使用的是「陡峭的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steer",
+    "english": "steer",
+    "chinese": "駕駛、引導",
+    "partOfSpeech": "v./n.",
+    "definition": "be a guiding or motivating force or drive; an indication of potential opportunity",
+    "explanation": "常用作動詞或名詞，表示「駕駛、引導」。",
+    "exampleSentence": "In this lesson, \"steer\" is used with the meaning \"be a guiding or motivating force or drive; an indication of potential opportunity.\"",
+    "exampleTranslation": "在這堂課中，「steer」使用的是「駕駛、引導」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stem",
+    "english": "stem",
+    "chinese": "起源於",
+    "partOfSpeech": "v.",
+    "definition": "grow out of, have roots in, originate in",
+    "explanation": "常用作動詞，表示「起源於」。",
+    "exampleSentence": "In this lesson, \"stem\" is used with the meaning \"grow out of, have roots in, originate in.\"",
+    "exampleTranslation": "在這堂課中，「stem」使用的是「起源於」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stem",
+    "english": "stem",
+    "chinese": "莖、梗、樹幹、(工具的)柄",
+    "partOfSpeech": "n.",
+    "definition": "a slender or elongated structure that supports a plant or fungus or a plant part or plant organ; cylinder forming a long narrow part of something",
+    "explanation": "常用作名詞，表示「莖、梗、樹幹、(工具的)柄」。",
+    "exampleSentence": "In this lesson, \"stem\" is used with the meaning \"a slender or elongated structure that supports a plant or fungus or a plant part or plant organ; cylinder forming a long narrow part of something.\"",
+    "exampleTranslation": "在這堂課中，「stem」使用的是「莖、梗、樹幹、(工具的)柄」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "step",
+    "english": "step",
+    "chinese": "步伐；踏",
+    "partOfSpeech": "n./v.",
+    "definition": "any maneuver made as part of progress toward a goal; put down or press the foot, place the foot",
+    "explanation": "常用作名詞或動詞，表示「步伐；踏」。",
+    "exampleSentence": "In this lesson, \"step\" is used with the meaning \"any maneuver made as part of progress toward a goal; put down or press the foot, place the foot.\"",
+    "exampleTranslation": "在這堂課中，「step」使用的是「步伐；踏」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stepchild",
+    "english": "stepchild",
+    "chinese": "繼子、繼女",
+    "partOfSpeech": "n.",
+    "definition": "a child of your spouse by a former marriage",
+    "explanation": "常用作名詞，表示「繼子、繼女」。",
+    "exampleSentence": "In this lesson, \"stepchild\" is used with the meaning \"a child of your spouse by a former marriage.\"",
+    "exampleTranslation": "在這堂課中，「stepchild」使用的是「繼子、繼女」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stepfather",
+    "english": "stepfather",
+    "chinese": "繼父",
+    "partOfSpeech": "n.",
+    "definition": "the husband of your mother by a subsequent marriage",
+    "explanation": "常用作名詞，表示「繼父」。",
+    "exampleSentence": "In this lesson, \"stepfather\" is used with the meaning \"the husband of your mother by a subsequent marriage.\"",
+    "exampleTranslation": "在這堂課中，「stepfather」使用的是「繼父」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stepmother",
+    "english": "stepmother",
+    "chinese": "繼母",
+    "partOfSpeech": "n.",
+    "definition": "the wife of your father by a subsequent marriage",
+    "explanation": "常用作名詞，表示「繼母」。",
+    "exampleSentence": "In this lesson, \"stepmother\" is used with the meaning \"the wife of your father by a subsequent marriage.\"",
+    "exampleTranslation": "在這堂課中，「stepmother」使用的是「繼母」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stereo",
+    "english": "stereo",
+    "chinese": "立體聲的、立體音響的；立體聲、立體音響",
+    "partOfSpeech": "adj./n.",
+    "definition": "designating the reproduction of sound using two or more independent audio channels; reproducer in which two microphones feed two or more loudspeakers to give a three-dimensional effect to the sound",
+    "explanation": "常用作形容詞或名詞，表示「立體聲的、立體音響的；立體聲、立體音響」。",
+    "exampleSentence": "In this lesson, \"stereo\" is used with the meaning \"designating the reproduction of sound using two or more independent audio channels; reproducer in which two microphones feed two or more loudspeakers….\"",
+    "exampleTranslation": "在這堂課中，「stereo」使用的是「立體聲的、立體音響的；立體聲、立體音響」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stereotype",
+    "english": "stereotype",
+    "chinese": "刻版印象；使…成為定型",
+    "partOfSpeech": "n./v.",
+    "definition": "a conventional or formulaic conception or image; treat or classify according to a mental stereotype",
+    "explanation": "常用作名詞或動詞，表示「刻版印象；使…成為定型」。",
+    "exampleSentence": "In this lesson, \"stereotype\" is used with the meaning \"a conventional or formulaic conception or image; treat or classify according to a mental stereotype.\"",
+    "exampleTranslation": "在這堂課中，「stereotype」使用的是「刻版印象；使…成為定型」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sterling",
+    "english": "sterling",
+    "chinese": "英鎊",
+    "partOfSpeech": "n.",
+    "definition": "British money; especially the pound sterling as the basic monetary unit of the UK",
+    "explanation": "常用作名詞，表示「英鎊」。",
+    "exampleSentence": "In this lesson, \"sterling\" is used with the meaning \"British money; especially the pound sterling as the basic monetary unit of the UK.\"",
+    "exampleTranslation": "在這堂課中，「sterling」使用的是「英鎊」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sterling",
+    "english": "sterling",
+    "chinese": "優秀的",
+    "partOfSpeech": "adj.",
+    "definition": "highest in quality",
+    "explanation": "常用作形容詞，表示「優秀的」。",
+    "exampleSentence": "In this lesson, \"sterling\" is used with the meaning \"highest in quality.\"",
+    "exampleTranslation": "在這堂課中，「sterling」使用的是「優秀的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stern",
+    "english": "stern",
+    "chinese": "船尾",
+    "partOfSpeech": "n.",
+    "definition": "the rear part of a ship",
+    "explanation": "常用作名詞，表示「船尾」。",
+    "exampleSentence": "In this lesson, \"stern\" is used with the meaning \"the rear part of a ship.\"",
+    "exampleTranslation": "在這堂課中，「stern」使用的是「船尾」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stern",
+    "english": "stern",
+    "chinese": "嚴厲的、嚴峻的",
+    "partOfSpeech": "adj.",
+    "definition": "severe and unremitting in making demands; severely simple",
+    "explanation": "常用作形容詞，表示「嚴厲的、嚴峻的」。",
+    "exampleSentence": "In this lesson, \"stern\" is used with the meaning \"severe and unremitting in making demands; severely simple.\"",
+    "exampleTranslation": "在這堂課中，「stern」使用的是「嚴厲的、嚴峻的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stew",
+    "english": "stew",
+    "chinese": "燉、思考、擔憂；燉菜",
+    "partOfSpeech": "v./n.",
+    "definition": "be in a huff; be silent or sullen; agitation resulting from active worry",
+    "explanation": "常用作動詞或名詞，表示「燉、思考、擔憂；燉菜」。",
+    "exampleSentence": "In this lesson, \"stew\" is used with the meaning \"be in a huff; be silent or sullen; agitation resulting from active worry.\"",
+    "exampleTranslation": "在這堂課中，「stew」使用的是「燉、思考、擔憂；燉菜」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "steward",
+    "english": "steward",
+    "chinese": "(飛機輪船等)服務員、統籌人",
+    "partOfSpeech": "n.",
+    "definition": "someone who manages property or other affairs for someone else; the ship's officer who is in charge of provisions and dining arrangements",
+    "explanation": "常用作名詞，表示「(飛機輪船等)服務員、統籌人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 stewardess = attendant。",
+    "exampleSentence": "In this lesson, \"steward\" is used with the meaning \"someone who manages property or other affairs for someone else; the ship's officer who is in charge of provisions and dining arrangements.\"",
+    "exampleTranslation": "在這堂課中，「steward」使用的是「(飛機輪船等)服務員、統籌人」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stick",
+    "english": "stick",
+    "chinese": "插入、黏貼",
+    "partOfSpeech": "v.",
+    "definition": "put, fix, force, or implant",
+    "explanation": "常用作動詞，表示「插入、黏貼」。",
+    "exampleSentence": "In this lesson, \"stick\" is used with the meaning \"put, fix, force, or implant.\"",
+    "exampleTranslation": "在這堂課中，「stick」使用的是「插入、黏貼」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stick",
+    "english": "stick",
+    "chinese": "枝條、木棍、拐杖",
+    "partOfSpeech": "n.",
+    "definition": "an implement consisting of a length of wood",
+    "explanation": "常用作名詞，表示「枝條、木棍、拐杖」。",
+    "exampleSentence": "In this lesson, \"stick\" is used with the meaning \"an implement consisting of a length of wood.\"",
+    "exampleTranslation": "在這堂課中，「stick」使用的是「枝條、木棍、拐杖」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sticky",
+    "english": "sticky",
+    "chinese": "黏的",
+    "partOfSpeech": "adj.",
+    "definition": "having the sticky properties of an adhesive",
+    "explanation": "常用作形容詞，表示「黏的」。",
+    "exampleSentence": "In this lesson, \"sticky\" is used with the meaning \"having the sticky properties of an adhesive.\"",
+    "exampleTranslation": "在這堂課中，「sticky」使用的是「黏的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stiff",
+    "english": "stiff",
+    "chinese": "硬的、僵硬的；硬地、僵硬地",
+    "partOfSpeech": "adj./adv.",
+    "definition": "not moving or operating freely; in a stiff manner",
+    "explanation": "常用作形容詞或副詞，表示「硬的、僵硬的；硬地、僵硬地」。",
+    "exampleSentence": "In this lesson, \"stiff\" is used with the meaning \"not moving or operating freely; in a stiff manner.\"",
+    "exampleTranslation": "在這堂課中，「stiff」使用的是「硬的、僵硬的；硬地、僵硬地」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "still",
+    "english": "still",
+    "chinese": "靜止的、不動的",
+    "partOfSpeech": "adj.",
+    "definition": "not in physical motion; marked by absence of sound",
+    "explanation": "常用作形容詞，表示「靜止的、不動的」。",
+    "exampleSentence": "In this lesson, \"still\" is used with the meaning \"not in physical motion; marked by absence of sound.\"",
+    "exampleTranslation": "在這堂課中，「still」使用的是「靜止的、不動的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "still",
+    "english": "still",
+    "chinese": "(電影)劇照；(釀酒用的)蒸餾器",
+    "partOfSpeech": "n.",
+    "definition": "a plant and works where alcoholic drinks are made by distillation",
+    "explanation": "常用作名詞，表示「(電影)劇照；(釀酒用的)蒸餾器」。",
+    "exampleSentence": "In this lesson, \"still\" is used with the meaning \"a plant and works where alcoholic drinks are made by distillation.\"",
+    "exampleTranslation": "在這堂課中，「still」使用的是「(電影)劇照；(釀酒用的)蒸餾器」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "still",
+    "english": "still",
+    "chinese": "仍然、更加",
+    "partOfSpeech": "adv.",
+    "definition": "despite anything to the contrary (usually preceding a concession); to a greater degree or extent; used with comparisons",
+    "explanation": "常用作副詞，表示「仍然、更加」。",
+    "exampleSentence": "In this lesson, \"still\" is used with the meaning \"despite anything to the contrary (usually preceding a concession); to a greater degree or extent; used with comparisons.\"",
+    "exampleTranslation": "在這堂課中，「still」使用的是「仍然、更加」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stimulate",
+    "english": "stimulate",
+    "chinese": "刺激、激發",
+    "partOfSpeech": "v.",
+    "definition": "provide the needed stimulus for",
+    "explanation": "常用作動詞，表示「刺激、激發」。",
+    "exampleSentence": "In this lesson, \"stimulate\" is used with the meaning \"provide the needed stimulus for.\"",
+    "exampleTranslation": "在這堂課中，「stimulate」使用的是「刺激、激發」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stimulating",
+    "english": "stimulating",
+    "chinese": "有啟發性的、能激發靈感的",
+    "partOfSpeech": "adj.",
+    "definition": "rousing or quickening activity or the senses",
+    "explanation": "常用作形容詞，表示「有啟發性的、能激發靈感的」。",
+    "exampleSentence": "In this lesson, \"stimulating\" is used with the meaning \"rousing or quickening activity or the senses.\"",
+    "exampleTranslation": "在這堂課中，「stimulating」使用的是「有啟發性的、能激發靈感的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stimulation",
+    "english": "stimulation",
+    "chinese": "刺激、促進",
+    "partOfSpeech": "n.",
+    "definition": "any stimulating information or event; acts to arouse action; the effect of a stimulus (on nerves or organs etc.)",
+    "explanation": "常用作名詞，表示「刺激、促進」。",
+    "exampleSentence": "In this lesson, \"stimulation\" is used with the meaning \"any stimulating information or event; acts to arouse action; the effect of a stimulus (on nerves or organs etc.).\"",
+    "exampleTranslation": "在這堂課中，「stimulation」使用的是「刺激、促進」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stimulus",
+    "english": "stimulus",
+    "chinese": "刺激、刺激物",
+    "partOfSpeech": "n.",
+    "definition": "any stimulating information or event; acts to arouse action",
+    "explanation": "常用作名詞，表示「刺激、刺激物」。",
+    "exampleSentence": "In this lesson, \"stimulus\" is used with the meaning \"any stimulating information or event; acts to arouse action.\"",
+    "exampleTranslation": "在這堂課中，「stimulus」使用的是「刺激、刺激物」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "sting",
+    "english": "sting",
+    "chinese": "螫、刺；刺傷",
+    "partOfSpeech": "v./n.",
+    "definition": "saddle with something disagreeable or disadvantageous; a kind of pain; something as sudden and painful as being stung",
+    "explanation": "常用作動詞或名詞，表示「螫、刺；刺傷」。",
+    "exampleSentence": "In this lesson, \"sting\" is used with the meaning \"saddle with something disagreeable or disadvantageous; a kind of pain; something as sudden and painful as being stung.\"",
+    "exampleTranslation": "在這堂課中，「sting」使用的是「螫、刺；刺傷」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stingy",
+    "english": "stingy",
+    "chinese": "吝嗇的",
+    "partOfSpeech": "adj.",
+    "definition": "unwilling to spend (money, time, resources, etc.)",
+    "explanation": "常用作形容詞，表示「吝嗇的」。",
+    "exampleSentence": "In this lesson, \"stingy\" is used with the meaning \"unwilling to spend (money, time, resources, etc.).\"",
+    "exampleTranslation": "在這堂課中，「stingy」使用的是「吝嗇的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stink",
+    "english": "stink",
+    "chinese": "發出異味、令人厭惡；惡臭",
+    "partOfSpeech": "v./n.",
+    "definition": "be extremely bad in quality or in one's performance; a distinctive odor that is offensively unpleasant",
+    "explanation": "常用作動詞或名詞，表示「發出異味、令人厭惡；惡臭」。",
+    "exampleSentence": "In this lesson, \"stink\" is used with the meaning \"be extremely bad in quality or in one's performance; a distinctive odor that is offensively unpleasant.\"",
+    "exampleTranslation": "在這堂課中，「stink」使用的是「發出異味、令人厭惡；惡臭」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stir",
+    "english": "stir",
+    "chinese": "攪動、攪拌、激起、喚醒",
+    "partOfSpeech": "v./n.",
+    "definition": "move very slightly; mix or add by stirring; emotional agitation and excitement",
+    "explanation": "常用作動詞或名詞，表示「攪動、攪拌、激起、喚醒」。",
+    "exampleSentence": "In this lesson, \"stir\" is used with the meaning \"move very slightly; mix or add by stirring; emotional agitation and excitement.\"",
+    "exampleTranslation": "在這堂課中，「stir」使用的是「攪動、攪拌、激起、喚醒」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stitch",
+    "english": "stitch",
+    "chinese": "縫、縫線；縫補",
+    "partOfSpeech": "n./v.",
+    "definition": "a link or loop or knot made by an implement in knitting, crocheting, embroidery, or sewing; fasten by sewing; do needlework",
+    "explanation": "常用作名詞或動詞，表示「縫、縫線；縫補」。",
+    "exampleSentence": "In this lesson, \"stitch\" is used with the meaning \"a link or loop or knot made by an implement in knitting, crocheting, embroidery, or sewing; fasten by sewing; do needlework.\"",
+    "exampleTranslation": "在這堂課中，「stitch」使用的是「縫、縫線；縫補」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stock",
+    "english": "stock",
+    "chinese": "貯存、庫存",
+    "partOfSpeech": "v.",
+    "definition": "have on hand",
+    "explanation": "常用作動詞，表示「貯存、庫存」。",
+    "exampleSentence": "In this lesson, \"stock\" is used with the meaning \"have on hand.\"",
+    "exampleTranslation": "在這堂課中，「stock」使用的是「貯存、庫存」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stock",
+    "english": "stock",
+    "chinese": "貯存、存貨；股票",
+    "partOfSpeech": "n.",
+    "definition": "the merchandise that a shop has on hand; the handle of a handgun or the butt end of a rifle or shotgun or part of the support of a machine gun or artillery gun; a certificate documenting the shareholder's ownership in the corporation",
+    "explanation": "常用作名詞，表示「貯存、存貨；股票」。",
+    "exampleSentence": "In this lesson, \"stock\" is used with the meaning \"the merchandise that a shop has on hand; the handle of a handgun or the butt end of a rifle or shotgun or part of the support of a machine gun or….\"",
+    "exampleTranslation": "在這堂課中，「stock」使用的是「貯存、存貨；股票」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stock",
+    "english": "stock",
+    "chinese": "庫存的、現有的；陳腐的、平凡的",
+    "partOfSpeech": "adj.",
+    "definition": "repeated too often; overfamiliar through overuse",
+    "explanation": "常用作形容詞，表示「庫存的、現有的；陳腐的、平凡的」。",
+    "exampleSentence": "In this lesson, \"stock\" is used with the meaning \"repeated too often; overfamiliar through overuse.\"",
+    "exampleTranslation": "在這堂課中，「stock」使用的是「庫存的、現有的；陳腐的、平凡的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stocking",
+    "english": "stocking",
+    "chinese": "長襪",
+    "partOfSpeech": "n.",
+    "definition": "close-fitting hosiery to cover the foot and leg; come in matched pairs (usually used in the plural)",
+    "explanation": "常用作名詞，表示「長襪」。",
+    "exampleSentence": "In this lesson, \"stocking\" is used with the meaning \"close-fitting hosiery to cover the foot and leg; come in matched pairs (usually used in the plural).\"",
+    "exampleTranslation": "在這堂課中，「stocking」使用的是「長襪」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stomach",
+    "english": "stomach",
+    "chinese": "胃",
+    "partOfSpeech": "n.",
+    "definition": "an enlarged and muscular saclike organ of the alimentary canal; the principal organ of digestion",
+    "explanation": "常用作名詞，表示「胃」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 tummy。",
+    "exampleSentence": "In this lesson, \"stomach\" is used with the meaning \"an enlarged and muscular saclike organ of the alimentary canal; the principal organ of digestion.\"",
+    "exampleTranslation": "在這堂課中，「stomach」使用的是「胃」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "body",
+      "noun",
+      "GEPT elementary",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stomachache",
+    "english": "stomachache",
+    "chinese": "腹痛",
+    "partOfSpeech": "n.",
+    "definition": "an ache localized in the stomach or abdominal region",
+    "explanation": "常用作名詞，表示「腹痛」。",
+    "exampleSentence": "In this lesson, \"stomachache\" is used with the meaning \"an ache localized in the stomach or abdominal region.\"",
+    "exampleTranslation": "在這堂課中，「stomachache」使用的是「腹痛」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stone",
+    "english": "stone",
+    "chinese": "石頭",
+    "partOfSpeech": "n.",
+    "definition": "a lump or mass of hard consolidated mineral matter",
+    "explanation": "常用作名詞，表示「石頭」。",
+    "exampleSentence": "In this lesson, \"stone\" is used with the meaning \"a lump or mass of hard consolidated mineral matter.\"",
+    "exampleTranslation": "在這堂課中，「stone」使用的是「石頭」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stool",
+    "english": "stool",
+    "chinese": "凳子",
+    "partOfSpeech": "n.",
+    "definition": "a simple seat without a back or arms",
+    "explanation": "常用作名詞，表示「凳子」。",
+    "exampleSentence": "In this lesson, \"stool\" is used with the meaning \"a simple seat without a back or arms.\"",
+    "exampleTranslation": "在這堂課中，「stool」使用的是「凳子」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stoop",
+    "english": "stoop",
+    "chinese": "俯身、彎腰；駝背",
+    "partOfSpeech": "v./n.",
+    "definition": "bend one's back forward from the waist on down; an inclination of the top half of the body forward and downward",
+    "explanation": "常用作動詞或名詞，表示「俯身、彎腰；駝背」。",
+    "exampleSentence": "In this lesson, \"stoop\" is used with the meaning \"bend one's back forward from the waist on down; an inclination of the top half of the body forward and downward.\"",
+    "exampleTranslation": "在這堂課中，「stoop」使用的是「俯身、彎腰；駝背」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stop",
+    "english": "stop",
+    "chinese": "停止、阻止；短暫停留、(尤指公車)站",
+    "partOfSpeech": "v./n.",
+    "definition": "put an end to a state or an activity; come to a halt, stop moving; the event of something ending",
+    "explanation": "常用作動詞或名詞，表示「停止、阻止；短暫停留、(尤指公車)站」。",
+    "exampleSentence": "In this lesson, \"stop\" is used with the meaning \"put an end to a state or an activity; come to a halt, stop moving; the event of something ending.\"",
+    "exampleTranslation": "在這堂課中，「stop」使用的是「停止、阻止；短暫停留、(尤指公車)站」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "storage",
+    "english": "storage",
+    "chinese": "儲藏(空間)、保管",
+    "partOfSpeech": "n.",
+    "definition": "depositing in a warehouse",
+    "explanation": "常用作名詞，表示「儲藏(空間)、保管」。",
+    "exampleSentence": "In this lesson, \"storage\" is used with the meaning \"depositing in a warehouse.\"",
+    "exampleTranslation": "在這堂課中，「storage」使用的是「儲藏(空間)、保管」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "store",
+    "english": "store",
+    "chinese": "商店",
+    "partOfSpeech": "n.",
+    "definition": "a mercantile establishment for the retail sale of goods or services",
+    "explanation": "常用作名詞，表示「商店」。",
+    "exampleSentence": "In this lesson, \"store\" is used with the meaning \"a mercantile establishment for the retail sale of goods or services.\"",
+    "exampleTranslation": "在這堂課中，「store」使用的是「商店」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "store",
+    "english": "store",
+    "chinese": "貯藏",
+    "partOfSpeech": "v.",
+    "definition": "keep or lay aside for future use",
+    "explanation": "常用作動詞，表示「貯藏」。",
+    "exampleSentence": "In this lesson, \"store\" is used with the meaning \"keep or lay aside for future use.\"",
+    "exampleTranslation": "在這堂課中，「store」使用的是「貯藏」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "storey",
+    "english": "storey",
+    "chinese": "樓層",
+    "partOfSpeech": "n.",
+    "definition": "a structure consisting of a room or set of rooms at a single position along a vertical scale",
+    "explanation": "常用作名詞，表示「樓層」。 特殊用法：美式英語的相關形式或拼法為 story (American English)。",
+    "exampleSentence": "In this lesson, \"storey\" is used with the meaning \"a structure consisting of a room or set of rooms at a single position along a vertical scale.\"",
+    "exampleTranslation": "在這堂課中，「storey」使用的是「樓層」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate",
+      "special usage",
+      "American English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "storm",
+    "english": "storm",
+    "chinese": "暴風雨",
+    "partOfSpeech": "n.",
+    "definition": "a violent commotion or disturbance",
+    "explanation": "常用作名詞，表示「暴風雨」。",
+    "exampleSentence": "In this lesson, \"storm\" is used with the meaning \"a violent commotion or disturbance.\"",
+    "exampleTranslation": "在這堂課中，「storm」使用的是「暴風雨」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stormy",
+    "english": "stormy",
+    "chinese": "暴風雨的",
+    "partOfSpeech": "adj.",
+    "definition": "affected or characterized by storms or commotion",
+    "explanation": "常用作形容詞，表示「暴風雨的」。",
+    "exampleSentence": "In this lesson, \"stormy\" is used with the meaning \"affected or characterized by storms or commotion.\"",
+    "exampleTranslation": "在這堂課中，「stormy」使用的是「暴風雨的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "story",
+    "english": "story",
+    "chinese": "故事；樓層",
+    "partOfSpeech": "n.",
+    "definition": "a message that tells the particulars of an act or occurrence or course of events; presented in writing or drama or cinema or as a radio or television program; a structure consisting of a room or set of rooms at a single position along a vertical scale",
+    "explanation": "常用作名詞，表示「故事；樓層」。 特殊用法：原表補充為「樓層= floor」。",
+    "exampleSentence": "In this lesson, \"story\" is used with the meaning \"a message that tells the particulars of an act or occurrence or course of events; presented in writing or drama or cinema or as a radio or television….\"",
+    "exampleTranslation": "在這堂課中，「story」使用的是「故事；樓層」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary",
+      "special usage",
+      "abbreviation"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "storyteller",
+    "english": "storyteller",
+    "chinese": "說故事者",
+    "partOfSpeech": "n.",
+    "definition": "someone who tells a story",
+    "explanation": "常用作名詞，表示「說故事者」。",
+    "exampleSentence": "In this lesson, \"storyteller\" is used with the meaning \"someone who tells a story.\"",
+    "exampleTranslation": "在這堂課中，「storyteller」使用的是「說故事者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stout",
+    "english": "stout",
+    "chinese": "粗壯結實的、勇敢的、頑強的",
+    "partOfSpeech": "adj.",
+    "definition": "having rugged physical strength; inured to fatigue or hardships",
+    "explanation": "常用作形容詞，表示「粗壯結實的、勇敢的、頑強的」。",
+    "exampleSentence": "In this lesson, \"stout\" is used with the meaning \"having rugged physical strength; inured to fatigue or hardships.\"",
+    "exampleTranslation": "在這堂課中，「stout」使用的是「粗壯結實的、勇敢的、頑強的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stove",
+    "english": "stove",
+    "chinese": "爐子",
+    "partOfSpeech": "n.",
+    "definition": "a kitchen appliance used for cooking food",
+    "explanation": "常用作名詞，表示「爐子」。",
+    "exampleSentence": "In this lesson, \"stove\" is used with the meaning \"a kitchen appliance used for cooking food.\"",
+    "exampleTranslation": "在這堂課中，「stove」使用的是「爐子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "straight",
+    "english": "straight",
+    "chinese": "直地、筆直地；直的、筆直的",
+    "partOfSpeech": "adv./adj.",
+    "definition": "without deviation; erect in posture; without evasion or compromise",
+    "explanation": "常用作副詞或形容詞，表示「直地、筆直地；直的、筆直的」。",
+    "exampleSentence": "In this lesson, \"straight\" is used with the meaning \"without deviation; erect in posture; without evasion or compromise.\"",
+    "exampleTranslation": "在這堂課中，「straight」使用的是「直地、筆直地；直的、筆直的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "straighten",
+    "english": "straighten",
+    "chinese": "使變直、挺直",
+    "partOfSpeech": "v.",
+    "definition": "straighten up or out; make straight",
+    "explanation": "常用作動詞，表示「使變直、挺直」。",
+    "exampleSentence": "In this lesson, \"straighten\" is used with the meaning \"straighten up or out; make straight.\"",
+    "exampleTranslation": "在這堂課中，「straighten」使用的是「使變直、挺直」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "straightforward",
+    "english": "straightforward",
+    "chinese": "簡單易懂的、坦誠的",
+    "partOfSpeech": "adj.",
+    "definition": "free from ambiguity",
+    "explanation": "常用作形容詞，表示「簡單易懂的、坦誠的」。 原表另標記為學術字彙 L10。",
+    "exampleSentence": "In this lesson, \"straightforward\" is used with the meaning \"free from ambiguity.\"",
+    "exampleTranslation": "在這堂課中，「straightforward」使用的是「簡單易懂的、坦誠的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strain",
+    "english": "strain",
+    "chinese": "壓力、拉傷、品種；拉傷、盡力",
+    "partOfSpeech": "n./v.",
+    "definition": "difficulty that causes worry or emotional tension; nervousness resulting from mental stress; to exert much effort or energy",
+    "explanation": "常用作名詞或動詞，表示「壓力、拉傷、品種；拉傷、盡力」。",
+    "exampleSentence": "In this lesson, \"strain\" is used with the meaning \"difficulty that causes worry or emotional tension; nervousness resulting from mental stress; to exert much effort or energy.\"",
+    "exampleTranslation": "在這堂課中，「strain」使用的是「壓力、拉傷、品種；拉傷、盡力」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strained",
+    "english": "strained",
+    "chinese": "緊張的、不自然的",
+    "partOfSpeech": "adj.",
+    "definition": "lacking natural ease",
+    "explanation": "常用作形容詞，表示「緊張的、不自然的」。",
+    "exampleSentence": "In this lesson, \"strained\" is used with the meaning \"lacking natural ease.\"",
+    "exampleTranslation": "在這堂課中，「strained」使用的是「緊張的、不自然的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strait",
+    "english": "strait",
+    "chinese": "海峽、(經濟)困境",
+    "partOfSpeech": "n.",
+    "definition": "a narrow channel of the sea joining two larger bodies of water",
+    "explanation": "常用作名詞，表示「海峽、(經濟)困境」。",
+    "exampleSentence": "In this lesson, \"strait\" is used with the meaning \"a narrow channel of the sea joining two larger bodies of water.\"",
+    "exampleTranslation": "在這堂課中，「strait」使用的是「海峽、(經濟)困境」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strange",
+    "english": "strange",
+    "chinese": "奇妙的、陌生的",
+    "partOfSpeech": "adj.",
+    "definition": "not known before",
+    "explanation": "常用作形容詞，表示「奇妙的、陌生的」。",
+    "exampleSentence": "In this lesson, \"strange\" is used with the meaning \"not known before.\"",
+    "exampleTranslation": "在這堂課中，「strange」使用的是「奇妙的、陌生的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stranger",
+    "english": "stranger",
+    "chinese": "陌生人",
+    "partOfSpeech": "n.",
+    "definition": "anyone who does not belong in the environment in which they are found",
+    "explanation": "常用作名詞，表示「陌生人」。",
+    "exampleSentence": "In this lesson, \"stranger\" is used with the meaning \"anyone who does not belong in the environment in which they are found.\"",
+    "exampleTranslation": "在這堂課中，「stranger」使用的是「陌生人」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strangle",
+    "english": "strangle",
+    "chinese": "勒死、壓制",
+    "partOfSpeech": "v.",
+    "definition": "kill by squeezing the throat of so as to cut off the air; suppress in order to conceal or hide",
+    "explanation": "常用作動詞，表示「勒死、壓制」。",
+    "exampleSentence": "In this lesson, \"strangle\" is used with the meaning \"kill by squeezing the throat of so as to cut off the air; suppress in order to conceal or hide.\"",
+    "exampleTranslation": "在這堂課中，「strangle」使用的是「勒死、壓制」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strap",
+    "english": "strap",
+    "chinese": "帶子；用帶子繫好",
+    "partOfSpeech": "n./v.",
+    "definition": "a band that goes over the shoulder and supports a garment or bag; tie with a strap",
+    "explanation": "常用作名詞或動詞，表示「帶子；用帶子繫好」。",
+    "exampleSentence": "In this lesson, \"strap\" is used with the meaning \"a band that goes over the shoulder and supports a garment or bag; tie with a strap.\"",
+    "exampleTranslation": "在這堂課中，「strap」使用的是「帶子；用帶子繫好」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strategic",
+    "english": "strategic",
+    "chinese": "戰略性的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or concerned with strategy",
+    "explanation": "常用作形容詞，表示「戰略性的」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"strategic\" is used with the meaning \"relating to or concerned with strategy.\"",
+    "exampleTranslation": "在這堂課中，「strategic」使用的是「戰略性的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strategy",
+    "english": "strategy",
+    "chinese": "策略、戰略",
+    "partOfSpeech": "n.",
+    "definition": "an elaborate and systematic plan of action; the branch of military science dealing with military command and the planning and conduct of a war",
+    "explanation": "常用作名詞，表示「策略、戰略」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"strategy\" is used with the meaning \"an elaborate and systematic plan of action; the branch of military science dealing with military command and the planning and conduct of a war.\"",
+    "exampleTranslation": "在這堂課中，「strategy」使用的是「策略、戰略」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "straw",
+    "english": "straw",
+    "chinese": "稻草；吸管",
+    "partOfSpeech": "n.",
+    "definition": "plant fiber used e.g. for making baskets and hats or as fodder",
+    "explanation": "常用作名詞，表示「稻草；吸管」。",
+    "exampleSentence": "In this lesson, \"straw\" is used with the meaning \"plant fiber used e.g. for making baskets and hats or as fodder.\"",
+    "exampleTranslation": "在這堂課中，「straw」使用的是「稻草；吸管」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strawberry",
+    "english": "strawberry",
+    "chinese": "草莓",
+    "partOfSpeech": "n.",
+    "definition": "sweet fleshy red fruit",
+    "explanation": "常用作名詞，表示「草莓」。",
+    "exampleSentence": "In this lesson, \"strawberry\" is used with the meaning \"sweet fleshy red fruit.\"",
+    "exampleTranslation": "在這堂課中，「strawberry」使用的是「草莓」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stray",
+    "english": "stray",
+    "chinese": "迷路、離題；走失的；走失的家畜",
+    "partOfSpeech": "v./adj./n.",
+    "definition": "lose clarity or turn aside especially from the main subject of attention or course of argument in writing, thinking, or speaking; move about aimlessly or without any destination, often in search of food or employment; not close together in time; an animal that has strayed (especially a domestic animal)",
+    "explanation": "常用作動詞、形容詞或名詞，表示「迷路、離題；走失的；走失的家畜」。",
+    "exampleSentence": "In this lesson, \"stray\" is used with the meaning \"lose clarity or turn aside especially from the main subject of attention or course of argument in writing, thinking, or speaking; move about….\"",
+    "exampleTranslation": "在這堂課中，「stray」使用的是「迷路、離題；走失的；走失的家畜」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "streak",
+    "english": "streak",
+    "chinese": "條紋；(負面)性格",
+    "partOfSpeech": "n.",
+    "definition": "a narrow marking of a different color or texture from the background",
+    "explanation": "常用作名詞，表示「條紋；(負面)性格」。",
+    "exampleSentence": "In this lesson, \"streak\" is used with the meaning \"a narrow marking of a different color or texture from the background.\"",
+    "exampleTranslation": "在這堂課中，「streak」使用的是「條紋；(負面)性格」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "streak",
+    "english": "streak",
+    "chinese": "使佈滿條紋；飛奔",
+    "partOfSpeech": "v.",
+    "definition": "move quickly in a straight line",
+    "explanation": "常用作動詞，表示「使佈滿條紋；飛奔」。",
+    "exampleSentence": "In this lesson, \"streak\" is used with the meaning \"move quickly in a straight line.\"",
+    "exampleTranslation": "在這堂課中，「streak」使用的是「使佈滿條紋；飛奔」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stream",
+    "english": "stream",
+    "chinese": "溪",
+    "partOfSpeech": "n.",
+    "definition": "a natural body of running water flowing on or under the earth",
+    "explanation": "常用作名詞，表示「溪」。",
+    "exampleSentence": "In this lesson, \"stream\" is used with the meaning \"a natural body of running water flowing on or under the earth.\"",
+    "exampleTranslation": "在這堂課中，「stream」使用的是「溪」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "street",
+    "english": "street",
+    "chinese": "街",
+    "partOfSpeech": "n.",
+    "definition": "a thoroughfare (usually including sidewalks) that is lined with buildings",
+    "explanation": "常用作名詞，表示「街」。",
+    "exampleSentence": "In this lesson, \"street\" is used with the meaning \"a thoroughfare (usually including sidewalks) that is lined with buildings.\"",
+    "exampleTranslation": "在這堂課中，「street」使用的是「街」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strength",
+    "english": "strength",
+    "chinese": "體力、力氣",
+    "partOfSpeech": "n.",
+    "definition": "permanence by virtue of the power to resist stress or force; the power to induce the taking of a course of action or the embracing of a point of view by means of argument or entreaty",
+    "explanation": "常用作名詞，表示「體力、力氣」。",
+    "exampleSentence": "In this lesson, \"strength\" is used with the meaning \"permanence by virtue of the power to resist stress or force; the power to induce the taking of a course of action or the embracing of a point of view….\"",
+    "exampleTranslation": "在這堂課中，「strength」使用的是「體力、力氣」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strengthen",
+    "english": "strengthen",
+    "chinese": "增強、鞏固",
+    "partOfSpeech": "v.",
+    "definition": "give a healthy elasticity to",
+    "explanation": "常用作動詞，表示「增強、鞏固」。",
+    "exampleSentence": "In this lesson, \"strengthen\" is used with the meaning \"give a healthy elasticity to.\"",
+    "exampleTranslation": "在這堂課中，「strengthen」使用的是「增強、鞏固」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stress",
+    "english": "stress",
+    "chinese": "強調、著重",
+    "partOfSpeech": "v.",
+    "definition": "to stress, single out as important; put stress on; utter with an accent",
+    "explanation": "常用作動詞，表示「強調、著重」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"stress\" is used with the meaning \"to stress, single out as important; put stress on; utter with an accent.\"",
+    "exampleTranslation": "在這堂課中，「stress」使用的是「強調、著重」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stress",
+    "english": "stress",
+    "chinese": "壓力",
+    "partOfSpeech": "n.",
+    "definition": "a state of mental or emotional strain or suspense",
+    "explanation": "常用作名詞，表示「壓力」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"stress\" is used with the meaning \"a state of mental or emotional strain or suspense.\"",
+    "exampleTranslation": "在這堂課中，「stress」使用的是「壓力」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stretch",
+    "english": "stretch",
+    "chinese": "拉長、伸展；一段",
+    "partOfSpeech": "v./n.",
+    "definition": "extend or stretch out to a greater or the full length; extend one's body or limbs; a large and unbroken expanse or distance",
+    "explanation": "常用作動詞或名詞，表示「拉長、伸展；一段」。",
+    "exampleSentence": "In this lesson, \"stretch\" is used with the meaning \"extend or stretch out to a greater or the full length; extend one's body or limbs; a large and unbroken expanse or distance.\"",
+    "exampleTranslation": "在這堂課中，「stretch」使用的是「拉長、伸展；一段」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strict",
+    "english": "strict",
+    "chinese": "嚴格的",
+    "partOfSpeech": "adj.",
+    "definition": "severe and unremitting in making demands",
+    "explanation": "常用作形容詞，表示「嚴格的」。",
+    "exampleSentence": "In this lesson, \"strict\" is used with the meaning \"severe and unremitting in making demands.\"",
+    "exampleTranslation": "在這堂課中，「strict」使用的是「嚴格的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stride",
+    "english": "stride",
+    "chinese": "大步走；大步、進步",
+    "partOfSpeech": "v./n.",
+    "definition": "walk with long steps; significant progress (especially in the phrase `make strides')",
+    "explanation": "常用作動詞或名詞，表示「大步走；大步、進步」。",
+    "exampleSentence": "In this lesson, \"stride\" is used with the meaning \"walk with long steps; significant progress (especially in the phrase `make strides').\"",
+    "exampleTranslation": "在這堂課中，「stride」使用的是「大步走；大步、進步」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strike",
+    "english": "strike",
+    "chinese": "打、擊、罷工；打擊、罷工",
+    "partOfSpeech": "v./n.",
+    "definition": "hit against; come into sudden contact with; cause to experience suddenly; a conspicuous success; a pitch that the batter swings at and misses, or that the batter hits into foul territory, or that the batter does not swing at but the umpire judges to be in the area over home plate and between the batter's knees and shoulders",
+    "explanation": "常用作動詞或名詞，表示「打、擊、罷工；打擊、罷工」。",
+    "exampleSentence": "In this lesson, \"strike\" is used with the meaning \"hit against; come into sudden contact with; cause to experience suddenly; a conspicuous success; a pitch that the batter swings at and misses, or….\"",
+    "exampleTranslation": "在這堂課中，「strike」使用的是「打、擊、罷工；打擊、罷工」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "striker",
+    "english": "striker",
+    "chinese": "罷工者、(足球)前鋒",
+    "partOfSpeech": "n.",
+    "definition": "a forward on a soccer team",
+    "explanation": "常用作名詞，表示「罷工者、(足球)前鋒」。",
+    "exampleSentence": "In this lesson, \"striker\" is used with the meaning \"a forward on a soccer team.\"",
+    "exampleTranslation": "在這堂課中，「striker」使用的是「罷工者、(足球)前鋒」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "striking",
+    "english": "striking",
+    "chinese": "醒目的、顯著的、標致的",
+    "partOfSpeech": "adj.",
+    "definition": "having a quality that thrusts itself into attention",
+    "explanation": "常用作形容詞，表示「醒目的、顯著的、標致的」。",
+    "exampleSentence": "In this lesson, \"striking\" is used with the meaning \"having a quality that thrusts itself into attention.\"",
+    "exampleTranslation": "在這堂課中，「striking」使用的是「醒目的、顯著的、標致的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "string",
+    "english": "string",
+    "chinese": "細繩、線；懸掛、串在一起",
+    "partOfSpeech": "n./v.",
+    "definition": "a tie consisting of a cord that goes through a seam around an opening; a linear sequence (as of characters, words, proteins, etc.); thread on or as if on a string",
+    "explanation": "常用作名詞或動詞，表示「細繩、線；懸掛、串在一起」。",
+    "exampleSentence": "In this lesson, \"string\" is used with the meaning \"a tie consisting of a cord that goes through a seam around an opening; a linear sequence (as of characters, words, proteins, etc.); thread on or as….\"",
+    "exampleTranslation": "在這堂課中，「string」使用的是「細繩、線；懸掛、串在一起」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strip",
+    "english": "strip",
+    "chinese": "條、帶",
+    "partOfSpeech": "n.",
+    "definition": "a relatively long narrow piece of something",
+    "explanation": "常用作名詞，表示「條、帶」。",
+    "exampleSentence": "In this lesson, \"strip\" is used with the meaning \"a relatively long narrow piece of something.\"",
+    "exampleTranslation": "在這堂課中，「strip」使用的是「條、帶」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strip",
+    "english": "strip",
+    "chinese": "剝去、脫光衣服",
+    "partOfSpeech": "v.",
+    "definition": "get undressed",
+    "explanation": "常用作動詞，表示「剝去、脫光衣服」。",
+    "exampleSentence": "In this lesson, \"strip\" is used with the meaning \"get undressed.\"",
+    "exampleTranslation": "在這堂課中，「strip」使用的是「剝去、脫光衣服」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stripe",
+    "english": "stripe",
+    "chinese": "條紋、線條",
+    "partOfSpeech": "n.",
+    "definition": "an adornment consisting of a strip of a contrasting color or material",
+    "explanation": "常用作名詞，表示「條紋、線條」。",
+    "exampleSentence": "In this lesson, \"stripe\" is used with the meaning \"an adornment consisting of a strip of a contrasting color or material.\"",
+    "exampleTranslation": "在這堂課中，「stripe」使用的是「條紋、線條」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strive",
+    "english": "strive",
+    "chinese": "努力、奮鬥",
+    "partOfSpeech": "v.",
+    "definition": "attempt by employing effort; to exert much effort or energy",
+    "explanation": "常用作動詞，表示「努力、奮鬥」。",
+    "exampleSentence": "In this lesson, \"strive\" is used with the meaning \"attempt by employing effort; to exert much effort or energy.\"",
+    "exampleTranslation": "在這堂課中，「strive」使用的是「努力、奮鬥」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stroke",
+    "english": "stroke",
+    "chinese": "中風、游泳姿勢；輕撫",
+    "partOfSpeech": "n./v.",
+    "definition": "a sudden loss of consciousness resulting when the rupture or occlusion of a blood vessel leads to oxygen lack in the brain; touch lightly and repeatedly, as with brushing motions",
+    "explanation": "常用作名詞或動詞，表示「中風、游泳姿勢；輕撫」。",
+    "exampleSentence": "In this lesson, \"stroke\" is used with the meaning \"a sudden loss of consciousness resulting when the rupture or occlusion of a blood vessel leads to oxygen lack in the brain; touch lightly and….\"",
+    "exampleTranslation": "在這堂課中，「stroke」使用的是「中風、游泳姿勢；輕撫」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stroll",
+    "english": "stroll",
+    "chinese": "散步、閒逛",
+    "partOfSpeech": "v./n.",
+    "definition": "walk leisurely and with no apparent aim; a leisurely walk (usually in some public place)",
+    "explanation": "常用作動詞或名詞，表示「散步、閒逛」。",
+    "exampleSentence": "In this lesson, \"stroll\" is used with the meaning \"walk leisurely and with no apparent aim; a leisurely walk (usually in some public place).\"",
+    "exampleTranslation": "在這堂課中，「stroll」使用的是「散步、閒逛」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "strong",
+    "english": "strong",
+    "chinese": "強勁的",
+    "partOfSpeech": "adj.",
+    "definition": "having strength or power greater than average or expected",
+    "explanation": "常用作形容詞，表示「強勁的」。",
+    "exampleSentence": "In this lesson, \"strong\" is used with the meaning \"having strength or power greater than average or expected.\"",
+    "exampleTranslation": "在這堂課中，「strong」使用的是「強勁的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "structural",
+    "english": "structural",
+    "chinese": "結構上的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or caused by structure, especially political or economic structure",
+    "explanation": "常用作形容詞，表示「結構上的」。",
+    "exampleSentence": "In this lesson, \"structural\" is used with the meaning \"relating to or caused by structure, especially political or economic structure.\"",
+    "exampleTranslation": "在這堂課中，「structural」使用的是「結構上的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "structure",
+    "english": "structure",
+    "chinese": "結構、建築物；構成、組織",
+    "partOfSpeech": "n./v.",
+    "definition": "the people in a society considered as a system organized by a characteristic pattern of relationships; a particular complex anatomical part of a living thing and its construction and arrangement; give a structure to",
+    "explanation": "常用作名詞或動詞，表示「結構、建築物；構成、組織」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"structure\" is used with the meaning \"the people in a society considered as a system organized by a characteristic pattern of relationships; a particular complex anatomical part of a….\"",
+    "exampleTranslation": "在這堂課中，「structure」使用的是「結構、建築物；構成、組織」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "struggle",
+    "english": "struggle",
+    "chinese": "努力；努力、掙扎",
+    "partOfSpeech": "n./v.",
+    "definition": "strenuous effort; make a strenuous or labored effort; to exert strenuous effort against opposition",
+    "explanation": "常用作名詞或動詞，表示「努力；努力、掙扎」。",
+    "exampleSentence": "In this lesson, \"struggle\" is used with the meaning \"strenuous effort; make a strenuous or labored effort; to exert strenuous effort against opposition.\"",
+    "exampleTranslation": "在這堂課中，「struggle」使用的是「努力；努力、掙扎」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stubborn",
+    "english": "stubborn",
+    "chinese": "固執的",
+    "partOfSpeech": "adj.",
+    "definition": "tenaciously unwilling or marked by tenacious unwillingness to yield",
+    "explanation": "常用作形容詞，表示「固執的」。",
+    "exampleSentence": "In this lesson, \"stubborn\" is used with the meaning \"tenaciously unwilling or marked by tenacious unwillingness to yield.\"",
+    "exampleTranslation": "在這堂課中，「stubborn」使用的是「固執的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stuck",
+    "english": "stuck",
+    "chinese": "卡住、困於",
+    "partOfSpeech": "adj.",
+    "definition": "caught or fixed",
+    "explanation": "常用作形容詞，表示「卡住、困於」。",
+    "exampleSentence": "In this lesson, \"stuck\" is used with the meaning \"caught or fixed.\"",
+    "exampleTranslation": "在這堂課中，「stuck」使用的是「卡住、困於」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "student",
+    "english": "student",
+    "chinese": "學生",
+    "partOfSpeech": "n.",
+    "definition": "a learner who is enrolled in an educational institution",
+    "explanation": "常用作名詞，表示「學生」。",
+    "exampleSentence": "In this lesson, \"student\" is used with the meaning \"a learner who is enrolled in an educational institution.\"",
+    "exampleTranslation": "在這堂課中，「student」使用的是「學生」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "studio",
+    "english": "studio",
+    "chinese": "錄音室、電影公司、工作室",
+    "partOfSpeech": "n.",
+    "definition": "workplace for the teaching or practice of an art",
+    "explanation": "常用作名詞，表示「錄音室、電影公司、工作室」。",
+    "exampleSentence": "In this lesson, \"studio\" is used with the meaning \"workplace for the teaching or practice of an art.\"",
+    "exampleTranslation": "在這堂課中，「studio」使用的是「錄音室、電影公司、工作室」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "study",
+    "english": "study",
+    "chinese": "研究、調查；學習、研讀",
+    "partOfSpeech": "n./v.",
+    "definition": "a detailed critical inspection; a room used for reading and writing and studying; be a student; follow a course of study; be enrolled at an institute of learning",
+    "explanation": "常用作名詞或動詞，表示「研究、調查；學習、研讀」。",
+    "exampleSentence": "In this lesson, \"study\" is used with the meaning \"a detailed critical inspection; a room used for reading and writing and studying; be a student; follow a course of study; be enrolled at an institute….\"",
+    "exampleTranslation": "在這堂課中，「study」使用的是「研究、調查；學習、研讀」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stuff",
+    "english": "stuff",
+    "chinese": "物品、東西、材料",
+    "partOfSpeech": "n.",
+    "definition": "unspecified qualities required to do or be something; the tangible substance that goes into the makeup of a physical object",
+    "explanation": "常用作名詞，表示「物品、東西、材料」。",
+    "exampleSentence": "In this lesson, \"stuff\" is used with the meaning \"unspecified qualities required to do or be something; the tangible substance that goes into the makeup of a physical object.\"",
+    "exampleTranslation": "在這堂課中，「stuff」使用的是「物品、東西、材料」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stuff",
+    "english": "stuff",
+    "chinese": "裝、填、塞、把...裝滿、塞進",
+    "partOfSpeech": "v.",
+    "definition": "cram into a cavity",
+    "explanation": "常用作動詞，表示「裝、填、塞、把...裝滿、塞進」。",
+    "exampleSentence": "In this lesson, \"stuff\" is used with the meaning \"cram into a cavity.\"",
+    "exampleTranslation": "在這堂課中，「stuff」使用的是「裝、填、塞、把...裝滿、塞進」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stumble",
+    "english": "stumble",
+    "chinese": "絆倒、失足；錯誤",
+    "partOfSpeech": "n.",
+    "definition": "an unintentional but embarrassing blunder",
+    "explanation": "常用作名詞，表示「絆倒、失足；錯誤」。",
+    "exampleSentence": "In this lesson, \"stumble\" is used with the meaning \"an unintentional but embarrassing blunder.\"",
+    "exampleTranslation": "在這堂課中，「stumble」使用的是「絆倒、失足；錯誤」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stumble",
+    "english": "stumble",
+    "chinese": "摔倒；犯錯；結巴地說；偶然遇到",
+    "partOfSpeech": "v.",
+    "definition": "miss a step and fall or nearly fall; make an error",
+    "explanation": "常用作動詞，表示「摔倒；犯錯；結巴地說；偶然遇到」。",
+    "exampleSentence": "In this lesson, \"stumble\" is used with the meaning \"miss a step and fall or nearly fall; make an error.\"",
+    "exampleTranslation": "在這堂課中，「stumble」使用的是「摔倒；犯錯；結巴地說；偶然遇到」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stump",
+    "english": "stump",
+    "chinese": "(樹倒或被砍後遺留下的)殘幹、殘肢、(鉛筆)頭、(菸)蒂",
+    "partOfSpeech": "n.",
+    "definition": "the base part of a tree that remains standing after the tree has been felled",
+    "explanation": "常用作名詞，表示「(樹倒或被砍後遺留下的)殘幹、殘肢、(鉛筆)頭、(菸)蒂」。",
+    "exampleSentence": "In this lesson, \"stump\" is used with the meaning \"the base part of a tree that remains standing after the tree has been felled.\"",
+    "exampleTranslation": "在這堂課中，「stump」使用的是「(樹倒或被砍後遺留下的)殘幹、殘肢、(鉛筆)頭、(菸)蒂」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stump",
+    "english": "stump",
+    "chinese": "砍去...的樹幹；笨重地行走；遊說",
+    "partOfSpeech": "v.",
+    "definition": "cause to be perplexed or confounded",
+    "explanation": "常用作動詞，表示「砍去...的樹幹；笨重地行走；遊說」。",
+    "exampleSentence": "In this lesson, \"stump\" is used with the meaning \"cause to be perplexed or confounded.\"",
+    "exampleTranslation": "在這堂課中，「stump」使用的是「砍去...的樹幹；笨重地行走；遊說」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stun",
+    "english": "stun",
+    "chinese": "使昏迷、使震驚",
+    "partOfSpeech": "v.",
+    "definition": "make senseless or dizzy by or as if by a blow",
+    "explanation": "常用作動詞，表示「使昏迷、使震驚」。",
+    "exampleSentence": "In this lesson, \"stun\" is used with the meaning \"make senseless or dizzy by or as if by a blow.\"",
+    "exampleTranslation": "在這堂課中，「stun」使用的是「使昏迷、使震驚」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stunning",
+    "english": "stunning",
+    "chinese": "極有魅力的、令人印象深刻的",
+    "partOfSpeech": "adj.",
+    "definition": "commanding attention",
+    "explanation": "常用作形容詞，表示「極有魅力的、令人印象深刻的」。",
+    "exampleSentence": "In this lesson, \"stunning\" is used with the meaning \"commanding attention.\"",
+    "exampleTranslation": "在這堂課中，「stunning」使用的是「極有魅力的、令人印象深刻的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stunt",
+    "english": "stunt",
+    "chinese": "特技表演、噱頭",
+    "partOfSpeech": "n.",
+    "definition": "a difficult or unusual or dangerous feat; usually done to gain attention",
+    "explanation": "常用作名詞，表示「特技表演、噱頭」。",
+    "exampleSentence": "In this lesson, \"stunt\" is used with the meaning \"a difficult or unusual or dangerous feat; usually done to gain attention.\"",
+    "exampleTranslation": "在這堂課中，「stunt」使用的是「特技表演、噱頭」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "stunt",
+    "english": "stunt",
+    "chinese": "阻礙發展、遏制",
+    "partOfSpeech": "v.",
+    "definition": "check the growth or development of",
+    "explanation": "常用作動詞，表示「阻礙發展、遏制」。",
+    "exampleSentence": "In this lesson, \"stunt\" is used with the meaning \"check the growth or development of.\"",
+    "exampleTranslation": "在這堂課中，「stunt」使用的是「阻礙發展、遏制」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  }
+]

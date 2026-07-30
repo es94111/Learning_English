@@ -1,0 +1,604 @@
+﻿recordIndex,english,partOfSpeech,field,oldValue,newValue,reason
+1,a,art.,explanation,常用作冠詞，表示「一(個)」。 補充：後接母音開頭之字時為 an。,常用作冠詞，表示「一(個)」。 特殊用法：a 用於子音音素開頭的單數可數名詞前；an 用於母音音素開頭。判斷依發音，而非只看拼字。,synchronized meaning and/or special-usage annotation
+2,A.M.,adv.,explanation,常用作副詞，表示「上午」。 補充：= a.m.= AM。,常用作副詞，表示「上午」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 a.m.= AM。,synchronized meaning and/or special-usage annotation
+15,aboriginal,adj./n.,chinese,土著的；土著,原住民族的；原住民族成員,high-confidence semantic correction or source typo normalization
+15,aboriginal,adj./n.,definition,characteristic of or relating to people inhabiting a region from the beginning; an indigenous person who was born in a particular place,"relating to Indigenous peoples who have inhabited a region from earliest known times; an Indigenous person, with preferred terminology varying by community",high-confidence semantic correction or source typo normalization
+15,aboriginal,adj./n.,explanation,常用作形容詞或名詞，表示「土著的；土著」。,常用作形容詞或名詞，表示「原住民族的；原住民族成員」。 特殊用法：Aboriginal 在澳洲特定語境可作身分形容詞；作泛稱名詞指人時可能過時或不尊重，宜使用當事社群偏好的具體名稱。,synchronized meaning and/or special-usage annotation
+16,aborigine,n.,definition,an indigenous person who was born in a particular place,"an Indigenous person, especially one belonging to the earliest known peoples of a region; usage and preferred terms vary by community",high-confidence semantic correction or source typo normalization
+16,aborigine,n.,explanation,常用作名詞，表示「原住民」。,常用作名詞，表示「原住民」。 特殊用法：將 aborigine 作一般名詞指人，在部分地區可能被視為過時或不尊重；宜使用當事社群偏好的具體名稱。,synchronized meaning and/or special-usage annotation
+91,act,n./v.,definition,a legal document codifying the result of deliberations of a committee or society or legislative body; behave in a certain manner; show a certain behavior; conduct or comport oneself; perform on a stage or theater,"a section of a play; a person who performs, or the performance of a role; to perform or play a role",high-confidence semantic correction or source typo normalization
+91,act,n./v.,exampleSentence,"In this lesson, ""act"" is used with the meaning ""a legal document codifying the result of deliberations of a committee or society or legislative body; behave in a certain manner; show a certain….""",She acted in the final act of the school play.,high-confidence semantic correction or source typo normalization
+91,act,n./v.,exampleTranslation,在這堂課中，「act」使用的是「表演者、(戲劇的)幕；演出、扮演」這個意思。,她在學校戲劇的最後一幕中演出。,high-confidence semantic correction or source typo normalization
+91,act,n./v.,tags,"[""communication"", ""noun"", ""GEPT elementary""]","[""performing arts"", ""theater"", ""noun"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+97,activist,n.,chinese,活躍份子,活躍分子,high-confidence semantic correction or source typo normalization
+97,activist,n.,explanation,常用作名詞，表示「活躍份子」。,常用作名詞，表示「活躍分子」。,synchronized meaning and/or special-usage annotation
+100,actress,n.,explanation,常用作名詞，表示「女演員」。,常用作名詞，表示「女演員」。 特殊用法：actress 明確指女性演員；現代英語也常以 actor 作性別中立稱呼。,synchronized meaning and/or special-usage annotation
+120,adjective,n.,explanation,常用作名詞，表示「形容詞」。 補充：= adj.,常用作名詞，表示「形容詞」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 adj.。,synchronized meaning and/or special-usage annotation
+148,adverb,n.,explanation,常用作名詞，表示「副詞」。 補充：=adv.,常用作名詞，表示「副詞」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 adv.。,synchronized meaning and/or special-usage annotation
+150,advert,n.,explanation,"常用作名詞，表示「廣告」。 補充：= ad, advertisement。","常用作名詞，表示「廣告」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ad, advertisement。",synchronized meaning and/or special-usage annotation
+151,advertise,v.,explanation,常用作動詞，表示「登廣告、徵聘、宣傳」。 補充：= advertize。,常用作動詞，表示「登廣告、徵聘、宣傳」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 advertize。,synchronized meaning and/or special-usage annotation
+152,advertisement,n.,explanation,常用作名詞，表示「廣告」。 補充：= ad。,常用作名詞，表示「廣告」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ad。,synchronized meaning and/or special-usage annotation
+158,adviser,n.,explanation,常用作名詞，表示「顧問、忠告者」。 補充：= advisor。,常用作名詞，表示「顧問、忠告者」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 advisor。,synchronized meaning and/or special-usage annotation
+163,aerial,n.,explanation,常用作名詞，表示「天線」。 補充：noun = antenna (American English)。,常用作名詞，表示「天線」。 特殊用法：原表補充為「noun = antenna (American English)」。,synchronized meaning and/or special-usage annotation
+165,aesthetic,adj.,explanation,"常用作形容詞，表示「美感的、審美的」。 補充：=aesthetical, esthetic, esthetical。","常用作形容詞，表示「美感的、審美的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 aesthetical, esthetic, esthetical。",synchronized meaning and/or special-usage annotation
+166,aesthetics,n.,explanation,常用作名詞，表示「美學、美感」。 補充：= esthetics。,常用作名詞，表示「美學、美感」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 esthetics。,synchronized meaning and/or special-usage annotation
+180,afterward,adv.,explanation,常用作副詞，表示「後來」。 補充：=afterwards (British English)。,常用作副詞，表示「後來」。 特殊用法：英式英語的相關形式或拼法為 afterwards (British English)。,synchronized meaning and/or special-usage annotation
+192,aggressive,adj.,chinese,好鬥的、挑臖的；積極進取的,好鬥的、挑釁的；積極進取的,high-confidence semantic correction or source typo normalization
+192,aggressive,adj.,explanation,常用作形容詞，表示「好鬥的、挑臖的；積極進取的」。,常用作形容詞，表示「好鬥的、挑釁的；積極進取的」。,synchronized meaning and/or special-usage annotation
+193,aging,adj./n.,explanation,常用作形容詞或名詞，表示「變老的；老化」。 補充：= ageing。,常用作形容詞或名詞，表示「變老的；老化」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ageing。,synchronized meaning and/or special-usage annotation
+204,AI,n.,explanation,常用作名詞，表示「人工智慧」。 補充：= artificial intelligence。,常用作名詞，表示「人工智慧」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 artificial intelligence。,synchronized meaning and/or special-usage annotation
+215,airplane,n.,explanation,"常用作名詞，表示「飛機」。 補充：= plane, aeroplane (British English)。","常用作名詞，表示「飛機」。 特殊用法：英式英語的相關形式或拼法為 plane, aeroplane (British English)。",synchronized meaning and/or special-usage annotation
+248,allowance,n.,explanation,常用作名詞，表示「零用錢；津貼、補助；限額、定量」。 補充：零用錢 = pocket money。,常用作名詞，表示「零用錢；津貼、補助；限額、定量」。 特殊用法：原表補充為「零用錢 = pocket money」。,synchronized meaning and/or special-usage annotation
+300,analytical,adj.,explanation,常用作形容詞，表示「分析的」。 補充：= analytic。,常用作形容詞，表示「分析的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 analytic。,synchronized meaning and/or special-usage annotation
+301,analyze,v.,explanation,常用作動詞，表示「分析」。 補充：= analyse (British English)。,常用作動詞，表示「分析」。 特殊用法：英式英語的相關形式或拼法為 analyse (British English)。,synchronized meaning and/or special-usage annotation
+327,Antarctic,adj./n.,explanation,常用作形容詞或名詞，表示「南極的、南極地區的；南極、南極地區」。 補充：= antarctic。,常用作形容詞或名詞，表示「南極的、南極地區的；南極、南極地區」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 antarctic。,synchronized meaning and/or special-usage annotation
+340,anybody,pron.,explanation,常用作代名詞，表示「任何人」。 補充：= anyone。,常用作代名詞，表示「任何人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 anyone。,synchronized meaning and/or special-usage annotation
+342,anymore,adv.,explanation,常用作副詞，表示「再也不、不再」。 補充：=any more。,常用作副詞，表示「再也不、不再」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 any more。,synchronized meaning and/or special-usage annotation
+343,anyone,pron.,explanation,常用作代名詞，表示「任何人」。 補充：= anybody。,常用作代名詞，表示「任何人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 anybody。,synchronized meaning and/or special-usage annotation
+345,anytime,adv.,explanation,常用作副詞，表示「在任何時候」。 補充：=any time。,常用作副詞，表示「在任何時候」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 any time。,synchronized meaning and/or special-usage annotation
+347,anywhere,adv.,explanation,常用作副詞，表示「任何地方」。 補充：= anyplace。,常用作副詞，表示「任何地方」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 anyplace。,synchronized meaning and/or special-usage annotation
+350,apartment,n.,explanation,常用作名詞，表示「公寓」。 補充：= flat (British English)。,常用作名詞，表示「公寓」。 特殊用法：英式英語的相關形式或拼法為 flat (British English)。,synchronized meaning and/or special-usage annotation
+353,apologize,v.,explanation,常用作動詞，表示「道歉」。 補充：= apoligise (British English)。,常用作動詞，表示「道歉」。 特殊用法：英式英語常拼作 apologise；原表中的「apoligise」為拼字錯誤。,synchronized meaning and/or special-usage annotation
+356,appall,v.,explanation,常用作動詞，表示「使驚駭、使大為震驚」。 補充：= appal (British English)。,常用作動詞，表示「使驚駭、使大為震驚」。 特殊用法：英式英語的相關形式或拼法為 appal (British English)。,synchronized meaning and/or special-usage annotation
+363,appear,v.,explanation,常用作動詞，表示「看來好像、似乎」。 補充：=seem。,常用作動詞，表示「看來好像、似乎」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 seem。,synchronized meaning and/or special-usage annotation
+389,April,n.,explanation,常用作名詞，表示「四月」。 補充：= Apr.,常用作名詞，表示「四月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Apr.。,synchronized meaning and/or special-usage annotation
+397,archaeology,n.,explanation,常用作名詞，表示「考古學」。 補充：= archeology。,常用作名詞，表示「考古學」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 archeology。,synchronized meaning and/or special-usage annotation
+402,Arctic,adj./n.,explanation,常用作形容詞或名詞，表示「北極的、北極地區的；北極、北極地區」。 補充：= arctic。,常用作形容詞或名詞，表示「北極的、北極地區的；北極、北極地區」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 arctic。,synchronized meaning and/or special-usage annotation
+413,armor,n./v.,explanation,常用作名詞或動詞，表示「盔甲、裝甲；穿盔甲、提供防禦」。 補充：= armour (British English)。,常用作名詞或動詞，表示「盔甲、裝甲；穿盔甲、提供防禦」。 特殊用法：英式英語的相關形式或拼法為 armour (British English)。,synchronized meaning and/or special-usage annotation
+431,artifact,n.,explanation,常用作名詞，表示「手工藝品」。 補充：=artefact。,常用作名詞，表示「手工藝品」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 artefact。,synchronized meaning and/or special-usage annotation
+452,ass,n.,chinese,傻瓜、笨蛋；屁股,驢；屁股（粗俗）；傻瓜、討厭鬼（侮辱性）,high-confidence semantic correction or source typo normalization
+452,ass,n.,definition,the fleshy part of the human body that you sit on,a donkey; the buttocks; an insulting term for a foolish or unpleasant person,high-confidence semantic correction or source typo normalization
+452,ass,n.,tags,"[""body"", ""noun"", ""GEPT high-intermediate""]","[""animals"", ""body"", ""informal"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+452,ass,n.,explanation,常用作名詞，表示「傻瓜、笨蛋；屁股」。,常用作名詞，表示「驢；屁股（粗俗）；傻瓜、討厭鬼（侮辱性）」。 特殊用法：指「屁股」或用來罵人時屬粗俗、具冒犯性的非正式用語；另可作較舊用法表示「驢」。,synchronized meaning and/or special-usage annotation
+487,ATM,n.,explanation,常用作名詞，表示「自動提款機」。 補充：= automatic teller machine。,常用作名詞，表示「自動提款機」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 automatic teller machine。,synchronized meaning and/or special-usage annotation
+517,August,n.,explanation,常用作名詞，表示「八月」。 補充：= Aug.,常用作名詞，表示「八月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Aug.。,synchronized meaning and/or special-usage annotation
+518,aunt,n.,explanation,常用作名詞，表示「姑姑、阿姨、舅媽」。 補充：= auntie= aunty。,常用作名詞，表示「姑姑、阿姨、舅媽」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 auntie= aunty。,synchronized meaning and/or special-usage annotation
+524,authorize,v.,explanation,常用作動詞，表示「批准、授權」。 補充：= authorise (British English)。,常用作動詞，表示「批准、授權」。 特殊用法：英式英語的相關形式或拼法為 authorise (British English)。,synchronized meaning and/or special-usage annotation
+530,automobile,n.,explanation,常用作名詞，表示「汽車」。 補充：= auto。,常用作名詞，表示「汽車」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 auto。,synchronized meaning and/or special-usage annotation
+533,autumn,n.,explanation,常用作名詞，表示「秋天」。 補充：= fall。,常用作名詞，表示「秋天」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 fall。,synchronized meaning and/or special-usage annotation
+534,auxiliary,n.,explanation,常用作名詞，表示「助動詞」。 補充：= aux.,常用作名詞，表示「助動詞」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 aux.。,synchronized meaning and/or special-usage annotation
+555,ax,v.,explanation,常用作動詞，表示「用斧頭劈、砍掉；裁減、撤銷、開除」。 補充：= axe (British English)。,常用作動詞，表示「用斧頭劈、砍掉；裁減、撤銷、開除」。 特殊用法：英式英語的相關形式或拼法為 axe (British English)。,synchronized meaning and/or special-usage annotation
+556,ax,n.,explanation,常用作名詞，表示「斧頭；裁減、解雇」。 補充：= axe (British English)。,常用作名詞，表示「斧頭；裁減、解雇」。 特殊用法：英式英語的相關形式或拼法為 axe (British English)。,synchronized meaning and/or special-usage annotation
+559,babysit,v.,explanation,常用作動詞，表示「當臨時保姆」。 補充：= baby-sit。,常用作動詞，表示「當臨時保姆」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 baby-sit。,synchronized meaning and/or special-usage annotation
+560,babysitter,n.,explanation,常用作名詞，表示「保姆」。 補充：= baby-sitter=baby sitter。,常用作名詞，表示「保姆」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 baby-sitter=baby sitter。,synchronized meaning and/or special-usage annotation
+569,backward,adv./adj.,explanation,常用作副詞或形容詞，表示「向後地、倒退地；向後的、倒退的、落後的」。 補充：adv.= backwards (British English)。,常用作副詞或形容詞，表示「向後地、倒退地；向後的、倒退的、落後的」。 特殊用法：原表補充為「adv.= backwards (British English)」。,synchronized meaning and/or special-usage annotation
+571,bacteria,n.,explanation,常用作名詞，表示「細菌」。 補充：bacterium (singular form)。,常用作名詞，表示「細菌」。 特殊用法：bacterium (singular form)。,synchronized meaning and/or special-usage annotation
+596,Band-Aid,n.,explanation,常用作名詞，表示「OK繃」。 補充：= band-aid。,常用作名詞，表示「OK繃」。 特殊用法：Band-Aid 是商標；泛稱可用 adhesive bandage。,synchronized meaning and/or special-usage annotation
+609,barbecue,n./v.,explanation,常用作名詞或動詞，表示「烤肉、烤肉架、烤肉聚會；燒烤」。 補充：= Bar-B-Q = BBQ。,常用作名詞或動詞，表示「烤肉、烤肉架、烤肉聚會；燒烤」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Bar-B-Q = BBQ。,synchronized meaning and/or special-usage annotation
+624,barracks,n.,explanation,常用作名詞，表示「兵營、營房」。 補充：單複數同形。,常用作名詞，表示「兵營、營房」。 特殊用法：原表補充為「單複數同形」。,synchronized meaning and/or special-usage annotation
+642,bastard,n.,definition,insulting terms of address for people who are stupid or irritating or ridiculous,an insulting term for an unpleasant or contemptible person,high-confidence semantic correction or source typo normalization
+642,bastard,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""people"", ""offensive language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+642,bastard,n.,explanation,常用作名詞，表示「討厭鬼、壞蛋」。,常用作名詞，表示「討厭鬼、壞蛋」。 特殊用法：用來稱呼人時常具侮辱性；指非婚生子女的用法也被視為過時或帶貶義，正式語境宜避免。,synchronized meaning and/or special-usage annotation
+643,bastard,n./adj.,chinese,私生子；私生的,非婚生子女（過時且帶貶義）；假的、劣質的,high-confidence semantic correction or source typo normalization
+643,bastard,n./adj.,definition,the illegitimate offspring of unmarried parents; fraudulent; having a misleading appearance,a dated and often offensive term for a person born to unmarried parents; not genuine or of inferior quality,high-confidence semantic correction or source typo normalization
+643,bastard,n./adj.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""people"", ""dated language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+643,bastard,n./adj.,explanation,常用作名詞或形容詞，表示「私生子；私生的」。,常用作名詞或形容詞，表示「非婚生子女（過時且帶貶義）；假的、劣質的」。 特殊用法：用來稱呼人時常具侮辱性；指非婚生子女的用法也被視為過時或帶貶義，正式語境宜避免。,synchronized meaning and/or special-usage annotation
+647,bath,n./v.,explanation,常用作名詞或動詞，表示「沐浴、洗澡；(給...)洗澡」。 補充：動詞=bathe。,常用作名詞或動詞，表示「沐浴、洗澡；(給...)洗澡」。 特殊用法：原表補充為「動詞=bathe」。,synchronized meaning and/or special-usage annotation
+648,bathe,v.,explanation,常用作動詞，表示「(給...)洗澡、浸泡」。 補充：=bath。,常用作動詞，表示「(給...)洗澡、浸泡」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 bath。,synchronized meaning and/or special-usage annotation
+658,BC,adv.,explanation,常用作副詞，表示「西元前」。 補充：= Before Christ。,常用作副詞，表示「西元前」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Before Christ。,synchronized meaning and/or special-usage annotation
+676,because,conj.,explanation,常用作連接詞，表示「因為」。 補充：= 'cos = cos = cuz。,常用作連接詞，表示「因為」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 'cos = cos = cuz。,synchronized meaning and/or special-usage annotation
+697,behavior,n.,explanation,常用作名詞，表示「行為、舉止」。 補充：= behaviour (British English)。,常用作名詞，表示「行為、舉止」。 特殊用法：英式英語的相關形式或拼法為 behaviour (British English)。,synchronized meaning and/or special-usage annotation
+737,bicycle,n.,explanation,常用作名詞，表示「腳踏車」。 補充：= bike。,常用作名詞，表示「腳踏車」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 bike。,synchronized meaning and/or special-usage annotation
+751,biography,n.,chinese,自傳,傳記,high-confidence semantic correction or source typo normalization
+751,biography,n.,definition,an account of the series of events making up a person's life,an account of a person's life written by someone else,high-confidence semantic correction or source typo normalization
+751,biography,n.,exampleSentence,"In this lesson, ""biography"" is used with the meaning ""an account of the series of events making up a person's life.""",I read a biography of the scientist.,high-confidence semantic correction or source typo normalization
+751,biography,n.,exampleTranslation,在這堂課中，「biography」使用的是「自傳」這個意思。,我讀了一本那位科學家的傳記。,high-confidence semantic correction or source typo normalization
+751,biography,n.,tags,"[""communication"", ""noun"", ""GEPT intermediate""]","[""people"", ""writing"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+751,biography,n.,explanation,常用作名詞，表示「自傳」。,常用作名詞，表示「傳記」。,synchronized meaning and/or special-usage annotation
+761,bitch,n.,definition,an unpleasant difficulty,an adult female dog; a strongly offensive term for a woman; an unpleasant or difficult situation,high-confidence semantic correction or source typo normalization
+761,bitch,n.,tags,"[""states"", ""noun"", ""GEPT high-intermediate""]","[""animals"", ""offensive language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+761,bitch,n.,explanation,常用作名詞，表示「母狗；[冒犯]壞女人、潑婦」。,常用作名詞，表示「母狗；[冒犯]壞女人、潑婦」。 特殊用法：指人時具強烈冒犯性；動詞表示抱怨或說壞話時也屬非正式用語。,synchronized meaning and/or special-usage annotation
+762,bitch,v.,definition,complain,to complain repeatedly or speak maliciously about someone; informal and often offensive,high-confidence semantic correction or source typo normalization
+762,bitch,v.,tags,"[""communication"", ""verb"", ""GEPT high-intermediate""]","[""communication"", ""informal"", ""verb"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+762,bitch,v.,explanation,常用作動詞，表示「說壞話」。,常用作動詞，表示「說壞話」。 特殊用法：指人時具強烈冒犯性；動詞表示抱怨或說壞話時也屬非正式用語。,synchronized meaning and/or special-usage annotation
+793,blonde,adj./n.,explanation,常用作形容詞或名詞，表示「金色頭髮的；金髮女郎」。 補充：= blond。,常用作形容詞或名詞，表示「金色頭髮的；金髮女郎」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 blond。,synchronized meaning and/or special-usage annotation
+845,bookstore,n.,explanation,常用作名詞，表示「書店」。 補充：= bookshop (British English)。,常用作名詞，表示「書店」。 特殊用法：英式英語的相關形式或拼法為 bookshop (British English)。,synchronized meaning and/or special-usage annotation
+863,botanical,adj.,explanation,常用作形容詞，表示「植物的、植物學的、和植物有關的」。 補充：= botanic。,常用作形容詞，表示「植物的、植物學的、和植物有關的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 botanic。,synchronized meaning and/or special-usage annotation
+877,bow,n.,explanation,常用作名詞，表示「弓；(弦樂器的)琴弓；蝴蝶結」。 補充：船首 (P)。,常用作名詞，表示「弓；(弦樂器的)琴弓；蝴蝶結」。 特殊用法：原表補充為「船首 (P)」。,synchronized meaning and/or special-usage annotation
+888,bra,n.,explanation,常用作名詞，表示「胸罩」。 補充：= brassiere。,常用作名詞，表示「胸罩」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 brassiere。,synchronized meaning and/or special-usage annotation
+903,brassiere,n.,explanation,常用作名詞，表示「胸罩」。 補充：= bra。,常用作名詞，表示「胸罩」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 bra。,synchronized meaning and/or special-usage annotation
+930,bridegroom,n.,explanation,常用作名詞，表示「新郎」。 補充：= groom。,常用作名詞，表示「新郎」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 groom。,synchronized meaning and/or special-usage annotation
+949,broil,v.,explanation,常用作動詞，表示「炙烤、被曝曬」。 補充：= grill。,常用作動詞，表示「炙烤、被曝曬」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 grill。,synchronized meaning and/or special-usage annotation
+953,brooch,n.,explanation,"常用作名詞，表示「胸針」。 補充：=pin, broach。","常用作名詞，表示「胸針」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 pin, broach。",synchronized meaning and/or special-usage annotation
+973,bucket,n.,explanation,常用作名詞，表示「水桶、提桶」。 補充：= pail。,常用作名詞，表示「水桶、提桶」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 pail。,synchronized meaning and/or special-usage annotation
+984,build-up,n.,explanation,"常用作名詞，表示「增長、增大」。 補充：= buildup, build up。","常用作名詞，表示「增長、增大」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 buildup, build up。",synchronized meaning and/or special-usage annotation
+985,build-up,n.,explanation,"常用作名詞，表示「(重要事情的)準備過程、準備期」。 補充：= buildup, build up。","常用作名詞，表示「(重要事情的)準備過程、準備期」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 buildup, build up。",synchronized meaning and/or special-usage annotation
+1013,businessperson,n.,explanation,"常用作名詞，表示「商人」。 補充：=businessman, businesswoman。","常用作名詞，表示「商人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 businessman, businesswoman。",synchronized meaning and/or special-usage annotation
+1034,cafe,n.,explanation,常用作名詞，表示「咖啡館」。 補充：= café。,常用作名詞，表示「咖啡館」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 café。,synchronized meaning and/or special-usage annotation
+1065,candy,n.,explanation,常用作名詞，表示「糖果」。 補充：= sweet (British English)。,常用作名詞，表示「糖果」。 特殊用法：英式英語的相關形式或拼法為 sweet (British English)。,synchronized meaning and/or special-usage annotation
+1077,capital,n.,definition,one of the large alphabetic characters used as the first letter in writing or printing proper names and sometimes for emphasis,money or assets used for investment; the main city of a country or region; an uppercase letter,high-confidence semantic correction or source typo normalization
+1077,capital,n.,exampleSentence,"In this lesson, ""capital"" is used with the meaning ""one of the large alphabetic characters used as the first letter in writing or printing proper names and sometimes for emphasis.""","The company raised capital in the capital, and its name begins with a capital letter.",high-confidence semantic correction or source typo normalization
+1077,capital,n.,exampleTranslation,在這堂課中，「capital」使用的是「資金；首都；大寫字母」這個意思。,這家公司在首都籌集資金，而公司名稱以大寫字母開頭。,high-confidence semantic correction or source typo normalization
+1077,capital,n.,tags,"[""communication"", ""noun"", ""GEPT intermediate""]","[""finance"", ""places"", ""language"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1101,caretaker,n.,explanation,常用作名詞，表示「照顧者、護理員」。 補充：= carer。,常用作名詞，表示「照顧者、護理員」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 carer。,synchronized meaning and/or special-usage annotation
+1110,carriage,n.,explanation,"常用作名詞，表示「四輪馬車；(火車的)車廂；貨運、運費」。 補充：車廂 = coach (British English), car (American English)。","常用作名詞，表示「四輪馬車；(火車的)車廂；貨運、運費」。 特殊用法：原表補充為「車廂 = coach (British English), car (American English)」。",synchronized meaning and/or special-usage annotation
+1133,catalog,n./v.,explanation,常用作名詞或動詞，表示「目錄；編目錄」。 補充：= catalogue (British English)。,常用作名詞或動詞，表示「目錄；編目錄」。 特殊用法：英式英語的相關形式或拼法為 catalogue (British English)。,synchronized meaning and/or special-usage annotation
+1150,CD,n.,explanation,常用作名詞，表示「光碟」。 補充：= compact disk。,常用作名詞，表示「光碟」。 特殊用法：CD 是 compact disc 的縮寫；disc 常用於光碟，disk 常用於磁碟，但實際用法會因風格指南而異。,synchronized meaning and/or special-usage annotation
+1159,cell,n.,explanation,常用作名詞，表示「細胞；手機；小房間、牢房」。 補充：手機 = cellphone。,常用作名詞，表示「細胞；手機；小房間、牢房」。 特殊用法：原表補充為「手機 = cellphone」。,synchronized meaning and/or special-usage annotation
+1162,cellphone,n.,explanation,"常用作名詞，表示「手機」。 補充：=cell-phone, cell, mobile phone, mobile。","常用作名詞，表示「手機」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 cell-phone, cell, mobile phone, mobile。",synchronized meaning and/or special-usage annotation
+1163,Celsius,n.,definition,Swedish astronomer who devised the centigrade thermometer (1701-1744),a temperature scale on which water freezes at 0 degrees and boils at 100 degrees under standard conditions,high-confidence semantic correction or source typo normalization
+1163,Celsius,n.,exampleSentence,"In this lesson, ""Celsius"" is used with the meaning ""Swedish astronomer who devised the centigrade thermometer (1701-1744).""",The temperature reached thirty degrees Celsius.,high-confidence semantic correction or source typo normalization
+1163,Celsius,n.,exampleTranslation,在這堂課中，「Celsius」使用的是「攝氏溫度」這個意思。,氣溫達到攝氏三十度。,high-confidence semantic correction or source typo normalization
+1163,Celsius,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""measurement"", ""temperature"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+1163,Celsius,n.,explanation,"常用作名詞，表示「攝氏溫度」。 補充：=centigrade, 縮寫C。",常用作名詞，表示「攝氏溫度」。 特殊用法：攝氏溫度的符號為 °C；centigrade 是較舊的同義名稱。,synchronized meaning and/or special-usage annotation
+1168,center,n./v.,explanation,常用作名詞或動詞，表示「中心點、中心區、活動中心；集中、使置中」。 補充：= centre (British English)。,常用作名詞或動詞，表示「中心點、中心區、活動中心；集中、使置中」。 特殊用法：英式英語的相關形式或拼法為 centre (British English)。,synchronized meaning and/or special-usage annotation
+1169,centimeter,n.,explanation,常用作名詞，表示「公分」。 補充：= centimetre (British English)；=cm.,常用作名詞，表示「公分」。 特殊用法：英式英語的相關形式或拼法為 centimetre (British English)；=cm.。,synchronized meaning and/or special-usage annotation
+1184,chairperson,n.,explanation,"常用作名詞，表示「主席、董事長」。 補充：= chair, chairman, chairwoman。","常用作名詞，表示「主席、董事長」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 chair, chairman, chairwoman。",synchronized meaning and/or special-usage annotation
+1208,characterize,v.,explanation,常用作動詞，表示「以…為特徵」。 補充：= characterise (British English)。,常用作動詞，表示「以…為特徵」。 特殊用法：英式英語的相關形式或拼法為 characterise (British English)。,synchronized meaning and/or special-usage annotation
+1226,check,n.,explanation,常用作名詞，表示「支票；帳單；檢查、核對；鉤號」。 補充：支票 = cheque (British English)。,常用作名詞，表示「支票；帳單；檢查、核對；鉤號」。 特殊用法：原表補充為「支票 = cheque (British English)」。,synchronized meaning and/or special-usage annotation
+1228,checkbook,n.,explanation,常用作名詞，表示「支票簿」。 補充：=chequebook (British English)。,常用作名詞，表示「支票簿」。 特殊用法：英式英語的相關形式或拼法為 chequebook (British English)。,synchronized meaning and/or special-usage annotation
+1258,chilli,n.,explanation,常用作名詞，表示「辣椒」。 補充：= chili。,常用作名詞，表示「辣椒」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 chili。,synchronized meaning and/or special-usage annotation
+1283,Christmas,n.,explanation,常用作名詞，表示「聖誕節」。 補充：= Xmas。,常用作名詞，表示「聖誕節」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Xmas。,synchronized meaning and/or special-usage annotation
+1337,cleanup,n.,explanation,常用作名詞，表示「清掃」。 補充：= clean-up。,常用作名詞，表示「清掃」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 clean-up。,synchronized meaning and/or special-usage annotation
+1353,climber,n.,definition,a vine or climbing plant that readily grows up a support or over other plants,"a person who climbs, especially someone who climbs mountains or rocks",high-confidence semantic correction or source typo normalization
+1353,climber,n.,exampleSentence,"In this lesson, ""climber"" is used with the meaning ""a vine or climbing plant that readily grows up a support or over other plants.""",The experienced climber reached the summit before noon.,high-confidence semantic correction or source typo normalization
+1353,climber,n.,exampleTranslation,在這堂課中，「climber」使用的是「攀登者、登山者」這個意思。,那位經驗豐富的登山者在中午前登上山頂。,high-confidence semantic correction or source typo normalization
+1353,climber,n.,tags,"[""plants"", ""noun"", ""GEPT intermediate""]","[""people"", ""sports"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1397,cockroach,n.,explanation,常用作名詞，表示「蟑螂」。 補充：= roach。,常用作名詞，表示「蟑螂」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 roach。,synchronized meaning and/or special-usage annotation
+1411,Coke,n.,explanation,常用作名詞，表示「可口可樂」。,常用作名詞，表示「可口可樂」。 特殊用法：Coke 指 Coca-Cola 時是商標；小寫 coke 在其他語境可指焦炭。,synchronized meaning and/or special-usage annotation
+1412,cola,n.,explanation,常用作名詞，表示「可樂」。 補充：= Coke。,常用作名詞，表示「可樂」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Coke。,synchronized meaning and/or special-usage annotation
+1431,color,n./v.,explanation,常用作名詞或動詞，表示「顏色；著色」。 補充：= colour (British English)。,常用作名詞或動詞，表示「顏色；著色」。 特殊用法：英式英語的相關形式或拼法為 colour (British English)。,synchronized meaning and/or special-usage annotation
+1433,colorful,adj.,explanation,常用作形容詞，表示「色彩豐富的」。 補充：= colourful (British English)。,常用作形容詞，表示「色彩豐富的」。 特殊用法：英式英語的相關形式或拼法為 colourful (British English)。,synchronized meaning and/or special-usage annotation
+1482,commuter,n.,definition,a passenger train that is ridden primarily by passengers who travel regularly from one place to another,a person who regularly travels between home and work or school,high-confidence semantic correction or source typo normalization
+1482,commuter,n.,exampleSentence,"In this lesson, ""commuter"" is used with the meaning ""a passenger train that is ridden primarily by passengers who travel regularly from one place to another.""",She is a daily commuter who takes the train to work.,high-confidence semantic correction or source typo normalization
+1482,commuter,n.,exampleTranslation,在這堂課中，「commuter」使用的是「通勤者」這個意思。,她是每天搭火車上班的通勤者。,high-confidence semantic correction or source typo normalization
+1482,commuter,n.,tags,"[""objects"", ""noun"", ""GEPT high-intermediate""]","[""people"", ""transportation"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+1659,content,adj./v.,explanation,常用作形容詞或動詞，表示「滿意的、知足的；滿足於」。,常用作形容詞或動詞，表示「滿意的、知足的；滿足於」。 特殊用法：content 常指主題、資訊或含量；contents 常指容器內的物品，或文件中的章節與目錄項目。,synchronized meaning and/or special-usage annotation
+1660,content,n.,explanation,常用作名詞，表示「內容、目錄」。 補充：名詞常使用複數形態。,常用作名詞，表示「內容、目錄」。 特殊用法：content 常指主題、資訊或含量；contents 常指容器內的物品，或文件中的章節與目錄項目。,synchronized meaning and/or special-usage annotation
+1731,corporation,n.,explanation,常用作名詞，表示「(大)公司」。 補充：= Corp.,常用作名詞，表示「(大)公司」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Corp.。,synchronized meaning and/or special-usage annotation
+1761,councilor,n.,explanation,常用作名詞，表示「(州、市、鎮等)議會議員」。 補充：= councillor (British English)。,常用作名詞，表示「(州、市、鎮等)議會議員」。 特殊用法：英式英語的相關形式或拼法為 councillor (British English)。,synchronized meaning and/or special-usage annotation
+1764,counselor,n.,explanation,常用作名詞，表示「顧問、輔導員」。 補充：= counsellor (British English)。,常用作名詞，表示「顧問、輔導員」。 特殊用法：英式英語的相關形式或拼法為 counsellor (British English)。,synchronized meaning and/or special-usage annotation
+1775,coup,n.,definition,a sudden and decisive change of government illegally or by force,a notably successful achievement; a sudden illegal seizure of government power,high-confidence semantic correction or source typo normalization
+1775,coup,n.,exampleSentence,"In this lesson, ""coup"" is used with the meaning ""a sudden and decisive change of government illegally or by force.""",Winning the contract was a major coup for the company.,high-confidence semantic correction or source typo normalization
+1775,coup,n.,exampleTranslation,在這堂課中，「coup」使用的是「意想不到的成功；政變」這個意思。,贏得這份合約是該公司一次重大的意外成功。,high-confidence semantic correction or source typo normalization
+1775,coup,n.,tags,"[""actions"", ""noun"", ""GEPT high-intermediate""]","[""achievement"", ""politics"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+1792,coward,adj./n.,definition,English dramatist and actor and composer noted for his witty and sophisticated comedies (1899-1973),lacking courage; a person who lacks courage,high-confidence semantic correction or source typo normalization
+1792,coward,adj./n.,exampleSentence,"In this lesson, ""coward"" is used with the meaning ""English dramatist and actor and composer noted for his witty and sophisticated comedies (1899-1973).""",He was called a coward for leaving his friends behind.,high-confidence semantic correction or source typo normalization
+1792,coward,adj./n.,exampleTranslation,在這堂課中，「coward」使用的是「膽小的；懦夫」這個意思。,他因丟下朋友而被稱為懦夫。,high-confidence semantic correction or source typo normalization
+1792,coward,adj./n.,tags,"[""people"", ""adjective"", ""GEPT intermediate""]","[""people"", ""personality"", ""adjective"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1795,cozy,adj.,explanation,常用作形容詞，表示「舒適愜意的」。 補充：= cosy (British English)。,常用作形容詞，表示「舒適愜意的」。 特殊用法：英式英語的相關形式或拼法為 cosy (British English)。,synchronized meaning and/or special-usage annotation
+1806,crane,n.,definition,United States writer (1871-1900),"a tall machine used for lifting heavy objects; a large long-legged, long-necked bird",high-confidence semantic correction or source typo normalization
+1806,crane,n.,exampleSentence,"In this lesson, ""crane"" is used with the meaning ""United States writer (1871-1900).""",The crane lifted the steel beam while a crane flew over the marsh.,high-confidence semantic correction or source typo normalization
+1806,crane,n.,exampleTranslation,在這堂課中，「crane」使用的是「起重機；鶴」這個意思。,起重機吊起鋼梁，而一隻鶴飛過沼澤。,high-confidence semantic correction or source typo normalization
+1806,crane,n.,tags,"[""people"", ""noun"", ""GEPT intermediate""]","[""machinery"", ""animals"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1808,crap,n.,definition,obscene terms for feces,"nonsense, something of poor quality, or feces; a vulgar or highly informal word",high-confidence semantic correction or source typo normalization
+1808,crap,n.,tags,"[""materials"", ""noun"", ""GEPT high-intermediate""]","[""informal"", ""offensive language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+1808,crap,n.,explanation,常用作名詞，表示「[冒犯]廢話、胡扯、垃圾、排泄物」。,常用作名詞，表示「[冒犯]廢話、胡扯、垃圾、排泄物」。 特殊用法：屬粗俗或高度非正式用語；正式場合宜改用 nonsense、poor-quality、feces 等依語境更精確的詞。,synchronized meaning and/or special-usage annotation
+1809,crap,adj.,definition,of very poor quality; offensive or highly informal in some contexts,of very poor quality; vulgar or highly informal in some contexts,high-confidence semantic correction or source typo normalization
+1809,crap,adj.,tags,"[""general vocabulary"", ""adjective"", ""GEPT high-intermediate""]","[""qualities"", ""informal"", ""adjective"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+1809,crap,adj.,explanation,常用作形容詞，表示「[冒犯]劣質的、差勁的」。,常用作形容詞，表示「[冒犯]劣質的、差勁的」。 特殊用法：屬粗俗或高度非正式用語；正式場合宜改用 nonsense、poor-quality、feces 等依語境更精確的詞。,synchronized meaning and/or special-usage annotation
+1810,crap,v.,definition,have a bowel movement,to defecate; a vulgar or highly informal verb,high-confidence semantic correction or source typo normalization
+1810,crap,v.,tags,"[""body"", ""verb"", ""GEPT high-intermediate""]","[""body"", ""informal"", ""verb"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+1810,crap,v.,explanation,常用作動詞，表示「[冒犯]拉屎」。,常用作動詞，表示「[冒犯]拉屎」。 特殊用法：屬粗俗或高度非正式用語；正式場合宜改用 nonsense、poor-quality、feces 等依語境更精確的詞。,synchronized meaning and/or special-usage annotation
+1818,cream,n.,definition,the best people or things in a group,"the thick, fatty part of milk; a thick cosmetic or medicinal substance applied to the skin",high-confidence semantic correction or source typo normalization
+1818,cream,n.,exampleSentence,"In this lesson, ""cream"" is used with the meaning ""the best people or things in a group.""",She added cream to the soup and put moisturizing cream on her hands.,high-confidence semantic correction or source typo normalization
+1818,cream,n.,exampleTranslation,在這堂課中，「cream」使用的是「鮮奶油、奶霜；乳霜、護膚霜」這個意思。,她在湯裡加了鮮奶油，並在手上擦了保濕乳霜。,high-confidence semantic correction or source typo normalization
+1818,cream,n.,tags,"[""groups"", ""noun"", ""GEPT elementary""]","[""food"", ""personal care"", ""noun"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+1836,cricket,n.,definition,leaping insect; male makes chirping noises by rubbing the forewings together,a chirping insect; a bat-and-ball game played by two teams,high-confidence semantic correction or source typo normalization
+1836,cricket,n.,exampleSentence,"In this lesson, ""cricket"" is used with the meaning ""leaping insect; male makes chirping noises by rubbing the forewings together.""",We heard a cricket while watching a cricket match on television.,high-confidence semantic correction or source typo normalization
+1836,cricket,n.,exampleTranslation,在這堂課中，「cricket」使用的是「蟋蟀；板球」這個意思。,我們看電視上的板球賽時，聽見了一隻蟋蟀的叫聲。,high-confidence semantic correction or source typo normalization
+1836,cricket,n.,tags,"[""animals"", ""noun"", ""GEPT intermediate""]","[""animals"", ""sports"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1839,cripple,n.,chinese,[冒犯]殘障人士、瘸子、跛子,身心障礙者（過時且冒犯的稱呼）,high-confidence semantic correction or source typo normalization
+1839,cripple,n.,definition,someone who is unable to walk normally because of an injury or disability to the legs or back,a dated and offensive term for a person with a physical disability,high-confidence semantic correction or source typo normalization
+1839,cripple,n.,tags,"[""people"", ""noun"", ""GEPT intermediate""]","[""people"", ""dated language"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1839,cripple,n.,explanation,常用作名詞，表示「[冒犯]殘障人士、瘸子、跛子」。,常用作名詞，表示「身心障礙者（過時且冒犯的稱呼）」。 特殊用法：將 cripple 作名詞稱呼身心障礙者通常被視為冒犯且過時；宜用 disabled person 或 person with a disability。,synchronized meaning and/or special-usage annotation
+1840,cripple,v.,explanation,常用作動詞，表示「使跛腳、使受傷致殘；嚴重損害」。,常用作動詞，表示「使跛腳、使受傷致殘；嚴重損害」。 特殊用法：將 cripple 作名詞稱呼身心障礙者通常被視為冒犯且過時；宜用 disabled person 或 person with a disability。,synchronized meaning and/or special-usage annotation
+1858,crossing,n.,explanation,"常用作名詞，表示「交叉口、十字路口、橫渡」。 補充：= pedestrian crossing, zebra crossing, crosswalk。","常用作名詞，表示「交叉口、十字路口、橫渡」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 pedestrian crossing, zebra crossing, crosswalk。",synchronized meaning and/or special-usage annotation
+1862,crow,v.,definition,dwell on with satisfaction,"to make the loud, shrill call of a rooster or similar bird",high-confidence semantic correction or source typo normalization
+1862,crow,v.,exampleSentence,"In this lesson, ""crow"" is used with the meaning ""dwell on with satisfaction.""",The rooster began to crow at dawn.,high-confidence semantic correction or source typo normalization
+1862,crow,v.,exampleTranslation,在這堂課中，「crow」使用的是「啼叫」這個意思。,公雞在黎明時開始啼叫。,high-confidence semantic correction or source typo normalization
+1862,crow,v.,tags,"[""communication"", ""verb"", ""GEPT intermediate""]","[""animals"", ""sounds"", ""verb"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1865,crown,n./v.,definition,the Crown (or the reigning monarch) as the symbol of the power and authority of a monarchy; invest with regal power; enthrone,an ornamental headpiece worn by a monarch; to place a crown on or formally make someone a monarch,high-confidence semantic correction or source typo normalization
+1865,crown,n./v.,exampleSentence,"In this lesson, ""crown"" is used with the meaning ""the Crown (or the reigning monarch) as the symbol of the power and authority of a monarchy; invest with regal power; enthrone.""",The queen was crowned with a jeweled crown.,high-confidence semantic correction or source typo normalization
+1865,crown,n./v.,exampleTranslation,在這堂課中，「crown」使用的是「皇冠；加冕」這個意思。,女王戴上鑲有寶石的皇冠，完成加冕。,high-confidence semantic correction or source typo normalization
+1865,crown,n./v.,tags,"[""communication"", ""noun"", ""GEPT intermediate""]","[""monarchy"", ""ceremony"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+1929,dad,n.,explanation,常用作名詞，表示「爸爸」。 補充：= daddy= papa。,常用作名詞，表示「爸爸」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 daddy= papa。,synchronized meaning and/or special-usage annotation
+1936,damn,interj./v./n.,explanation,常用作感嘆詞、動詞或名詞，表示「咒罵(該死)；批評；絲毫」。,常用作感嘆詞、動詞或名詞，表示「咒罵(該死)；批評；絲毫」。 特殊用法：常作咒罵、加強語氣或表示不滿，屬非正式且在部分場合可能冒犯。,synchronized meaning and/or special-usage annotation
+1951,data,n.,explanation,常用作名詞，表示「資料」。 補充：datum (singular form)。 原表另標記為學術字彙 L1。,常用作名詞，表示「資料」。 特殊用法：data 傳統上是 datum 的複數；現代一般與技術用法中，也常作不可數集合名詞並搭配單數動詞。 原表另標記為學術字彙 L1。,synchronized meaning and/or special-usage annotation
+1978,December,n.,explanation,常用作名詞，表示「十二月」。 補充：= Dec.,常用作名詞，表示「十二月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Dec.。,synchronized meaning and/or special-usage annotation
+2013,defense,n.,explanation,常用作名詞，表示「防守、保衛、辯護」。 補充：= defence (British English)。,常用作名詞，表示「防守、保衛、辯護」。 特殊用法：英式英語的相關形式或拼法為 defence (British English)。,synchronized meaning and/or special-usage annotation
+2047,democrat,n.,explanation,常用作名詞，表示「民主主義者」。 補充：大寫為民主黨黨員。,常用作名詞，表示「民主主義者」。 特殊用法：原表補充為「大寫為民主黨黨員」。,synchronized meaning and/or special-usage annotation
+2067,dependent,n.,explanation,常用作名詞，表示「受扶養者」。 補充：= dependant。,常用作名詞，表示「受扶養者」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 dependant。,synchronized meaning and/or special-usage annotation
+2146,dialog,n.,explanation,常用作名詞，表示「對話」。 補充：= dialogue (British English)。,常用作名詞，表示「對話」。 特殊用法：英式英語的相關形式或拼法為 dialogue (British English)。,synchronized meaning and/or special-usage annotation
+2157,diesel,n.,definition,German engineer (born in France) who invented the diesel engine (1858-1913),a type of fuel used in diesel engines,high-confidence semantic correction or source typo normalization
+2157,diesel,n.,exampleSentence,"In this lesson, ""diesel"" is used with the meaning ""German engineer (born in France) who invented the diesel engine (1858-1913).""",This truck runs on diesel.,high-confidence semantic correction or source typo normalization
+2157,diesel,n.,exampleTranslation,在這堂課中，「diesel」使用的是「柴油」這個意思。,這輛卡車使用柴油。,high-confidence semantic correction or source typo normalization
+2157,diesel,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""fuel"", ""transportation"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+2245,disk,n.,explanation,常用作名詞，表示「磁碟、光碟、圓盤」。 補充：= disc (British English)。,常用作名詞，表示「磁碟、光碟、圓盤」。 特殊用法：英式英語的相關形式或拼法為 disc (British English)。,synchronized meaning and/or special-usage annotation
+2252,dispatch,v./n.,explanation,常用作動詞或名詞，表示「派遣、發送」。 補充：= despatch (British English)。,常用作動詞或名詞，表示「派遣、發送」。 特殊用法：英式英語的相關形式或拼法為 despatch (British English)。,synchronized meaning and/or special-usage annotation
+2253,dispatch,n.,explanation,常用作名詞，表示「快訊」。 補充：= despatch (British English)。,常用作名詞，表示「快訊」。 特殊用法：英式英語的相關形式或拼法為 despatch (British English)。,synchronized meaning and/or special-usage annotation
+2275,distill,v.,explanation,常用作動詞，表示「蒸餾、濃縮」。 補充：= distil (British English)。,常用作動詞，表示「蒸餾、濃縮」。 特殊用法：英式英語的相關形式或拼法為 distil (British English)。,synchronized meaning and/or special-usage annotation
+2320,dollar,n.,explanation,常用作名詞，表示「元」。 補充：= buck。,常用作名詞，表示「元」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 buck。,synchronized meaning and/or special-usage annotation
+2337,dormitory,n.,explanation,常用作名詞，表示「宿舍」。 補充：= dorm。,常用作名詞，表示「宿舍」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 dorm。,synchronized meaning and/or special-usage annotation
+2347,doughnut,n.,explanation,常用作名詞，表示「甜甜圈」。 補充：= donut。,常用作名詞，表示「甜甜圈」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 donut。,synchronized meaning and/or special-usage annotation
+2389,driveway,n.,explanation,常用作名詞，表示「車道」。 補充：= drive (road)。,常用作名詞，表示「車道」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 drive (road)。,synchronized meaning and/or special-usage annotation
+2408,dumb,adj.,chinese,(口語)傻的、愚蠢的,愚蠢的（口語、可能冒犯）；不能說話的（過時用法）,high-confidence semantic correction or source typo normalization
+2408,dumb,adj.,definition,slow to learn or understand; lacking intellectual acuity,"stupid or foolish, informally and often insultingly; unable to speak, in a dated and potentially offensive sense",high-confidence semantic correction or source typo normalization
+2408,dumb,adj.,tags,"[""qualities"", ""adjective"", ""GEPT elementary""]","[""qualities"", ""informal"", ""adjective"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+2408,dumb,adj.,explanation,常用作形容詞，表示「(口語)傻的、愚蠢的」。,常用作形容詞，表示「愚蠢的（口語、可能冒犯）；不能說話的（過時用法）」。 特殊用法：表示「愚蠢」時是非正式且可能侮辱人的用語；歷史上表示「不能說話」的用法已過時且可能冒犯。,synchronized meaning and/or special-usage annotation
+2544,emphasize,v.,explanation,常用作動詞，表示「強調」。 補充：= emphasise (British English)。,常用作動詞，表示「強調」。 特殊用法：英式英語的相關形式或拼法為 emphasise (British English)。,synchronized meaning and/or special-usage annotation
+2563,endeavor,v./n.,explanation,常用作動詞或名詞，表示「努力」。 補充：= endeavour (British English)。,常用作動詞或名詞，表示「努力」。 特殊用法：英式英語的相關形式或拼法為 endeavour (British English)。,synchronized meaning and/or special-usage annotation
+2595,enroll,v.,explanation,常用作動詞，表示「註冊、登記」。 補充：= enrol (British English)。,常用作動詞，表示「註冊、登記」。 特殊用法：英式英語的相關形式或拼法為 enrol (British English)。,synchronized meaning and/or special-usage annotation
+2626,EQ,n.,explanation,常用作名詞，表示「情緒商數」。 補充：= emotional quotient。,常用作名詞，表示「情緒商數」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 emotional quotient。,synchronized meaning and/or special-usage annotation
+2664,etc.,adv.,explanation,常用作副詞，表示「等等」。 補充：= et cetera。,常用作副詞，表示「等等」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 et cetera。,synchronized meaning and/or special-usage annotation
+2690,everyone,pron.,explanation,常用作代名詞，表示「每人」。 補充：= everybody。,常用作代名詞，表示「每人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 everybody。,synchronized meaning and/or special-usage annotation
+2810,eyelash,n.,explanation,常用作名詞，表示「睫毛」。 補充：= lash。,常用作名詞，表示「睫毛」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 lash。,synchronized meaning and/or special-usage annotation
+2826,faculty,n.,definition,one of the inherent cognitive or perceptual powers of the mind,the teaching staff of a school or university; a natural mental or physical ability,high-confidence semantic correction or source typo normalization
+2826,faculty,n.,exampleSentence,"In this lesson, ""faculty"" is used with the meaning ""one of the inherent cognitive or perceptual powers of the mind.""",The faculty discussed ways to develop students' critical-thinking faculties.,high-confidence semantic correction or source typo normalization
+2826,faculty,n.,exampleTranslation,在這堂課中，「faculty」使用的是「全體教職員；才能、(身體)機能」這個意思。,全體教職員討論了培養學生批判思考能力的方法。,high-confidence semantic correction or source typo normalization
+2826,faculty,n.,tags,"[""thinking"", ""noun"", ""GEPT high-intermediate""]","[""education"", ""abilities"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+2829,Fahrenheit,n.,definition,German physicist who invented the mercury thermometer and developed the scale of temperature that bears his name (1686-1736),a temperature scale on which water freezes at 32 degrees and boils at 212 degrees under standard conditions,high-confidence semantic correction or source typo normalization
+2829,Fahrenheit,n.,exampleSentence,"In this lesson, ""Fahrenheit"" is used with the meaning ""German physicist who invented the mercury thermometer and developed the scale of temperature that bears his name (1686-1736).""",The forecast says it will be eighty degrees Fahrenheit.,high-confidence semantic correction or source typo normalization
+2829,Fahrenheit,n.,exampleTranslation,在這堂課中，「Fahrenheit」使用的是「華氏溫度」這個意思。,氣象預報表示氣溫將達華氏八十度。,high-confidence semantic correction or source typo normalization
+2829,Fahrenheit,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""measurement"", ""temperature"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+2829,Fahrenheit,n.,explanation,常用作名詞，表示「華氏溫度」。,常用作名詞，表示「華氏溫度」。 特殊用法：華氏溫度的符號為 °F。,synchronized meaning and/or special-usage annotation
+2841,fall,n.,explanation,常用作名詞，表示「秋天」。 補充：= autumn。,常用作名詞，表示「秋天」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 autumn。,synchronized meaning and/or special-usage annotation
+2851,fan,n.,definition,a device for creating a current of air by movement of a surface or surfaces,an enthusiastic admirer or supporter; a device that moves air,high-confidence semantic correction or source typo normalization
+2851,fan,n.,exampleSentence,"In this lesson, ""fan"" is used with the meaning ""a device for creating a current of air by movement of a surface or surfaces.""",A football fan stood beside an electric fan.,high-confidence semantic correction or source typo normalization
+2851,fan,n.,exampleTranslation,在這堂課中，「fan」使用的是「迷、狂熱愛好者；扇」這個意思。,一名足球迷站在電風扇旁。,high-confidence semantic correction or source typo normalization
+2851,fan,n.,tags,"[""objects"", ""noun"", ""GEPT elementary""]","[""people"", ""devices"", ""noun"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+2877,favor,v./n.,explanation,常用作動詞或名詞，表示「支持、偏袒；幫助、恩惠」。 補充：= favour (British English)。,常用作動詞或名詞，表示「支持、偏袒；幫助、恩惠」。 特殊用法：英式英語的相關形式或拼法為 favour (British English)。,synchronized meaning and/or special-usage annotation
+2879,favorite,adj./n.,explanation,常用作形容詞或名詞，表示「最喜愛的；最喜愛的人/物」。 補充：= favourite (British English)。,常用作形容詞或名詞，表示「最喜愛的；最喜愛的人/物」。 特殊用法：英式英語的相關形式或拼法為 favourite (British English)。,synchronized meaning and/or special-usage annotation
+2888,February,n.,explanation,常用作名詞，表示「二月」。 補充：= Feb.,常用作名詞，表示「二月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Feb.。,synchronized meaning and/or special-usage annotation
+2915,fiancé,n.,explanation,常用作名詞，表示「未婚夫」。 補充：未婚夫為fiancé，未婚妻為fiancée。,常用作名詞，表示「未婚夫」。 特殊用法：fiancé 傳統上指男性未婚夫；fiancée 指女性未婚妻。,synchronized meaning and/or special-usage annotation
+2916,fiber,n.,explanation,常用作名詞，表示「纖維」。 補充：= fibre (British English)。,常用作名詞，表示「纖維」。 特殊用法：英式英語的相關形式或拼法為 fibre (British English)。,synchronized meaning and/or special-usage annotation
+2950,firefighter,n.,explanation,常用作名詞，表示「消防員」。 補充：= fireman。,常用作名詞，表示「消防員」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 fireman。,synchronized meaning and/or special-usage annotation
+2957,first-class,adj./adv.,explanation,常用作形容詞或副詞，表示「一流的(地)、頭等的(地)」。 補充：= first class。,常用作形容詞或副詞，表示「一流的(地)、頭等的(地)」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 first class。,synchronized meaning and/or special-usage annotation
+2981,flat,n.,explanation,常用作名詞，表示「公寓」。 補充：= apartment。,常用作名詞，表示「公寓」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 apartment。,synchronized meaning and/or special-usage annotation
+2985,flavor,n./v.,explanation,常用作名詞或動詞，表示「味道；調味」。 補充：= flavour (British English)。,常用作名詞或動詞，表示「味道；調味」。 特殊用法：英式英語的相關形式或拼法為 flavour (British English)。,synchronized meaning and/or special-usage annotation
+3051,forehead,n.,explanation,常用作名詞，表示「額頭」。 補充：= brow (British English)。,常用作名詞，表示「額頭」。 特殊用法：英式英語的相關形式或拼法為 brow (British English)。,synchronized meaning and/or special-usage annotation
+3083,forward,adv./adj.,explanation,常用作副詞或形容詞，表示「向前；前面的」。 補充：adv.= forwards（British English）。,常用作副詞或形容詞，表示「向前；前面的」。 特殊用法：原表補充為「adv.= forwards（British English）」。,synchronized meaning and/or special-usage annotation
+3091,founder,n.,definition,inflammation of the laminated tissue that attaches the hoof to the foot of a horse,"a person who establishes an organization, institution, or business",high-confidence semantic correction or source typo normalization
+3091,founder,n.,exampleSentence,"In this lesson, ""founder"" is used with the meaning ""inflammation of the laminated tissue that attaches the hoof to the foot of a horse.""",The founder of the company spoke at the ceremony.,high-confidence semantic correction or source typo normalization
+3091,founder,n.,exampleTranslation,在這堂課中，「founder」使用的是「創辦者、建立者」這個意思。,公司創辦人在典禮上致詞。,high-confidence semantic correction or source typo normalization
+3091,founder,n.,tags,"[""states"", ""noun"", ""GEPT intermediate""]","[""people"", ""business"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+3117,freeway,n.,explanation,常用作名詞，表示「高速公路」。 補充：= motorway (British English)。,常用作名詞，表示「高速公路」。 特殊用法：英式英語的相關形式或拼法為 motorway (British English)。,synchronized meaning and/or special-usage annotation
+3128,Friday,n.,explanation,常用作名詞，表示「星期五」。 補充：= Fri.,常用作名詞，表示「星期五」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Fri.。,synchronized meaning and/or special-usage annotation
+3129,fridge,n.,explanation,常用作名詞，表示「冰箱」。 補充：= refrigerator。,常用作名詞，表示「冰箱」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 refrigerator。,synchronized meaning and/or special-usage annotation
+3151,fry,v./n.,definition,be excessively hot; English painter and art critic (1866-1934),to cook food in hot oil or fat; food cooked in this way,high-confidence semantic correction or source typo normalization
+3151,fry,v./n.,exampleSentence,"In this lesson, ""fry"" is used with the meaning ""be excessively hot; English painter and art critic (1866-1934).""",She fried the vegetables and served them with fried fish.,high-confidence semantic correction or source typo normalization
+3151,fry,v./n.,exampleTranslation,在這堂課中，「fry」使用的是「炒、炸；油炸物」這個意思。,她炒了蔬菜，並搭配炸魚上桌。,high-confidence semantic correction or source typo normalization
+3151,fry,v./n.,tags,"[""states"", ""verb"", ""GEPT elementary""]","[""cooking"", ""food"", ""verb"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+3153,fulfill,v.,explanation,常用作動詞，表示「實現、履行」。 補充：= fulfil (British English)。,常用作動詞，表示「實現、履行」。 特殊用法：英式英語的相關形式或拼法為 fulfil (British English)。,synchronized meaning and/or special-usage annotation
+3201,gasoline,n.,explanation,常用作名詞，表示「石油」。 補充：= gas= petrol。,常用作名詞，表示「石油」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 gas= petrol。,synchronized meaning and/or special-usage annotation
+3208,gay,adj.,chinese,同性戀的、愉快的,同性戀的；愉快的（較舊用法）,high-confidence semantic correction or source typo normalization
+3208,gay,adj.,definition,full of or showing high-spirited merriment; bright and pleasant; promoting a feeling of cheer,"homosexual; also, in older use, cheerful, lively, or brightly colored",high-confidence semantic correction or source typo normalization
+3208,gay,adj.,exampleSentence,"In this lesson, ""gay"" is used with the meaning ""full of or showing high-spirited merriment; bright and pleasant; promoting a feeling of cheer.""","The organization supports gay students, while the older novel uses gay to mean cheerful.",high-confidence semantic correction or source typo normalization
+3208,gay,adj.,exampleTranslation,在這堂課中，「gay」使用的是「同性戀的、愉快的」這個意思。,該組織支持同性戀學生，而那本較舊的小說以 gay 表示愉快。,high-confidence semantic correction or source typo normalization
+3208,gay,adj.,tags,"[""qualities"", ""adjective"", ""GEPT intermediate""]","[""identity"", ""qualities"", ""adjective"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+3208,gay,adj.,explanation,常用作形容詞，表示「同性戀的、愉快的」。,常用作形容詞，表示「同性戀的；愉快的（較舊用法）」。 特殊用法：表示同性戀身分時是中性且常用的詞；不可將其作貶義辱罵。,synchronized meaning and/or special-usage annotation
+3230,geographical,adj.,explanation,常用作形容詞，表示「地理的」。 補充：= geographic。,常用作形容詞，表示「地理的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 geographic。,synchronized meaning and/or special-usage annotation
+3255,glamor,n.,explanation,常用作名詞，表示「魅力」。 補充：= glamour (British English)。,常用作名詞，表示「魅力」。 特殊用法：英式英語的相關形式或拼法為 glamour (British English)。,synchronized meaning and/or special-usage annotation
+3293,goodbye,n.,explanation,常用作名詞，表示「再見」。 補充：= bye。,常用作名詞，表示「再見」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 bye。,synchronized meaning and/or special-usage annotation
+3299,gore,v./n.,definition,wound by piercing with a sharp or penetrating object or instrument; Vice President of the United States under Bill Clinton (born in 1948),"to pierce or wound with a horn or tusk; blood from a wound, especially after it has thickened",high-confidence semantic correction or source typo normalization
+3299,gore,v./n.,exampleSentence,"In this lesson, ""gore"" is used with the meaning ""wound by piercing with a sharp or penetrating object or instrument; Vice President of the United States under Bill Clinton (born in 1948).""","The bull gored the fence, leaving gore on the broken wood.",high-confidence semantic correction or source typo normalization
+3299,gore,v./n.,exampleTranslation,在這堂課中，「gore」使用的是「(動物)用角牴破；傷口凝血」這個意思。,公牛用角刺破圍欄，在破裂的木頭上留下血跡。,high-confidence semantic correction or source typo normalization
+3299,gore,v./n.,tags,"[""contact"", ""verb"", ""GEPT high-intermediate""]","[""injury"", ""animals"", ""verb"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+3321,gram,n.,explanation,常用作名詞，表示「公克」。 補充：= gramme (British English) = g = gm。,常用作名詞，表示「公克」。 特殊用法：英式英語的相關形式或拼法為 gramme (British English) = g = gm。,synchronized meaning and/or special-usage annotation
+3327,grandfather,n.,explanation,常用作名詞，表示「祖父」。 補充：= grandpa。,常用作名詞，表示「祖父」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 grandpa。,synchronized meaning and/or special-usage annotation
+3328,grandmother,n.,explanation,常用作名詞，表示「祖母」。 補充：= grandma。,常用作名詞，表示「祖母」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 grandma。,synchronized meaning and/or special-usage annotation
+3348,gray,adj./n.,explanation,常用作形容詞或名詞，表示「灰色的；灰色」。 補充：= grey。,常用作形容詞或名詞，表示「灰色的；灰色」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 grey。,synchronized meaning and/or special-usage annotation
+3390,guerrilla,n.,explanation,常用作名詞，表示「游擊隊(員)」。 補充：= guerilla。,常用作名詞，表示「游擊隊(員)」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 guerilla。,synchronized meaning and/or special-usage annotation
+3413,gymnasium,n.,explanation,常用作名詞，表示「體育館」。 補充：= gym。,常用作名詞，表示「體育館」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 gym。,synchronized meaning and/or special-usage annotation
+3438,hamburger,n.,explanation,常用作名詞，表示「漢堡」。 補充：= burger。,常用作名詞，表示「漢堡」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 burger。,synchronized meaning and/or special-usage annotation
+3468,hardline,adj.,explanation,常用作形容詞，表示「強硬的、不妥協的」。 補充：= hard-line。,常用作形容詞，表示「強硬的、不妥協的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 hard-line。,synchronized meaning and/or special-usage annotation
+3528,hearty,adj.,definition,endowed with or exhibiting great bodily or mental health,"warm and sincere; strong and healthy; large and satisfying, especially of food",high-confidence semantic correction or source typo normalization
+3528,hearty,adj.,exampleSentence,"In this lesson, ""hearty"" is used with the meaning ""endowed with or exhibiting great bodily or mental health.""",They gave us a hearty welcome and a hearty meal.,high-confidence semantic correction or source typo normalization
+3528,hearty,adj.,exampleTranslation,在這堂課中，「hearty」使用的是「衷心熱忱的、精力充沛的、食物豐盛的」這個意思。,他們熱情歡迎我們，並準備了豐盛的一餐。,high-confidence semantic correction or source typo normalization
+3528,hearty,adj.,tags,"[""qualities"", ""adjective"", ""GEPT high-intermediate""]","[""qualities"", ""food"", ""adjective"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+3596,hippopotamus,n.,explanation,常用作名詞，表示「河馬」。 補充：= hippo。,常用作名詞，表示「河馬」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 hippo。,synchronized meaning and/or special-usage annotation
+3622,homogeneous,adj.,explanation,常用作形容詞，表示「同質的、同種的」。 補充：= homogenous。,常用作形容詞，表示「同質的、同種的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 homogenous。,synchronized meaning and/or special-usage annotation
+3631,honor,n./v.,explanation,常用作名詞或動詞，表示「榮譽、敬意；尊敬、表揚」。 補充：= honour (British English)。,常用作名詞或動詞，表示「榮譽、敬意；尊敬、表揚」。 特殊用法：英式英語的相關形式或拼法為 honour (British English)。,synchronized meaning and/or special-usage annotation
+3693,humor,n.,explanation,常用作名詞，表示「幽默」。 補充：= humour (British English)。,常用作名詞，表示「幽默」。 特殊用法：英式英語的相關形式或拼法為 humour (British English)。,synchronized meaning and/or special-usage annotation
+3732,idiot,n.,chinese,笨蛋,笨蛋（侮辱性）,high-confidence semantic correction or source typo normalization
+3732,idiot,n.,definition,a person of subnormal intelligence,a very foolish person; an insulting term and a discredited former medical classification,high-confidence semantic correction or source typo normalization
+3732,idiot,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""people"", ""offensive language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+3732,idiot,n.,explanation,常用作名詞，表示「笨蛋」。,常用作名詞，表示「笨蛋（侮辱性）」。 特殊用法：用來稱呼人時具有侮辱性；歷史上的醫學分類用法已廢棄。,synchronized meaning and/or special-usage annotation
+3753,imitation,n.,definition,a representation of a person that is exaggerated for comic effect,"the act of copying someone's behavior, appearance, or manner",high-confidence semantic correction or source typo normalization
+3753,imitation,n.,exampleSentence,"In this lesson, ""imitation"" is used with the meaning ""a representation of a person that is exaggerated for comic effect.""",Children often learn through imitation.,high-confidence semantic correction or source typo normalization
+3753,imitation,n.,exampleTranslation,在這堂課中，「imitation」使用的是「模仿」這個意思。,孩子常透過模仿學習。,high-confidence semantic correction or source typo normalization
+3753,imitation,n.,tags,"[""communication"", ""noun"", ""GEPT intermediate""]","[""actions"", ""learning"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+3815,index,n./v.,definition,a mathematical notation indicating the number of times a quantity is multiplied by itself; a numerical scale used to compare variables with one another or with some reference number; list in an index,an alphabetical list that helps locate information; a number or measure showing value or change; to include or arrange in an index,high-confidence semantic correction or source typo normalization
+3815,index,n./v.,exampleSentence,"In this lesson, ""index"" is used with the meaning ""a mathematical notation indicating the number of times a quantity is multiplied by itself; a numerical scale used to compare variables with one….""","The book's index lists the topics, and the report indexes changes in prices.",high-confidence semantic correction or source typo normalization
+3815,index,n./v.,exampleTranslation,在這堂課中，「index」使用的是「索引、指數；將…編入索引」這個意思。,這本書的索引列出各主題，而報告以指數呈現價格變化。,high-confidence semantic correction or source typo normalization
+3815,index,n./v.,tags,"[""communication"", ""noun"", ""GEPT high-intermediate"", ""academic vocabulary""]","[""reference"", ""data"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+3889,inquire,v.,explanation,常用作動詞，表示「詢問、調查」。 補充：= enquire。,常用作動詞，表示「詢問、調查」。 特殊用法：inquire 與 enquire 都可表示詢問；英式用法中 inquire 較常見於正式調查，enquire 較常見於一般詢問，但並非絕對規則。,synchronized meaning and/or special-usage annotation
+3890,inquiry,n.,explanation,常用作名詞，表示「詢問、調查」。 補充：= enquiry。,常用作名詞，表示「詢問、調查」。 特殊用法：inquiry 與 enquiry 都可表示詢問或調查；英式用法中 inquiry 較常見於正式調查，enquiry 較常見於一般詢問。,synchronized meaning and/or special-usage annotation
+3910,installment,n.,explanation,常用作名詞，表示「(分期付款的)一期付款」。 補充：= instalment (British English)。,常用作名詞，表示「(分期付款的)一期付款」。 特殊用法：英式英語的相關形式或拼法為 instalment (British English)。,synchronized meaning and/or special-usage annotation
+3937,intellectual,adj./n.,chinese,智力的、聰明的；知識份子,智力的、聰明的；知識分子,high-confidence semantic correction or source typo normalization
+3937,intellectual,adj./n.,explanation,常用作形容詞或名詞，表示「智力的、聰明的；知識份子」。,常用作形容詞或名詞，表示「智力的、聰明的；知識分子」。,synchronized meaning and/or special-usage annotation
+4011,inward,adv.,explanation,常用作副詞，表示「向中心、向自己」。 補充：= inwards (British English)。,常用作副詞，表示「向中心、向自己」。 特殊用法：英式英語的相關形式或拼法為 inwards (British English)。,synchronized meaning and/or special-usage annotation
+4012,IQ,n.,explanation,常用作名詞，表示「智商」。 補充：= intelligence quotient。,常用作名詞，表示「智商」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 intelligence quotient。,synchronized meaning and/or special-usage annotation
+4046,January,n.,explanation,常用作名詞，表示「一月」。 補充：= Jan.,常用作名詞，表示「一月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Jan.。,synchronized meaning and/or special-usage annotation
+4060,jeopardize,v.,explanation,常用作動詞，表示「危害、損害」。 補充：= jeopardise (British English)。,常用作動詞，表示「危害、損害」。 特殊用法：英式英語的相關形式或拼法為 jeopardise (British English)。,synchronized meaning and/or special-usage annotation
+4066,jewelry,n.,explanation,常用作名詞，表示「珠寶」。 補充：= jewellery (British English)。,常用作名詞，表示「珠寶」。 特殊用法：英式英語的相關形式或拼法為 jewellery (British English)。,synchronized meaning and/or special-usage annotation
+4086,judgment,n.,explanation,常用作名詞，表示「判斷、審判」。 補充：= judgement。,常用作名詞，表示「判斷、審判」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 judgement。,synchronized meaning and/or special-usage annotation
+4092,July,n.,explanation,常用作名詞，表示「七月」。 補充：= Jul.,常用作名詞，表示「七月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Jul.。,synchronized meaning and/or special-usage annotation
+4096,June,n.,explanation,常用作名詞，表示「六月」。 補充：= Jun.,常用作名詞，表示「六月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Jun.。,synchronized meaning and/or special-usage annotation
+4114,ketchup,n.,explanation,常用作名詞，表示「番茄醬」。 補充：= catsup。,常用作名詞，表示「番茄醬」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 catsup。,synchronized meaning and/or special-usage annotation
+4126,kilogram,n.,explanation,常用作名詞，表示「公斤」。 補充：= kg。,常用作名詞，表示「公斤」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 kg。,synchronized meaning and/or special-usage annotation
+4127,kilometer,n.,explanation,常用作名詞，表示「公里」。 補充：= kilometre (British English)=km。,常用作名詞，表示「公里」。 特殊用法：英式英語的相關形式或拼法為 kilometre (British English)=km。,synchronized meaning and/or special-usage annotation
+4141,kitten,n.,explanation,常用作名詞，表示「小貓」。 補充：= kitty。,常用作名詞，表示「小貓」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 kitty。,synchronized meaning and/or special-usage annotation
+4160,labor,n./v.,explanation,常用作名詞或動詞，表示「勞動、勞工；努力做」。 補充：= labour (British English)。 原表另標記為學術字彙 L1。,常用作名詞或動詞，表示「勞動、勞工；努力做」。 特殊用法：英式英語的相關形式或拼法為 labour (British English)。 原表另標記為學術字彙 L1。,synchronized meaning and/or special-usage annotation
+4161,laboratory,n.,explanation,常用作名詞，表示「實驗室」。 補充：= lab。,常用作名詞，表示「實驗室」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 lab。,synchronized meaning and/or special-usage annotation
+4167,ladybug,n.,explanation,常用作名詞，表示「瓢蟲」。 補充：= ladybird (British English)。,常用作名詞，表示「瓢蟲」。 特殊用法：英式英語的相關形式或拼法為 ladybird (British English)。,synchronized meaning and/or special-usage annotation
+4207,lavatory,n.,explanation,常用作名詞，表示「盥洗室、廁所」。 補充：= toilet。,常用作名詞，表示「盥洗室、廁所」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 toilet。,synchronized meaning and/or special-usage annotation
+4220,LCD,n.,explanation,常用作名詞，表示「液晶顯示器」。 補充：= liquid crystal display。,常用作名詞，表示「液晶顯示器」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 liquid crystal display。,synchronized meaning and/or special-usage annotation
+4244,lee,n./adj.,definition,United States filmmaker whose works explore the richness of black culture in America (born in 1957); towards the side away from the wind,the side sheltered from the wind; situated on or toward the side away from the wind,high-confidence semantic correction or source typo normalization
+4244,lee,n./adj.,exampleSentence,"In this lesson, ""lee"" is used with the meaning ""United States filmmaker whose works explore the richness of black culture in America (born in 1957); towards the side away from the wind.""",The boat waited in the lee of the island.,high-confidence semantic correction or source typo normalization
+4244,lee,n./adj.,exampleTranslation,在這堂課中，「lee」使用的是「背風處、避風處」這個意思。,船停在島嶼的背風處等待。,high-confidence semantic correction or source typo normalization
+4244,lee,n./adj.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""weather"", ""places"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+4294,license,v./n.,explanation,常用作動詞或名詞，表示「發許可證；執照」。 補充：= licence (British English)。,常用作動詞或名詞，表示「發許可證；執照」。 特殊用法：英式英語通常以 licence 作名詞、license 作動詞；美式英語兩者皆拼作 license。,synchronized meaning and/or special-usage annotation
+4325,limousine,n.,explanation,常用作名詞，表示「豪華轎車」。 補充：= limo。,常用作名詞，表示「豪華轎車」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 limo。,synchronized meaning and/or special-usage annotation
+4341,liquor,n.,explanation,常用作名詞，表示「酒精飲料、烈酒」。 補充：= spirits (British English)。,常用作名詞，表示「酒精飲料、烈酒」。 特殊用法：英式英語的相關形式或拼法為 spirits (British English)。,synchronized meaning and/or special-usage annotation
+4345,liter,n.,explanation,常用作名詞，表示「公升」。 補充：= litre (British English)。,常用作名詞，表示「公升」。 特殊用法：英式英語的相關形式或拼法為 litre (British English)。,synchronized meaning and/or special-usage annotation
+4370,local,adj./n.,definition,relating to or applicable to or concerned with the administration of a city or town or district rather than a larger area; public transport consisting of a bus or train that stops at all stations or stops,relating to a particular nearby area; a person who lives in that area,high-confidence semantic correction or source typo normalization
+4370,local,adj./n.,exampleSentence,"In this lesson, ""local"" is used with the meaning ""relating to or applicable to or concerned with the administration of a city or town or district rather than a larger area; public transport….""",A local showed us the best local market.,high-confidence semantic correction or source typo normalization
+4370,local,adj./n.,exampleTranslation,在這堂課中，「local」使用的是「當地的；本地人」這個意思。,一位本地人帶我們參觀最好的當地市場。,high-confidence semantic correction or source typo normalization
+4370,local,adj./n.,tags,"[""qualities"", ""adjective"", ""GEPT elementary""]","[""places"", ""people"", ""adjective"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+4380,lodge,n./v.,definition,English physicist who studied electromagnetic radiation and was a pioneer of radiotelegraphy (1851-1940); be a lodger; stay temporarily,"a small country house or cabin; to formally submit a complaint, claim, or statement to an authority",high-confidence semantic correction or source typo normalization
+4380,lodge,n./v.,exampleSentence,"In this lesson, ""lodge"" is used with the meaning ""English physicist who studied electromagnetic radiation and was a pioneer of radiotelegraphy (1851-1940); be a lodger; stay temporarily.""",They stayed in a mountain lodge and later lodged a complaint.,high-confidence semantic correction or source typo normalization
+4380,lodge,n./v.,exampleTranslation,在這堂課中，「lodge」使用的是「鄉間小屋；（向當局）正式提出（聲明等）」這個意思。,他們住在山間小屋，後來正式提出申訴。,high-confidence semantic correction or source typo normalization
+4380,lodge,n./v.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""housing"", ""official procedure"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+4406,lorry,n.,explanation,常用作名詞，表示「卡車」。 補充：= truck (American English)。,常用作名詞，表示「卡車」。 特殊用法：美式英語的相關形式或拼法為 truck (American English)。,synchronized meaning and/or special-usage annotation
+4437,lunatic,n./adj.,chinese,精神錯亂者；瘋狂的、可笑的,瘋子（過時且冒犯）；瘋狂的、荒謬的,high-confidence semantic correction or source typo normalization
+4437,lunatic,n./adj.,definition,an insane person; insane and believed to be affected by the phases of the moon,a person considered wildly foolish or mentally unstable; wildly foolish or unreasonable; dated and offensive when referring to mental illness,high-confidence semantic correction or source typo normalization
+4437,lunatic,n./adj.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""people"", ""dated language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+4437,lunatic,n./adj.,explanation,常用作名詞或形容詞，表示「精神錯亂者；瘋狂的、可笑的」。,常用作名詞或形容詞，表示「瘋子（過時且冒犯）；瘋狂的、荒謬的」。 特殊用法：用來指精神疾病患者時已過時且可能冒犯；正式語境宜描述具體狀況而非使用此標籤。,synchronized meaning and/or special-usage annotation
+4445,lychee,n.,explanation,常用作名詞，表示「荔枝」。 補充：= litchi 荔枝。,常用作名詞，表示「荔枝」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 litchi 荔枝。,synchronized meaning and/or special-usage annotation
+4469,mail carrier,n.,explanation,常用作名詞，表示「郵差」。 補充：=mailman = postman (British English)。,常用作名詞，表示「郵差」。 特殊用法：英式英語的相關形式或拼法為 mailman = postman (British English)。,synchronized meaning and/or special-usage annotation
+4496,maneuver,v./n.,explanation,常用作動詞或名詞，表示「操縱、控制；策略、花招、軍事演習」。 補充：= manoeuvre (British English)。,常用作動詞或名詞，表示「操縱、控制；策略、花招、軍事演習」。 特殊用法：英式英語的相關形式或拼法為 manoeuvre (British English)。,synchronized meaning and/or special-usage annotation
+4517,March,n.,explanation,常用作名詞，表示「三月」。 補充：= Mar.,常用作名詞，表示「三月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Mar.。,synchronized meaning and/or special-usage annotation
+4534,marvelous,adj.,explanation,常用作形容詞，表示「非凡的、很棒的」。 補充：= marvellous (British English)。,常用作形容詞，表示「非凡的、很棒的」。 特殊用法：英式英語的相關形式或拼法為 marvellous (British English)。,synchronized meaning and/or special-usage annotation
+4552,math,n.,explanation,常用作名詞，表示「數學、算術」。 補充：= mathematics。,常用作名詞，表示「數學、算術」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 mathematics。,synchronized meaning and/or special-usage annotation
+4633,meter,v.,explanation,常用作動詞，表示「用儀表測量」。,常用作動詞，表示「用儀表測量」。 特殊用法：英式英語中，長度單位通常拼作 metre，測量儀器仍拼作 meter；美式英語兩者皆拼作 meter。,synchronized meaning and/or special-usage annotation
+4634,meter,n.,explanation,常用作名詞，表示「公尺」。 補充：= metre (British English)= m。,常用作名詞，表示「公尺」。 特殊用法：英式英語中，長度單位通常拼作 metre，測量儀器仍拼作 meter；美式英語兩者皆拼作 meter。,synchronized meaning and/or special-usage annotation
+4637,metro,n.,explanation,常用作名詞，表示「地鐵」。 補充：= Metro。,常用作名詞，表示「地鐵」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Metro。,synchronized meaning and/or special-usage annotation
+4639,microphone,n.,explanation,常用作名詞，表示「麥克風」。 補充：= mike。,常用作名詞，表示「麥克風」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 mike。,synchronized meaning and/or special-usage annotation
+4657,militant,adj./n.,chinese,好戰的；激進份子,好戰的；激進分子,high-confidence semantic correction or source typo normalization
+4657,militant,adj./n.,explanation,常用作形容詞或名詞，表示「好戰的；激進份子」。,常用作形容詞或名詞，表示「好戰的；激進分子」。,synchronized meaning and/or special-usage annotation
+4663,miller,n.,definition,United States bandleader of a popular big band (1909-1944),"a person who owns or works in a mill, especially one that grinds grain",high-confidence semantic correction or source typo normalization
+4663,miller,n.,exampleSentence,"In this lesson, ""miller"" is used with the meaning ""United States bandleader of a popular big band (1909-1944).""",The miller ground the wheat into flour.,high-confidence semantic correction or source typo normalization
+4663,miller,n.,exampleTranslation,在這堂課中，「miller」使用的是「磨坊主、磨坊工人」這個意思。,磨坊工人把小麥磨成麵粉。,high-confidence semantic correction or source typo normalization
+4663,miller,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""occupations"", ""food"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+4664,millimeter,n.,explanation,常用作名詞，表示「毫米、千分之ㄧ米」。 補充：= millimetre (British English) = mm。,常用作名詞，表示「毫米、千分之ㄧ米」。 特殊用法：英式英語的相關形式或拼法為 millimetre (British English) = mm。,synchronized meaning and/or special-usage annotation
+4677,minimum,adj./n.,explanation,常用作形容詞或名詞，表示「最小的；最小值」。 補充：= min. 原表另標記為學術字彙 L6。,常用作形容詞或名詞，表示「最小的；最小值」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 min.。 原表另標記為學術字彙 L6。,synchronized meaning and/or special-usage annotation
+4690,minute,n.,explanation,常用作名詞，表示「分鐘」。 補充：= min.,常用作名詞，表示「分鐘」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 min.。,synchronized meaning and/or special-usage annotation
+4719,mobilize,v.,explanation,常用作動詞，表示「動員、調動」。 補充：= mobilise (British English)。,常用作動詞，表示「動員、調動」。 特殊用法：英式英語的相關形式或拼法為 mobilise (British English)。,synchronized meaning and/or special-usage annotation
+4733,mold,n.,explanation,常用作名詞，表示「模具、霉」。 補充：= mould (British English)。,常用作名詞，表示「模具、霉」。 特殊用法：英式英語的相關形式或拼法為 mould (British English)。,synchronized meaning and/or special-usage annotation
+4740,Monday,n.,explanation,常用作名詞，表示「星期一」。 補充：= Mon.,常用作名詞，表示「星期一」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Mon.。,synchronized meaning and/or special-usage annotation
+4779,mother,n.,explanation,常用作名詞，表示「母親」。 補充：= mommy= mom= momma= mamma。,常用作名詞，表示「母親」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 mommy= mom= momma= mamma。,synchronized meaning and/or special-usage annotation
+4789,motorcycle,n.,explanation,常用作名詞，表示「摩托車」。 補充：= motorbike (British English)。,常用作名詞，表示「摩托車」。 特殊用法：英式英語的相關形式或拼法為 motorbike (British English)。,synchronized meaning and/or special-usage annotation
+4801,moustache,n.,explanation,常用作名詞，表示「上唇的鬍子、八字鬍」。 補充：= mustache。,常用作名詞，表示「上唇的鬍子、八字鬍」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 mustache。,synchronized meaning and/or special-usage annotation
+4807,movie,n.,explanation,常用作名詞，表示「電影」。 補充：= film= cinema= picture。,常用作名詞，表示「電影」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 film= cinema= picture。,synchronized meaning and/or special-usage annotation
+4811,Mr.,n.,explanation,常用作名詞，表示「先生」。 補充：= Mr。,常用作名詞，表示「先生」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Mr。,synchronized meaning and/or special-usage annotation
+4812,Mrs.,n.,explanation,常用作名詞，表示「太太」。 補充：= Mrs。,常用作名詞，表示「太太」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Mrs。,synchronized meaning and/or special-usage annotation
+4813,MRT,n.,explanation,常用作名詞，表示「捷運」。 補充：= mass rapid transit= subway= underground= metro。,常用作名詞，表示「捷運」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 mass rapid transit= subway= underground= metro。,synchronized meaning and/or special-usage annotation
+4814,Ms.,n.,explanation,常用作名詞，表示「女士」。 補充：=Ms。,常用作名詞，表示「女士」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Ms。,synchronized meaning and/or special-usage annotation
+4832,muse,v./n.,definition,reflect deeply on a subject; in ancient Greek mythology any of 9 daughters of Zeus and Mnemosyne; protector of an art or science,to think deeply; a person or source that inspires an artist or writer,high-confidence semantic correction or source typo normalization
+4832,muse,v./n.,exampleSentence,"In this lesson, ""muse"" is used with the meaning ""reflect deeply on a subject; in ancient Greek mythology any of 9 daughters of Zeus and Mnemosyne; protector of an art or science.""","She sat by the window to muse, inspired by the sea as her muse.",high-confidence semantic correction or source typo normalization
+4832,muse,v./n.,exampleTranslation,在這堂課中，「muse」使用的是「沉思；(作家、畫家等)的靈感」這個意思。,她坐在窗邊沉思，並把大海視為靈感來源。,high-confidence semantic correction or source typo normalization
+4832,muse,v./n.,tags,"[""thinking"", ""verb"", ""GEPT high-intermediate""]","[""thinking"", ""creativity"", ""verb"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+4886,nearsighted,adj.,explanation,常用作形容詞，表示「近視的」。 補充：= short-sighted (American English)。,常用作形容詞，表示「近視的」。 特殊用法：英式英語通常使用 short-sighted；美式英語常用 nearsighted。,synchronized meaning and/or special-usage annotation
+4904,neighbor,n./v.,explanation,常用作名詞或動詞，表示「鄰居；與…為鄰」。 補充：= neighbour (British English)。,常用作名詞或動詞，表示「鄰居；與…為鄰」。 特殊用法：英式英語的相關形式或拼法為 neighbour (British English)。,synchronized meaning and/or special-usage annotation
+4906,neighboring,adj.,explanation,常用作形容詞，表示「鄰近的」。 補充：= neighbouring (British English)。,常用作形容詞，表示「鄰近的」。 特殊用法：英式英語的相關形式或拼法為 neighbouring (British English)。,synchronized meaning and/or special-usage annotation
+4947,no,adv./adj./n.,explanation,常用作副詞、形容詞或名詞，表示「沒有」。 補充：= nope。,常用作副詞、形容詞或名詞，表示「沒有」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 nope。,synchronized meaning and/or special-usage annotation
+4993,November,n.,explanation,常用作名詞，表示「十一月」。 補充：= Nov.,常用作名詞，表示「十一月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Nov.。,synchronized meaning and/or special-usage annotation
+5052,October,n.,explanation,常用作名詞，表示「十月」。 補充：= Oct.,常用作名詞，表示「十月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Oct.。,synchronized meaning and/or special-usage annotation
+5056,odor,n.,explanation,常用作名詞，表示「(尤指難聞的)氣味、臭味」。 補充：= odour (British English)。,常用作名詞，表示「(尤指難聞的)氣味、臭味」。 特殊用法：英式英語的相關形式或拼法為 odour (British English)。,synchronized meaning and/or special-usage annotation
+5060,offense,n.,explanation,常用作名詞，表示「犯法、進攻」。 補充：= offence (British English)。,常用作名詞，表示「犯法、進攻」。 特殊用法：英式英語的相關形式或拼法為 offence (British English)。,synchronized meaning and/or special-usage annotation
+5074,OK,adj./adv./n./v.,explanation,常用作形容詞、副詞、名詞或動詞，表示「好、同意」。 補充：= O.K.= ok= o.k.,常用作形容詞、副詞、名詞或動詞，表示「好、同意」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 O.K.= ok= o.k.。,synchronized meaning and/or special-usage annotation
+5085,one-time,adj.,explanation,常用作形容詞，表示「從前的、一次性的」。 補充：= onetime。,常用作形容詞，表示「從前的、一次性的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 onetime。,synchronized meaning and/or special-usage annotation
+5103,operator,n.,definition,a symbol or function representing a mathematical operation,a person who operates equipment or machinery; a skilled technician,high-confidence semantic correction or source typo normalization
+5103,operator,n.,exampleSentence,"In this lesson, ""operator"" is used with the meaning ""a symbol or function representing a mathematical operation.""",The machine operator stopped the equipment for inspection.,high-confidence semantic correction or source typo normalization
+5103,operator,n.,exampleTranslation,在這堂課中，「operator」使用的是「操作人員、技工」這個意思。,機器操作員停下設備進行檢查。,high-confidence semantic correction or source typo normalization
+5103,operator,n.,tags,"[""relationships"", ""noun"", ""GEPT intermediate""]","[""occupations"", ""machinery"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+5118,optimum,adj.,explanation,常用作形容詞，表示「最佳、最適宜的」。 補充：= optimal。,常用作形容詞，表示「最佳、最適宜的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 optimal。,synchronized meaning and/or special-usage annotation
+5137,organization,n.,explanation,常用作名詞，表示「組織」。 補充：= organisation (British English)。,常用作名詞，表示「組織」。 特殊用法：英式英語的相關形式或拼法為 organisation (British English)。,synchronized meaning and/or special-usage annotation
+5138,organize,v.,explanation,常用作動詞，表示「安排、籌劃」。 補充：= organise (British English)。,常用作動詞，表示「安排、籌劃」。 特殊用法：英式英語的相關形式或拼法為 organise (British English)。,synchronized meaning and/or special-usage annotation
+5140,orient,v.,explanation,常用作動詞，表示「朝向、確定方位、熟悉」。 補充：= orientate。 原表另標記為學術字彙 L5。,常用作動詞，表示「朝向、確定方位、熟悉」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 orientate。 原表另標記為學術字彙 L5。,synchronized meaning and/or special-usage annotation
+5141,Orient,n.,explanation,常用作名詞，表示「東方(尤指中國和日本)」。 補充：= East。 原表另標記為學術字彙 L5。,常用作名詞，表示「東方(尤指中國和日本)」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 East。 原表另標記為學術字彙 L5。,synchronized meaning and/or special-usage annotation
+5142,oriental,adj.,chinese,東方的、東方人的,東方的、東亞的,high-confidence semantic correction or source typo normalization
+5142,oriental,adj.,definition,denoting or characteristic of countries of the Far East,relating to East Asia or its cultures; the term is now often avoided when referring to people,high-confidence semantic correction or source typo normalization
+5142,oriental,adj.,exampleSentence,"In this lesson, ""oriental"" is used with the meaning ""denoting or characteristic of countries of the Far East.""",The museum describes the object as East Asian rather than Oriental.,high-confidence semantic correction or source typo normalization
+5142,oriental,adj.,exampleTranslation,在這堂課中，「oriental」使用的是「東方的、東方人的」這個意思。,博物館將該物件描述為東亞的，而不是使用 Oriental。,high-confidence semantic correction or source typo normalization
+5142,oriental,adj.,tags,"[""qualities"", ""adjective"", ""GEPT high-intermediate""]","[""places"", ""culture"", ""adjective"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+5142,oriental,adj.,explanation,常用作形容詞，表示「東方的、東方人的」。 補充：= eastern。,常用作形容詞，表示「東方的、東亞的」。 特殊用法：用 Oriental 指人通常被視為過時，且在部分語境可能冒犯；宜依具體身分使用 East Asian、Asian 等較精確稱呼。,synchronized meaning and/or special-usage annotation
+5143,Oriental,n.,chinese,東方人、東亞國家的人,東方人、東亞人（過時用語）,high-confidence semantic correction or source typo normalization
+5143,Oriental,n.,definition,a dated term for a person from East Asia; it may be considered inappropriate when used for people,a dated term for a person from East Asia that may be considered inappropriate or offensive,high-confidence semantic correction or source typo normalization
+5143,Oriental,n.,exampleSentence,"In this lesson, ""Oriental"" is used with the meaning ""a dated term for a person from East Asia; it may be considered inappropriate when used for people.""",Use a more specific term such as East Asian instead of calling a person an Oriental.,high-confidence semantic correction or source typo normalization
+5143,Oriental,n.,exampleTranslation,在這堂課中，「Oriental」使用的是「東方人、東亞國家的人」這個意思。,稱呼他人時，宜使用 East Asian 等更精確的詞，而不要稱對方為 Oriental。,high-confidence semantic correction or source typo normalization
+5143,Oriental,n.,tags,"[""general vocabulary"", ""noun"", ""GEPT high-intermediate""]","[""people"", ""dated language"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+5143,Oriental,n.,explanation,常用作名詞，表示「東方人、東亞國家的人」。,常用作名詞，表示「東方人、東亞人（過時用語）」。 特殊用法：用 Oriental 指人通常被視為過時，且在部分語境可能冒犯；宜依具體身分使用 East Asian、Asian 等較精確稱呼。,synchronized meaning and/or special-usage annotation
+5158,ounce,n.,explanation,常用作名詞，表示「盎司」。 補充：= oz.,常用作名詞，表示「盎司」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 oz.。,synchronized meaning and/or special-usage annotation
+5227,P.M.,adv.,explanation,常用作副詞，表示「下午」。 補充：= p.m.= PM。,常用作副詞，表示「下午」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 p.m.= PM。,synchronized meaning and/or special-usage annotation
+5240,page,n.,explanation,常用作名詞，表示「頁」。 補充：= p.,常用作名詞，表示「頁」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 p.。,synchronized meaning and/or special-usage annotation
+5249,pajamas,n.,explanation,常用作名詞，表示「睡衣」。 補充：= pyjamas (British English)。,常用作名詞，表示「睡衣」。 特殊用法：英式英語的相關形式或拼法為 pyjamas (British English)。,synchronized meaning and/or special-usage annotation
+5261,pants,n.,explanation,常用作名詞，表示「褲子」。 補充：= trousers (British English)。,常用作名詞，表示「褲子」。 特殊用法：英式英語的相關形式或拼法為 trousers (British English)。,synchronized meaning and/or special-usage annotation
+5273,paralyze,v.,explanation,常用作動詞，表示「使麻痹、使癱瘓」。 補充：= paralyse (British English)。,常用作動詞，表示「使麻痹、使癱瘓」。 特殊用法：英式英語的相關形式或拼法為 paralyse (British English)。,synchronized meaning and/or special-usage annotation
+5284,parlor,n.,explanation,常用作名詞，表示「(私人住房的)起居室、客廳」。 補充：= parlour。,常用作名詞，表示「(私人住房的)起居室、客廳」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 parlour。,synchronized meaning and/or special-usage annotation
+5338,PE,n.,explanation,常用作名詞，表示「體育」。 補充：= physical education。,常用作名詞，表示「體育」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 physical education。,synchronized meaning and/or special-usage annotation
+5358,peel,n./v.,definition,British politician (1788-1850); strip the skin off,the outer skin of a fruit or vegetable; to remove that skin or another outer layer,high-confidence semantic correction or source typo normalization
+5358,peel,n./v.,exampleSentence,"In this lesson, ""peel"" is used with the meaning ""British politician (1788-1850); strip the skin off.""",Peel the orange and put the peel in the compost bin.,high-confidence semantic correction or source typo normalization
+5358,peel,n./v.,exampleTranslation,在這堂課中，「peel」使用的是「外皮；剝(皮)、剝掉」這個意思。,把柳橙剝皮，再將果皮放進堆肥桶。,high-confidence semantic correction or source typo normalization
+5358,peel,n./v.,tags,"[""people"", ""noun"", ""GEPT intermediate""]","[""food"", ""actions"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+5378,percent,n.,explanation,常用作名詞，表示「百分比、百分之一」。 補充：= per cent。 原表另標記為學術字彙 L1。,常用作名詞，表示「百分比、百分之一」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 per cent。 原表另標記為學術字彙 L1。,synchronized meaning and/or special-usage annotation
+5426,petrol,n.,explanation,"常用作名詞，表示「汽油」。 補充：= gas, gasoline (American English)。","常用作名詞，表示「汽油」。 特殊用法：美式英語的相關形式或拼法為 gas, gasoline (American English)。",synchronized meaning and/or special-usage annotation
+5439,phone,n./v.,explanation,常用作名詞或動詞，表示「電話；打電話」。 補充：= telephone。,常用作名詞或動詞，表示「電話；打電話」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 telephone。,synchronized meaning and/or special-usage annotation
+5440,photo,n.,explanation,常用作名詞，表示「相片」。 補充：= photograph。,常用作名詞，表示「相片」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 photograph。,synchronized meaning and/or special-usage annotation
+5441,photograph,n.,explanation,常用作名詞，表示「相片」。 補充：= photo。,常用作名詞，表示「相片」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 photo。,synchronized meaning and/or special-usage annotation
+5530,plow,n./v.,explanation,常用作名詞或動詞，表示「犁；犁地」。 補充：= plough (British English)。,常用作名詞或動詞，表示「犁；犁地」。 特殊用法：英式英語的相關形式或拼法為 plough (British English)。,synchronized meaning and/or special-usage annotation
+5556,policeman,n.,explanation,常用作名詞，表示「警察」。 補充：= cop。,常用作名詞，表示「警察」。 特殊用法：policeman 明確指男性警察；需要性別中立時通常使用 police officer。,synchronized meaning and/or special-usage annotation
+5574,pop music,n.,explanation,常用作名詞，表示「流行音樂」。 補充：= pop。,常用作名詞，表示「流行音樂」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 pop。,synchronized meaning and/or special-usage annotation
+5581,porcelain,n.,explanation,常用作名詞，表示「瓷、瓷器」。 補充：= china 瓷器。,常用作名詞，表示「瓷、瓷器」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 china 瓷器。,synchronized meaning and/or special-usage annotation
+5600,post,n./v.,explanation,"常用作名詞或動詞，表示「郵件、貼文；郵寄、發佈」。 補充：= mail (American English) 郵件,包裹,郵寄。","常用作名詞或動詞，表示「郵件、貼文；郵寄、發佈」。 特殊用法：美式英語的相關形式或拼法為 mail (American English) 郵件,包裹,郵寄。",synchronized meaning and/or special-usage annotation
+5627,practice,n./v.,explanation,"常用作名詞或動詞，表示「練習、慣例；練習、訓練」。 補充：= practise(verb, British English)。",常用作名詞或動詞，表示「練習、慣例；練習、訓練」。 特殊用法：英式英語通常以 practice 作名詞、practise 作動詞；美式英語兩者皆拼作 practice。,synchronized meaning and/or special-usage annotation
+5745,procession,n.,definition,the origination of the Holy Spirit at Pentecost,"an organized line of people or vehicles moving forward, especially as part of a ceremony",high-confidence semantic correction or source typo normalization
+5745,procession,n.,exampleSentence,"In this lesson, ""procession"" is used with the meaning ""the origination of the Holy Spirit at Pentecost.""",A long procession moved slowly through the town.,high-confidence semantic correction or source typo normalization
+5745,procession,n.,exampleTranslation,在這堂課中，「procession」使用的是「(人或車)行列、一隊人」這個意思。,一列長長的隊伍緩慢穿過城鎮。,high-confidence semantic correction or source typo normalization
+5745,procession,n.,tags,"[""events"", ""noun"", ""GEPT high-intermediate""]","[""events"", ""people"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+5764,program,n./v.,explanation,常用作名詞或動詞，表示「節目；計畫」。 補充：= programme (British English)。,常用作名詞或動詞，表示「節目；計畫」。 特殊用法：英式英語一般寫作 programme，但電腦程式通常仍寫作 program；美式英語普遍使用 program。,synchronized meaning and/or special-usage annotation
+5824,provided,conj.,explanation,常用作連接詞，表示「如果、假如、在…條件下」。 補充：provided that= providing that。,常用作連接詞，表示「如果、假如、在…條件下」。 特殊用法：原表補充為「provided that= providing that」。,synchronized meaning and/or special-usage annotation
+5838,psychic,adj./n.,explanation,常用作形容詞或名詞，表示「超自然的、通靈的；通靈的人」。 補充：adj.= psychical。,常用作形容詞或名詞，表示「超自然的、通靈的；通靈的人」。 特殊用法：原表補充為「adj.= psychical」。,synchronized meaning and/or special-usage annotation
+5881,quake,v./n.,explanation,常用作動詞或名詞，表示「(因恐懼或緊張)顫抖；地震」。 補充：noun= earthquake。,常用作動詞或名詞，表示「(因恐懼或緊張)顫抖；地震」。 特殊用法：原表補充為「noun= earthquake」。,synchronized meaning and/or special-usage annotation
+5898,quartet,n.,explanation,常用作名詞，表示「四重奏樂團、四重唱組合」。 補充：= quartette。,常用作名詞，表示「四重奏樂團、四重唱組合」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 quartette。,synchronized meaning and/or special-usage annotation
+5901,queer,adj./n./v.,chinese,反常的；同性戀者；破壞計劃,酷兒的、酷兒；古怪的；破壞、妨礙,high-confidence semantic correction or source typo normalization
+5901,queer,adj./n./v.,definition,"beyond or deviating from the usual or expected; offensive term for a homosexual man; hinder or prevent (the efforts, plans, or desires) of",relating to sexual or gender identities outside heterosexual and cisgender norms; unusual or strange; to spoil or hinder something,high-confidence semantic correction or source typo normalization
+5901,queer,adj./n./v.,exampleSentence,"In this lesson, ""queer"" is used with the meaning ""beyond or deviating from the usual or expected; offensive term for a homosexual man; hinder or prevent (the efforts, plans, or desires) of.""","Some people proudly identify as queer, but the word can still offend when used as an insult.",high-confidence semantic correction or source typo normalization
+5901,queer,adj./n./v.,exampleTranslation,在這堂課中，「queer」使用的是「反常的；同性戀者；破壞計劃」這個意思。,有些人自豪地認同自己是酷兒，但這個詞若被用來辱罵他人，仍可能造成冒犯。,high-confidence semantic correction or source typo normalization
+5901,queer,adj./n./v.,tags,"[""qualities"", ""adjective"", ""GEPT high-intermediate""]","[""identity"", ""qualities"", ""adjective"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+5901,queer,adj./n./v.,explanation,常用作形容詞、名詞或動詞，表示「反常的；同性戀者；破壞計劃」。,常用作形容詞、名詞或動詞，表示「酷兒的、酷兒；古怪的；破壞、妨礙」。 特殊用法：queer 已被許多 LGBTQ+ 族群重新認同並作為身分詞，但用來辱罵他人仍可能冒犯；應尊重當事人的自我稱呼。,synchronized meaning and/or special-usage annotation
+5926,rack,v.,definition,go at a rack,to cause severe physical or mental pain; to torment,high-confidence semantic correction or source typo normalization
+5926,rack,v.,exampleSentence,"In this lesson, ""rack"" is used with the meaning ""go at a rack.""",The decision racked him with guilt.,high-confidence semantic correction or source typo normalization
+5926,rack,v.,exampleTranslation,在這堂課中，「rack」使用的是「使痛苦不堪、使受折磨」這個意思。,這個決定使他深受罪惡感折磨。,high-confidence semantic correction or source typo normalization
+5926,rack,v.,tags,"[""movement"", ""verb"", ""GEPT high-intermediate""]","[""feelings"", ""suffering"", ""verb"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+5932,radical,adj./n.,chinese,徹底的、激進的；激進份子,徹底的、激進的；激進分子,high-confidence semantic correction or source typo normalization
+5932,radical,adj./n.,explanation,常用作形容詞或名詞，表示「徹底的、激進的；激進份子」。 原表另標記為學術字彙 L8。,常用作形容詞或名詞，表示「徹底的、激進的；激進分子」。 原表另標記為學術字彙 L8。,synchronized meaning and/or special-usage annotation
+5944,railroad,n.,explanation,常用作名詞，表示「鐵路」。 補充：= railway (British English)。,常用作名詞，表示「鐵路」。 特殊用法：英式英語的相關形式或拼法為 railway (British English)。,synchronized meaning and/or special-usage annotation
+5998,realization,n.,explanation,常用作名詞，表示「領會、領悟、(目標等的)實現」。 補充：= realisation (British English)。,常用作名詞，表示「領會、領悟、(目標等的)實現」。 特殊用法：英式英語的相關形式或拼法為 realisation (British English)。,synchronized meaning and/or special-usage annotation
+5999,realize,v.,explanation,常用作動詞，表示「瞭解、實現」。 補充：= realise (British English)。,常用作動詞，表示「瞭解、實現」。 特殊用法：英式英語的相關形式或拼法為 realise (British English)。,synchronized meaning and/or special-usage annotation
+6015,receiver,n.,definition,earphone that converts electrical signals into sounds,the part of a telephone held to the ear and mouth; a person who receives something,high-confidence semantic correction or source typo normalization
+6015,receiver,n.,exampleSentence,"In this lesson, ""receiver"" is used with the meaning ""earphone that converts electrical signals into sounds.""","She lifted the telephone receiver, but the intended receiver did not answer.",high-confidence semantic correction or source typo normalization
+6015,receiver,n.,exampleTranslation,在這堂課中，「receiver」使用的是「聽筒、接收者」這個意思。,她拿起電話聽筒，但預定的接收者沒有回應。,high-confidence semantic correction or source typo normalization
+6015,receiver,n.,tags,"[""objects"", ""noun"", ""GEPT intermediate""]","[""communication"", ""people"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+6067,refrigerator,n.,explanation,常用作名詞，表示「電冰箱」。 補充：= fridge= icebox。,常用作名詞，表示「電冰箱」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 fridge= icebox。,synchronized meaning and/or special-usage annotation
+6151,reorganize,v.,explanation,常用作動詞，表示「重組、整頓」。 補充：= reorganise (British English)。,常用作動詞，表示「重組、整頓」。 特殊用法：英式英語的相關形式或拼法為 reorganise (British English)。,synchronized meaning and/or special-usage annotation
+6178,Republic of China,n.,explanation,常用作名詞，表示「中華民國」。 補充：= ROC。,常用作名詞，表示「中華民國」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ROC。,synchronized meaning and/or special-usage annotation
+6234,restroom,n.,explanation,常用作名詞，表示「洗手間」。 補充：= rest room。,常用作名詞，表示「洗手間」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rest room。,synchronized meaning and/or special-usage annotation
+6276,rhinoceros,n.,explanation,常用作名詞，表示「犀牛」。 補充：= rhino。,常用作名詞，表示「犀牛」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rhino。,synchronized meaning and/or special-usage annotation
+6297,right-wing,adj./n.,explanation,常用作形容詞或名詞，表示「右翼的、右派的；右派」。 補充：名詞為right wing。,常用作形容詞或名詞，表示「右翼的、右派的；右派」。 特殊用法：原表補充為「名詞為right wing」。,synchronized meaning and/or special-usage annotation
+6299,rigor,n.,explanation,常用作名詞，表示「嚴酷、艱苦、嚴謹」。 補充：= rigour。,常用作名詞，表示「嚴酷、艱苦、嚴謹」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rigour。,synchronized meaning and/or special-usage annotation
+6317,roach,n.,explanation,常用作名詞，表示「蟑螂」。 補充：蟑螂= cockroach。,常用作名詞，表示「蟑螂」。 特殊用法：原表補充為「蟑螂= cockroach」。,synchronized meaning and/or special-usage annotation
+6337,roller blade,n.,explanation,常用作名詞，表示「直排輪鞋」。 補充：動詞：roller-blade= rollerblade。,常用作名詞，表示「直排輪鞋」。 特殊用法：原表補充為「動詞：roller-blade= rollerblade」。,synchronized meaning and/or special-usage annotation
+6338,roller skate,n.,explanation,常用作名詞，表示「輪式溜冰鞋」。 補充：動詞：roller-skate。,常用作名詞，表示「輪式溜冰鞋」。 特殊用法：原表補充為「動詞：roller-skate」。,synchronized meaning and/or special-usage annotation
+6343,roommate,n.,explanation,常用作名詞，表示「室友」。 補充：= room-mate。,常用作名詞，表示「室友」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 room-mate。,synchronized meaning and/or special-usage annotation
+6344,rooster,n.,explanation,常用作名詞，表示「公雞」。 補充：= cock (British English)。,常用作名詞，表示「公雞」。 特殊用法：英式英語的相關形式或拼法為 cock (British English)。,synchronized meaning and/or special-usage annotation
+6349,rotary,adj.,explanation,常用作形容詞，表示「旋轉的」。 補充：= rotatory。,常用作形容詞，表示「旋轉的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 rotatory。,synchronized meaning and/or special-usage annotation
+6369,rubbish,n./adj.,explanation,常用作名詞或形容詞，表示「垃圾；糟透的」。 補充：(used mainly in British English)。,常用作名詞或形容詞，表示「垃圾；糟透的」。 特殊用法：原表補充為「(used mainly in British English)」。,synchronized meaning and/or special-usage annotation
+6380,rumor,n.,explanation,常用作名詞，表示「謠言」。 補充：= rumour (British English)。,常用作名詞，表示「謠言」。 特殊用法：英式英語的相關形式或拼法為 rumour (British English)。,synchronized meaning and/or special-usage annotation
+6413,salesperson,n.,explanation,"常用作名詞，表示「銷售員」。 補充：= salesman, saleswoman。","常用作名詞，表示「銷售員」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 salesman, saleswoman。",synchronized meaning and/or special-usage annotation
+6439,Saturday,n.,explanation,常用作名詞，表示「星期六」。 補充：= Sat.,常用作名詞，表示「星期六」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Sat.。,synchronized meaning and/or special-usage annotation
+6444,savage,adj./n./v.,chinese,兇猛的、野蠻的；野蠻人；猛烈攻擊,兇猛的、殘酷的；野蠻人（過時且冒犯）；猛烈攻擊,high-confidence semantic correction or source typo normalization
+6444,savage,adj./n./v.,definition,without civilizing influences; able or disposed to inflict pain or suffering; a member of an uncivilized people; attack brutally and fiercely,"fierce, violent, or cruel; a dated and offensive noun historically applied to peoples considered uncivilized; to attack brutally",high-confidence semantic correction or source typo normalization
+6444,savage,adj./n./v.,tags,"[""qualities"", ""adjective"", ""GEPT high-intermediate""]","[""qualities"", ""violence"", ""adjective"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+6444,savage,adj./n./v.,explanation,常用作形容詞、名詞或動詞，表示「兇猛的、野蠻的；野蠻人；猛烈攻擊」。,常用作形容詞、名詞或動詞，表示「兇猛的、殘酷的；野蠻人（過時且冒犯）；猛烈攻擊」。 特殊用法：作名詞稱呼族群或個人時具有殖民與貶抑色彩，通常應避免；形容攻擊猛烈時仍可見於一般用法。,synchronized meaning and/or special-usage annotation
+6498,sculpture,v.,explanation,常用作動詞，表示「雕塑、雕刻」。 補充：= sculpt。,常用作動詞，表示「雕塑、雕刻」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 sculpt。,synchronized meaning and/or special-usage annotation
+6502,seagull,n.,explanation,常用作名詞，表示「海鷗」。 補充：= gull。,常用作名詞，表示「海鷗」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 gull。,synchronized meaning and/or special-usage annotation
+6569,September,n.,explanation,常用作名詞，表示「九月」。 補充：= Sept.,常用作名詞，表示「九月」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Sept.。,synchronized meaning and/or special-usage annotation
+6658,shop,n.,explanation,常用作名詞，表示「店舖」。 補充：= store 商店。,常用作名詞，表示「店舖」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 store 商店。,synchronized meaning and/or special-usage annotation
+6701,sidewalk,n.,explanation,常用作名詞，表示「人行道」。 補充：= pavement (British English)。,常用作名詞，表示「人行道」。 特殊用法：英式英語的相關形式或拼法為 pavement (British English)。,synchronized meaning and/or special-usage annotation
+6760,skeptical,adj.,explanation,"常用作形容詞，表示「懷疑的」。 補充：= sceptical (British English), skeptic, sceptic。","常用作形容詞，表示「懷疑的」。 特殊用法：英式英語的相關形式或拼法為 sceptical (British English), skeptic, sceptic。",synchronized meaning and/or special-usage annotation
+6765,skillful,adj.,explanation,常用作形容詞，表示「有技術的」。 補充：= skilful (British English)。,常用作形容詞，表示「有技術的」。 特殊用法：英式英語的相關形式或拼法為 skilful (British English)。,synchronized meaning and/or special-usage annotation
+6791,sled,n./v.,explanation,常用作名詞或動詞，表示「雪橇；乘雪橇」。 補充：= sledge (British English)。,常用作名詞或動詞，表示「雪橇；乘雪橇」。 特殊用法：英式英語的相關形式或拼法為 sledge (British English)。,synchronized meaning and/or special-usage annotation
+6866,socialize,v.,explanation,常用作動詞，表示「交際、使適應社會」。 補充：= socialise。,常用作動詞，表示「交際、使適應社會」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 socialise。,synchronized meaning and/or special-usage annotation
+6896,somebody,pron.,explanation,常用作代名詞，表示「某人」。 補充：= someone。,常用作代名詞，表示「某人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 someone。,synchronized meaning and/or special-usage annotation
+6899,someone,pron.,explanation,常用作代名詞，表示「某人」。 補充：= somebody。,常用作代名詞，表示「某人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 somebody。,synchronized meaning and/or special-usage annotation
+6933,soybean,n.,explanation,常用作名詞，表示「黃豆」。 補充：= soya bean= soy。,常用作名詞，表示「黃豆」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 soya bean= soy。,synchronized meaning and/or special-usage annotation
+6935,spacecraft,n.,explanation,常用作名詞，表示「太空船」。 補充：= spaceship。,常用作名詞，表示「太空船」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 spaceship。,synchronized meaning and/or special-usage annotation
+6951,specialize,v.,explanation,常用作動詞，表示「專攻、專門研究」。 補充：= specialise (British English)。,常用作動詞，表示「專攻、專門研究」。 特殊用法：英式英語的相關形式或拼法為 specialise (British English)。,synchronized meaning and/or special-usage annotation
+6953,specially,adv.,explanation,常用作副詞，表示「專門地、特意」。 補充：= especially。,常用作副詞，表示「專門地、特意」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 especially。,synchronized meaning and/or special-usage annotation
+6954,specialty,n.,explanation,常用作名詞，表示「地方特產、專長」。 補充：= speciality (British English)。,常用作名詞，表示「地方特產、專長」。 特殊用法：英式英語的相關形式或拼法為 speciality (British English)。,synchronized meaning and/or special-usage annotation
+6992,splendor,n.,explanation,常用作名詞，表示「壯麗、華麗」。 補充：= splendour (British English)。,常用作名詞，表示「壯麗、華麗」。 特殊用法：英式英語的相關形式或拼法為 splendour (British English)。,synchronized meaning and/or special-usage annotation
+6995,spokesperson,n.,explanation,"常用作名詞，表示「發言人」。 補充：= spokesman, spokeswoman。","常用作名詞，表示「發言人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 spokesman, spokeswoman。",synchronized meaning and/or special-usage annotation
+7004,sportsperson,n.,explanation,"常用作名詞，表示「運動員」。 補充：= sportsman, sportswoman。","常用作名詞，表示「運動員」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 sportsman, sportswoman。",synchronized meaning and/or special-usage annotation
+7109,steward,n.,explanation,常用作名詞，表示「(飛機輪船等)服務員、統籌人」。 補充：= stewardess = attendant。,常用作名詞，表示「(飛機輪船等)服務員、統籌人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 stewardess = attendant。,synchronized meaning and/or special-usage annotation
+7130,stomach,n.,explanation,常用作名詞，表示「胃」。 補充：= tummy。,常用作名詞，表示「胃」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 tummy。,synchronized meaning and/or special-usage annotation
+7139,storey,n.,explanation,常用作名詞，表示「樓層」。 補充：= story (American English)。,常用作名詞，表示「樓層」。 特殊用法：美式英語的相關形式或拼法為 story (American English)。,synchronized meaning and/or special-usage annotation
+7142,story,n.,explanation,常用作名詞，表示「故事；樓層」。 補充：樓層= floor。,常用作名詞，表示「故事；樓層」。 特殊用法：原表補充為「樓層= floor」。,synchronized meaning and/or special-usage annotation
+7207,sub,n.,definition,a large sandwich made of a long crusty roll split lengthwise and filled with meats and cheese (and tomato and onion and lettuce and condiments); different names are used in different sections of the United States,a substitute player or worker; a person acting temporarily for another; a subscription or membership fee,high-confidence semantic correction or source typo normalization
+7207,sub,n.,exampleSentence,"In this lesson, ""sub"" is used with the meaning ""a large sandwich made of a long crusty roll split lengthwise and filled with meats and cheese (and tomato and onion and lettuce and condiments)….""","The coach sent on a sub, and the club collected annual subs.",high-confidence semantic correction or source typo normalization
+7207,sub,n.,exampleTranslation,在這堂課中，「sub」使用的是「替補隊員、代理人、會費」這個意思。,教練派上替補隊員，而俱樂部收取年度會費。,high-confidence semantic correction or source typo normalization
+7207,sub,n.,tags,"[""food"", ""noun"", ""GEPT high-intermediate""]","[""sports"", ""work"", ""membership"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+7233,subway,n.,explanation,"常用作名詞，表示「地下鐵」。 補充：= underground, tube (British English), MRT, metro。","常用作名詞，表示「地下鐵」。 特殊用法：英式英語的相關形式或拼法為 underground, tube (British English), MRT, metro。",synchronized meaning and/or special-usage annotation
+7257,sulfur,n.,explanation,常用作名詞，表示「硫磺」。 補充：= sulphur (British English)。,常用作名詞，表示「硫磺」。 特殊用法：英式英語的相關形式或拼法為 sulphur (British English)。,synchronized meaning and/or special-usage annotation
+7266,Sunday,n.,explanation,常用作名詞，表示「星期天」。 補充：= Sun.,常用作名詞，表示「星期天」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Sun.。,synchronized meaning and/or special-usage annotation
+7286,supper,n.,explanation,常用作名詞，表示「晚餐」。 補充：= dinner。,常用作名詞，表示「晚餐」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 dinner。,synchronized meaning and/or special-usage annotation
+7340,sweet,adj./n.,definition,having or denoting the characteristic taste of sugar; English phonetician; one of the founders of modern phonetics (1845-1912),having the taste of sugar or honey; a sweet food such as candy or dessert,high-confidence semantic correction or source typo normalization
+7340,sweet,adj./n.,exampleSentence,"In this lesson, ""sweet"" is used with the meaning ""having or denoting the characteristic taste of sugar; English phonetician; one of the founders of modern phonetics (1845-1912).""","This tea is sweet, so I do not need another sweet.",high-confidence semantic correction or source typo normalization
+7340,sweet,adj./n.,exampleTranslation,在這堂課中，「sweet」使用的是「甜(蜜)的；甜食」這個意思。,這杯茶很甜，所以我不需要再吃甜食。,high-confidence semantic correction or source typo normalization
+7340,sweet,adj./n.,tags,"[""qualities"", ""adjective"", ""GEPT elementary""]","[""taste"", ""food"", ""adjective"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+7340,sweet,adj./n.,explanation,常用作形容詞或名詞，表示「甜(蜜)的；甜食」。 補充：noun = candy。,常用作形容詞或名詞，表示「甜(蜜)的；甜食」。 特殊用法：原表補充為「noun = candy」。,synchronized meaning and/or special-usage annotation
+7352,symbolic,adj.,explanation,常用作形容詞，表示「象徵性的、作為象徵的」。 補充：= symbolical。 原表另標記為學術字彙 L5。,常用作形容詞，表示「象徵性的、作為象徵的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 symbolical。 原表另標記為學術字彙 L5。,synchronized meaning and/or special-usage annotation
+7375,table tennis,n.,explanation,常用作名詞，表示「乒乓球運動」。 補充：= ping-pong。,常用作名詞，表示「乒乓球運動」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ping-pong。,synchronized meaning and/or special-usage annotation
+7399,takeaway,n.,explanation,"常用作名詞，表示「外賣餐館」。 補充：= carryout, takeout。","常用作名詞，表示「外賣餐館」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 carryout, takeout。",synchronized meaning and/or special-usage annotation
+7433,taxi,n.,explanation,"常用作名詞，表示「計程車」。 補充：= taxicab, cab。","常用作名詞，表示「計程車」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 taxicab, cab。",synchronized meaning and/or special-usage annotation
+7458,telephone,n./v.,explanation,常用作名詞或動詞，表示「電話；打電話」。 補充：= phone。,常用作名詞或動詞，表示「電話；打電話」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 phone。,synchronized meaning and/or special-usage annotation
+7461,television,n.,explanation,常用作名詞，表示「電視」。 補充：= TV。,常用作名詞，表示「電視」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 TV。,synchronized meaning and/or special-usage annotation
+7501,terrorist,n.,chinese,恐怖份子、恐怖主義者,恐怖分子、恐怖主義者,high-confidence semantic correction or source typo normalization
+7501,terrorist,n.,explanation,常用作名詞，表示「恐怖份子、恐怖主義者」。,常用作名詞，表示「恐怖分子、恐怖主義者」。,synchronized meaning and/or special-usage annotation
+7515,Thanksgiving,n.,explanation,常用作名詞，表示「感恩節」。 補充：= Thanksgiving Day。,常用作名詞，表示「感恩節」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Thanksgiving Day。,synchronized meaning and/or special-usage annotation
+7520,theater,n.,explanation,常用作名詞，表示「電影院」。 補充：= theatre (British English)。,常用作名詞，表示「電影院」。 特殊用法：英式英語的相關形式或拼法為 theatre (British English)。,synchronized meaning and/or special-usage annotation
+7592,Thursday,n.,explanation,常用作名詞，表示「星期四」。 補充：= Thurs./Thur.,常用作名詞，表示「星期四」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Thurs./Thur.。,synchronized meaning and/or special-usage annotation
+7606,till,prep./conj.,explanation,常用作介系詞或連接詞，表示「直到」。 補充：= until。,常用作介系詞或連接詞，表示「直到」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 until。,synchronized meaning and/or special-usage annotation
+7624,tire,n.,explanation,常用作名詞，表示「輪胎」。 補充：= tyre (British English)。,常用作名詞，表示「輪胎」。 特殊用法：英式英語的相關形式或拼法為 tyre (British English)。,synchronized meaning and/or special-usage annotation
+7639,tofu,n.,explanation,常用作名詞，表示「豆腐」。 補充：= bean curd。,常用作名詞，表示「豆腐」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 bean curd。,synchronized meaning and/or special-usage annotation
+7689,toward,prep.,explanation,常用作介系詞，表示「朝著」。 補充：= towards。,常用作介系詞，表示「朝著」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 towards。,synchronized meaning and/or special-usage annotation
+7735,transient,adj./n.,explanation,常用作形容詞或名詞，表示「短暫的、稍縱即逝的、過往的；短期住客」。 補充：= transitory。,常用作形容詞或名詞，表示「短暫的、稍縱即逝的、過往的；短期住客」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 transitory。,synchronized meaning and/or special-usage annotation
+7754,traveler,n.,explanation,常用作名詞，表示「旅行者」。 補充：= traveller (British English)。,常用作名詞，表示「旅行者」。 特殊用法：英式英語的相關形式或拼法為 traveller (British English)。,synchronized meaning and/or special-usage annotation
+7755,traveling,adj.,explanation,常用作形容詞，表示「旅行的、巡迴的」。 補充：= travelling (British English)。,常用作形容詞，表示「旅行的、巡迴的」。 特殊用法：英式英語的相關形式或拼法為 travelling (British English)。,synchronized meaning and/or special-usage annotation
+7793,trolley,n.,explanation,"常用作名詞，表示「手推車、電車」。 補充：= tram, tramcar, streetcar。","常用作名詞，表示「手推車、電車」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 tram, tramcar, streetcar。",synchronized meaning and/or special-usage annotation
+7801,trousers,n.,explanation,常用作名詞，表示「褲子」。 補充：= pants (American English)。,常用作名詞，表示「褲子」。 特殊用法：美式英語的相關形式或拼法為 pants (American English)。,synchronized meaning and/or special-usage annotation
+7815,T-shirt,n.,explanation,常用作名詞，表示「圓領汗衫」。 補充：= tee-shirt。,常用作名詞，表示「圓領汗衫」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 tee-shirt。,synchronized meaning and/or special-usage annotation
+7817,tube,n.,explanation,"常用作名詞，表示「管子、地鐵」。 補充：地鐵 = underground, railway。","常用作名詞，表示「管子、地鐵」。 特殊用法：原表補充為「地鐵 = underground, railway」。",synchronized meaning and/or special-usage annotation
+7818,tuberculosis,n.,explanation,常用作名詞，表示「結核病」。 補充：= TB。,常用作名詞，表示「結核病」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 TB。,synchronized meaning and/or special-usage annotation
+7820,Tuesday,n.,explanation,常用作名詞，表示「星期二」。 補充：= Tues./Tue.,常用作名詞，表示「星期二」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Tues./Tue.。,synchronized meaning and/or special-usage annotation
+7826,tumor,n.,explanation,常用作名詞，表示「腫瘤、腫塊」。 補充：= tumour (British English)。,常用作名詞，表示「腫瘤、腫塊」。 特殊用法：英式英語的相關形式或拼法為 tumour (British English)。,synchronized meaning and/or special-usage annotation
+7839,TV,n.,explanation,常用作名詞，表示「電視」。 補充：= television。,常用作名詞，表示「電視」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 television。,synchronized meaning and/or special-usage annotation
+7850,two-thirds,n./pron./adj./adv.,explanation,常用作名詞、代名詞、形容詞或副詞，表示「三分之二」。 補充：= two thirds。,常用作名詞、代名詞、形容詞或副詞，表示「三分之二」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 two thirds。,synchronized meaning and/or special-usage annotation
+7923,until,conj./prep.,explanation,常用作連接詞或介系詞，表示「直到」。 補充：= till。,常用作連接詞或介系詞，表示「直到」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 till。,synchronized meaning and/or special-usage annotation
+7942,up-to-date,adj.,explanation,常用作形容詞，表示「最新(式)的、現代的、尖端的」。 補充：= up to date。,常用作形容詞，表示「最新(式)的、現代的、尖端的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 up to date。,synchronized meaning and/or special-usage annotation
+7951,USA,n.,explanation,常用作名詞，表示「美國」。 補充：= United States (of America)。,常用作名詞，表示「美國」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 United States (of America)。,synchronized meaning and/or special-usage annotation
+7959,usher,n./v.,definition,"Irish prelate who deduced from the Bible that Creation occurred in the year 4004 BC (1581-1656); take (someone) to their seats, as in theaters or auditoriums","a person who shows people to their seats or assists guests; to guide or lead someone, or introduce a new period",high-confidence semantic correction or source typo normalization
+7959,usher,n./v.,exampleSentence,"In this lesson, ""usher"" is used with the meaning ""Irish prelate who deduced from the Bible that Creation occurred in the year 4004 BC (1581-1656); take (someone) to their seats, as in theaters or….""",An usher ushered the guests to their seats.,high-confidence semantic correction or source typo normalization
+7959,usher,n./v.,exampleTranslation,在這堂課中，「usher」使用的是「引座員、(婚禮)招待；引導、開創」這個意思。,一名招待人員引導賓客入座。,high-confidence semantic correction or source typo normalization
+7959,usher,n./v.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""occupations"", ""events"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+7984,van,n.,definition,any creative group active in the innovation and application of new concepts and techniques in a given field (especially in the arts),a medium-sized enclosed road vehicle used for carrying goods or passengers,high-confidence semantic correction or source typo normalization
+7984,van,n.,exampleSentence,"In this lesson, ""van"" is used with the meaning ""any creative group active in the innovation and application of new concepts and techniques in a given field (especially in the arts).""",The delivery van carried the boxes to the store.,high-confidence semantic correction or source typo normalization
+7984,van,n.,exampleTranslation,在這堂課中，「van」使用的是「廂型車、小貨車」這個意思。,送貨廂型車把箱子運到商店。,high-confidence semantic correction or source typo normalization
+7984,van,n.,tags,"[""groups"", ""noun"", ""GEPT intermediate""]","[""transportation"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+7988,vapor,n.,explanation,常用作名詞，表示「水汽、蒸汽」。 補充：= vapour (British English)。,常用作名詞，表示「水汽、蒸汽」。 特殊用法：英式英語的相關形式或拼法為 vapour (British English)。,synchronized meaning and/or special-usage annotation
+8021,versus,prep.,explanation,常用作介系詞，表示「對抗、…與…對比」。 補充：= vs.,常用作介系詞，表示「對抗、…與…對比」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 vs.。,synchronized meaning and/or special-usage annotation
+8025,vessel,n.,definition,a tube in which a body fluid circulates,a ship or large boat,high-confidence semantic correction or source typo normalization
+8025,vessel,n.,exampleSentence,"In this lesson, ""vessel"" is used with the meaning ""a tube in which a body fluid circulates.""",The rescue vessel returned safely to port.,high-confidence semantic correction or source typo normalization
+8025,vessel,n.,exampleTranslation,在這堂課中，「vessel」使用的是「船艦」這個意思。,救援船艦安全返回港口。,high-confidence semantic correction or source typo normalization
+8025,vessel,n.,tags,"[""body"", ""noun"", ""GEPT intermediate""]","[""transportation"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+8028,veterinarian,n.,explanation,常用作名詞，表示「獸醫」。 補充：= vet。,常用作名詞，表示「獸醫」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 vet。,synchronized meaning and/or special-usage annotation
+8048,vigor,n.,explanation,常用作名詞，表示「精力、活力」。 補充：= vigour (British English)。,常用作名詞，表示「精力、活力」。 特殊用法：英式英語的相關形式或拼法為 vigour (British English)。,synchronized meaning and/or special-usage annotation
+8050,villa,n.,chinese,渡假別墅、豪宅,度假別墅、豪宅,high-confidence semantic correction or source typo normalization
+8050,villa,n.,definition,Mexican revolutionary leader (1877-1923),"a detached house, especially a large or luxurious vacation home",high-confidence semantic correction or source typo normalization
+8050,villa,n.,exampleSentence,"In this lesson, ""villa"" is used with the meaning ""Mexican revolutionary leader (1877-1923).""",They rented a villa by the sea for their vacation.,high-confidence semantic correction or source typo normalization
+8050,villa,n.,exampleTranslation,在這堂課中，「villa」使用的是「渡假別墅、豪宅」這個意思。,他們租了一棟海邊度假別墅。,high-confidence semantic correction or source typo normalization
+8050,villa,n.,tags,"[""people"", ""noun"", ""GEPT high-intermediate""]","[""housing"", ""travel"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+8050,villa,n.,explanation,常用作名詞，表示「渡假別墅、豪宅」。,常用作名詞，表示「度假別墅、豪宅」。,synchronized meaning and/or special-usage annotation
+8059,vinyl,n.,definition,a univalent chemical radical derived from ethylene,"a phonograph record made of vinyl, especially a long-playing record",high-confidence semantic correction or source typo normalization
+8059,vinyl,n.,exampleSentence,"In this lesson, ""vinyl"" is used with the meaning ""a univalent chemical radical derived from ethylene.""",He collects old jazz albums on vinyl.,high-confidence semantic correction or source typo normalization
+8059,vinyl,n.,exampleTranslation,在這堂課中，「vinyl」使用的是「黑膠唱片」這個意思。,他收藏黑膠版的老爵士樂專輯。,high-confidence semantic correction or source typo normalization
+8059,vinyl,n.,tags,"[""materials"", ""noun"", ""GEPT high-intermediate""]","[""music"", ""media"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+8097,volume,n.,explanation,常用作名詞，表示「音量；冊」。 補充：= vol. 原表另標記為學術字彙 L3。,常用作名詞，表示「音量；冊」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 vol.。 原表另標記為學術字彙 L3。,synchronized meaning and/or special-usage annotation
+8109,wade,v./n.,definition,walk (through relatively shallow water); English tennis player who won many women's singles titles (born in 1945),to walk through water or another substance that makes movement difficult; to become involved in a difficult situation or argument,high-confidence semantic correction or source typo normalization
+8109,wade,v./n.,exampleSentence,"In this lesson, ""wade"" is used with the meaning ""walk (through relatively shallow water); English tennis player who won many women's singles titles (born in 1945).""",We waded across the stream before wading into the debate.,high-confidence semantic correction or source typo normalization
+8109,wade,v./n.,exampleTranslation,在這堂課中，「wade」使用的是「跋涉、介入」這個意思。,我們涉水過溪後，又介入了那場辯論。,high-confidence semantic correction or source typo normalization
+8109,wade,v./n.,tags,"[""movement"", ""verb"", ""GEPT high-intermediate""]","[""movement"", ""involvement"", ""verb"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+8180,Wednesday,n.,explanation,常用作名詞，表示「星期三」。 補充：= Wed./Weds.,常用作名詞，表示「星期三」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 Wed./Weds.。,synchronized meaning and/or special-usage annotation
+8229,whiskey,n.,explanation,常用作名詞，表示「威士忌(烈酒)」。 補充：= whisky。,常用作名詞，表示「威士忌(烈酒)」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 whisky。,synchronized meaning and/or special-usage annotation
+8234,whoever,pron./conj.,explanation,常用作代名詞或連接詞，表示「誰、任何人」。 補充：= whomever。,常用作代名詞或連接詞，表示「誰、任何人」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 whomever。,synchronized meaning and/or special-usage annotation
+8271,wire,n./v.,definition,the finishing line on a racetrack; provide with electrical circuits,"a thin flexible strand of metal, especially one carrying electricity; to fasten with wire",high-confidence semantic correction or source typo normalization
+8271,wire,n./v.,exampleSentence,"In this lesson, ""wire"" is used with the meaning ""the finishing line on a racetrack; provide with electrical circuits.""",The electrician used wire to wire the new lights.,high-confidence semantic correction or source typo normalization
+8271,wire,n./v.,exampleTranslation,在這堂課中，「wire」使用的是「金屬絲、電線；用金屬絲綑紮」這個意思。,電工用電線為新燈具配線。,high-confidence semantic correction or source typo normalization
+8271,wire,n./v.,tags,"[""places"", ""noun"", ""GEPT intermediate""]","[""materials"", ""electricity"", ""noun"", ""GEPT intermediate""]",topic tags synchronized with corrected sense
+8292,women's room,n.,explanation,常用作名詞，表示「女洗手間、女廁」。 補充：= ladies' room。,常用作名詞，表示「女洗手間、女廁」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ladies' room。,synchronized meaning and/or special-usage annotation
+8346,yam,n.,explanation,常用作名詞，表示「番薯、山藥」。 補充：= sweet potato (American English)。,常用作名詞，表示「番薯、山藥」。 特殊用法：yam 與 sweet potato 在植物學上是不同作物；北美部分日常用法會把橙肉甘薯稱為 yam。,synchronized meaning and/or special-usage annotation
+8351,yeah,interj./adv.,explanation,常用作感嘆詞或副詞，表示「是啊」。 補充：= yes。,常用作感嘆詞或副詞，表示「是啊」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 yes。,synchronized meaning and/or special-usage annotation
+8358,yen,n.,chinese,日元,日圓,high-confidence semantic correction or source typo normalization
+8358,yen,n.,definition,a yearning for something or to do something,the basic unit of currency in Japan,high-confidence semantic correction or source typo normalization
+8358,yen,n.,exampleSentence,"In this lesson, ""yen"" is used with the meaning ""a yearning for something or to do something.""",The meal cost two thousand yen.,high-confidence semantic correction or source typo normalization
+8358,yen,n.,exampleTranslation,在這堂課中，「yen」使用的是「日元」這個意思。,這餐花了兩千日圓。,high-confidence semantic correction or source typo normalization
+8358,yen,n.,tags,"[""feelings"", ""noun"", ""GEPT high-intermediate""]","[""currency"", ""Japan"", ""noun"", ""GEPT high-intermediate""]",topic tags synchronized with corrected sense
+8358,yen,n.,explanation,常用作名詞，表示「日元」。,常用作名詞，表示「日圓」。,synchronized meaning and/or special-usage annotation
+8360,yes,interj./adv.,explanation,常用作感嘆詞或副詞，表示「是的」。 補充：= yeah。,常用作感嘆詞或副詞，表示「是的」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 yeah。,synchronized meaning and/or special-usage annotation
+8366,yogurt,n.,explanation,常用作名詞，表示「優格」。 補充：= yoghurt。,常用作名詞，表示「優格」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 yoghurt。,synchronized meaning and/or special-usage annotation
+8371,young,adj./n.,definition,suggestive of youth; vigorous and fresh; United States jazz tenor saxophonist (1909-1959),not old or in an early stage of life or development; young people collectively,high-confidence semantic correction or source typo normalization
+8371,young,adj./n.,exampleSentence,"In this lesson, ""young"" is used with the meaning ""suggestive of youth; vigorous and fresh; United States jazz tenor saxophonist (1909-1959).""",The program supports young people and young businesses.,high-confidence semantic correction or source typo normalization
+8371,young,adj./n.,exampleTranslation,在這堂課中，「young」使用的是「年輕的；年輕人」這個意思。,這項計畫支持年輕人與新創企業。,high-confidence semantic correction or source typo normalization
+8371,young,adj./n.,tags,"[""qualities"", ""adjective"", ""GEPT elementary""]","[""age"", ""people"", ""adjective"", ""GEPT elementary""]",topic tags synchronized with corrected sense
+8384,zip,v.,explanation,常用作動詞，表示「拉拉鍊、快速移動」。 補充：= ZIP/zone improvement plan/zip code。,常用作動詞，表示「拉拉鍊、快速移動」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 ZIP/zone improvement plan/zip code。,synchronized meaning and/or special-usage annotation

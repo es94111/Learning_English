@@ -1,0 +1,3654 @@
+[
+  {
+    "contentType": "word",
+    "title": "include",
+    "english": "include",
+    "chinese": "包含",
+    "partOfSpeech": "v.",
+    "definition": "have as a part, be made up out of",
+    "explanation": "常用作動詞，表示「包含」。",
+    "exampleSentence": "In this lesson, \"include\" is used with the meaning \"have as a part, be made up out of.\"",
+    "exampleTranslation": "在這堂課中，「include」使用的是「包含」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "including",
+    "english": "including",
+    "chinese": "包含",
+    "partOfSpeech": "prep.",
+    "definition": "containing someone or something as part of a whole",
+    "explanation": "常用作介系詞，表示「包含」。",
+    "exampleSentence": "The teacher showed how to use \"including\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「including」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "preposition",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inclusive",
+    "english": "inclusive",
+    "chinese": "包含(全部費用)的、範圍廣泛的; 多元包容的",
+    "partOfSpeech": "adj.",
+    "definition": "including much or everything; and especially including stated limits",
+    "explanation": "常用作形容詞，表示「包含(全部費用)的、範圍廣泛的; 多元包容的」。",
+    "exampleSentence": "In this lesson, \"inclusive\" is used with the meaning \"including much or everything; and especially including stated limits.\"",
+    "exampleTranslation": "在這堂課中，「inclusive」使用的是「包含(全部費用)的、範圍廣泛的; 多元包容的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "income",
+    "english": "income",
+    "chinese": "收入",
+    "partOfSpeech": "n.",
+    "definition": "the financial gain (earned or unearned) accruing over a given period of time",
+    "explanation": "常用作名詞，表示「收入」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"income\" is used with the meaning \"the financial gain (earned or unearned) accruing over a given period of time.\"",
+    "exampleTranslation": "在這堂課中，「income」使用的是「收入」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "incorporate",
+    "english": "incorporate",
+    "chinese": "包含、使併入",
+    "partOfSpeech": "v.",
+    "definition": "include or contain; have as a component",
+    "explanation": "常用作動詞，表示「包含、使併入」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"incorporate\" is used with the meaning \"include or contain; have as a component.\"",
+    "exampleTranslation": "在這堂課中，「incorporate」使用的是「包含、使併入」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "increase",
+    "english": "increase",
+    "chinese": "增大、增加、增強；（數量或尺寸）增加、增長",
+    "partOfSpeech": "v./n.",
+    "definition": "make bigger or more; a quantity that is added; a process of becoming larger or longer or more numerous or more important",
+    "explanation": "常用作動詞或名詞，表示「增大、增加、增強；（數量或尺寸）增加、增長」。",
+    "exampleSentence": "In this lesson, \"increase\" is used with the meaning \"make bigger or more; a quantity that is added; a process of becoming larger or longer or more numerous or more important.\"",
+    "exampleTranslation": "在這堂課中，「increase」使用的是「增大、增加、增強；（數量或尺寸）增加、增長」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "increasingly",
+    "english": "increasingly",
+    "chinese": "漸增地",
+    "partOfSpeech": "adv.",
+    "definition": "advancing in amount or intensity",
+    "explanation": "常用作副詞，表示「漸增地」。",
+    "exampleSentence": "In this lesson, \"increasingly\" is used with the meaning \"advancing in amount or intensity.\"",
+    "exampleTranslation": "在這堂課中，「increasingly」使用的是「漸增地」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "incredible",
+    "english": "incredible",
+    "chinese": "難以置信的、極好的",
+    "partOfSpeech": "adj.",
+    "definition": "beyond belief or understanding",
+    "explanation": "常用作形容詞，表示「難以置信的、極好的」。",
+    "exampleSentence": "In this lesson, \"incredible\" is used with the meaning \"beyond belief or understanding.\"",
+    "exampleTranslation": "在這堂課中，「incredible」使用的是「難以置信的、極好的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "incumbent",
+    "english": "incumbent",
+    "chinese": "在職者；現任的",
+    "partOfSpeech": "n./adj.",
+    "definition": "the official who holds an office; lying or leaning on something else",
+    "explanation": "常用作名詞或形容詞，表示「在職者；現任的」。",
+    "exampleSentence": "In this lesson, \"incumbent\" is used with the meaning \"the official who holds an office; lying or leaning on something else.\"",
+    "exampleTranslation": "在這堂課中，「incumbent」使用的是「在職者；現任的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "incur",
+    "english": "incur",
+    "chinese": "招致、引起",
+    "partOfSpeech": "v.",
+    "definition": "make oneself subject to; bring upon oneself; become liable to",
+    "explanation": "常用作動詞，表示「招致、引起」。",
+    "exampleSentence": "In this lesson, \"incur\" is used with the meaning \"make oneself subject to; bring upon oneself; become liable to.\"",
+    "exampleTranslation": "在這堂課中，「incur」使用的是「招致、引起」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indeed",
+    "english": "indeed",
+    "chinese": "的確",
+    "partOfSpeech": "adv.",
+    "definition": "in truth (often tends to intensify)",
+    "explanation": "常用作副詞，表示「的確」。",
+    "exampleSentence": "In this lesson, \"indeed\" is used with the meaning \"in truth (often tends to intensify).\"",
+    "exampleTranslation": "在這堂課中，「indeed」使用的是「的確」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indefinite",
+    "english": "indefinite",
+    "chinese": "未確定的、無限期的",
+    "partOfSpeech": "adj.",
+    "definition": "vague or not clearly defined or stated",
+    "explanation": "常用作形容詞，表示「未確定的、無限期的」。",
+    "exampleSentence": "In this lesson, \"indefinite\" is used with the meaning \"vague or not clearly defined or stated.\"",
+    "exampleTranslation": "在這堂課中，「indefinite」使用的是「未確定的、無限期的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "independence",
+    "english": "independence",
+    "chinese": "獨立",
+    "partOfSpeech": "n.",
+    "definition": "freedom from control or influence of another or others",
+    "explanation": "常用作名詞，表示「獨立」。",
+    "exampleSentence": "In this lesson, \"independence\" is used with the meaning \"freedom from control or influence of another or others.\"",
+    "exampleTranslation": "在這堂課中，「independence」使用的是「獨立」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "independent",
+    "english": "independent",
+    "chinese": "獨立的",
+    "partOfSpeech": "adj.",
+    "definition": "free from external control and constraint",
+    "explanation": "常用作形容詞，表示「獨立的」。",
+    "exampleSentence": "In this lesson, \"independent\" is used with the meaning \"free from external control and constraint.\"",
+    "exampleTranslation": "在這堂課中，「independent」使用的是「獨立的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "index",
+    "english": "index",
+    "chinese": "索引、指數；將…編入索引",
+    "partOfSpeech": "n./v.",
+    "definition": "an alphabetical list that helps locate information; a number or measure showing value or change; to include or arrange in an index",
+    "explanation": "常用作名詞或動詞，表示「索引、指數；將…編入索引」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "The book's index lists the topics, and the report indexes changes in prices.",
+    "exampleTranslation": "這本書的索引列出各主題，而報告以指數呈現價格變化。",
+    "difficulty": "B2",
+    "tags": [
+      "reference",
+      "data",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "India",
+    "english": "India",
+    "chinese": "印度",
+    "partOfSpeech": "n.",
+    "definition": "a republic in the Asian subcontinent in southern Asia; second most populous country in the world; achieved independence from the United Kingdom in 1947",
+    "explanation": "常用作名詞，表示「印度」。",
+    "exampleSentence": "In this lesson, \"India\" is used with the meaning \"a republic in the Asian subcontinent in southern Asia; second most populous country in the world; achieved independence from the United Kingdom in….\"",
+    "exampleTranslation": "在這堂課中，「India」使用的是「印度」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indicate",
+    "english": "indicate",
+    "chinese": "指示",
+    "partOfSpeech": "v.",
+    "definition": "indicate a place, direction, person, or thing; either spatially or figuratively",
+    "explanation": "常用作動詞，表示「指示」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"indicate\" is used with the meaning \"indicate a place, direction, person, or thing; either spatially or figuratively.\"",
+    "exampleTranslation": "在這堂課中，「indicate」使用的是「指示」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indication",
+    "english": "indication",
+    "chinese": "指示、跡象",
+    "partOfSpeech": "n.",
+    "definition": "something (as a course of action) that is indicated as expedient or necessary; something that serves to indicate or suggest",
+    "explanation": "常用作名詞，表示「指示、跡象」。",
+    "exampleSentence": "In this lesson, \"indication\" is used with the meaning \"something (as a course of action) that is indicated as expedient or necessary; something that serves to indicate or suggest.\"",
+    "exampleTranslation": "在這堂課中，「indication」使用的是「指示、跡象」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indicative",
+    "english": "indicative",
+    "chinese": "標示的、表明的；陳述語氣",
+    "partOfSpeech": "adj./n.",
+    "definition": "relating to the mood of verbs that is used simple in declarative statements; a mood (grammatically unmarked) that represents the act or state as an objective fact",
+    "explanation": "常用作形容詞或名詞，表示「標示的、表明的；陳述語氣」。",
+    "exampleSentence": "In this lesson, \"indicative\" is used with the meaning \"relating to the mood of verbs that is used simple in declarative statements; a mood (grammatically unmarked) that represents the act or state as an….\"",
+    "exampleTranslation": "在這堂課中，「indicative」使用的是「標示的、表明的；陳述語氣」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indicator",
+    "english": "indicator",
+    "chinese": "指示物、指標",
+    "partOfSpeech": "n.",
+    "definition": "a number or ratio (a value on a scale of measurement) derived from a series of observed facts; can reveal relative changes as a function of time",
+    "explanation": "常用作名詞，表示「指示物、指標」。",
+    "exampleSentence": "In this lesson, \"indicator\" is used with the meaning \"a number or ratio (a value on a scale of measurement) derived from a series of observed facts; can reveal relative changes as a function of time.\"",
+    "exampleTranslation": "在這堂課中，「indicator」使用的是「指示物、指標」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indictment",
+    "english": "indictment",
+    "chinese": "控告、刑事起訴書、(社會或制度)腐敗",
+    "partOfSpeech": "n.",
+    "definition": "an accusation of wrongdoing; a formal document written for a prosecuting attorney charging a person with some offense",
+    "explanation": "常用作名詞，表示「控告、刑事起訴書、(社會或制度)腐敗」。",
+    "exampleSentence": "In this lesson, \"indictment\" is used with the meaning \"an accusation of wrongdoing; a formal document written for a prosecuting attorney charging a person with some offense.\"",
+    "exampleTranslation": "在這堂課中，「indictment」使用的是「控告、刑事起訴書、(社會或制度)腐敗」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indifference",
+    "english": "indifference",
+    "chinese": "漠不關心、不感興趣",
+    "partOfSpeech": "n.",
+    "definition": "unbiased impartial unconcern",
+    "explanation": "常用作名詞，表示「漠不關心、不感興趣」。",
+    "exampleSentence": "In this lesson, \"indifference\" is used with the meaning \"unbiased impartial unconcern.\"",
+    "exampleTranslation": "在這堂課中，「indifference」使用的是「漠不關心、不感興趣」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indifferent",
+    "english": "indifferent",
+    "chinese": "漠不關心的、不感興趣的",
+    "partOfSpeech": "adj.",
+    "definition": "marked by a lack of interest",
+    "explanation": "常用作形容詞，表示「漠不關心的、不感興趣的」。",
+    "exampleSentence": "In this lesson, \"indifferent\" is used with the meaning \"marked by a lack of interest.\"",
+    "exampleTranslation": "在這堂課中，「indifferent」使用的是「漠不關心的、不感興趣的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indigenous",
+    "english": "indigenous",
+    "chinese": "本土的、土生土長的",
+    "partOfSpeech": "adj.",
+    "definition": "originating where it is found",
+    "explanation": "常用作形容詞，表示「本土的、土生土長的」。",
+    "exampleSentence": "In this lesson, \"indigenous\" is used with the meaning \"originating where it is found.\"",
+    "exampleTranslation": "在這堂課中，「indigenous」使用的是「本土的、土生土長的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indignant",
+    "english": "indignant",
+    "chinese": "憤慨的、憤怒的",
+    "partOfSpeech": "adj.",
+    "definition": "angered at something unjust or wrong",
+    "explanation": "常用作形容詞，表示「憤慨的、憤怒的」。",
+    "exampleSentence": "In this lesson, \"indignant\" is used with the meaning \"angered at something unjust or wrong.\"",
+    "exampleTranslation": "在這堂課中，「indignant」使用的是「憤慨的、憤怒的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indignation",
+    "english": "indignation",
+    "chinese": "憤慨、憤怒",
+    "partOfSpeech": "n.",
+    "definition": "a feeling of righteous anger",
+    "explanation": "常用作名詞，表示「憤慨、憤怒」。",
+    "exampleSentence": "In this lesson, \"indignation\" is used with the meaning \"a feeling of righteous anger.\"",
+    "exampleTranslation": "在這堂課中，「indignation」使用的是「憤慨、憤怒」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indispensable",
+    "english": "indispensable",
+    "chinese": "不可或缺的",
+    "partOfSpeech": "adj.",
+    "definition": "not to be dispensed with; essential",
+    "explanation": "常用作形容詞，表示「不可或缺的」。",
+    "exampleSentence": "In this lesson, \"indispensable\" is used with the meaning \"not to be dispensed with; essential.\"",
+    "exampleTranslation": "在這堂課中，「indispensable」使用的是「不可或缺的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "individual",
+    "english": "individual",
+    "chinese": "個人的；個體",
+    "partOfSpeech": "adj./n.",
+    "definition": "being or characteristic of a single thing or person; a human being",
+    "explanation": "常用作形容詞或名詞，表示「個人的；個體」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"individual\" is used with the meaning \"being or characteristic of a single thing or person; a human being.\"",
+    "exampleTranslation": "在這堂課中，「individual」使用的是「個人的；個體」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indoor",
+    "english": "indoor",
+    "chinese": "室內的",
+    "partOfSpeech": "adj.",
+    "definition": "located, suited for, or taking place within a building",
+    "explanation": "常用作形容詞，表示「室內的」。",
+    "exampleSentence": "In this lesson, \"indoor\" is used with the meaning \"located, suited for, or taking place within a building.\"",
+    "exampleTranslation": "在這堂課中，「indoor」使用的是「室內的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indoors",
+    "english": "indoors",
+    "chinese": "在室內",
+    "partOfSpeech": "adv.",
+    "definition": "within a building",
+    "explanation": "常用作副詞，表示「在室內」。",
+    "exampleSentence": "In this lesson, \"indoors\" is used with the meaning \"within a building.\"",
+    "exampleTranslation": "在這堂課中，「indoors」使用的是「在室內」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "induce",
+    "english": "induce",
+    "chinese": "勸說、誘使、引起",
+    "partOfSpeech": "v.",
+    "definition": "reason or establish by induction; cause to do; cause to act in a specified manner",
+    "explanation": "常用作動詞，表示「勸說、誘使、引起」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"induce\" is used with the meaning \"reason or establish by induction; cause to do; cause to act in a specified manner.\"",
+    "exampleTranslation": "在這堂課中，「induce」使用的是「勸說、誘使、引起」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "indulge",
+    "english": "indulge",
+    "chinese": "沉迷、滿足(慾望、興趣)、縱容",
+    "partOfSpeech": "v.",
+    "definition": "treat with excessive indulgence",
+    "explanation": "常用作動詞，表示「沉迷、滿足(慾望、興趣)、縱容」。",
+    "exampleSentence": "In this lesson, \"indulge\" is used with the meaning \"treat with excessive indulgence.\"",
+    "exampleTranslation": "在這堂課中，「indulge」使用的是「沉迷、滿足(慾望、興趣)、縱容」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "industrial",
+    "english": "industrial",
+    "chinese": "工業的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to or resulting from industry",
+    "explanation": "常用作形容詞，表示「工業的」。",
+    "exampleSentence": "In this lesson, \"industrial\" is used with the meaning \"of or relating to or resulting from industry.\"",
+    "exampleTranslation": "在這堂課中，「industrial」使用的是「工業的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "industrialize",
+    "english": "industrialize",
+    "chinese": "工業化",
+    "partOfSpeech": "v.",
+    "definition": "organize (the production of something) into an industry",
+    "explanation": "常用作動詞，表示「工業化」。",
+    "exampleSentence": "In this lesson, \"industrialize\" is used with the meaning \"organize (the production of something) into an industry.\"",
+    "exampleTranslation": "在這堂課中，「industrialize」使用的是「工業化」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "industry",
+    "english": "industry",
+    "chinese": "產業",
+    "partOfSpeech": "n.",
+    "definition": "the people or companies engaged in a particular kind of commercial enterprise",
+    "explanation": "常用作名詞，表示「產業」。",
+    "exampleSentence": "In this lesson, \"industry\" is used with the meaning \"the people or companies engaged in a particular kind of commercial enterprise.\"",
+    "exampleTranslation": "在這堂課中，「industry」使用的是「產業」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inertia",
+    "english": "inertia",
+    "chinese": "缺乏活力、惰性",
+    "partOfSpeech": "n.",
+    "definition": "a disposition to remain inactive or inert",
+    "explanation": "常用作名詞，表示「缺乏活力、惰性」。",
+    "exampleSentence": "In this lesson, \"inertia\" is used with the meaning \"a disposition to remain inactive or inert.\"",
+    "exampleTranslation": "在這堂課中，「inertia」使用的是「缺乏活力、惰性」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inevitable",
+    "english": "inevitable",
+    "chinese": "不可避免的",
+    "partOfSpeech": "adj.",
+    "definition": "incapable of being avoided or prevented",
+    "explanation": "常用作形容詞，表示「不可避免的」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"inevitable\" is used with the meaning \"incapable of being avoided or prevented.\"",
+    "exampleTranslation": "在這堂課中，「inevitable」使用的是「不可避免的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infant",
+    "english": "infant",
+    "chinese": "嬰兒",
+    "partOfSpeech": "n.",
+    "definition": "a very young child (birth to 1 year) who has not yet begun to walk or talk",
+    "explanation": "常用作名詞，表示「嬰兒」。",
+    "exampleSentence": "In this lesson, \"infant\" is used with the meaning \"a very young child (birth to 1 year) who has not yet begun to walk or talk.\"",
+    "exampleTranslation": "在這堂課中，「infant」使用的是「嬰兒」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infantry",
+    "english": "infantry",
+    "chinese": "步兵",
+    "partOfSpeech": "n.",
+    "definition": "an army unit consisting of soldiers who fight on foot",
+    "explanation": "常用作名詞，表示「步兵」。",
+    "exampleSentence": "In this lesson, \"infantry\" is used with the meaning \"an army unit consisting of soldiers who fight on foot.\"",
+    "exampleTranslation": "在這堂課中，「infantry」使用的是「步兵」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infect",
+    "english": "infect",
+    "chinese": "感染",
+    "partOfSpeech": "v.",
+    "definition": "communicate a disease to",
+    "explanation": "常用作動詞，表示「感染」。",
+    "exampleSentence": "In this lesson, \"infect\" is used with the meaning \"communicate a disease to.\"",
+    "exampleTranslation": "在這堂課中，「infect」使用的是「感染」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infection",
+    "english": "infection",
+    "chinese": "感染",
+    "partOfSpeech": "n.",
+    "definition": "illegality that taints or contaminates a ship or cargo rendering it liable to seizure",
+    "explanation": "常用作名詞，表示「感染」。",
+    "exampleSentence": "In this lesson, \"infection\" is used with the meaning \"illegality that taints or contaminates a ship or cargo rendering it liable to seizure.\"",
+    "exampleTranslation": "在這堂課中，「infection」使用的是「感染」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infectious",
+    "english": "infectious",
+    "chinese": "傳染性的、患傳染病的、有感染力的",
+    "partOfSpeech": "adj.",
+    "definition": "caused by infection or capable of causing infection",
+    "explanation": "常用作形容詞，表示「傳染性的、患傳染病的、有感染力的」。",
+    "exampleSentence": "In this lesson, \"infectious\" is used with the meaning \"caused by infection or capable of causing infection.\"",
+    "exampleTranslation": "在這堂課中，「infectious」使用的是「傳染性的、患傳染病的、有感染力的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infer",
+    "english": "infer",
+    "chinese": "推論",
+    "partOfSpeech": "v.",
+    "definition": "reason by deduction; establish by deduction",
+    "explanation": "常用作動詞，表示「推論」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"infer\" is used with the meaning \"reason by deduction; establish by deduction.\"",
+    "exampleTranslation": "在這堂課中，「infer」使用的是「推論」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inference",
+    "english": "inference",
+    "chinese": "推論",
+    "partOfSpeech": "n.",
+    "definition": "the reasoning involved in drawing a conclusion or making a logical judgment on the basis of circumstantial evidence and prior conclusions rather than on the basis of direct observation",
+    "explanation": "常用作名詞，表示「推論」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"inference\" is used with the meaning \"the reasoning involved in drawing a conclusion or making a logical judgment on the basis of circumstantial evidence and prior conclusions rather than….\"",
+    "exampleTranslation": "在這堂課中，「inference」使用的是「推論」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inferior",
+    "english": "inferior",
+    "chinese": "較差的、下級的；屬下",
+    "partOfSpeech": "adj./n.",
+    "definition": "lower than a given reference point; one of lesser rank or station or quality",
+    "explanation": "常用作形容詞或名詞，表示「較差的、下級的；屬下」。",
+    "exampleSentence": "In this lesson, \"inferior\" is used with the meaning \"lower than a given reference point; one of lesser rank or station or quality.\"",
+    "exampleTranslation": "在這堂課中，「inferior」使用的是「較差的、下級的；屬下」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infinite",
+    "english": "infinite",
+    "chinese": "極大的、無邊無限的",
+    "partOfSpeech": "adj.",
+    "definition": "having no limits or boundaries in time or space or extent or magnitude",
+    "explanation": "常用作形容詞，表示「極大的、無邊無限的」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"infinite\" is used with the meaning \"having no limits or boundaries in time or space or extent or magnitude.\"",
+    "exampleTranslation": "在這堂課中，「infinite」使用的是「極大的、無邊無限的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inflation",
+    "english": "inflation",
+    "chinese": "通貨膨脹",
+    "partOfSpeech": "n.",
+    "definition": "a general and progressive increase in prices",
+    "explanation": "常用作名詞，表示「通貨膨脹」。",
+    "exampleSentence": "In this lesson, \"inflation\" is used with the meaning \"a general and progressive increase in prices.\"",
+    "exampleTranslation": "在這堂課中，「inflation」使用的是「通貨膨脹」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "processes",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inflict",
+    "english": "inflict",
+    "chinese": "使遭受(打擊或損傷)、強加",
+    "partOfSpeech": "v.",
+    "definition": "impose something unpleasant",
+    "explanation": "常用作動詞，表示「使遭受(打擊或損傷)、強加」。",
+    "exampleSentence": "In this lesson, \"inflict\" is used with the meaning \"impose something unpleasant.\"",
+    "exampleTranslation": "在這堂課中，「inflict」使用的是「使遭受(打擊或損傷)、強加」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "influence",
+    "english": "influence",
+    "chinese": "影響；影響、作用、有影響力的人或物",
+    "partOfSpeech": "n./v.",
+    "definition": "a cognitive factor that tends to have an effect on what you do; have and exert influence or effect; induce into action by using one's charm",
+    "explanation": "常用作名詞或動詞，表示「影響；影響、作用、有影響力的人或物」。",
+    "exampleSentence": "In this lesson, \"influence\" is used with the meaning \"a cognitive factor that tends to have an effect on what you do; have and exert influence or effect; induce into action by using one's charm.\"",
+    "exampleTranslation": "在這堂課中，「influence」使用的是「影響；影響、作用、有影響力的人或物」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "influential",
+    "english": "influential",
+    "chinese": "有影響力的",
+    "partOfSpeech": "adj.",
+    "definition": "having or exercising influence or power",
+    "explanation": "常用作形容詞，表示「有影響力的」。",
+    "exampleSentence": "In this lesson, \"influential\" is used with the meaning \"having or exercising influence or power.\"",
+    "exampleTranslation": "在這堂課中，「influential」使用的是「有影響力的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inform",
+    "english": "inform",
+    "chinese": "通知、了解",
+    "partOfSpeech": "v.",
+    "definition": "impart knowledge of some fact, state of affairs, or event to",
+    "explanation": "常用作動詞，表示「通知、了解」。",
+    "exampleSentence": "In this lesson, \"inform\" is used with the meaning \"impart knowledge of some fact, state of affairs, or event to.\"",
+    "exampleTranslation": "在這堂課中，「inform」使用的是「通知、了解」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "informal",
+    "english": "informal",
+    "chinese": "非正式的、不拘禮節的",
+    "partOfSpeech": "adj.",
+    "definition": "not formal",
+    "explanation": "常用作形容詞，表示「非正式的、不拘禮節的」。",
+    "exampleSentence": "In this lesson, \"informal\" is used with the meaning \"not formal.\"",
+    "exampleTranslation": "在這堂課中，「informal」使用的是「非正式的、不拘禮節的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "information",
+    "english": "information",
+    "chinese": "資訊",
+    "partOfSpeech": "n.",
+    "definition": "a message received and understood",
+    "explanation": "常用作名詞，表示「資訊」。",
+    "exampleSentence": "In this lesson, \"information\" is used with the meaning \"a message received and understood.\"",
+    "exampleTranslation": "在這堂課中，「information」使用的是「資訊」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "informative",
+    "english": "informative",
+    "chinese": "給予知識的",
+    "partOfSpeech": "adj.",
+    "definition": "tending to increase knowledge or dissipate ignorance",
+    "explanation": "常用作形容詞，表示「給予知識的」。",
+    "exampleSentence": "In this lesson, \"informative\" is used with the meaning \"tending to increase knowledge or dissipate ignorance.\"",
+    "exampleTranslation": "在這堂課中，「informative」使用的是「給予知識的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "informed",
+    "english": "informed",
+    "chinese": "消息靈通的、有見識的",
+    "partOfSpeech": "adj.",
+    "definition": "having much knowledge or education",
+    "explanation": "常用作形容詞，表示「消息靈通的、有見識的」。",
+    "exampleSentence": "In this lesson, \"informed\" is used with the meaning \"having much knowledge or education.\"",
+    "exampleTranslation": "在這堂課中，「informed」使用的是「消息靈通的、有見識的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "infrastructure",
+    "english": "infrastructure",
+    "chinese": "基礎建設(如公路、鐵路等)",
+    "partOfSpeech": "n.",
+    "definition": "the basic structure or features of a system or organization",
+    "explanation": "常用作名詞，表示「基礎建設(如公路、鐵路等)」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"infrastructure\" is used with the meaning \"the basic structure or features of a system or organization.\"",
+    "exampleTranslation": "在這堂課中，「infrastructure」使用的是「基礎建設(如公路、鐵路等)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ingenious",
+    "english": "ingenious",
+    "chinese": "精巧的、新穎獨特的",
+    "partOfSpeech": "adj.",
+    "definition": "showing inventiveness and skill",
+    "explanation": "常用作形容詞，表示「精巧的、新穎獨特的」。",
+    "exampleSentence": "In this lesson, \"ingenious\" is used with the meaning \"showing inventiveness and skill.\"",
+    "exampleTranslation": "在這堂課中，「ingenious」使用的是「精巧的、新穎獨特的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ingenuity",
+    "english": "ingenuity",
+    "chinese": "獨創力、聰明才智",
+    "partOfSpeech": "n.",
+    "definition": "the power of creative imagination",
+    "explanation": "常用作名詞，表示「獨創力、聰明才智」。",
+    "exampleSentence": "In this lesson, \"ingenuity\" is used with the meaning \"the power of creative imagination.\"",
+    "exampleTranslation": "在這堂課中，「ingenuity」使用的是「獨創力、聰明才智」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ingredient",
+    "english": "ingredient",
+    "chinese": "(烹飪)材料、成分",
+    "partOfSpeech": "n.",
+    "definition": "an abstract part of something",
+    "explanation": "常用作名詞，表示「(烹飪)材料、成分」。",
+    "exampleSentence": "In this lesson, \"ingredient\" is used with the meaning \"an abstract part of something.\"",
+    "exampleTranslation": "在這堂課中，「ingredient」使用的是「(烹飪)材料、成分」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inhabit",
+    "english": "inhabit",
+    "chinese": "居住於、棲息於",
+    "partOfSpeech": "v.",
+    "definition": "be an inhabitant of or reside in",
+    "explanation": "常用作動詞，表示「居住於、棲息於」。",
+    "exampleSentence": "In this lesson, \"inhabit\" is used with the meaning \"be an inhabitant of or reside in.\"",
+    "exampleTranslation": "在這堂課中，「inhabit」使用的是「居住於、棲息於」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inhabitant",
+    "english": "inhabitant",
+    "chinese": "居民",
+    "partOfSpeech": "n.",
+    "definition": "a person who inhabits a particular place",
+    "explanation": "常用作名詞，表示「居民」。",
+    "exampleSentence": "In this lesson, \"inhabitant\" is used with the meaning \"a person who inhabits a particular place.\"",
+    "exampleTranslation": "在這堂課中，「inhabitant」使用的是「居民」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inherent",
+    "english": "inherent",
+    "chinese": "固有的、內在的",
+    "partOfSpeech": "adj.",
+    "definition": "existing as an essential constituent or characteristic; in the nature of something though not readily apparent",
+    "explanation": "常用作形容詞，表示「固有的、內在的」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"inherent\" is used with the meaning \"existing as an essential constituent or characteristic; in the nature of something though not readily apparent.\"",
+    "exampleTranslation": "在這堂課中，「inherent」使用的是「固有的、內在的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inherit",
+    "english": "inherit",
+    "chinese": "繼承、遺傳",
+    "partOfSpeech": "v.",
+    "definition": "receive by genetic transmission",
+    "explanation": "常用作動詞，表示「繼承、遺傳」。",
+    "exampleSentence": "In this lesson, \"inherit\" is used with the meaning \"receive by genetic transmission.\"",
+    "exampleTranslation": "在這堂課中，「inherit」使用的是「繼承、遺傳」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inhibit",
+    "english": "inhibit",
+    "chinese": "禁止、約束",
+    "partOfSpeech": "v.",
+    "definition": "prohibit, forbid, or prevent from doing something; consciously restrain from showing; of emotions, desires, impulses, or behavior",
+    "explanation": "常用作動詞，表示「禁止、約束」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"inhibit\" is used with the meaning \"prohibit, forbid, or prevent from doing something; consciously restrain from showing; of emotions, desires, impulses, or behavior.\"",
+    "exampleTranslation": "在這堂課中，「inhibit」使用的是「禁止、約束」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inhibited",
+    "english": "inhibited",
+    "chinese": "約束的、拘謹的",
+    "partOfSpeech": "adj.",
+    "definition": "held back or restrained or prevented",
+    "explanation": "常用作形容詞，表示「約束的、拘謹的」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"inhibited\" is used with the meaning \"held back or restrained or prevented.\"",
+    "exampleTranslation": "在這堂課中，「inhibited」使用的是「約束的、拘謹的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inhibition",
+    "english": "inhibition",
+    "chinese": "抑制、禁止",
+    "partOfSpeech": "n.",
+    "definition": "the conscious exclusion of unacceptable thoughts or desires; the action of prohibiting or inhibiting or forbidding (or an instance thereof)",
+    "explanation": "常用作名詞，表示「抑制、禁止」。",
+    "exampleSentence": "In this lesson, \"inhibition\" is used with the meaning \"the conscious exclusion of unacceptable thoughts or desires; the action of prohibiting or inhibiting or forbidding (or an instance thereof).\"",
+    "exampleTranslation": "在這堂課中，「inhibition」使用的是「抑制、禁止」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "initial",
+    "english": "initial",
+    "chinese": "起初的",
+    "partOfSpeech": "adj.",
+    "definition": "occurring at the beginning",
+    "explanation": "常用作形容詞，表示「起初的」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"initial\" is used with the meaning \"occurring at the beginning.\"",
+    "exampleTranslation": "在這堂課中，「initial」使用的是「起初的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "initial",
+    "english": "initial",
+    "chinese": "首字母；簽署姓名首字母",
+    "partOfSpeech": "n./v.",
+    "definition": "the first letter of a word (especially a person's name); mark with one's initials",
+    "explanation": "常用作名詞或動詞，表示「首字母；簽署姓名首字母」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"initial\" is used with the meaning \"the first letter of a word (especially a person's name); mark with one's initials.\"",
+    "exampleTranslation": "在這堂課中，「initial」使用的是「首字母；簽署姓名首字母」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "initiate",
+    "english": "initiate",
+    "chinese": "創始、開始實施、使初步了解；新加入者",
+    "partOfSpeech": "v./n.",
+    "definition": "bring into being; someone new to a field or activity",
+    "explanation": "常用作動詞或名詞，表示「創始、開始實施、使初步了解；新加入者」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"initiate\" is used with the meaning \"bring into being; someone new to a field or activity.\"",
+    "exampleTranslation": "在這堂課中，「initiate」使用的是「創始、開始實施、使初步了解；新加入者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "initiative",
+    "english": "initiative",
+    "chinese": "主動權、倡議、首創精神",
+    "partOfSpeech": "n.",
+    "definition": "readiness to embark on bold new ventures",
+    "explanation": "常用作名詞，表示「主動權、倡議、首創精神」。",
+    "exampleSentence": "In this lesson, \"initiative\" is used with the meaning \"readiness to embark on bold new ventures.\"",
+    "exampleTranslation": "在這堂課中，「initiative」使用的是「主動權、倡議、首創精神」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inject",
+    "english": "inject",
+    "chinese": "注射",
+    "partOfSpeech": "v.",
+    "definition": "give an injection to",
+    "explanation": "常用作動詞，表示「注射」。",
+    "exampleSentence": "In this lesson, \"inject\" is used with the meaning \"give an injection to.\"",
+    "exampleTranslation": "在這堂課中，「inject」使用的是「注射」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "injection",
+    "english": "injection",
+    "chinese": "注射",
+    "partOfSpeech": "n.",
+    "definition": "any solution that is injected (as into the skin)",
+    "explanation": "常用作名詞，表示「注射」。",
+    "exampleSentence": "In this lesson, \"injection\" is used with the meaning \"any solution that is injected (as into the skin).\"",
+    "exampleTranslation": "在這堂課中，「injection」使用的是「注射」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "injure",
+    "english": "injure",
+    "chinese": "受傷、傷害",
+    "partOfSpeech": "v.",
+    "definition": "hurt the feelings of; cause damage or affect negatively",
+    "explanation": "常用作動詞，表示「受傷、傷害」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"injure\" is used with the meaning \"hurt the feelings of; cause damage or affect negatively.\"",
+    "exampleTranslation": "在這堂課中，「injure」使用的是「受傷、傷害」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "injury",
+    "english": "injury",
+    "chinese": "傷害",
+    "partOfSpeech": "n.",
+    "definition": "any physical damage to the body caused by violence or accident or fracture etc",
+    "explanation": "常用作名詞，表示「傷害」。",
+    "exampleSentence": "In this lesson, \"injury\" is used with the meaning \"any physical damage to the body caused by violence or accident or fracture etc.\"",
+    "exampleTranslation": "在這堂課中，「injury」使用的是「傷害」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "injustice",
+    "english": "injustice",
+    "chinese": "不公正、非正義",
+    "partOfSpeech": "n.",
+    "definition": "an unjust act",
+    "explanation": "常用作名詞，表示「不公正、非正義」。",
+    "exampleSentence": "In this lesson, \"injustice\" is used with the meaning \"an unjust act.\"",
+    "exampleTranslation": "在這堂課中，「injustice」使用的是「不公正、非正義」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "ink",
+    "english": "ink",
+    "chinese": "墨水",
+    "partOfSpeech": "n.",
+    "definition": "a liquid used for printing or writing or drawing",
+    "explanation": "常用作名詞，表示「墨水」。",
+    "exampleSentence": "In this lesson, \"ink\" is used with the meaning \"a liquid used for printing or writing or drawing.\"",
+    "exampleTranslation": "在這堂課中，「ink」使用的是「墨水」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inland",
+    "english": "inland",
+    "chinese": "內陸的；在內陸",
+    "partOfSpeech": "adj./adv.",
+    "definition": "situated away from an area's coast or border; towards or into the interior of a region",
+    "explanation": "常用作形容詞或副詞，表示「內陸的；在內陸」。",
+    "exampleSentence": "In this lesson, \"inland\" is used with the meaning \"situated away from an area's coast or border; towards or into the interior of a region.\"",
+    "exampleTranslation": "在這堂課中，「inland」使用的是「內陸的；在內陸」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inlet",
+    "english": "inlet",
+    "chinese": "水灣",
+    "partOfSpeech": "n.",
+    "definition": "an arm off of a larger body of water (often between rocky headlands)",
+    "explanation": "常用作名詞，表示「水灣」。",
+    "exampleSentence": "In this lesson, \"inlet\" is used with the meaning \"an arm off of a larger body of water (often between rocky headlands).\"",
+    "exampleTranslation": "在這堂課中，「inlet」使用的是「水灣」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inmate",
+    "english": "inmate",
+    "chinese": "(監獄中的)囚犯",
+    "partOfSpeech": "n.",
+    "definition": "a person serving a sentence in a jail or prison",
+    "explanation": "常用作名詞，表示「(監獄中的)囚犯」。",
+    "exampleSentence": "In this lesson, \"inmate\" is used with the meaning \"a person serving a sentence in a jail or prison.\"",
+    "exampleTranslation": "在這堂課中，「inmate」使用的是「(監獄中的)囚犯」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inn",
+    "english": "inn",
+    "chinese": "小旅館、客棧",
+    "partOfSpeech": "n.",
+    "definition": "a hotel providing overnight lodging for travelers",
+    "explanation": "常用作名詞，表示「小旅館、客棧」。",
+    "exampleSentence": "In this lesson, \"inn\" is used with the meaning \"a hotel providing overnight lodging for travelers.\"",
+    "exampleTranslation": "在這堂課中，「inn」使用的是「小旅館、客棧」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inner",
+    "english": "inner",
+    "chinese": "裡面的、內心的",
+    "partOfSpeech": "adj.",
+    "definition": "located inward; innermost or essential",
+    "explanation": "常用作形容詞，表示「裡面的、內心的」。",
+    "exampleSentence": "In this lesson, \"inner\" is used with the meaning \"located inward; innermost or essential.\"",
+    "exampleTranslation": "在這堂課中，「inner」使用的是「裡面的、內心的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inning",
+    "english": "inning",
+    "chinese": "(棒球)局、回合",
+    "partOfSpeech": "n.",
+    "definition": "one of nine divisions of play during which each team has a turn at bat",
+    "explanation": "常用作名詞，表示「(棒球)局、回合」。",
+    "exampleSentence": "In this lesson, \"inning\" is used with the meaning \"one of nine divisions of play during which each team has a turn at bat.\"",
+    "exampleTranslation": "在這堂課中，「inning」使用的是「(棒球)局、回合」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "innocence",
+    "english": "innocence",
+    "chinese": "清白、天真無邪",
+    "partOfSpeech": "n.",
+    "definition": "the quality of innocent naivete",
+    "explanation": "常用作名詞，表示「清白、天真無邪」。",
+    "exampleSentence": "In this lesson, \"innocence\" is used with the meaning \"the quality of innocent naivete.\"",
+    "exampleTranslation": "在這堂課中，「innocence」使用的是「清白、天真無邪」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "innocent",
+    "english": "innocent",
+    "chinese": "無辜的、清白的、天真的",
+    "partOfSpeech": "adj.",
+    "definition": "free from evil or guilt; free from sin",
+    "explanation": "常用作形容詞，表示「無辜的、清白的、天真的」。",
+    "exampleSentence": "In this lesson, \"innocent\" is used with the meaning \"free from evil or guilt; free from sin.\"",
+    "exampleTranslation": "在這堂課中，「innocent」使用的是「無辜的、清白的、天真的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "innovation",
+    "english": "innovation",
+    "chinese": "革新、新方法",
+    "partOfSpeech": "n.",
+    "definition": "a creation (a new device or process) resulting from study and experimentation",
+    "explanation": "常用作名詞，表示「革新、新方法」。",
+    "exampleSentence": "In this lesson, \"innovation\" is used with the meaning \"a creation (a new device or process) resulting from study and experimentation.\"",
+    "exampleTranslation": "在這堂課中，「innovation」使用的是「革新、新方法」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "innovative",
+    "english": "innovative",
+    "chinese": "創新的",
+    "partOfSpeech": "adj.",
+    "definition": "ahead of the times",
+    "explanation": "常用作形容詞，表示「創新的」。",
+    "exampleSentence": "In this lesson, \"innovative\" is used with the meaning \"ahead of the times.\"",
+    "exampleTranslation": "在這堂課中，「innovative」使用的是「創新的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "innumerable",
+    "english": "innumerable",
+    "chinese": "很多的",
+    "partOfSpeech": "adj.",
+    "definition": "too numerous to be counted",
+    "explanation": "常用作形容詞，表示「很多的」。",
+    "exampleSentence": "In this lesson, \"innumerable\" is used with the meaning \"too numerous to be counted.\"",
+    "exampleTranslation": "在這堂課中，「innumerable」使用的是「很多的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "input",
+    "english": "input",
+    "chinese": "輸入、投入；（將資訊）輸入、錄入（電腦或其他電子設備）",
+    "partOfSpeech": "n./v.",
+    "definition": "a component of production; something that goes into the production of output; signal going into an electronic system; enter (data or a program) into a computer",
+    "explanation": "常用作名詞或動詞，表示「輸入、投入；（將資訊）輸入、錄入（電腦或其他電子設備）」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"input\" is used with the meaning \"a component of production; something that goes into the production of output; signal going into an electronic system; enter (data or a program) into….\"",
+    "exampleTranslation": "在這堂課中，「input」使用的是「輸入、投入；（將資訊）輸入、錄入（電腦或其他電子設備）」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inquire",
+    "english": "inquire",
+    "chinese": "詢問、調查",
+    "partOfSpeech": "v.",
+    "definition": "conduct an inquiry or investigation of; address a question to and expect an answer from",
+    "explanation": "常用作動詞，表示「詢問、調查」。 特殊用法：inquire 與 enquire 都可表示詢問；英式用法中 inquire 較常見於正式調查，enquire 較常見於一般詢問，但並非絕對規則。",
+    "exampleSentence": "In this lesson, \"inquire\" is used with the meaning \"conduct an inquiry or investigation of; address a question to and expect an answer from.\"",
+    "exampleTranslation": "在這堂課中，「inquire」使用的是「詢問、調查」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "special usage",
+      "British English",
+      "usage distinction"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inquiry",
+    "english": "inquiry",
+    "chinese": "詢問、調查",
+    "partOfSpeech": "n.",
+    "definition": "an instance of questioning; a search for knowledge",
+    "explanation": "常用作名詞，表示「詢問、調查」。 特殊用法：inquiry 與 enquiry 都可表示詢問或調查；英式用法中 inquiry 較常見於正式調查，enquiry 較常見於一般詢問。",
+    "exampleSentence": "In this lesson, \"inquiry\" is used with the meaning \"an instance of questioning; a search for knowledge.\"",
+    "exampleTranslation": "在這堂課中，「inquiry」使用的是「詢問、調查」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate",
+      "special usage",
+      "British English",
+      "usage distinction"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insane",
+    "english": "insane",
+    "chinese": "瘋狂的、精神失常的",
+    "partOfSpeech": "adj.",
+    "definition": "very foolish",
+    "explanation": "常用作形容詞，表示「瘋狂的、精神失常的」。",
+    "exampleSentence": "In this lesson, \"insane\" is used with the meaning \"very foolish.\"",
+    "exampleTranslation": "在這堂課中，「insane」使用的是「瘋狂的、精神失常的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insect",
+    "english": "insect",
+    "chinese": "昆蟲",
+    "partOfSpeech": "n.",
+    "definition": "small air-breathing arthropod",
+    "explanation": "常用作名詞，表示「昆蟲」。",
+    "exampleSentence": "In this lesson, \"insect\" is used with the meaning \"small air-breathing arthropod.\"",
+    "exampleTranslation": "在這堂課中，「insect」使用的是「昆蟲」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insecticide",
+    "english": "insecticide",
+    "chinese": "殺蟲劑",
+    "partOfSpeech": "n.",
+    "definition": "a chemical used to kill insects",
+    "explanation": "常用作名詞，表示「殺蟲劑」。",
+    "exampleSentence": "In this lesson, \"insecticide\" is used with the meaning \"a chemical used to kill insects.\"",
+    "exampleTranslation": "在這堂課中，「insecticide」使用的是「殺蟲劑」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insecure",
+    "english": "insecure",
+    "chinese": "缺乏信心的、不安全的",
+    "partOfSpeech": "adj.",
+    "definition": "lacking in security or safety; not safe from attack",
+    "explanation": "常用作形容詞，表示「缺乏信心的、不安全的」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"insecure\" is used with the meaning \"lacking in security or safety; not safe from attack.\"",
+    "exampleTranslation": "在這堂課中，「insecure」使用的是「缺乏信心的、不安全的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insert",
+    "english": "insert",
+    "chinese": "插入",
+    "partOfSpeech": "v.",
+    "definition": "put or introduce into something",
+    "explanation": "常用作動詞，表示「插入」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"insert\" is used with the meaning \"put or introduce into something.\"",
+    "exampleTranslation": "在這堂課中，「insert」使用的是「插入」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inside",
+    "english": "inside",
+    "chinese": "在…裡；裡面的；內部",
+    "partOfSpeech": "prep./adv./n.",
+    "definition": "within a building; the inner or enclosed surface of something",
+    "explanation": "常用作介系詞、副詞或名詞，表示「在…裡；裡面的；內部」。",
+    "exampleSentence": "The teacher showed how to use \"inside\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「inside」。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "preposition",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insider",
+    "english": "insider",
+    "chinese": "知內情者、內部的人",
+    "partOfSpeech": "n.",
+    "definition": "an officer of a corporation or others who have access to private information about the corporation's operations",
+    "explanation": "常用作名詞，表示「知內情者、內部的人」。",
+    "exampleSentence": "In this lesson, \"insider\" is used with the meaning \"an officer of a corporation or others who have access to private information about the corporation's operations.\"",
+    "exampleTranslation": "在這堂課中，「insider」使用的是「知內情者、內部的人」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insight",
+    "english": "insight",
+    "chinese": "洞察力、領悟",
+    "partOfSpeech": "n.",
+    "definition": "a feeling of understanding",
+    "explanation": "常用作名詞，表示「洞察力、領悟」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"insight\" is used with the meaning \"a feeling of understanding.\"",
+    "exampleTranslation": "在這堂課中，「insight」使用的是「洞察力、領悟」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insist",
+    "english": "insist",
+    "chinese": "堅持",
+    "partOfSpeech": "v.",
+    "definition": "be emphatic or resolute and refuse to budge",
+    "explanation": "常用作動詞，表示「堅持」。",
+    "exampleSentence": "In this lesson, \"insist\" is used with the meaning \"be emphatic or resolute and refuse to budge.\"",
+    "exampleTranslation": "在這堂課中，「insist」使用的是「堅持」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insistence",
+    "english": "insistence",
+    "chinese": "堅決要求、堅持",
+    "partOfSpeech": "n.",
+    "definition": "the act of insisting on something; continual and persistent demands",
+    "explanation": "常用作名詞，表示「堅決要求、堅持」。",
+    "exampleSentence": "In this lesson, \"insistence\" is used with the meaning \"the act of insisting on something; continual and persistent demands.\"",
+    "exampleTranslation": "在這堂課中，「insistence」使用的是「堅決要求、堅持」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insistent",
+    "english": "insistent",
+    "chinese": "堅持的、持續不斷的",
+    "partOfSpeech": "adj.",
+    "definition": "repetitive and persistent",
+    "explanation": "常用作形容詞，表示「堅持的、持續不斷的」。",
+    "exampleSentence": "In this lesson, \"insistent\" is used with the meaning \"repetitive and persistent.\"",
+    "exampleTranslation": "在這堂課中，「insistent」使用的是「堅持的、持續不斷的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inspect",
+    "english": "inspect",
+    "chinese": "檢查、審視",
+    "partOfSpeech": "v.",
+    "definition": "examine carefully for accuracy with the intent of verification",
+    "explanation": "常用作動詞，表示「檢查、審視」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"inspect\" is used with the meaning \"examine carefully for accuracy with the intent of verification.\"",
+    "exampleTranslation": "在這堂課中，「inspect」使用的是「檢查、審視」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inspection",
+    "english": "inspection",
+    "chinese": "視察、檢查",
+    "partOfSpeech": "n.",
+    "definition": "a formal or official examination",
+    "explanation": "常用作名詞，表示「視察、檢查」。",
+    "exampleSentence": "In this lesson, \"inspection\" is used with the meaning \"a formal or official examination.\"",
+    "exampleTranslation": "在這堂課中，「inspection」使用的是「視察、檢查」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inspector",
+    "english": "inspector",
+    "chinese": "檢查員",
+    "partOfSpeech": "n.",
+    "definition": "a high ranking police officer",
+    "explanation": "常用作名詞，表示「檢查員」。",
+    "exampleSentence": "In this lesson, \"inspector\" is used with the meaning \"a high ranking police officer.\"",
+    "exampleTranslation": "在這堂課中，「inspector」使用的是「檢查員」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inspiration",
+    "english": "inspiration",
+    "chinese": "靈感",
+    "partOfSpeech": "n.",
+    "definition": "arousal of the mind to special unusual activity or creativity",
+    "explanation": "常用作名詞，表示「靈感」。",
+    "exampleSentence": "In this lesson, \"inspiration\" is used with the meaning \"arousal of the mind to special unusual activity or creativity.\"",
+    "exampleTranslation": "在這堂課中，「inspiration」使用的是「靈感」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inspire",
+    "english": "inspire",
+    "chinese": "給…靈感",
+    "partOfSpeech": "v.",
+    "definition": "heighten or intensify",
+    "explanation": "常用作動詞，表示「給…靈感」。",
+    "exampleSentence": "In this lesson, \"inspire\" is used with the meaning \"heighten or intensify.\"",
+    "exampleTranslation": "在這堂課中，「inspire」使用的是「給…靈感」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instability",
+    "english": "instability",
+    "chinese": "(形勢)不穩定",
+    "partOfSpeech": "n.",
+    "definition": "an unstable order",
+    "explanation": "常用作名詞，表示「(形勢)不穩定」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"instability\" is used with the meaning \"an unstable order.\"",
+    "exampleTranslation": "在這堂課中，「instability」使用的是「(形勢)不穩定」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "install",
+    "english": "install",
+    "chinese": "安裝",
+    "partOfSpeech": "v.",
+    "definition": "set up for use",
+    "explanation": "常用作動詞，表示「安裝」。",
+    "exampleSentence": "In this lesson, \"install\" is used with the meaning \"set up for use.\"",
+    "exampleTranslation": "在這堂課中，「install」使用的是「安裝」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "installation",
+    "english": "installation",
+    "chinese": "安裝、設備、(工業或軍事)設施",
+    "partOfSpeech": "n.",
+    "definition": "a building or place that provides a particular service or is used for a particular industry; the act of installing something (as equipment)",
+    "explanation": "常用作名詞，表示「安裝、設備、(工業或軍事)設施」。",
+    "exampleSentence": "In this lesson, \"installation\" is used with the meaning \"a building or place that provides a particular service or is used for a particular industry; the act of installing something (as equipment).\"",
+    "exampleTranslation": "在這堂課中，「installation」使用的是「安裝、設備、(工業或軍事)設施」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "installment",
+    "english": "installment",
+    "chinese": "(分期付款的)一期付款",
+    "partOfSpeech": "n.",
+    "definition": "a part of a broadcast serial",
+    "explanation": "常用作名詞，表示「(分期付款的)一期付款」。 特殊用法：英式英語的相關形式或拼法為 instalment (British English)。",
+    "exampleSentence": "In this lesson, \"installment\" is used with the meaning \"a part of a broadcast serial.\"",
+    "exampleTranslation": "在這堂課中，「installment」使用的是「(分期付款的)一期付款」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage",
+      "British English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instance",
+    "english": "instance",
+    "chinese": "例子",
+    "partOfSpeech": "n.",
+    "definition": "an occurrence of something",
+    "explanation": "常用作名詞，表示「例子」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"instance\" is used with the meaning \"an occurrence of something.\"",
+    "exampleTranslation": "在這堂課中，「instance」使用的是「例子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instant",
+    "english": "instant",
+    "chinese": "立即的；剎那",
+    "partOfSpeech": "adj./n.",
+    "definition": "occurring with no delay; a very short time (as the time it takes the eye to blink or the heart to beat)",
+    "explanation": "常用作形容詞或名詞，表示「立即的；剎那」。",
+    "exampleSentence": "In this lesson, \"instant\" is used with the meaning \"occurring with no delay; a very short time (as the time it takes the eye to blink or the heart to beat).\"",
+    "exampleTranslation": "在這堂課中，「instant」使用的是「立即的；剎那」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instantaneous",
+    "english": "instantaneous",
+    "chinese": "立即的、瞬間的",
+    "partOfSpeech": "adj.",
+    "definition": "occurring with no delay",
+    "explanation": "常用作形容詞，表示「立即的、瞬間的」。",
+    "exampleSentence": "In this lesson, \"instantaneous\" is used with the meaning \"occurring with no delay.\"",
+    "exampleTranslation": "在這堂課中，「instantaneous」使用的是「立即的、瞬間的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instead",
+    "english": "instead",
+    "chinese": "代替、反而",
+    "partOfSpeech": "adv.",
+    "definition": "in place of, or as an alternative to; on the contrary",
+    "explanation": "常用作副詞，表示「代替、反而」。",
+    "exampleSentence": "In this lesson, \"instead\" is used with the meaning \"in place of, or as an alternative to; on the contrary.\"",
+    "exampleTranslation": "在這堂課中，「instead」使用的是「代替、反而」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instinct",
+    "english": "instinct",
+    "chinese": "本能、直覺",
+    "partOfSpeech": "n.",
+    "definition": "inborn pattern of behavior often responsive to specific stimuli",
+    "explanation": "常用作名詞，表示「本能、直覺」。",
+    "exampleSentence": "In this lesson, \"instinct\" is used with the meaning \"inborn pattern of behavior often responsive to specific stimuli.\"",
+    "exampleTranslation": "在這堂課中，「instinct」使用的是「本能、直覺」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instinctive",
+    "english": "instinctive",
+    "chinese": "本能的、直覺的、天生的",
+    "partOfSpeech": "adj.",
+    "definition": "unthinking; prompted by (or as if by) instinct",
+    "explanation": "常用作形容詞，表示「本能的、直覺的、天生的」。",
+    "exampleSentence": "In this lesson, \"instinctive\" is used with the meaning \"unthinking; prompted by (or as if by) instinct.\"",
+    "exampleTranslation": "在這堂課中，「instinctive」使用的是「本能的、直覺的、天生的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "institute",
+    "english": "institute",
+    "chinese": "學院、協會",
+    "partOfSpeech": "n.",
+    "definition": "an association organized to promote art or science or education",
+    "explanation": "常用作名詞，表示「學院、協會」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"institute\" is used with the meaning \"an association organized to promote art or science or education.\"",
+    "exampleTranslation": "在這堂課中，「institute」使用的是「學院、協會」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "institution",
+    "english": "institution",
+    "chinese": "機構、制度",
+    "partOfSpeech": "n.",
+    "definition": "an organization founded and united for a specific purpose; an establishment consisting of a building or complex of buildings where an organization for the promotion of some cause is situated",
+    "explanation": "常用作名詞，表示「機構、制度」。",
+    "exampleSentence": "In this lesson, \"institution\" is used with the meaning \"an organization founded and united for a specific purpose; an establishment consisting of a building or complex of buildings where an organization….\"",
+    "exampleTranslation": "在這堂課中，「institution」使用的是「機構、制度」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "institutional",
+    "english": "institutional",
+    "chinese": "機構的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or constituting or involving an institution",
+    "explanation": "常用作形容詞，表示「機構的」。",
+    "exampleSentence": "In this lesson, \"institutional\" is used with the meaning \"relating to or constituting or involving an institution.\"",
+    "exampleTranslation": "在這堂課中，「institutional」使用的是「機構的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instruct",
+    "english": "instruct",
+    "chinese": "教授、指示、命令",
+    "partOfSpeech": "v.",
+    "definition": "give instructions or directions for some task",
+    "explanation": "常用作動詞，表示「教授、指示、命令」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"instruct\" is used with the meaning \"give instructions or directions for some task.\"",
+    "exampleTranslation": "在這堂課中，「instruct」使用的是「教授、指示、命令」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instruction",
+    "english": "instruction",
+    "chinese": "指示、命令",
+    "partOfSpeech": "n.",
+    "definition": "a line of code written as part of a computer program; a message describing how something is to be done",
+    "explanation": "常用作名詞，表示「指示、命令」。",
+    "exampleSentence": "In this lesson, \"instruction\" is used with the meaning \"a line of code written as part of a computer program; a message describing how something is to be done.\"",
+    "exampleTranslation": "在這堂課中，「instruction」使用的是「指示、命令」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instructor",
+    "english": "instructor",
+    "chinese": "教練、講師",
+    "partOfSpeech": "n.",
+    "definition": "a person whose occupation is teaching",
+    "explanation": "常用作名詞，表示「教練、講師」。",
+    "exampleSentence": "In this lesson, \"instructor\" is used with the meaning \"a person whose occupation is teaching.\"",
+    "exampleTranslation": "在這堂課中，「instructor」使用的是「教練、講師」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instrument",
+    "english": "instrument",
+    "chinese": "樂器",
+    "partOfSpeech": "n.",
+    "definition": "a device that requires skill for proper use",
+    "explanation": "常用作名詞，表示「樂器」。",
+    "exampleSentence": "In this lesson, \"instrument\" is used with the meaning \"a device that requires skill for proper use.\"",
+    "exampleTranslation": "在這堂課中，「instrument」使用的是「樂器」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "instrumental",
+    "english": "instrumental",
+    "chinese": "起重要作用的、用樂器演奏的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or designed for or performed on musical instruments",
+    "explanation": "常用作形容詞，表示「起重要作用的、用樂器演奏的」。",
+    "exampleSentence": "In this lesson, \"instrumental\" is used with the meaning \"relating to or designed for or performed on musical instruments.\"",
+    "exampleTranslation": "在這堂課中，「instrumental」使用的是「起重要作用的、用樂器演奏的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insulate",
+    "english": "insulate",
+    "chinese": "使隔熱(音)、隔絕",
+    "partOfSpeech": "v.",
+    "definition": "protect from heat, cold, or noise by surrounding with insulating material",
+    "explanation": "常用作動詞，表示「使隔熱(音)、隔絕」。",
+    "exampleSentence": "In this lesson, \"insulate\" is used with the meaning \"protect from heat, cold, or noise by surrounding with insulating material.\"",
+    "exampleTranslation": "在這堂課中，「insulate」使用的是「使隔熱(音)、隔絕」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insult",
+    "english": "insult",
+    "chinese": "侮辱、辱駡",
+    "partOfSpeech": "n./v.",
+    "definition": "a rude expression intended to offend or hurt; treat, mention, or speak to rudely",
+    "explanation": "常用作名詞或動詞，表示「侮辱、辱駡」。",
+    "exampleSentence": "In this lesson, \"insult\" is used with the meaning \"a rude expression intended to offend or hurt; treat, mention, or speak to rudely.\"",
+    "exampleTranslation": "在這堂課中，「insult」使用的是「侮辱、辱駡」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insurance",
+    "english": "insurance",
+    "chinese": "保險(業)",
+    "partOfSpeech": "n.",
+    "definition": "promise of reimbursement in the case of loss; paid to people or companies so concerned about hazards that they have made prepayments to an insurance company",
+    "explanation": "常用作名詞，表示「保險(業)」。",
+    "exampleSentence": "In this lesson, \"insurance\" is used with the meaning \"promise of reimbursement in the case of loss; paid to people or companies so concerned about hazards that they have made prepayments to an insurance….\"",
+    "exampleTranslation": "在這堂課中，「insurance」使用的是「保險(業)」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insure",
+    "english": "insure",
+    "chinese": "投保、給…保險",
+    "partOfSpeech": "v.",
+    "definition": "be careful or certain to do something; make certain of something",
+    "explanation": "常用作動詞，表示「投保、給…保險」。",
+    "exampleSentence": "In this lesson, \"insure\" is used with the meaning \"be careful or certain to do something; make certain of something.\"",
+    "exampleTranslation": "在這堂課中，「insure」使用的是「投保、給…保險」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "insurer",
+    "english": "insurer",
+    "chinese": "承保人、保險公司",
+    "partOfSpeech": "n.",
+    "definition": "a financial institution that sells insurance",
+    "explanation": "常用作名詞，表示「承保人、保險公司」。",
+    "exampleSentence": "In this lesson, \"insurer\" is used with the meaning \"a financial institution that sells insurance.\"",
+    "exampleTranslation": "在這堂課中，「insurer」使用的是「承保人、保險公司」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intact",
+    "english": "intact",
+    "chinese": "完好無損的",
+    "partOfSpeech": "adj.",
+    "definition": "constituting the undiminished entirety; lacking nothing essential especially not damaged",
+    "explanation": "常用作形容詞，表示「完好無損的」。",
+    "exampleSentence": "In this lesson, \"intact\" is used with the meaning \"constituting the undiminished entirety; lacking nothing essential especially not damaged.\"",
+    "exampleTranslation": "在這堂課中，「intact」使用的是「完好無損的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intake",
+    "english": "intake",
+    "chinese": "(食物、飲料的)攝取量",
+    "partOfSpeech": "n.",
+    "definition": "the process of taking food into the body through the mouth (as by eating)",
+    "explanation": "常用作名詞，表示「(食物、飲料的)攝取量」。",
+    "exampleSentence": "In this lesson, \"intake\" is used with the meaning \"the process of taking food into the body through the mouth (as by eating).\"",
+    "exampleTranslation": "在這堂課中，「intake」使用的是「(食物、飲料的)攝取量」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "integral",
+    "english": "integral",
+    "chinese": "必需的、完整的",
+    "partOfSpeech": "adj.",
+    "definition": "constituting the undiminished entirety; lacking nothing essential especially not damaged",
+    "explanation": "常用作形容詞，表示「必需的、完整的」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"integral\" is used with the meaning \"constituting the undiminished entirety; lacking nothing essential especially not damaged.\"",
+    "exampleTranslation": "在這堂課中，「integral」使用的是「必需的、完整的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "integrate",
+    "english": "integrate",
+    "chinese": "合併、融入群體",
+    "partOfSpeech": "v.",
+    "definition": "make into a whole or make part of a whole",
+    "explanation": "常用作動詞，表示「合併、融入群體」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"integrate\" is used with the meaning \"make into a whole or make part of a whole.\"",
+    "exampleTranslation": "在這堂課中，「integrate」使用的是「合併、融入群體」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "integration",
+    "english": "integration",
+    "chinese": "結合、融合",
+    "partOfSpeech": "n.",
+    "definition": "the action of incorporating a racial or religious group into a community",
+    "explanation": "常用作名詞，表示「結合、融合」。",
+    "exampleSentence": "In this lesson, \"integration\" is used with the meaning \"the action of incorporating a racial or religious group into a community.\"",
+    "exampleTranslation": "在這堂課中，「integration」使用的是「結合、融合」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "integrity",
+    "english": "integrity",
+    "chinese": "誠實正直、完整",
+    "partOfSpeech": "n.",
+    "definition": "an undivided or unbroken completeness or totality with nothing wanting",
+    "explanation": "常用作名詞，表示「誠實正直、完整」。 原表另標記為學術字彙 L10。",
+    "exampleSentence": "In this lesson, \"integrity\" is used with the meaning \"an undivided or unbroken completeness or totality with nothing wanting.\"",
+    "exampleTranslation": "在這堂課中，「integrity」使用的是「誠實正直、完整」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intellect",
+    "english": "intellect",
+    "chinese": "智力、才智超群的人",
+    "partOfSpeech": "n.",
+    "definition": "knowledge and intellectual ability; a person who uses the mind creatively",
+    "explanation": "常用作名詞，表示「智力、才智超群的人」。",
+    "exampleSentence": "In this lesson, \"intellect\" is used with the meaning \"knowledge and intellectual ability; a person who uses the mind creatively.\"",
+    "exampleTranslation": "在這堂課中，「intellect」使用的是「智力、才智超群的人」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intellectual",
+    "english": "intellectual",
+    "chinese": "智力的、聰明的；知識分子",
+    "partOfSpeech": "adj./n.",
+    "definition": "of or associated with or requiring the use of the mind; a person who uses the mind creatively",
+    "explanation": "常用作形容詞或名詞，表示「智力的、聰明的；知識分子」。",
+    "exampleSentence": "In this lesson, \"intellectual\" is used with the meaning \"of or associated with or requiring the use of the mind; a person who uses the mind creatively.\"",
+    "exampleTranslation": "在這堂課中，「intellectual」使用的是「智力的、聰明的；知識份子」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intelligence",
+    "english": "intelligence",
+    "chinese": "智慧",
+    "partOfSpeech": "n.",
+    "definition": "the ability to comprehend; to understand and profit from experience",
+    "explanation": "常用作名詞，表示「智慧」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"intelligence\" is used with the meaning \"the ability to comprehend; to understand and profit from experience.\"",
+    "exampleTranslation": "在這堂課中，「intelligence」使用的是「智慧」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intelligent",
+    "english": "intelligent",
+    "chinese": "有才智的",
+    "partOfSpeech": "adj.",
+    "definition": "having the capacity for thought and reason especially to a high degree",
+    "explanation": "常用作形容詞，表示「有才智的」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"intelligent\" is used with the meaning \"having the capacity for thought and reason especially to a high degree.\"",
+    "exampleTranslation": "在這堂課中，「intelligent」使用的是「有才智的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intelligible",
+    "english": "intelligible",
+    "chinese": "易懂的、容易理解的",
+    "partOfSpeech": "adj.",
+    "definition": "capable of being apprehended or understood",
+    "explanation": "常用作形容詞，表示「易懂的、容易理解的」。",
+    "exampleSentence": "In this lesson, \"intelligible\" is used with the meaning \"capable of being apprehended or understood.\"",
+    "exampleTranslation": "在這堂課中，「intelligible」使用的是「易懂的、容易理解的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intend",
+    "english": "intend",
+    "chinese": "打算、意指",
+    "partOfSpeech": "v.",
+    "definition": "have in mind as a purpose",
+    "explanation": "常用作動詞，表示「打算、意指」。",
+    "exampleSentence": "In this lesson, \"intend\" is used with the meaning \"have in mind as a purpose.\"",
+    "exampleTranslation": "在這堂課中，「intend」使用的是「打算、意指」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intense",
+    "english": "intense",
+    "chinese": "劇烈的、熱切的",
+    "partOfSpeech": "adj.",
+    "definition": "possessing or displaying a distinctive feature to a heightened degree",
+    "explanation": "常用作形容詞，表示「劇烈的、熱切的」。 原表另標記為學術字彙 L8。",
+    "exampleSentence": "In this lesson, \"intense\" is used with the meaning \"possessing or displaying a distinctive feature to a heightened degree.\"",
+    "exampleTranslation": "在這堂課中，「intense」使用的是「劇烈的、熱切的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intensify",
+    "english": "intensify",
+    "chinese": "變激烈、增強",
+    "partOfSpeech": "v.",
+    "definition": "increase in extent or intensity; make more intense, stronger, or more marked",
+    "explanation": "常用作動詞，表示「變激烈、增強」。",
+    "exampleSentence": "In this lesson, \"intensify\" is used with the meaning \"increase in extent or intensity; make more intense, stronger, or more marked.\"",
+    "exampleTranslation": "在這堂課中，「intensify」使用的是「變激烈、增強」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intensity",
+    "english": "intensity",
+    "chinese": "強烈、劇烈",
+    "partOfSpeech": "n.",
+    "definition": "the amount of energy transmitted (as by acoustic or electromagnetic radiation)",
+    "explanation": "常用作名詞，表示「強烈、劇烈」。",
+    "exampleSentence": "In this lesson, \"intensity\" is used with the meaning \"the amount of energy transmitted (as by acoustic or electromagnetic radiation).\"",
+    "exampleTranslation": "在這堂課中，「intensity」使用的是「強烈、劇烈」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intensive",
+    "english": "intensive",
+    "chinese": "密集的、加強的",
+    "partOfSpeech": "adj.",
+    "definition": "characterized by a high degree or intensity; often used as a combining form",
+    "explanation": "常用作形容詞，表示「密集的、加強的」。",
+    "exampleSentence": "In this lesson, \"intensive\" is used with the meaning \"characterized by a high degree or intensity; often used as a combining form.\"",
+    "exampleTranslation": "在這堂課中，「intensive」使用的是「密集的、加強的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intent",
+    "english": "intent",
+    "chinese": "熱切的、堅持要做的",
+    "partOfSpeech": "adj.",
+    "definition": "giving or marked by complete attention to",
+    "explanation": "常用作形容詞，表示「熱切的、堅持要做的」。",
+    "exampleSentence": "In this lesson, \"intent\" is used with the meaning \"giving or marked by complete attention to.\"",
+    "exampleTranslation": "在這堂課中，「intent」使用的是「熱切的、堅持要做的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intent",
+    "english": "intent",
+    "chinese": "意圖",
+    "partOfSpeech": "n.",
+    "definition": "the intended meaning of a communication",
+    "explanation": "常用作名詞，表示「意圖」。",
+    "exampleSentence": "In this lesson, \"intent\" is used with the meaning \"the intended meaning of a communication.\"",
+    "exampleTranslation": "在這堂課中，「intent」使用的是「意圖」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intention",
+    "english": "intention",
+    "chinese": "意圖",
+    "partOfSpeech": "n.",
+    "definition": "an anticipated outcome that is intended or that guides your planned actions",
+    "explanation": "常用作名詞，表示「意圖」。",
+    "exampleSentence": "In this lesson, \"intention\" is used with the meaning \"an anticipated outcome that is intended or that guides your planned actions.\"",
+    "exampleTranslation": "在這堂課中，「intention」使用的是「意圖」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inter",
+    "english": "inter",
+    "chinese": "埋葬(遺體)",
+    "partOfSpeech": "v.",
+    "definition": "place in a grave or tomb",
+    "explanation": "常用作動詞，表示「埋葬(遺體)」。",
+    "exampleSentence": "In this lesson, \"inter\" is used with the meaning \"place in a grave or tomb.\"",
+    "exampleTranslation": "在這堂課中，「inter」使用的是「埋葬(遺體)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interact",
+    "english": "interact",
+    "chinese": "互動",
+    "partOfSpeech": "v.",
+    "definition": "act together or towards others or with others",
+    "explanation": "常用作動詞，表示「互動」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"interact\" is used with the meaning \"act together or towards others or with others.\"",
+    "exampleTranslation": "在這堂課中，「interact」使用的是「互動」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interaction",
+    "english": "interaction",
+    "chinese": "交流、互動",
+    "partOfSpeech": "n.",
+    "definition": "a mutual or reciprocal action; interacting; the transfer of energy between elementary particles or between an elementary particle and a field or between fields; mediated by gauge bosons",
+    "explanation": "常用作名詞，表示「交流、互動」。",
+    "exampleSentence": "In this lesson, \"interaction\" is used with the meaning \"a mutual or reciprocal action; interacting; the transfer of energy between elementary particles or between an elementary particle and a field or….\"",
+    "exampleTranslation": "在這堂課中，「interaction」使用的是「交流、互動」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intercourse",
+    "english": "intercourse",
+    "chinese": "性交、(人、國家間的)往來",
+    "partOfSpeech": "n.",
+    "definition": "sexual activity between individuals, especially the insertion of a man's penis into a woman's vagina until orgasm and ejaculation occur",
+    "explanation": "常用作名詞，表示「性交、(人、國家間的)往來」。",
+    "exampleSentence": "In this lesson, \"intercourse\" is used with the meaning \"sexual activity between individuals, especially the insertion of a man's penis into a woman's vagina until orgasm and ejaculation occur.\"",
+    "exampleTranslation": "在這堂課中，「intercourse」使用的是「性交、(人、國家間的)往來」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interest",
+    "english": "interest",
+    "chinese": "興趣；使感興趣",
+    "partOfSpeech": "n./v.",
+    "definition": "a sense of concern with and curiosity about someone or something; excite the curiosity of; engage the interest of",
+    "explanation": "常用作名詞或動詞，表示「興趣；使感興趣」。",
+    "exampleSentence": "In this lesson, \"interest\" is used with the meaning \"a sense of concern with and curiosity about someone or something; excite the curiosity of; engage the interest of.\"",
+    "exampleTranslation": "在這堂課中，「interest」使用的是「興趣；使感興趣」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interfere",
+    "english": "interfere",
+    "chinese": "干涉、妨礙",
+    "partOfSpeech": "v.",
+    "definition": "get involved, so as to alter or hinder an action, or through force or threat of force",
+    "explanation": "常用作動詞，表示「干涉、妨礙」。",
+    "exampleSentence": "In this lesson, \"interfere\" is used with the meaning \"get involved, so as to alter or hinder an action, or through force or threat of force.\"",
+    "exampleTranslation": "在這堂課中，「interfere」使用的是「干涉、妨礙」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interference",
+    "english": "interference",
+    "chinese": "干涉、妨礙",
+    "partOfSpeech": "n.",
+    "definition": "any obstruction that impedes or is burdensome; electrical or acoustic activity that can disturb communication",
+    "explanation": "常用作名詞，表示「干涉、妨礙」。",
+    "exampleSentence": "In this lesson, \"interference\" is used with the meaning \"any obstruction that impedes or is burdensome; electrical or acoustic activity that can disturb communication.\"",
+    "exampleTranslation": "在這堂課中，「interference」使用的是「干涉、妨礙」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interim",
+    "english": "interim",
+    "chinese": "暫時的、間歇的",
+    "partOfSpeech": "adj.",
+    "definition": "serving during an intermediate interval of time",
+    "explanation": "常用作形容詞，表示「暫時的、間歇的」。",
+    "exampleSentence": "In this lesson, \"interim\" is used with the meaning \"serving during an intermediate interval of time.\"",
+    "exampleTranslation": "在這堂課中，「interim」使用的是「暫時的、間歇的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interim",
+    "english": "interim",
+    "chinese": "過渡期間",
+    "partOfSpeech": "n.",
+    "definition": "the time between one event, process, or period and another",
+    "explanation": "常用作名詞，表示「過渡期間」。",
+    "exampleSentence": "In this lesson, \"interim\" is used with the meaning \"the time between one event, process, or period and another.\"",
+    "exampleTranslation": "在這堂課中，「interim」使用的是「過渡期間」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interior",
+    "english": "interior",
+    "chinese": "內部；內部的",
+    "partOfSpeech": "n./adj.",
+    "definition": "the inner or enclosed surface of something; inside the country",
+    "explanation": "常用作名詞或形容詞，表示「內部；內部的」。",
+    "exampleSentence": "In this lesson, \"interior\" is used with the meaning \"the inner or enclosed surface of something; inside the country.\"",
+    "exampleTranslation": "在這堂課中，「interior」使用的是「內部；內部的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intermediate",
+    "english": "intermediate",
+    "chinese": "中級的、中間的",
+    "partOfSpeech": "adj.",
+    "definition": "around the middle of a scale of evaluation",
+    "explanation": "常用作形容詞，表示「中級的、中間的」。 原表另標記為學術字彙 L9。",
+    "exampleSentence": "In this lesson, \"intermediate\" is used with the meaning \"around the middle of a scale of evaluation.\"",
+    "exampleTranslation": "在這堂課中，「intermediate」使用的是「中級的、中間的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intermittent",
+    "english": "intermittent",
+    "chinese": "間歇的",
+    "partOfSpeech": "adj.",
+    "definition": "stopping and starting at irregular intervals",
+    "explanation": "常用作形容詞，表示「間歇的」。",
+    "exampleSentence": "In this lesson, \"intermittent\" is used with the meaning \"stopping and starting at irregular intervals.\"",
+    "exampleTranslation": "在這堂課中，「intermittent」使用的是「間歇的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "internal",
+    "english": "internal",
+    "chinese": "內部的、國內的",
+    "partOfSpeech": "adj.",
+    "definition": "inside the country; located inward",
+    "explanation": "常用作形容詞，表示「內部的、國內的」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"internal\" is used with the meaning \"inside the country; located inward.\"",
+    "exampleTranslation": "在這堂課中，「internal」使用的是「內部的、國內的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "international",
+    "english": "international",
+    "chinese": "國際性的",
+    "partOfSpeech": "adj.",
+    "definition": "concerning or belonging to all or at least two or more nations",
+    "explanation": "常用作形容詞，表示「國際性的」。",
+    "exampleSentence": "In this lesson, \"international\" is used with the meaning \"concerning or belonging to all or at least two or more nations.\"",
+    "exampleTranslation": "在這堂課中，「international」使用的是「國際性的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "Internet",
+    "english": "Internet",
+    "chinese": "網際網路",
+    "partOfSpeech": "n.",
+    "definition": "a computer network consisting of a worldwide network of computer networks that use the TCP/IP network protocols to facilitate data transmission and exchange",
+    "explanation": "常用作名詞，表示「網際網路」。",
+    "exampleSentence": "In this lesson, \"Internet\" is used with the meaning \"a computer network consisting of a worldwide network of computer networks that use the TCP/IP network protocols to facilitate data transmission and….\"",
+    "exampleTranslation": "在這堂課中，「Internet」使用的是「網際網路」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interpret",
+    "english": "interpret",
+    "chinese": "詮釋、理解為",
+    "partOfSpeech": "v.",
+    "definition": "make sense of; assign a meaning to",
+    "explanation": "常用作動詞，表示「詮釋、理解為」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"interpret\" is used with the meaning \"make sense of; assign a meaning to.\"",
+    "exampleTranslation": "在這堂課中，「interpret」使用的是「詮釋、理解為」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interpretation",
+    "english": "interpretation",
+    "chinese": "詮釋、理解",
+    "partOfSpeech": "n.",
+    "definition": "a mental representation of the meaning or significance of something; the act of interpreting something as expressed in an artistic performance",
+    "explanation": "常用作名詞，表示「詮釋、理解」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"interpretation\" is used with the meaning \"a mental representation of the meaning or significance of something; the act of interpreting something as expressed in an artistic performance.\"",
+    "exampleTranslation": "在這堂課中，「interpretation」使用的是「詮釋、理解」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interpreter",
+    "english": "interpreter",
+    "chinese": "口譯員",
+    "partOfSpeech": "n.",
+    "definition": "someone who mediates between speakers of different languages",
+    "explanation": "常用作名詞，表示「口譯員」。",
+    "exampleSentence": "In this lesson, \"interpreter\" is used with the meaning \"someone who mediates between speakers of different languages.\"",
+    "exampleTranslation": "在這堂課中，「interpreter」使用的是「口譯員」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interrupt",
+    "english": "interrupt",
+    "chinese": "打斷(說話)",
+    "partOfSpeech": "v.",
+    "definition": "make a break in",
+    "explanation": "常用作動詞，表示「打斷(說話)」。",
+    "exampleSentence": "In this lesson, \"interrupt\" is used with the meaning \"make a break in.\"",
+    "exampleTranslation": "在這堂課中，「interrupt」使用的是「打斷(說話)」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interruption",
+    "english": "interruption",
+    "chinese": "阻斷物、中止、打擾",
+    "partOfSpeech": "n.",
+    "definition": "a time interval during which there is a temporary cessation of something",
+    "explanation": "常用作名詞，表示「阻斷物、中止、打擾」。",
+    "exampleSentence": "In this lesson, \"interruption\" is used with the meaning \"a time interval during which there is a temporary cessation of something.\"",
+    "exampleTranslation": "在這堂課中，「interruption」使用的是「阻斷物、中止、打擾」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intersection",
+    "english": "intersection",
+    "chinese": "交叉口、十字路口",
+    "partOfSpeech": "n.",
+    "definition": "a junction where one street or road crosses another",
+    "explanation": "常用作名詞，表示「交叉口、十字路口」。",
+    "exampleSentence": "In this lesson, \"intersection\" is used with the meaning \"a junction where one street or road crosses another.\"",
+    "exampleTranslation": "在這堂課中，「intersection」使用的是「交叉口、十字路口」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interval",
+    "english": "interval",
+    "chinese": "(時間)間隔",
+    "partOfSpeech": "n.",
+    "definition": "a definite length of time marked off by two instants",
+    "explanation": "常用作名詞，表示「(時間)間隔」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"interval\" is used with the meaning \"a definite length of time marked off by two instants.\"",
+    "exampleTranslation": "在這堂課中，「interval」使用的是「(時間)間隔」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intervene",
+    "english": "intervene",
+    "chinese": "干涉、介入",
+    "partOfSpeech": "v.",
+    "definition": "get involved, so as to alter or hinder an action, or through force or threat of force",
+    "explanation": "常用作動詞，表示「干涉、介入」。 原表另標記為學術字彙 L7。",
+    "exampleSentence": "In this lesson, \"intervene\" is used with the meaning \"get involved, so as to alter or hinder an action, or through force or threat of force.\"",
+    "exampleTranslation": "在這堂課中，「intervene」使用的是「干涉、介入」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intervention",
+    "english": "intervention",
+    "chinese": "干涉、介入",
+    "partOfSpeech": "n.",
+    "definition": "a policy of intervening in the affairs of other countries; the act or fact of interposing one thing between or among others",
+    "explanation": "常用作名詞，表示「干涉、介入」。",
+    "exampleSentence": "In this lesson, \"intervention\" is used with the meaning \"a policy of intervening in the affairs of other countries; the act or fact of interposing one thing between or among others.\"",
+    "exampleTranslation": "在這堂課中，「intervention」使用的是「干涉、介入」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "interview",
+    "english": "interview",
+    "chinese": "面談",
+    "partOfSpeech": "n./v.",
+    "definition": "the questioning of a person (or a conversation in which information is elicited); often conducted by journalists; conduct an interview in television, newspaper, and radio reporting",
+    "explanation": "常用作名詞或動詞，表示「面談」。",
+    "exampleSentence": "In this lesson, \"interview\" is used with the meaning \"the questioning of a person (or a conversation in which information is elicited); often conducted by journalists; conduct an interview in television….\"",
+    "exampleTranslation": "在這堂課中，「interview」使用的是「面談」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intimacy",
+    "english": "intimacy",
+    "chinese": "親密、關係密切",
+    "partOfSpeech": "n.",
+    "definition": "close or warm friendship",
+    "explanation": "常用作名詞，表示「親密、關係密切」。",
+    "exampleSentence": "In this lesson, \"intimacy\" is used with the meaning \"close or warm friendship.\"",
+    "exampleTranslation": "在這堂課中，「intimacy」使用的是「親密、關係密切」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intimate",
+    "english": "intimate",
+    "chinese": "親密的、諳熟的、隱私的；知己",
+    "partOfSpeech": "adj./n.",
+    "definition": "marked by close acquaintance, association, or familiarity; having mutual interests or affections; of established friendship; someone to whom private matters are confided",
+    "explanation": "常用作形容詞或名詞，表示「親密的、諳熟的、隱私的；知己」。",
+    "exampleSentence": "In this lesson, \"intimate\" is used with the meaning \"marked by close acquaintance, association, or familiarity; having mutual interests or affections; of established friendship; someone to whom private….\"",
+    "exampleTranslation": "在這堂課中，「intimate」使用的是「親密的、諳熟的、隱私的；知己」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intimidate",
+    "english": "intimidate",
+    "chinese": "恐嚇、威脅",
+    "partOfSpeech": "v.",
+    "definition": "to compel or deter by or as if by threats",
+    "explanation": "常用作動詞，表示「恐嚇、威脅」。",
+    "exampleSentence": "In this lesson, \"intimidate\" is used with the meaning \"to compel or deter by or as if by threats.\"",
+    "exampleTranslation": "在這堂課中，「intimidate」使用的是「恐嚇、威脅」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "into",
+    "english": "into",
+    "chinese": "進入到",
+    "partOfSpeech": "prep.",
+    "definition": "to the inside of, toward a new position, or into a changed state",
+    "explanation": "常用作介系詞，表示「進入到」。",
+    "exampleSentence": "The teacher showed how to use \"into\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「into」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "preposition",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intonation",
+    "english": "intonation",
+    "chinese": "語調、抑揚頓挫",
+    "partOfSpeech": "n.",
+    "definition": "the act of singing in a monotonous tone; rise and fall of the voice pitch",
+    "explanation": "常用作名詞，表示「語調、抑揚頓挫」。",
+    "exampleSentence": "In this lesson, \"intonation\" is used with the meaning \"the act of singing in a monotonous tone; rise and fall of the voice pitch.\"",
+    "exampleTranslation": "在這堂課中，「intonation」使用的是「語調、抑揚頓挫」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intricate",
+    "english": "intricate",
+    "chinese": "錯綜複雜的",
+    "partOfSpeech": "adj.",
+    "definition": "having many complexly arranged elements; elaborate",
+    "explanation": "常用作形容詞，表示「錯綜複雜的」。",
+    "exampleSentence": "In this lesson, \"intricate\" is used with the meaning \"having many complexly arranged elements; elaborate.\"",
+    "exampleTranslation": "在這堂課中，「intricate」使用的是「錯綜複雜的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intrigue",
+    "english": "intrigue",
+    "chinese": "陰謀詭計、引人入勝的複雜情節",
+    "partOfSpeech": "n.",
+    "definition": "a crafty and involved plot to achieve your (usually sinister) ends",
+    "explanation": "常用作名詞，表示「陰謀詭計、引人入勝的複雜情節」。",
+    "exampleSentence": "In this lesson, \"intrigue\" is used with the meaning \"a crafty and involved plot to achieve your (usually sinister) ends.\"",
+    "exampleTranslation": "在這堂課中，「intrigue」使用的是「陰謀詭計、引人入勝的複雜情節」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intrigue",
+    "english": "intrigue",
+    "chinese": "激起…的興趣",
+    "partOfSpeech": "v.",
+    "definition": "cause to be interested or curious",
+    "explanation": "常用作動詞，表示「激起…的興趣」。",
+    "exampleSentence": "In this lesson, \"intrigue\" is used with the meaning \"cause to be interested or curious.\"",
+    "exampleTranslation": "在這堂課中，「intrigue」使用的是「激起…的興趣」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intrinsic",
+    "english": "intrinsic",
+    "chinese": "固有的、內在的、本身的",
+    "partOfSpeech": "adj.",
+    "definition": "belonging to a thing by its very nature",
+    "explanation": "常用作形容詞，表示「固有的、內在的、本身的」。 原表另標記為學術字彙 L10。",
+    "exampleSentence": "In this lesson, \"intrinsic\" is used with the meaning \"belonging to a thing by its very nature.\"",
+    "exampleTranslation": "在這堂課中，「intrinsic」使用的是「固有的、內在的、本身的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "introduce",
+    "english": "introduce",
+    "chinese": "介紹、引進",
+    "partOfSpeech": "v.",
+    "definition": "furnish with a preface or introduction; cause to come to know personally",
+    "explanation": "常用作動詞，表示「介紹、引進」。",
+    "exampleSentence": "In this lesson, \"introduce\" is used with the meaning \"furnish with a preface or introduction; cause to come to know personally.\"",
+    "exampleTranslation": "在這堂課中，「introduce」使用的是「介紹、引進」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "introduction",
+    "english": "introduction",
+    "chinese": "介紹",
+    "partOfSpeech": "n.",
+    "definition": "formally making a person known to another or to the public",
+    "explanation": "常用作名詞，表示「介紹」。",
+    "exampleSentence": "In this lesson, \"introduction\" is used with the meaning \"formally making a person known to another or to the public.\"",
+    "exampleTranslation": "在這堂課中，「introduction」使用的是「介紹」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intrude",
+    "english": "intrude",
+    "chinese": "打擾、侵入",
+    "partOfSpeech": "v.",
+    "definition": "enter unlawfully on someone's property",
+    "explanation": "常用作動詞，表示「打擾、侵入」。",
+    "exampleSentence": "In this lesson, \"intrude\" is used with the meaning \"enter unlawfully on someone's property.\"",
+    "exampleTranslation": "在這堂課中，「intrude」使用的是「打擾、侵入」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intruder",
+    "english": "intruder",
+    "chinese": "侵入者",
+    "partOfSpeech": "n.",
+    "definition": "someone who intrudes on the privacy or property of another without permission",
+    "explanation": "常用作名詞，表示「侵入者」。",
+    "exampleSentence": "In this lesson, \"intruder\" is used with the meaning \"someone who intrudes on the privacy or property of another without permission.\"",
+    "exampleTranslation": "在這堂課中，「intruder」使用的是「侵入者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intrusion",
+    "english": "intrusion",
+    "chinese": "侵擾、闖入",
+    "partOfSpeech": "n.",
+    "definition": "any entry into an area not previously occupied",
+    "explanation": "常用作名詞，表示「侵擾、闖入」。",
+    "exampleSentence": "In this lesson, \"intrusion\" is used with the meaning \"any entry into an area not previously occupied.\"",
+    "exampleTranslation": "在這堂課中，「intrusion」使用的是「侵擾、闖入」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "events",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "intuition",
+    "english": "intuition",
+    "chinese": "直覺",
+    "partOfSpeech": "n.",
+    "definition": "instinctive knowing (without the use of rational processes)",
+    "explanation": "常用作名詞，表示「直覺」。",
+    "exampleSentence": "In this lesson, \"intuition\" is used with the meaning \"instinctive knowing (without the use of rational processes).\"",
+    "exampleTranslation": "在這堂課中，「intuition」使用的是「直覺」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invade",
+    "english": "invade",
+    "chinese": "侵略",
+    "partOfSpeech": "v./n.",
+    "definition": "march aggressively into another's territory by military force for the purposes of conquest and occupation",
+    "explanation": "常用作動詞或名詞，表示「侵略」。",
+    "exampleSentence": "In this lesson, \"invade\" is used with the meaning \"march aggressively into another's territory by military force for the purposes of conquest and occupation.\"",
+    "exampleTranslation": "在這堂課中，「invade」使用的是「侵略」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "competition",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invalid",
+    "english": "invalid",
+    "chinese": "病弱者",
+    "partOfSpeech": "n.",
+    "definition": "someone who is incapacitated by a chronic illness or injury",
+    "explanation": "常用作名詞，表示「病弱者」。",
+    "exampleSentence": "In this lesson, \"invalid\" is used with the meaning \"someone who is incapacitated by a chronic illness or injury.\"",
+    "exampleTranslation": "在這堂課中，「invalid」使用的是「病弱者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invalid",
+    "english": "invalid",
+    "chinese": "病弱的、無效的",
+    "partOfSpeech": "adj.",
+    "definition": "having no cogency or legal force",
+    "explanation": "常用作形容詞，表示「病弱的、無效的」。",
+    "exampleSentence": "In this lesson, \"invalid\" is used with the meaning \"having no cogency or legal force.\"",
+    "exampleTranslation": "在這堂課中，「invalid」使用的是「病弱的、無效的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invaluable",
+    "english": "invaluable",
+    "chinese": "極有價值的",
+    "partOfSpeech": "adj.",
+    "definition": "having incalculable monetary, intellectual, or spiritual worth",
+    "explanation": "常用作形容詞，表示「極有價值的」。",
+    "exampleSentence": "In this lesson, \"invaluable\" is used with the meaning \"having incalculable monetary, intellectual, or spiritual worth.\"",
+    "exampleTranslation": "在這堂課中，「invaluable」使用的是「極有價值的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invariable",
+    "english": "invariable",
+    "chinese": "始終如一的、永無變化的",
+    "partOfSpeech": "adj.",
+    "definition": "not liable to or capable of change",
+    "explanation": "常用作形容詞，表示「始終如一的、永無變化的」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"invariable\" is used with the meaning \"not liable to or capable of change.\"",
+    "exampleTranslation": "在這堂課中，「invariable」使用的是「始終如一的、永無變化的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invent",
+    "english": "invent",
+    "chinese": "發明",
+    "partOfSpeech": "v.",
+    "definition": "come up with (an idea, plan, explanation, theory, or principle) after a mental effort",
+    "explanation": "常用作動詞，表示「發明」。",
+    "exampleSentence": "In this lesson, \"invent\" is used with the meaning \"come up with (an idea, plan, explanation, theory, or principle) after a mental effort.\"",
+    "exampleTranslation": "在這堂課中，「invent」使用的是「發明」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "creation",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invention",
+    "english": "invention",
+    "chinese": "發明(物)",
+    "partOfSpeech": "n.",
+    "definition": "a creation (a new device or process) resulting from study and experimentation",
+    "explanation": "常用作名詞，表示「發明(物)」。",
+    "exampleSentence": "In this lesson, \"invention\" is used with the meaning \"a creation (a new device or process) resulting from study and experimentation.\"",
+    "exampleTranslation": "在這堂課中，「invention」使用的是「發明(物)」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inventor",
+    "english": "inventor",
+    "chinese": "發明者",
+    "partOfSpeech": "n.",
+    "definition": "someone who is the first to think of or make something",
+    "explanation": "常用作名詞，表示「發明者」。",
+    "exampleSentence": "In this lesson, \"inventor\" is used with the meaning \"someone who is the first to think of or make something.\"",
+    "exampleTranslation": "在這堂課中，「inventor」使用的是「發明者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "inventory",
+    "english": "inventory",
+    "chinese": "詳細目錄、存貨(清單)",
+    "partOfSpeech": "n.",
+    "definition": "making an itemized list of merchandise or supplies on hand",
+    "explanation": "常用作名詞，表示「詳細目錄、存貨(清單)」。",
+    "exampleSentence": "In this lesson, \"inventory\" is used with the meaning \"making an itemized list of merchandise or supplies on hand.\"",
+    "exampleTranslation": "在這堂課中，「inventory」使用的是「詳細目錄、存貨(清單)」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invert",
+    "english": "invert",
+    "chinese": "使顛倒、使倒轉",
+    "partOfSpeech": "v.",
+    "definition": "make an inversion (in a musical composition)",
+    "explanation": "常用作動詞，表示「使顛倒、使倒轉」。",
+    "exampleSentence": "In this lesson, \"invert\" is used with the meaning \"make an inversion (in a musical composition).\"",
+    "exampleTranslation": "在這堂課中，「invert」使用的是「使顛倒、使倒轉」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "invest",
+    "english": "invest",
+    "chinese": "投資、投入時間",
+    "partOfSpeech": "v.",
+    "definition": "make an investment",
+    "explanation": "常用作動詞，表示「投資、投入時間」。 原表另標記為學術字彙 L2。",
+    "exampleSentence": "In this lesson, \"invest\" is used with the meaning \"make an investment.\"",
+    "exampleTranslation": "在這堂課中，「invest」使用的是「投資、投入時間」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "investigate",
+    "english": "investigate",
+    "chinese": "調查",
+    "partOfSpeech": "v.",
+    "definition": "conduct an inquiry or investigation of",
+    "explanation": "常用作動詞，表示「調查」。 原表另標記為學術字彙 L4。",
+    "exampleSentence": "In this lesson, \"investigate\" is used with the meaning \"conduct an inquiry or investigation of.\"",
+    "exampleTranslation": "在這堂課中，「investigate」使用的是「調查」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  }
+]

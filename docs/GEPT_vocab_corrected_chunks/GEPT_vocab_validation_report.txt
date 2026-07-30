@@ -1,0 +1,43 @@
+GEPT JSON 檢查、修正與分割報告
+================================
+
+一、輸入與輸出
+- 原始 JSON：GEPT_High-Intermediate_vocab.json
+- 原始 PDF 表格列數：8,388
+- JSON 記錄總數：8,388
+- 每個分割檔上限：200 筆
+- 分割檔數：42
+- 前 41 個檔案：各 200 筆
+- 最後一個檔案：188 筆
+
+二、完整性與格式檢查
+- 初始缺欄或資料型別錯誤：0
+- 與 PDF 的字彙／詞性順序不一致：0
+- 完全重複記錄（除第一筆外）：0
+- 修正後結構驗證錯誤：0
+- 難度分布：A2=2,397、B1=2,686、B2=3,305
+
+三、內容修正
+- 直接修正的記錄數：69
+- 修正明細列數（同一記錄可修正多個欄位）：603
+- 修正類型：明確錯誤字義、專有名詞誤配、來源中文字詞錯誤、例句與翻譯同步。
+- 具來源註解的記錄數：328
+- 已加上「特殊用法」註記的記錄數：353
+- 特殊用法寫入位置：explanation；同時加入 tags（例如 special usage、British English、informal、trademark、offensive language）。
+
+四、語意複核範圍與限制
+- 已逐筆完成：JSON 解析、必要欄位、型別、空值、難度值、PDF 字彙／詞性順序、分割筆數與各檔再解析。
+- 已對明確的錯義與特殊用法進行保守修正，不以推測補寫不確定內容。
+- 自動語意掃描另標出 779 筆「需人工複核候選」，這些不是已確認錯誤；完整清單見 GEPT_vocab_flagged_for_manual_review.csv。
+- 原 JSON 多數例句採受控教學模板。除明確修正項目外，本次未全面改寫為情境例句，以避免在未逐義人工審校下引入新錯誤。
+- 所有記錄保留 status="draft"，表示正式發布前仍應由英語教師或編輯做最終人工校訂。
+
+五、檔案
+- 完整修正版：GEPT_High-Intermediate_vocab_corrected.json
+- 分割清單：GEPT_vocab_corrected_chunks/manifest.json
+- 修正明細：GEPT_vocab_corrections.csv
+- 待人工複核候選：GEPT_vocab_flagged_for_manual_review.csv
+- ZIP：GEPT_vocab_corrected_chunks.zip
+
+SHA-256
+- 完整修正版：88014f2eb4eb9b9a6943305198fee2fd72114254dbcc7b9b1dd8cc8b3908d616

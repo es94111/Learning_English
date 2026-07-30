@@ -1,0 +1,3625 @@
+[
+  {
+    "contentType": "word",
+    "title": "latter",
+    "english": "latter",
+    "chinese": "後面的、後者的",
+    "partOfSpeech": "adj.",
+    "definition": "referring to the second of two things or persons mentioned (or the last one or ones of several)",
+    "explanation": "常用作形容詞，表示「後面的、後者的」。",
+    "exampleSentence": "In this lesson, \"latter\" is used with the meaning \"referring to the second of two things or persons mentioned (or the last one or ones of several).\"",
+    "exampleTranslation": "在這堂課中，「latter」使用的是「後面的、後者的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "laugh",
+    "english": "laugh",
+    "chinese": "笑",
+    "partOfSpeech": "v./n.",
+    "definition": "produce laughter; the sound of laughing",
+    "explanation": "常用作動詞或名詞，表示「笑」。",
+    "exampleSentence": "In this lesson, \"laugh\" is used with the meaning \"produce laughter; the sound of laughing.\"",
+    "exampleTranslation": "在這堂課中，「laugh」使用的是「笑」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "body",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "laughter",
+    "english": "laughter",
+    "chinese": "笑、笑聲",
+    "partOfSpeech": "n.",
+    "definition": "the sound of laughing; the activity of laughing; the manifestation of joy or mirth or scorn",
+    "explanation": "常用作名詞，表示「笑、笑聲」。",
+    "exampleSentence": "In this lesson, \"laughter\" is used with the meaning \"the sound of laughing; the activity of laughing; the manifestation of joy or mirth or scorn.\"",
+    "exampleTranslation": "在這堂課中，「laughter」使用的是「笑、笑聲」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "launch",
+    "english": "launch",
+    "chinese": "發動、發行、發射、下水",
+    "partOfSpeech": "v./n.",
+    "definition": "set up or found; the act of propelling with force",
+    "explanation": "常用作動詞或名詞，表示「發動、發行、發射、下水」。",
+    "exampleSentence": "In this lesson, \"launch\" is used with the meaning \"set up or found; the act of propelling with force.\"",
+    "exampleTranslation": "在這堂課中，「launch」使用的是「發動、發行、發射、下水」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "laundry",
+    "english": "laundry",
+    "chinese": "洗衣店、洗好或待洗的衣物",
+    "partOfSpeech": "n.",
+    "definition": "garments or white goods that can be cleaned by laundering",
+    "explanation": "常用作名詞，表示「洗衣店、洗好或待洗的衣物」。",
+    "exampleSentence": "In this lesson, \"laundry\" is used with the meaning \"garments or white goods that can be cleaned by laundering.\"",
+    "exampleTranslation": "在這堂課中，「laundry」使用的是「洗衣店、洗好或待洗的衣物」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lava",
+    "english": "lava",
+    "chinese": "(火山噴出的)熔岩、岩漿",
+    "partOfSpeech": "n.",
+    "definition": "rock that in its molten form (as magma) issues from volcanos; lava is what magma is called when it reaches the surface",
+    "explanation": "常用作名詞，表示「(火山噴出的)熔岩、岩漿」。",
+    "exampleSentence": "In this lesson, \"lava\" is used with the meaning \"rock that in its molten form (as magma) issues from volcanos; lava is what magma is called when it reaches the surface.\"",
+    "exampleTranslation": "在這堂課中，「lava」使用的是「(火山噴出的)熔岩、岩漿」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lavatory",
+    "english": "lavatory",
+    "chinese": "盥洗室、廁所",
+    "partOfSpeech": "n.",
+    "definition": "a room or building equipped with one or more toilets; a toilet that is cleaned of waste by the flow of water through it",
+    "explanation": "常用作名詞，表示「盥洗室、廁所」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 toilet。",
+    "exampleSentence": "In this lesson, \"lavatory\" is used with the meaning \"a room or building equipped with one or more toilets; a toilet that is cleaned of waste by the flow of water through it.\"",
+    "exampleTranslation": "在這堂課中，「lavatory」使用的是「盥洗室、廁所」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lavish",
+    "english": "lavish",
+    "chinese": "奢華的、豪華的；為…提供大量的（金錢）",
+    "partOfSpeech": "adj./v.",
+    "definition": "characterized by extravagance and profusion; expend profusely; also used with abstract nouns",
+    "explanation": "常用作形容詞或動詞，表示「奢華的、豪華的；為…提供大量的（金錢）」。",
+    "exampleSentence": "In this lesson, \"lavish\" is used with the meaning \"characterized by extravagance and profusion; expend profusely; also used with abstract nouns.\"",
+    "exampleTranslation": "在這堂課中，「lavish」使用的是「奢華的、豪華的；為…提供大量的（金錢）」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "law",
+    "english": "law",
+    "chinese": "法律",
+    "partOfSpeech": "n.",
+    "definition": "the collection of rules imposed by authority",
+    "explanation": "常用作名詞，表示「法律」。",
+    "exampleSentence": "In this lesson, \"law\" is used with the meaning \"the collection of rules imposed by authority.\"",
+    "exampleTranslation": "在這堂課中，「law」使用的是「法律」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lawful",
+    "english": "lawful",
+    "chinese": "合法的、法定的",
+    "partOfSpeech": "adj.",
+    "definition": "having a legally established claim; authorized, sanctioned by, or in accordance with law",
+    "explanation": "常用作形容詞，表示「合法的、法定的」。",
+    "exampleSentence": "In this lesson, \"lawful\" is used with the meaning \"having a legally established claim; authorized, sanctioned by, or in accordance with law.\"",
+    "exampleTranslation": "在這堂課中，「lawful」使用的是「合法的、法定的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lawmaker",
+    "english": "lawmaker",
+    "chinese": "立法者",
+    "partOfSpeech": "n.",
+    "definition": "a maker of laws; someone who gives a code of laws",
+    "explanation": "常用作名詞，表示「立法者」。",
+    "exampleSentence": "In this lesson, \"lawmaker\" is used with the meaning \"a maker of laws; someone who gives a code of laws.\"",
+    "exampleTranslation": "在這堂課中，「lawmaker」使用的是「立法者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lawn",
+    "english": "lawn",
+    "chinese": "草坪",
+    "partOfSpeech": "n.",
+    "definition": "a field of cultivated and mowed grass",
+    "explanation": "常用作名詞，表示「草坪」。",
+    "exampleSentence": "In this lesson, \"lawn\" is used with the meaning \"a field of cultivated and mowed grass.\"",
+    "exampleTranslation": "在這堂課中，「lawn」使用的是「草坪」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lawsuit",
+    "english": "lawsuit",
+    "chinese": "訴訟、起訴",
+    "partOfSpeech": "n.",
+    "definition": "a comprehensive term for any proceeding in a court of law whereby an individual seeks a legal remedy",
+    "explanation": "常用作名詞，表示「訴訟、起訴」。",
+    "exampleSentence": "In this lesson, \"lawsuit\" is used with the meaning \"a comprehensive term for any proceeding in a court of law whereby an individual seeks a legal remedy.\"",
+    "exampleTranslation": "在這堂課中，「lawsuit」使用的是「訴訟、起訴」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lawyer",
+    "english": "lawyer",
+    "chinese": "律師",
+    "partOfSpeech": "n.",
+    "definition": "a professional person authorized to practice law; conducts lawsuits or gives legal advice",
+    "explanation": "常用作名詞，表示「律師」。",
+    "exampleSentence": "In this lesson, \"lawyer\" is used with the meaning \"a professional person authorized to practice law; conducts lawsuits or gives legal advice.\"",
+    "exampleTranslation": "在這堂課中，「lawyer」使用的是「律師」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lay",
+    "english": "lay",
+    "chinese": "放置",
+    "partOfSpeech": "v.",
+    "definition": "put into a certain place or abstract location",
+    "explanation": "常用作動詞，表示「放置」。",
+    "exampleSentence": "In this lesson, \"lay\" is used with the meaning \"put into a certain place or abstract location.\"",
+    "exampleTranslation": "在這堂課中，「lay」使用的是「放置」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "layer",
+    "english": "layer",
+    "chinese": "層",
+    "partOfSpeech": "n.",
+    "definition": "an abstract place usually conceived as having depth",
+    "explanation": "常用作名詞，表示「層」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"layer\" is used with the meaning \"an abstract place usually conceived as having depth.\"",
+    "exampleTranslation": "在這堂課中，「layer」使用的是「層」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "layman",
+    "english": "layman",
+    "chinese": "門外漢",
+    "partOfSpeech": "n.",
+    "definition": "someone who is not a clergyman or a professional person",
+    "explanation": "常用作名詞，表示「門外漢」。",
+    "exampleSentence": "In this lesson, \"layman\" is used with the meaning \"someone who is not a clergyman or a professional person.\"",
+    "exampleTranslation": "在這堂課中，「layman」使用的是「門外漢」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "layout",
+    "english": "layout",
+    "chinese": "佈局、佈置、安排",
+    "partOfSpeech": "n.",
+    "definition": "the act of laying out (as by making plans for something); a plan or design of something that is laid out",
+    "explanation": "常用作名詞，表示「佈局、佈置、安排」。",
+    "exampleSentence": "In this lesson, \"layout\" is used with the meaning \"the act of laying out (as by making plans for something); a plan or design of something that is laid out.\"",
+    "exampleTranslation": "在這堂課中，「layout」使用的是「佈局、佈置、安排」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lazy",
+    "english": "lazy",
+    "chinese": "懶惰的",
+    "partOfSpeech": "adj.",
+    "definition": "disinclined to work or exertion",
+    "explanation": "常用作形容詞，表示「懶惰的」。",
+    "exampleSentence": "In this lesson, \"lazy\" is used with the meaning \"disinclined to work or exertion.\"",
+    "exampleTranslation": "在這堂課中，「lazy」使用的是「懶惰的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "LCD",
+    "english": "LCD",
+    "chinese": "液晶顯示器",
+    "partOfSpeech": "n.",
+    "definition": "a digital display that uses liquid crystal cells that change reflectivity in an applied electric field; used for portable computer displays and watches etc",
+    "explanation": "常用作名詞，表示「液晶顯示器」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 liquid crystal display。",
+    "exampleSentence": "In this lesson, \"LCD\" is used with the meaning \"a digital display that uses liquid crystal cells that change reflectivity in an applied electric field; used for portable computer displays and….\"",
+    "exampleTranslation": "在這堂課中，「LCD」使用的是「液晶顯示器」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lead",
+    "english": "lead",
+    "chinese": "鉛",
+    "partOfSpeech": "n.",
+    "definition": "an advantage held by a competitor in a race",
+    "explanation": "常用作名詞，表示「鉛」。",
+    "exampleSentence": "In this lesson, \"lead\" is used with the meaning \"an advantage held by a competitor in a race.\"",
+    "exampleTranslation": "在這堂課中，「lead」使用的是「鉛」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lead",
+    "english": "lead",
+    "chinese": "領導；領先",
+    "partOfSpeech": "v./n.",
+    "definition": "take somebody somewhere; a soft heavy toxic malleable metallic element; bluish white when freshly cut but tarnishes readily to dull grey",
+    "explanation": "常用作動詞或名詞，表示「領導；領先」。",
+    "exampleSentence": "In this lesson, \"lead\" is used with the meaning \"take somebody somewhere; a soft heavy toxic malleable metallic element; bluish white when freshly cut but tarnishes readily to dull grey.\"",
+    "exampleTranslation": "在這堂課中，「lead」使用的是「領導；領先」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leader",
+    "english": "leader",
+    "chinese": "領導者",
+    "partOfSpeech": "n.",
+    "definition": "a person who rules or guides or inspires others",
+    "explanation": "常用作名詞，表示「領導者」。",
+    "exampleSentence": "In this lesson, \"leader\" is used with the meaning \"a person who rules or guides or inspires others.\"",
+    "exampleTranslation": "在這堂課中，「leader」使用的是「領導者」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leadership",
+    "english": "leadership",
+    "chinese": "領導(能力)",
+    "partOfSpeech": "n.",
+    "definition": "the activity of leading",
+    "explanation": "常用作名詞，表示「領導(能力)」。",
+    "exampleSentence": "In this lesson, \"leadership\" is used with the meaning \"the activity of leading.\"",
+    "exampleTranslation": "在這堂課中，「leadership」使用的是「領導(能力)」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lead-in",
+    "english": "lead-in",
+    "chinese": "(主題、故事的)介紹、開場白",
+    "partOfSpeech": "n.",
+    "definition": "the introductory section of a story",
+    "explanation": "常用作名詞，表示「(主題、故事的)介紹、開場白」。",
+    "exampleSentence": "In this lesson, \"lead-in\" is used with the meaning \"the introductory section of a story.\"",
+    "exampleTranslation": "在這堂課中，「lead-in」使用的是「(主題、故事的)介紹、開場白」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leading",
+    "english": "leading",
+    "chinese": "最重要的、領先的",
+    "partOfSpeech": "adj.",
+    "definition": "having the leading position or higher score in a contest; indicating the most important performer or role",
+    "explanation": "常用作形容詞，表示「最重要的、領先的」。",
+    "exampleSentence": "In this lesson, \"leading\" is used with the meaning \"having the leading position or higher score in a contest; indicating the most important performer or role.\"",
+    "exampleTranslation": "在這堂課中，「leading」使用的是「最重要的、領先的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leaf",
+    "english": "leaf",
+    "chinese": "葉子",
+    "partOfSpeech": "n.",
+    "definition": "the main organ of photosynthesis and transpiration in higher plants",
+    "explanation": "常用作名詞，表示「葉子」。",
+    "exampleSentence": "In this lesson, \"leaf\" is used with the meaning \"the main organ of photosynthesis and transpiration in higher plants.\"",
+    "exampleTranslation": "在這堂課中，「leaf」使用的是「葉子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leaflet",
+    "english": "leaflet",
+    "chinese": "傳單",
+    "partOfSpeech": "n.",
+    "definition": "a thin triangular flap of a heart valve",
+    "explanation": "常用作名詞，表示「傳單」。",
+    "exampleSentence": "In this lesson, \"leaflet\" is used with the meaning \"a thin triangular flap of a heart valve.\"",
+    "exampleTranslation": "在這堂課中，「leaflet」使用的是「傳單」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "league",
+    "english": "league",
+    "chinese": "聯盟、社團",
+    "partOfSpeech": "n.",
+    "definition": "an association of sports teams that organizes matches for its members",
+    "explanation": "常用作名詞，表示「聯盟、社團」。",
+    "exampleSentence": "In this lesson, \"league\" is used with the meaning \"an association of sports teams that organizes matches for its members.\"",
+    "exampleTranslation": "在這堂課中，「league」使用的是「聯盟、社團」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leak",
+    "english": "leak",
+    "chinese": "滲漏、走漏；漏洞",
+    "partOfSpeech": "v./n.",
+    "definition": "tell anonymously; an accidental hole that allows something (fluid or light etc.) to enter or escape",
+    "explanation": "常用作動詞或名詞，表示「滲漏、走漏；漏洞」。",
+    "exampleSentence": "In this lesson, \"leak\" is used with the meaning \"tell anonymously; an accidental hole that allows something (fluid or light etc.) to enter or escape.\"",
+    "exampleTranslation": "在這堂課中，「leak」使用的是「滲漏、走漏；漏洞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lean",
+    "english": "lean",
+    "chinese": "傾斜、倚靠",
+    "partOfSpeech": "v.",
+    "definition": "to incline or bend from a vertical position",
+    "explanation": "常用作動詞，表示「傾斜、倚靠」。",
+    "exampleSentence": "In this lesson, \"lean\" is used with the meaning \"to incline or bend from a vertical position.\"",
+    "exampleTranslation": "在這堂課中，「lean」使用的是「傾斜、倚靠」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lean",
+    "english": "lean",
+    "chinese": "瘦(肉)的",
+    "partOfSpeech": "adj.",
+    "definition": "lacking excess flesh",
+    "explanation": "常用作形容詞，表示「瘦(肉)的」。",
+    "exampleSentence": "In this lesson, \"lean\" is used with the meaning \"lacking excess flesh.\"",
+    "exampleTranslation": "在這堂課中，「lean」使用的是「瘦(肉)的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leap",
+    "english": "leap",
+    "chinese": "跳躍、巨變、激增",
+    "partOfSpeech": "v./n.",
+    "definition": "move forward by leaps and bounds; pass abruptly from one state or topic to another; a light, self-propelled movement upwards or forwards; an abrupt transition",
+    "explanation": "常用作動詞或名詞，表示「跳躍、巨變、激增」。",
+    "exampleSentence": "In this lesson, \"leap\" is used with the meaning \"move forward by leaps and bounds; pass abruptly from one state or topic to another; a light, self-propelled movement upwards or forwards; an abrupt….\"",
+    "exampleTranslation": "在這堂課中，「leap」使用的是「跳躍、巨變、激增」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "learn",
+    "english": "learn",
+    "chinese": "學習",
+    "partOfSpeech": "v.",
+    "definition": "be a student of a certain subject",
+    "explanation": "常用作動詞，表示「學習」。",
+    "exampleSentence": "In this lesson, \"learn\" is used with the meaning \"be a student of a certain subject.\"",
+    "exampleTranslation": "在這堂課中，「learn」使用的是「學習」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "thinking",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "learned",
+    "english": "learned",
+    "chinese": "有學問的",
+    "partOfSpeech": "adj.",
+    "definition": "highly educated; having extensive information or understanding",
+    "explanation": "常用作形容詞，表示「有學問的」。",
+    "exampleSentence": "In this lesson, \"learned\" is used with the meaning \"highly educated; having extensive information or understanding.\"",
+    "exampleTranslation": "在這堂課中，「learned」使用的是「有學問的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "learner",
+    "english": "learner",
+    "chinese": "學習者",
+    "partOfSpeech": "n.",
+    "definition": "someone (especially a child) who learns (as from a teacher) or takes up knowledge or beliefs",
+    "explanation": "常用作名詞，表示「學習者」。",
+    "exampleSentence": "In this lesson, \"learner\" is used with the meaning \"someone (especially a child) who learns (as from a teacher) or takes up knowledge or beliefs.\"",
+    "exampleTranslation": "在這堂課中，「learner」使用的是「學習者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "learning",
+    "english": "learning",
+    "chinese": "學識、學習",
+    "partOfSpeech": "n.",
+    "definition": "the cognitive process of acquiring skill or knowledge",
+    "explanation": "常用作名詞，表示「學識、學習」。",
+    "exampleSentence": "In this lesson, \"learning\" is used with the meaning \"the cognitive process of acquiring skill or knowledge.\"",
+    "exampleTranslation": "在這堂課中，「learning」使用的是「學識、學習」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lease",
+    "english": "lease",
+    "chinese": "租約；租借、出租",
+    "partOfSpeech": "n./v.",
+    "definition": "property that is leased or rented out or let; hold under a lease or rental agreement; of goods and services; engage for service under a term of contract",
+    "explanation": "常用作名詞或動詞，表示「租約；租借、出租」。",
+    "exampleSentence": "In this lesson, \"lease\" is used with the meaning \"property that is leased or rented out or let; hold under a lease or rental agreement; of goods and services; engage for service under a term of….\"",
+    "exampleTranslation": "在這堂課中，「lease」使用的是「租約；租借、出租」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "least",
+    "english": "least",
+    "chinese": "最少、最小",
+    "partOfSpeech": "adv./adj./pron./n.",
+    "definition": "used to form the superlative; the superlative of `little' that can be used with mass nouns and is usually preceded by `the'; a quantifier meaning smallest in amount or extent or degree; something that is of no importance",
+    "explanation": "常用作副詞、形容詞、代名詞或名詞，表示「最少、最小」。",
+    "exampleSentence": "In this lesson, \"least\" is used with the meaning \"used to form the superlative; the superlative of `little' that can be used with mass nouns and is usually preceded by `the'; a quantifier meaning….\"",
+    "exampleTranslation": "在這堂課中，「least」使用的是「最少、最小」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leather",
+    "english": "leather",
+    "chinese": "皮革",
+    "partOfSpeech": "n.",
+    "definition": "an animal skin made smooth and flexible by removing the hair and then tanning",
+    "explanation": "常用作名詞，表示「皮革」。",
+    "exampleSentence": "In this lesson, \"leather\" is used with the meaning \"an animal skin made smooth and flexible by removing the hair and then tanning.\"",
+    "exampleTranslation": "在這堂課中，「leather」使用的是「皮革」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leave",
+    "english": "leave",
+    "chinese": "離開；假期",
+    "partOfSpeech": "v./n.",
+    "definition": "move out of or depart from; the period of time during which you are absent from work or duty",
+    "explanation": "常用作動詞或名詞，表示「離開；假期」。",
+    "exampleSentence": "In this lesson, \"leave\" is used with the meaning \"move out of or depart from; the period of time during which you are absent from work or duty.\"",
+    "exampleTranslation": "在這堂課中，「leave」使用的是「離開；假期」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lecture",
+    "english": "lecture",
+    "chinese": "講課；演講",
+    "partOfSpeech": "n./v.",
+    "definition": "teaching by giving a discourse on some subject (typically to a class); deliver a lecture or talk",
+    "explanation": "常用作名詞或動詞，表示「講課；演講」。 原表另標記為學術字彙 L6。",
+    "exampleSentence": "In this lesson, \"lecture\" is used with the meaning \"teaching by giving a discourse on some subject (typically to a class); deliver a lecture or talk.\"",
+    "exampleTranslation": "在這堂課中，「lecture」使用的是「講課；演講」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lecturer",
+    "english": "lecturer",
+    "chinese": "演講者、講師",
+    "partOfSpeech": "n.",
+    "definition": "a public lecturer at certain universities",
+    "explanation": "常用作名詞，表示「演講者、講師」。",
+    "exampleSentence": "In this lesson, \"lecturer\" is used with the meaning \"a public lecturer at certain universities.\"",
+    "exampleTranslation": "在這堂課中，「lecturer」使用的是「演講者、講師」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lee",
+    "english": "lee",
+    "chinese": "背風處、避風處",
+    "partOfSpeech": "n./adj.",
+    "definition": "the side sheltered from the wind; situated on or toward the side away from the wind",
+    "explanation": "常用作名詞或形容詞，表示「背風處、避風處」。",
+    "exampleSentence": "The boat waited in the lee of the island.",
+    "exampleTranslation": "船停在島嶼的背風處等待。",
+    "difficulty": "B2",
+    "tags": [
+      "weather",
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "left",
+    "english": "left",
+    "chinese": "左邊、左側；向左",
+    "partOfSpeech": "n./adv.",
+    "definition": "location near or direction toward the left side; i.e. the side to the north when a person or object faces east; the hand that is on the left side of the body; toward or on the left; also used figuratively",
+    "explanation": "常用作名詞或副詞，表示「左邊、左側；向左」。",
+    "exampleSentence": "In this lesson, \"left\" is used with the meaning \"location near or direction toward the left side; i.e. the side to the north when a person or object faces east; the hand that is on the left side of….\"",
+    "exampleTranslation": "在這堂課中，「left」使用的是「左邊、左側；向左」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "left",
+    "english": "left",
+    "chinese": "左邊的、左側的、剩下的",
+    "partOfSpeech": "adj.",
+    "definition": "intended for the left hand",
+    "explanation": "常用作形容詞，表示「左邊的、左側的、剩下的」。",
+    "exampleSentence": "In this lesson, \"left\" is used with the meaning \"intended for the left hand.\"",
+    "exampleTranslation": "在這堂課中，「left」使用的是「左邊的、左側的、剩下的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "left-hand",
+    "english": "left-hand",
+    "chinese": "左手的、左邊的",
+    "partOfSpeech": "adj.",
+    "definition": "intended for the left hand; located on or directed toward the left",
+    "explanation": "常用作形容詞，表示「左手的、左邊的」。",
+    "exampleSentence": "In this lesson, \"left-hand\" is used with the meaning \"intended for the left hand; located on or directed toward the left.\"",
+    "exampleTranslation": "在這堂課中，「left-hand」使用的是「左手的、左邊的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "left-wing",
+    "english": "left-wing",
+    "chinese": "左翼、左派",
+    "partOfSpeech": "adj./n.",
+    "definition": "believing in or supporting tenets of the political left; those who support varying degrees of social or political or economic change designed to promote the public welfare",
+    "explanation": "常用作形容詞或名詞，表示「左翼、左派」。",
+    "exampleSentence": "In this lesson, \"left-wing\" is used with the meaning \"believing in or supporting tenets of the political left; those who support varying degrees of social or political or economic change designed to….\"",
+    "exampleTranslation": "在這堂課中，「left-wing」使用的是「左翼、左派」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leg",
+    "english": "leg",
+    "chinese": "腿",
+    "partOfSpeech": "n.",
+    "definition": "a human limb; commonly used to refer to a whole limb but technically only the part of the limb between the knee and ankle",
+    "explanation": "常用作名詞，表示「腿」。",
+    "exampleSentence": "In this lesson, \"leg\" is used with the meaning \"a human limb; commonly used to refer to a whole limb but technically only the part of the limb between the knee and ankle.\"",
+    "exampleTranslation": "在這堂課中，「leg」使用的是「腿」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "body",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legacy",
+    "english": "legacy",
+    "chinese": "遺產、遺贈物",
+    "partOfSpeech": "n.",
+    "definition": "a gift of personal property by will",
+    "explanation": "常用作名詞，表示「遺產、遺贈物」。",
+    "exampleSentence": "In this lesson, \"legacy\" is used with the meaning \"a gift of personal property by will.\"",
+    "exampleTranslation": "在這堂課中，「legacy」使用的是「遺產、遺贈物」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legal",
+    "english": "legal",
+    "chinese": "合法的",
+    "partOfSpeech": "adj.",
+    "definition": "established by or founded upon law or official or accepted rules",
+    "explanation": "常用作形容詞，表示「合法的」。 原表另標記為學術字彙 L1。",
+    "exampleSentence": "In this lesson, \"legal\" is used with the meaning \"established by or founded upon law or official or accepted rules.\"",
+    "exampleTranslation": "在這堂課中，「legal」使用的是「合法的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legend",
+    "english": "legend",
+    "chinese": "傳奇、傳奇人物",
+    "partOfSpeech": "n.",
+    "definition": "a story about mythical or supernatural beings or events",
+    "explanation": "常用作名詞，表示「傳奇、傳奇人物」。",
+    "exampleSentence": "In this lesson, \"legend\" is used with the meaning \"a story about mythical or supernatural beings or events.\"",
+    "exampleTranslation": "在這堂課中，「legend」使用的是「傳奇、傳奇人物」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legendary",
+    "english": "legendary",
+    "chinese": "傳奇的",
+    "partOfSpeech": "adj.",
+    "definition": "so celebrated as to having taken on the nature of a legend",
+    "explanation": "常用作形容詞，表示「傳奇的」。",
+    "exampleSentence": "In this lesson, \"legendary\" is used with the meaning \"so celebrated as to having taken on the nature of a legend.\"",
+    "exampleTranslation": "在這堂課中，「legendary」使用的是「傳奇的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legislation",
+    "english": "legislation",
+    "chinese": "法規、法律",
+    "partOfSpeech": "n.",
+    "definition": "law enacted by a legislative body; the act of making or enacting laws",
+    "explanation": "常用作名詞，表示「法規、法律」。",
+    "exampleSentence": "In this lesson, \"legislation\" is used with the meaning \"law enacted by a legislative body; the act of making or enacting laws.\"",
+    "exampleTranslation": "在這堂課中，「legislation」使用的是「法規、法律」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legislative",
+    "english": "legislative",
+    "chinese": "立法的、制定法律的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to a legislature or composed of members of a legislature",
+    "explanation": "常用作形容詞，表示「立法的、制定法律的」。",
+    "exampleSentence": "In this lesson, \"legislative\" is used with the meaning \"relating to a legislature or composed of members of a legislature.\"",
+    "exampleTranslation": "在這堂課中，「legislative」使用的是「立法的、制定法律的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legislator",
+    "english": "legislator",
+    "chinese": "立法者、立法委員",
+    "partOfSpeech": "n.",
+    "definition": "someone who makes or enacts laws",
+    "explanation": "常用作名詞，表示「立法者、立法委員」。",
+    "exampleSentence": "In this lesson, \"legislator\" is used with the meaning \"someone who makes or enacts laws.\"",
+    "exampleTranslation": "在這堂課中，「legislator」使用的是「立法者、立法委員」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legislature",
+    "english": "legislature",
+    "chinese": "立法機關",
+    "partOfSpeech": "n.",
+    "definition": "persons who make or amend or repeal laws",
+    "explanation": "常用作名詞，表示「立法機關」。",
+    "exampleSentence": "In this lesson, \"legislature\" is used with the meaning \"persons who make or amend or repeal laws.\"",
+    "exampleTranslation": "在這堂課中，「legislature」使用的是「立法機關」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "groups",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "legitimate",
+    "english": "legitimate",
+    "chinese": "正當合理的；合法的",
+    "partOfSpeech": "adj.",
+    "definition": "authorized, sanctioned by, or in accordance with law",
+    "explanation": "常用作形容詞，表示「正當合理的；合法的」。",
+    "exampleSentence": "In this lesson, \"legitimate\" is used with the meaning \"authorized, sanctioned by, or in accordance with law.\"",
+    "exampleTranslation": "在這堂課中，「legitimate」使用的是「正當合理的；合法的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leisure",
+    "english": "leisure",
+    "chinese": "閒暇、休閒",
+    "partOfSpeech": "n.",
+    "definition": "time available for ease and relaxation",
+    "explanation": "常用作名詞，表示「閒暇、休閒」。",
+    "exampleSentence": "In this lesson, \"leisure\" is used with the meaning \"time available for ease and relaxation.\"",
+    "exampleTranslation": "在這堂課中，「leisure」使用的是「閒暇、休閒」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leisurely",
+    "english": "leisurely",
+    "chinese": "悠閒從容的/地",
+    "partOfSpeech": "adj./adv.",
+    "definition": "not hurried or forced; in an unhurried way or at one's convenience",
+    "explanation": "常用作形容詞或副詞，表示「悠閒從容的/地」。",
+    "exampleSentence": "In this lesson, \"leisurely\" is used with the meaning \"not hurried or forced; in an unhurried way or at one's convenience.\"",
+    "exampleTranslation": "在這堂課中，「leisurely」使用的是「悠閒從容的/地」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lemon",
+    "english": "lemon",
+    "chinese": "檸檬",
+    "partOfSpeech": "n.",
+    "definition": "a small evergreen tree that originated in Asia but is widely cultivated for its fruit",
+    "explanation": "常用作名詞，表示「檸檬」。",
+    "exampleSentence": "In this lesson, \"lemon\" is used with the meaning \"a small evergreen tree that originated in Asia but is widely cultivated for its fruit.\"",
+    "exampleTranslation": "在這堂課中，「lemon」使用的是「檸檬」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lemonade",
+    "english": "lemonade",
+    "chinese": "檸檬水",
+    "partOfSpeech": "n.",
+    "definition": "sweetened beverage of diluted lemon juice",
+    "explanation": "常用作名詞，表示「檸檬水」。",
+    "exampleSentence": "In this lesson, \"lemonade\" is used with the meaning \"sweetened beverage of diluted lemon juice.\"",
+    "exampleTranslation": "在這堂課中，「lemonade」使用的是「檸檬水」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lend",
+    "english": "lend",
+    "chinese": "把…借給",
+    "partOfSpeech": "v.",
+    "definition": "bestow a quality on",
+    "explanation": "常用作動詞，表示「把…借給」。",
+    "exampleSentence": "In this lesson, \"lend\" is used with the meaning \"bestow a quality on.\"",
+    "exampleTranslation": "在這堂課中，「lend」使用的是「把…借給」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "length",
+    "english": "length",
+    "chinese": "長度",
+    "partOfSpeech": "n.",
+    "definition": "the linear extent in space from one end to the other; the longest dimension of something that is fixed in place",
+    "explanation": "常用作名詞，表示「長度」。",
+    "exampleSentence": "In this lesson, \"length\" is used with the meaning \"the linear extent in space from one end to the other; the longest dimension of something that is fixed in place.\"",
+    "exampleTranslation": "在這堂課中，「length」使用的是「長度」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lengthen",
+    "english": "lengthen",
+    "chinese": "加長",
+    "partOfSpeech": "v.",
+    "definition": "make longer",
+    "explanation": "常用作動詞，表示「加長」。",
+    "exampleSentence": "In this lesson, \"lengthen\" is used with the meaning \"make longer.\"",
+    "exampleTranslation": "在這堂課中，「lengthen」使用的是「加長」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lengthy",
+    "english": "lengthy",
+    "chinese": "長時間的、過長的",
+    "partOfSpeech": "adj.",
+    "definition": "relatively long in duration; tediously protracted",
+    "explanation": "常用作形容詞，表示「長時間的、過長的」。",
+    "exampleSentence": "In this lesson, \"lengthy\" is used with the meaning \"relatively long in duration; tediously protracted.\"",
+    "exampleTranslation": "在這堂課中，「lengthy」使用的是「長時間的、過長的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lens",
+    "english": "lens",
+    "chinese": "鏡片",
+    "partOfSpeech": "n.",
+    "definition": "a transparent optical device used to converge or diverge transmitted light and to form images",
+    "explanation": "常用作名詞，表示「鏡片」。",
+    "exampleSentence": "In this lesson, \"lens\" is used with the meaning \"a transparent optical device used to converge or diverge transmitted light and to form images.\"",
+    "exampleTranslation": "在這堂課中，「lens」使用的是「鏡片」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "leopard",
+    "english": "leopard",
+    "chinese": "豹",
+    "partOfSpeech": "n.",
+    "definition": "large feline of African and Asian forests usually having a tawny coat with black spots",
+    "explanation": "常用作名詞，表示「豹」。",
+    "exampleSentence": "In this lesson, \"leopard\" is used with the meaning \"large feline of African and Asian forests usually having a tawny coat with black spots.\"",
+    "exampleTranslation": "在這堂課中，「leopard」使用的是「豹」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lesbian",
+    "english": "lesbian",
+    "chinese": "女同性戀者的；女同性戀",
+    "partOfSpeech": "adj./n.",
+    "definition": "of or relating to or characterized by homosexual relations between woman; a female homosexual",
+    "explanation": "常用作形容詞或名詞，表示「女同性戀者的；女同性戀」。",
+    "exampleSentence": "In this lesson, \"lesbian\" is used with the meaning \"of or relating to or characterized by homosexual relations between woman; a female homosexual.\"",
+    "exampleTranslation": "在這堂課中，「lesbian」使用的是「女同性戀者的；女同性戀」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "less",
+    "english": "less",
+    "chinese": "較少(地)",
+    "partOfSpeech": "adv./pron.",
+    "definition": "used to form the comparative of some adjectives and adverbs",
+    "explanation": "常用作副詞或代名詞，表示「較少(地)」。",
+    "exampleSentence": "In this lesson, \"less\" is used with the meaning \"used to form the comparative of some adjectives and adverbs.\"",
+    "exampleTranslation": "在這堂課中，「less」使用的是「較少(地)」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lessen",
+    "english": "lessen",
+    "chinese": "使降低、使減少",
+    "partOfSpeech": "v.",
+    "definition": "decrease in size, extent, or range",
+    "explanation": "常用作動詞，表示「使降低、使減少」。",
+    "exampleSentence": "In this lesson, \"lessen\" is used with the meaning \"decrease in size, extent, or range.\"",
+    "exampleTranslation": "在這堂課中，「lessen」使用的是「使降低、使減少」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lesser",
+    "english": "lesser",
+    "chinese": "較小的、次要的",
+    "partOfSpeech": "adj.",
+    "definition": "of less size or importance",
+    "explanation": "常用作形容詞，表示「較小的、次要的」。",
+    "exampleSentence": "In this lesson, \"lesser\" is used with the meaning \"of less size or importance.\"",
+    "exampleTranslation": "在這堂課中，「lesser」使用的是「較小的、次要的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lesson",
+    "english": "lesson",
+    "chinese": "課程",
+    "partOfSpeech": "n.",
+    "definition": "a unit of instruction",
+    "explanation": "常用作名詞，表示「課程」。",
+    "exampleSentence": "In this lesson, \"lesson\" is used with the meaning \"a unit of instruction.\"",
+    "exampleTranslation": "在這堂課中，「lesson」使用的是「課程」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lest",
+    "english": "lest",
+    "chinese": "免得、以免",
+    "partOfSpeech": "conj.",
+    "definition": "in order to prevent something undesirable from happening",
+    "explanation": "常用作連接詞，表示「免得、以免」。",
+    "exampleSentence": "The teacher showed how to use \"lest\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「lest」。",
+    "difficulty": "B2",
+    "tags": [
+      "general vocabulary",
+      "conjunction",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "let",
+    "english": "let",
+    "chinese": "讓",
+    "partOfSpeech": "v.",
+    "definition": "make it possible through a specific action or lack of action for something to happen",
+    "explanation": "常用作動詞，表示「讓」。",
+    "exampleSentence": "In this lesson, \"let\" is used with the meaning \"make it possible through a specific action or lack of action for something to happen.\"",
+    "exampleTranslation": "在這堂課中，「let」使用的是「讓」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lethal",
+    "english": "lethal",
+    "chinese": "致命的、具殺傷力的",
+    "partOfSpeech": "adj.",
+    "definition": "of an instrument of certain death",
+    "explanation": "常用作形容詞，表示「致命的、具殺傷力的」。",
+    "exampleSentence": "In this lesson, \"lethal\" is used with the meaning \"of an instrument of certain death.\"",
+    "exampleTranslation": "在這堂課中，「lethal」使用的是「致命的、具殺傷力的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "letter",
+    "english": "letter",
+    "chinese": "信",
+    "partOfSpeech": "n.",
+    "definition": "a written message addressed to a person or organization",
+    "explanation": "常用作名詞，表示「信」。",
+    "exampleSentence": "In this lesson, \"letter\" is used with the meaning \"a written message addressed to a person or organization.\"",
+    "exampleTranslation": "在這堂課中，「letter」使用的是「信」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lettuce",
+    "english": "lettuce",
+    "chinese": "萵苣",
+    "partOfSpeech": "n.",
+    "definition": "informal terms for money",
+    "explanation": "常用作名詞，表示「萵苣」。",
+    "exampleSentence": "In this lesson, \"lettuce\" is used with the meaning \"informal terms for money.\"",
+    "exampleTranslation": "在這堂課中，「lettuce」使用的是「萵苣」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "level",
+    "english": "level",
+    "chinese": "水準",
+    "partOfSpeech": "n.",
+    "definition": "a position on a scale of intensity or amount or quality",
+    "explanation": "常用作名詞，表示「水準」。",
+    "exampleSentence": "In this lesson, \"level\" is used with the meaning \"a position on a scale of intensity or amount or quality.\"",
+    "exampleTranslation": "在這堂課中，「level」使用的是「水準」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "level",
+    "english": "level",
+    "chinese": "水平的",
+    "partOfSpeech": "adj.",
+    "definition": "having a surface without slope, tilt in which no part is higher or lower than another",
+    "explanation": "常用作形容詞，表示「水平的」。",
+    "exampleSentence": "In this lesson, \"level\" is used with the meaning \"having a surface without slope, tilt in which no part is higher or lower than another.\"",
+    "exampleTranslation": "在這堂課中，「level」使用的是「水平的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lever",
+    "english": "lever",
+    "chinese": "控制桿；（用槓桿）撬動",
+    "partOfSpeech": "n./v.",
+    "definition": "a rigid bar pivoted about a fulcrum; to move or force, especially in an effort to get something open",
+    "explanation": "常用作名詞或動詞，表示「控制桿；（用槓桿）撬動」。",
+    "exampleSentence": "In this lesson, \"lever\" is used with the meaning \"a rigid bar pivoted about a fulcrum; to move or force, especially in an effort to get something open.\"",
+    "exampleTranslation": "在這堂課中，「lever」使用的是「控制桿；（用槓桿）撬動」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "levy",
+    "english": "levy",
+    "chinese": "稅款；徵稅",
+    "partOfSpeech": "n./v.",
+    "definition": "a charge imposed and collected; impose and collect",
+    "explanation": "常用作名詞或動詞，表示「稅款；徵稅」。 原表另標記為學術字彙 L10。",
+    "exampleSentence": "In this lesson, \"levy\" is used with the meaning \"a charge imposed and collected; impose and collect.\"",
+    "exampleTranslation": "在這堂課中，「levy」使用的是「稅款；徵稅」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liability",
+    "english": "liability",
+    "chinese": "（法律上對某事物的）責任",
+    "partOfSpeech": "n.",
+    "definition": "an obligation to pay money to another party",
+    "explanation": "常用作名詞，表示「（法律上對某事物的）責任」。",
+    "exampleSentence": "In this lesson, \"liability\" is used with the meaning \"an obligation to pay money to another party.\"",
+    "exampleTranslation": "在這堂課中，「liability」使用的是「（法律上對某事物的）責任」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liable",
+    "english": "liable",
+    "chinese": "可能（做某事）；負有償付責任",
+    "partOfSpeech": "adj.",
+    "definition": "likely to be affected with",
+    "explanation": "常用作形容詞，表示「可能（做某事）；負有償付責任」。",
+    "exampleSentence": "In this lesson, \"liable\" is used with the meaning \"likely to be affected with.\"",
+    "exampleTranslation": "在這堂課中，「liable」使用的是「可能（做某事）；負有償付責任」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liar",
+    "english": "liar",
+    "chinese": "撒謊者",
+    "partOfSpeech": "n.",
+    "definition": "a person who has lied or who lies repeatedly",
+    "explanation": "常用作名詞，表示「撒謊者」。",
+    "exampleSentence": "In this lesson, \"liar\" is used with the meaning \"a person who has lied or who lies repeatedly.\"",
+    "exampleTranslation": "在這堂課中，「liar」使用的是「撒謊者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "libel",
+    "english": "libel",
+    "chinese": "（文字）誹謗",
+    "partOfSpeech": "n./v.",
+    "definition": "the written statement of a plaintiff explaining the cause of action (the defamation) and any relief he seeks; print slanderous statements against",
+    "explanation": "常用作名詞或動詞，表示「（文字）誹謗」。",
+    "exampleSentence": "In this lesson, \"libel\" is used with the meaning \"the written statement of a plaintiff explaining the cause of action (the defamation) and any relief he seeks; print slanderous statements against.\"",
+    "exampleTranslation": "在這堂課中，「libel」使用的是「（文字）誹謗」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liberal",
+    "english": "liberal",
+    "chinese": "開明的、自由的；自由主義者",
+    "partOfSpeech": "adj./n.",
+    "definition": "not literal; given or giving freely; a person who favors a political philosophy of progress and reform and the protection of civil liberties",
+    "explanation": "常用作形容詞或名詞，表示「開明的、自由的；自由主義者」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"liberal\" is used with the meaning \"not literal; given or giving freely; a person who favors a political philosophy of progress and reform and the protection of civil liberties.\"",
+    "exampleTranslation": "在這堂課中，「liberal」使用的是「開明的、自由的；自由主義者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liberalize",
+    "english": "liberalize",
+    "chinese": "使自由化、放寬對…的限制",
+    "partOfSpeech": "v.",
+    "definition": "make liberal or more liberal, of laws and rules",
+    "explanation": "常用作動詞，表示「使自由化、放寬對…的限制」。",
+    "exampleSentence": "In this lesson, \"liberalize\" is used with the meaning \"make liberal or more liberal, of laws and rules.\"",
+    "exampleTranslation": "在這堂課中，「liberalize」使用的是「使自由化、放寬對…的限制」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liberate",
+    "english": "liberate",
+    "chinese": "解放",
+    "partOfSpeech": "v.",
+    "definition": "grant freedom to; free from confinement",
+    "explanation": "常用作動詞，表示「解放」。",
+    "exampleSentence": "In this lesson, \"liberate\" is used with the meaning \"grant freedom to; free from confinement.\"",
+    "exampleTranslation": "在這堂課中，「liberate」使用的是「解放」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liberation",
+    "english": "liberation",
+    "chinese": "解放",
+    "partOfSpeech": "n.",
+    "definition": "the act of liberating someone or something",
+    "explanation": "常用作名詞，表示「解放」。",
+    "exampleSentence": "In this lesson, \"liberation\" is used with the meaning \"the act of liberating someone or something.\"",
+    "exampleTranslation": "在這堂課中，「liberation」使用的是「解放」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liberty",
+    "english": "liberty",
+    "chinese": "自由",
+    "partOfSpeech": "n.",
+    "definition": "freedom of choice",
+    "explanation": "常用作名詞，表示「自由」。",
+    "exampleSentence": "In this lesson, \"liberty\" is used with the meaning \"freedom of choice.\"",
+    "exampleTranslation": "在這堂課中，「liberty」使用的是「自由」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "librarian",
+    "english": "librarian",
+    "chinese": "圖書館員",
+    "partOfSpeech": "n.",
+    "definition": "a professional person trained in library science and engaged in library services",
+    "explanation": "常用作名詞，表示「圖書館員」。",
+    "exampleSentence": "In this lesson, \"librarian\" is used with the meaning \"a professional person trained in library science and engaged in library services.\"",
+    "exampleTranslation": "在這堂課中，「librarian」使用的是「圖書館員」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "library",
+    "english": "library",
+    "chinese": "圖書館",
+    "partOfSpeech": "n.",
+    "definition": "a room where books are kept",
+    "explanation": "常用作名詞，表示「圖書館」。",
+    "exampleSentence": "In this lesson, \"library\" is used with the meaning \"a room where books are kept.\"",
+    "exampleTranslation": "在這堂課中，「library」使用的是「圖書館」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "license",
+    "english": "license",
+    "chinese": "發許可證；執照",
+    "partOfSpeech": "v./n.",
+    "definition": "authorize officially; a legal document giving official permission to do something",
+    "explanation": "常用作動詞或名詞，表示「發許可證；執照」。 特殊用法：英式英語通常以 licence 作名詞、license 作動詞；美式英語兩者皆拼作 license。",
+    "exampleSentence": "In this lesson, \"license\" is used with the meaning \"authorize officially; a legal document giving official permission to do something.\"",
+    "exampleTranslation": "在這堂課中，「license」使用的是「發許可證；執照」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "society",
+      "verb",
+      "GEPT intermediate",
+      "special usage",
+      "British English",
+      "American English",
+      "spelling"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lick",
+    "english": "lick",
+    "chinese": "舔",
+    "partOfSpeech": "v./n.",
+    "definition": "pass the tongue over; touching with the tongue",
+    "explanation": "常用作動詞或名詞，表示「舔」。",
+    "exampleSentence": "In this lesson, \"lick\" is used with the meaning \"pass the tongue over; touching with the tongue.\"",
+    "exampleTranslation": "在這堂課中，「lick」使用的是「舔」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lid",
+    "english": "lid",
+    "chinese": "蓋子；眼瞼",
+    "partOfSpeech": "n.",
+    "definition": "either of two folds of skin that can be moved to cover or open the eye",
+    "explanation": "常用作名詞，表示「蓋子；眼瞼」。",
+    "exampleSentence": "In this lesson, \"lid\" is used with the meaning \"either of two folds of skin that can be moved to cover or open the eye.\"",
+    "exampleTranslation": "在這堂課中，「lid」使用的是「蓋子；眼瞼」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "body",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lie",
+    "english": "lie",
+    "chinese": "躺下、橫臥、擺放",
+    "partOfSpeech": "v.",
+    "definition": "be located or situated somewhere; occupy a certain position",
+    "explanation": "常用作動詞，表示「躺下、橫臥、擺放」。",
+    "exampleSentence": "In this lesson, \"lie\" is used with the meaning \"be located or situated somewhere; occupy a certain position.\"",
+    "exampleTranslation": "在這堂課中，「lie」使用的是「躺下、橫臥、擺放」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lie",
+    "english": "lie",
+    "chinese": "謊言；說謊",
+    "partOfSpeech": "n./v.",
+    "definition": "a statement that deviates from or perverts the truth; be lying, be prostrate; be in a horizontal position",
+    "explanation": "常用作名詞或動詞，表示「謊言；說謊」。",
+    "exampleSentence": "In this lesson, \"lie\" is used with the meaning \"a statement that deviates from or perverts the truth; be lying, be prostrate; be in a horizontal position.\"",
+    "exampleTranslation": "在這堂課中，「lie」使用的是「謊言；說謊」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lieutenant",
+    "english": "lieutenant",
+    "chinese": "中尉、上尉",
+    "partOfSpeech": "n.",
+    "definition": "a commissioned military officer",
+    "explanation": "常用作名詞，表示「中尉、上尉」。",
+    "exampleSentence": "In this lesson, \"lieutenant\" is used with the meaning \"a commissioned military officer.\"",
+    "exampleTranslation": "在這堂課中，「lieutenant」使用的是「中尉、上尉」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "life",
+    "english": "life",
+    "chinese": "生命、生活",
+    "partOfSpeech": "n.",
+    "definition": "the condition of living or the state of being alive; the experience of being alive; the course of human events and activities",
+    "explanation": "常用作名詞，表示「生命、生活」。",
+    "exampleSentence": "In this lesson, \"life\" is used with the meaning \"the condition of living or the state of being alive; the experience of being alive; the course of human events and activities.\"",
+    "exampleTranslation": "在這堂課中，「life」使用的是「生命、生活」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lifeboat",
+    "english": "lifeboat",
+    "chinese": "救生船",
+    "partOfSpeech": "n.",
+    "definition": "a strong sea boat designed to rescue people from a sinking ship",
+    "explanation": "常用作名詞，表示「救生船」。",
+    "exampleSentence": "In this lesson, \"lifeboat\" is used with the meaning \"a strong sea boat designed to rescue people from a sinking ship.\"",
+    "exampleTranslation": "在這堂課中，「lifeboat」使用的是「救生船」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lifeguard",
+    "english": "lifeguard",
+    "chinese": "救生員",
+    "partOfSpeech": "n.",
+    "definition": "an attendant employed at a beach or pool to protect swimmers from accidents",
+    "explanation": "常用作名詞，表示「救生員」。",
+    "exampleSentence": "In this lesson, \"lifeguard\" is used with the meaning \"an attendant employed at a beach or pool to protect swimmers from accidents.\"",
+    "exampleTranslation": "在這堂課中，「lifeguard」使用的是「救生員」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lifelong",
+    "english": "lifelong",
+    "chinese": "終身的、畢生的",
+    "partOfSpeech": "adj.",
+    "definition": "continuing through life",
+    "explanation": "常用作形容詞，表示「終身的、畢生的」。",
+    "exampleSentence": "In this lesson, \"lifelong\" is used with the meaning \"continuing through life.\"",
+    "exampleTranslation": "在這堂課中，「lifelong」使用的是「終身的、畢生的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lifestyle",
+    "english": "lifestyle",
+    "chinese": "生活方式",
+    "partOfSpeech": "n.",
+    "definition": "a manner of living that reflects the person's values and attitudes",
+    "explanation": "常用作名詞，表示「生活方式」。",
+    "exampleSentence": "In this lesson, \"lifestyle\" is used with the meaning \"a manner of living that reflects the person's values and attitudes.\"",
+    "exampleTranslation": "在這堂課中，「lifestyle」使用的是「生活方式」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lifetime",
+    "english": "lifetime",
+    "chinese": "一生",
+    "partOfSpeech": "n.",
+    "definition": "the period during which something is functional (as between birth and death)",
+    "explanation": "常用作名詞，表示「一生」。",
+    "exampleSentence": "In this lesson, \"lifetime\" is used with the meaning \"the period during which something is functional (as between birth and death).\"",
+    "exampleTranslation": "在這堂課中，「lifetime」使用的是「一生」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "time",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lift",
+    "english": "lift",
+    "chinese": "舉起",
+    "partOfSpeech": "v.",
+    "definition": "raise or haul up with or as if with mechanical help",
+    "explanation": "常用作動詞，表示「舉起」。",
+    "exampleSentence": "In this lesson, \"lift\" is used with the meaning \"raise or haul up with or as if with mechanical help.\"",
+    "exampleTranslation": "在這堂課中，「lift」使用的是「舉起」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lift",
+    "english": "lift",
+    "chinese": "舉、順道搭載",
+    "partOfSpeech": "n.",
+    "definition": "the act of raising something",
+    "explanation": "常用作名詞，表示「舉、順道搭載」。",
+    "exampleSentence": "In this lesson, \"lift\" is used with the meaning \"the act of raising something.\"",
+    "exampleTranslation": "在這堂課中，「lift」使用的是「舉、順道搭載」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "light",
+    "english": "light",
+    "chinese": "光、燈；點燃、照亮；明亮的",
+    "partOfSpeech": "n./v./adj.",
+    "definition": "electromagnetic radiation that can produce a visual sensation; to come to rest, settle; of comparatively little physical weight or density",
+    "explanation": "常用作名詞、動詞或形容詞，表示「光、燈；點燃、照亮；明亮的」。",
+    "exampleSentence": "In this lesson, \"light\" is used with the meaning \"electromagnetic radiation that can produce a visual sensation; to come to rest, settle; of comparatively little physical weight or density.\"",
+    "exampleTranslation": "在這堂課中，「light」使用的是「光、燈；點燃、照亮；明亮的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "phenomena",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "light",
+    "english": "light",
+    "chinese": "輕(便)、明亮、(顏色)淺、少量",
+    "partOfSpeech": "adj./adv.",
+    "definition": "not having atomic weight greater than average; pronounced with little or no stress; with few burdens",
+    "explanation": "常用作形容詞或副詞，表示「輕(便)、明亮、(顏色)淺、少量」。",
+    "exampleSentence": "In this lesson, \"light\" is used with the meaning \"not having atomic weight greater than average; pronounced with little or no stress; with few burdens.\"",
+    "exampleTranslation": "在這堂課中，「light」使用的是「輕(便)、明亮、(顏色)淺、少量」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lighten",
+    "english": "lighten",
+    "chinese": "變亮、照亮；減輕",
+    "partOfSpeech": "v.",
+    "definition": "make more cheerful through the use of color; become more cheerful; alleviate or remove (pressure or stress) or make less oppressive",
+    "explanation": "常用作動詞，表示「變亮、照亮；減輕」。",
+    "exampleSentence": "In this lesson, \"lighten\" is used with the meaning \"make more cheerful through the use of color; become more cheerful; alleviate or remove (pressure or stress) or make less oppressive.\"",
+    "exampleTranslation": "在這堂課中，「lighten」使用的是「變亮、照亮；減輕」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lighthouse",
+    "english": "lighthouse",
+    "chinese": "燈塔",
+    "partOfSpeech": "n.",
+    "definition": "a tower with a light that gives warning of shoals to passing ships",
+    "explanation": "常用作名詞，表示「燈塔」。",
+    "exampleSentence": "In this lesson, \"lighthouse\" is used with the meaning \"a tower with a light that gives warning of shoals to passing ships.\"",
+    "exampleTranslation": "在這堂課中，「lighthouse」使用的是「燈塔」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lighting",
+    "english": "lighting",
+    "chinese": "照明設備、光線、燈光",
+    "partOfSpeech": "n.",
+    "definition": "having abundant light or illumination",
+    "explanation": "常用作名詞，表示「照明設備、光線、燈光」。",
+    "exampleSentence": "In this lesson, \"lighting\" is used with the meaning \"having abundant light or illumination.\"",
+    "exampleTranslation": "在這堂課中，「lighting」使用的是「照明設備、光線、燈光」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lightning",
+    "english": "lightning",
+    "chinese": "閃電",
+    "partOfSpeech": "n.",
+    "definition": "abrupt electric discharge from cloud to cloud or from cloud to earth accompanied by the emission of light",
+    "explanation": "常用作名詞，表示「閃電」。",
+    "exampleSentence": "In this lesson, \"lightning\" is used with the meaning \"abrupt electric discharge from cloud to cloud or from cloud to earth accompanied by the emission of light.\"",
+    "exampleTranslation": "在這堂課中，「lightning」使用的是「閃電」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "phenomena",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lightweight",
+    "english": "lightweight",
+    "chinese": "輕量的；輕量級拳擊手、無影響力的人",
+    "partOfSpeech": "adj./n.",
+    "definition": "weighing relatively little compared with another item or object of similar use; a professional boxer who weighs between 131 and 135 pounds",
+    "explanation": "常用作形容詞或名詞，表示「輕量的；輕量級拳擊手、無影響力的人」。",
+    "exampleSentence": "In this lesson, \"lightweight\" is used with the meaning \"weighing relatively little compared with another item or object of similar use; a professional boxer who weighs between 131 and 135 pounds.\"",
+    "exampleTranslation": "在這堂課中，「lightweight」使用的是「輕量的；輕量級拳擊手、無影響力的人」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "like",
+    "english": "like",
+    "chinese": "像、如",
+    "partOfSpeech": "prep.",
+    "definition": "similar to or in the same manner as someone or something",
+    "explanation": "常用作介系詞，表示「像、如」。",
+    "exampleSentence": "The teacher showed how to use \"like\" correctly in a sentence.",
+    "exampleTranslation": "老師示範了如何在句子中正確使用「like」。",
+    "difficulty": "A2",
+    "tags": [
+      "general vocabulary",
+      "preposition",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "like",
+    "english": "like",
+    "chinese": "喜歡、想要",
+    "partOfSpeech": "v.",
+    "definition": "prefer or wish to do something; find enjoyable or agreeable",
+    "explanation": "常用作動詞，表示「喜歡、想要」。",
+    "exampleSentence": "In this lesson, \"like\" is used with the meaning \"prefer or wish to do something; find enjoyable or agreeable.\"",
+    "exampleTranslation": "在這堂課中，「like」使用的是「喜歡、想要」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "likelihood",
+    "english": "likelihood",
+    "chinese": "可能、可能性",
+    "partOfSpeech": "n.",
+    "definition": "the probability of a specified outcome",
+    "explanation": "常用作名詞，表示「可能、可能性」。",
+    "exampleSentence": "In this lesson, \"likelihood\" is used with the meaning \"the probability of a specified outcome.\"",
+    "exampleTranslation": "在這堂課中，「likelihood」使用的是「可能、可能性」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "likely",
+    "english": "likely",
+    "chinese": "很可能",
+    "partOfSpeech": "adj./adv.",
+    "definition": "has a good chance of being the case or of coming about; with considerable certainty; without much doubt",
+    "explanation": "常用作形容詞或副詞，表示「很可能」。",
+    "exampleSentence": "In this lesson, \"likely\" is used with the meaning \"has a good chance of being the case or of coming about; with considerable certainty; without much doubt.\"",
+    "exampleTranslation": "在這堂課中，「likely」使用的是「很可能」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "likewise",
+    "english": "likewise",
+    "chinese": "同樣地、類似地、也",
+    "partOfSpeech": "adv.",
+    "definition": "in addition; equally",
+    "explanation": "常用作副詞，表示「同樣地、類似地、也」。 原表另標記為學術字彙 L10。",
+    "exampleSentence": "In this lesson, \"likewise\" is used with the meaning \"in addition; equally.\"",
+    "exampleTranslation": "在這堂課中，「likewise」使用的是「同樣地、類似地、也」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lily",
+    "english": "lily",
+    "chinese": "百合花",
+    "partOfSpeech": "n.",
+    "definition": "any liliaceous plant of the genus Lilium having showy pendulous flowers",
+    "explanation": "常用作名詞，表示「百合花」。",
+    "exampleSentence": "In this lesson, \"lily\" is used with the meaning \"any liliaceous plant of the genus Lilium having showy pendulous flowers.\"",
+    "exampleTranslation": "在這堂課中，「lily」使用的是「百合花」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "limb",
+    "english": "limb",
+    "chinese": "肢、臂、大樹枝",
+    "partOfSpeech": "n.",
+    "definition": "any of the main branches arising from the trunk or a bough of a tree",
+    "explanation": "常用作名詞，表示「肢、臂、大樹枝」。",
+    "exampleSentence": "In this lesson, \"limb\" is used with the meaning \"any of the main branches arising from the trunk or a bough of a tree.\"",
+    "exampleTranslation": "在這堂課中，「limb」使用的是「肢、臂、大樹枝」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lime",
+    "english": "lime",
+    "chinese": "酸橙、萊姆",
+    "partOfSpeech": "n.",
+    "definition": "a caustic substance produced by heating limestone",
+    "explanation": "常用作名詞，表示「酸橙、萊姆」。",
+    "exampleSentence": "In this lesson, \"lime\" is used with the meaning \"a caustic substance produced by heating limestone.\"",
+    "exampleTranslation": "在這堂課中，「lime」使用的是「酸橙、萊姆」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "limit",
+    "english": "limit",
+    "chinese": "限制",
+    "partOfSpeech": "v./n.",
+    "definition": "place limits on (extent or amount or access); the greatest amount of something that is possible or allowed",
+    "explanation": "常用作動詞或名詞，表示「限制」。",
+    "exampleSentence": "In this lesson, \"limit\" is used with the meaning \"place limits on (extent or amount or access); the greatest amount of something that is possible or allowed.\"",
+    "exampleTranslation": "在這堂課中，「limit」使用的是「限制」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "change",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "limitation",
+    "english": "limitation",
+    "chinese": "限制",
+    "partOfSpeech": "n.",
+    "definition": "a principle that limits the extent of something",
+    "explanation": "常用作名詞，表示「限制」。",
+    "exampleSentence": "In this lesson, \"limitation\" is used with the meaning \"a principle that limits the extent of something.\"",
+    "exampleTranslation": "在這堂課中，「limitation」使用的是「限制」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "limousine",
+    "english": "limousine",
+    "chinese": "豪華轎車",
+    "partOfSpeech": "n.",
+    "definition": "large luxurious car; usually driven by a chauffeur",
+    "explanation": "常用作名詞，表示「豪華轎車」。 特殊用法：原表列出的相關形式、同義表達或替代寫法為 limo。",
+    "exampleSentence": "In this lesson, \"limousine\" is used with the meaning \"large luxurious car; usually driven by a chauffeur.\"",
+    "exampleTranslation": "在這堂課中，「limousine」使用的是「豪華轎車」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate",
+      "special usage"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "limp",
+    "english": "limp",
+    "chinese": "跛行",
+    "partOfSpeech": "v./n.",
+    "definition": "walk impeded by some physical limitation or injury; the uneven manner of walking that results from an injured leg",
+    "explanation": "常用作動詞或名詞，表示「跛行」。",
+    "exampleSentence": "In this lesson, \"limp\" is used with the meaning \"walk impeded by some physical limitation or injury; the uneven manner of walking that results from an injured leg.\"",
+    "exampleTranslation": "在這堂課中，「limp」使用的是「跛行」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "movement",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "limp",
+    "english": "limp",
+    "chinese": "無力的、無精神的",
+    "partOfSpeech": "adj.",
+    "definition": "without energy or will",
+    "explanation": "常用作形容詞，表示「無力的、無精神的」。",
+    "exampleSentence": "In this lesson, \"limp\" is used with the meaning \"without energy or will.\"",
+    "exampleTranslation": "在這堂課中，「limp」使用的是「無力的、無精神的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "line",
+    "english": "line",
+    "chinese": "行列；排隊",
+    "partOfSpeech": "n./v.",
+    "definition": "a succession of notes forming a distinctive sequence; be in line with; form a line along",
+    "explanation": "常用作名詞或動詞，表示「行列；排隊」。",
+    "exampleSentence": "In this lesson, \"line\" is used with the meaning \"a succession of notes forming a distinctive sequence; be in line with; form a line along.\"",
+    "exampleTranslation": "在這堂課中，「line」使用的是「行列；排隊」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "linear",
+    "english": "linear",
+    "chinese": "直線的、線性的",
+    "partOfSpeech": "adj.",
+    "definition": "designating or involving an equation whose terms are of the first degree",
+    "explanation": "常用作形容詞，表示「直線的、線性的」。",
+    "exampleSentence": "In this lesson, \"linear\" is used with the meaning \"designating or involving an equation whose terms are of the first degree.\"",
+    "exampleTranslation": "在這堂課中，「linear」使用的是「直線的、線性的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "linen",
+    "english": "linen",
+    "chinese": "亞麻布",
+    "partOfSpeech": "n.",
+    "definition": "a fabric woven with fibers from the flax plant",
+    "explanation": "常用作名詞，表示「亞麻布」。",
+    "exampleSentence": "In this lesson, \"linen\" is used with the meaning \"a fabric woven with fibers from the flax plant.\"",
+    "exampleTranslation": "在這堂課中，「linen」使用的是「亞麻布」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liner",
+    "english": "liner",
+    "chinese": "郵輪、襯裡",
+    "partOfSpeech": "n.",
+    "definition": "a protective covering that protects an inside surface; a piece of cloth that is used as the inside surface of a garment",
+    "explanation": "常用作名詞，表示「郵輪、襯裡」。",
+    "exampleSentence": "In this lesson, \"liner\" is used with the meaning \"a protective covering that protects an inside surface; a piece of cloth that is used as the inside surface of a garment.\"",
+    "exampleTranslation": "在這堂課中，「liner」使用的是「郵輪、襯裡」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lineup",
+    "english": "lineup",
+    "chinese": "陣容、節目安排",
+    "partOfSpeech": "n.",
+    "definition": "a list of batters in the order in which they will bat",
+    "explanation": "常用作名詞，表示「陣容、節目安排」。",
+    "exampleSentence": "In this lesson, \"lineup\" is used with the meaning \"a list of batters in the order in which they will bat.\"",
+    "exampleTranslation": "在這堂課中，「lineup」使用的是「陣容、節目安排」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "linger",
+    "english": "linger",
+    "chinese": "繼續存留",
+    "partOfSpeech": "v.",
+    "definition": "remain present although waning or gradually dying",
+    "explanation": "常用作動詞，表示「繼續存留」。",
+    "exampleSentence": "In this lesson, \"linger\" is used with the meaning \"remain present although waning or gradually dying.\"",
+    "exampleTranslation": "在這堂課中，「linger」使用的是「繼續存留」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "linguist",
+    "english": "linguist",
+    "chinese": "通曉外語的人、語言學家",
+    "partOfSpeech": "n.",
+    "definition": "a specialist in linguistics",
+    "explanation": "常用作名詞，表示「通曉外語的人、語言學家」。",
+    "exampleSentence": "In this lesson, \"linguist\" is used with the meaning \"a specialist in linguistics.\"",
+    "exampleTranslation": "在這堂課中，「linguist」使用的是「通曉外語的人、語言學家」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lining",
+    "english": "lining",
+    "chinese": "內襯、襯裡",
+    "partOfSpeech": "n.",
+    "definition": "a protective covering that protects an inside surface; a piece of cloth that is used as the inside surface of a garment",
+    "explanation": "常用作名詞，表示「內襯、襯裡」。",
+    "exampleSentence": "In this lesson, \"lining\" is used with the meaning \"a protective covering that protects an inside surface; a piece of cloth that is used as the inside surface of a garment.\"",
+    "exampleTranslation": "在這堂課中，「lining」使用的是「內襯、襯裡」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "link",
+    "english": "link",
+    "chinese": "連結",
+    "partOfSpeech": "n./v.",
+    "definition": "the means of connection between things linked in series; make a logical or causal connection",
+    "explanation": "常用作名詞或動詞，表示「連結」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"link\" is used with the meaning \"the means of connection between things linked in series; make a logical or causal connection.\"",
+    "exampleTranslation": "在這堂課中，「link」使用的是「連結」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "relationships",
+      "noun",
+      "GEPT elementary",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lion",
+    "english": "lion",
+    "chinese": "獅子",
+    "partOfSpeech": "n.",
+    "definition": "large gregarious predatory feline of Africa and India having a tawny coat with a shaggy mane in the male",
+    "explanation": "常用作名詞，表示「獅子」。",
+    "exampleSentence": "In this lesson, \"lion\" is used with the meaning \"large gregarious predatory feline of Africa and India having a tawny coat with a shaggy mane in the male.\"",
+    "exampleTranslation": "在這堂課中，「lion」使用的是「獅子」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lip",
+    "english": "lip",
+    "chinese": "唇",
+    "partOfSpeech": "n.",
+    "definition": "either of the two parts of a bilabiate corolla or calyx",
+    "explanation": "常用作名詞，表示「唇」。",
+    "exampleSentence": "In this lesson, \"lip\" is used with the meaning \"either of the two parts of a bilabiate corolla or calyx.\"",
+    "exampleTranslation": "在這堂課中，「lip」使用的是「唇」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "plants",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lipstick",
+    "english": "lipstick",
+    "chinese": "口紅",
+    "partOfSpeech": "n.",
+    "definition": "makeup that is used to color the lips",
+    "explanation": "常用作名詞，表示「口紅」。",
+    "exampleSentence": "In this lesson, \"lipstick\" is used with the meaning \"makeup that is used to color the lips.\"",
+    "exampleTranslation": "在這堂課中，「lipstick」使用的是「口紅」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liquid",
+    "english": "liquid",
+    "chinese": "液體；液態的、流動的",
+    "partOfSpeech": "n./adj.",
+    "definition": "fluid matter having no fixed shape but a fixed volume; smooth and unconstrained in movement; in cash or easily convertible to cash",
+    "explanation": "常用作名詞或形容詞，表示「液體；液態的、流動的」。",
+    "exampleSentence": "In this lesson, \"liquid\" is used with the meaning \"fluid matter having no fixed shape but a fixed volume; smooth and unconstrained in movement; in cash or easily convertible to cash.\"",
+    "exampleTranslation": "在這堂課中，「liquid」使用的是「液體；液態的、流動的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liquor",
+    "english": "liquor",
+    "chinese": "酒精飲料、烈酒",
+    "partOfSpeech": "n.",
+    "definition": "an alcoholic beverage that is distilled rather than fermented",
+    "explanation": "常用作名詞，表示「酒精飲料、烈酒」。 特殊用法：英式英語的相關形式或拼法為 spirits (British English)。",
+    "exampleSentence": "In this lesson, \"liquor\" is used with the meaning \"an alcoholic beverage that is distilled rather than fermented.\"",
+    "exampleTranslation": "在這堂課中，「liquor」使用的是「酒精飲料、烈酒」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT intermediate",
+      "special usage",
+      "British English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "list",
+    "english": "list",
+    "chinese": "名單；列入名單",
+    "partOfSpeech": "n./v.",
+    "definition": "a database containing an ordered array of items (names or topics); give or make a list of; name individually; give the names of",
+    "explanation": "常用作名詞或動詞，表示「名單；列入名單」。",
+    "exampleSentence": "In this lesson, \"list\" is used with the meaning \"a database containing an ordered array of items (names or topics); give or make a list of; name individually; give the names of.\"",
+    "exampleTranslation": "在這堂課中，「list」使用的是「名單；列入名單」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "listen",
+    "english": "listen",
+    "chinese": "聽",
+    "partOfSpeech": "v.",
+    "definition": "listen and pay attention",
+    "explanation": "常用作動詞，表示「聽」。",
+    "exampleSentence": "In this lesson, \"listen\" is used with the meaning \"listen and pay attention.\"",
+    "exampleTranslation": "在這堂課中，「listen」使用的是「聽」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "listener",
+    "english": "listener",
+    "chinese": "聽者",
+    "partOfSpeech": "n.",
+    "definition": "someone who listens attentively",
+    "explanation": "常用作名詞，表示「聽者」。",
+    "exampleSentence": "In this lesson, \"listener\" is used with the meaning \"someone who listens attentively.\"",
+    "exampleTranslation": "在這堂課中，「listener」使用的是「聽者」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "people",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liter",
+    "english": "liter",
+    "chinese": "公升",
+    "partOfSpeech": "n.",
+    "definition": "a metric unit of capacity, formerly defined as the volume of one kilogram of pure water under standard conditions; now equal to 1,000 cubic centimeters (or approximately 1.75 pints)",
+    "explanation": "常用作名詞，表示「公升」。 特殊用法：英式英語的相關形式或拼法為 litre (British English)。",
+    "exampleSentence": "In this lesson, \"liter\" is used with the meaning \"a metric unit of capacity, formerly defined as the volume of one kilogram of pure water under standard conditions; now equal to 1,000 cubic….\"",
+    "exampleTranslation": "在這堂課中，「liter」使用的是「公升」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "quantity",
+      "noun",
+      "GEPT elementary",
+      "special usage",
+      "British English"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "literacy",
+    "english": "literacy",
+    "chinese": "讀寫能力",
+    "partOfSpeech": "n.",
+    "definition": "the ability to read and write",
+    "explanation": "常用作名詞，表示「讀寫能力」。",
+    "exampleSentence": "In this lesson, \"literacy\" is used with the meaning \"the ability to read and write.\"",
+    "exampleTranslation": "在這堂課中，「literacy」使用的是「讀寫能力」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "literal",
+    "english": "literal",
+    "chinese": "字面意義的、缺乏想像力的",
+    "partOfSpeech": "adj.",
+    "definition": "being or reflecting the essential or genuine character of something",
+    "explanation": "常用作形容詞，表示「字面意義的、缺乏想像力的」。",
+    "exampleSentence": "In this lesson, \"literal\" is used with the meaning \"being or reflecting the essential or genuine character of something.\"",
+    "exampleTranslation": "在這堂課中，「literal」使用的是「字面意義的、缺乏想像力的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "literally",
+    "english": "literally",
+    "chinese": "字面上、確實地",
+    "partOfSpeech": "adv.",
+    "definition": "in a literal sense",
+    "explanation": "常用作副詞，表示「字面上、確實地」。",
+    "exampleSentence": "In this lesson, \"literally\" is used with the meaning \"in a literal sense.\"",
+    "exampleTranslation": "在這堂課中，「literally」使用的是「字面上、確實地」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "adverbs",
+      "adverb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "literary",
+    "english": "literary",
+    "chinese": "文學的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to or characteristic of literature",
+    "explanation": "常用作形容詞，表示「文學的」。",
+    "exampleSentence": "In this lesson, \"literary\" is used with the meaning \"of or relating to or characteristic of literature.\"",
+    "exampleTranslation": "在這堂課中，「literary」使用的是「文學的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "literate",
+    "english": "literate",
+    "chinese": "有讀寫能力的、有文化的",
+    "partOfSpeech": "adj.",
+    "definition": "able to read and write",
+    "explanation": "常用作形容詞，表示「有讀寫能力的、有文化的」。",
+    "exampleSentence": "In this lesson, \"literate\" is used with the meaning \"able to read and write.\"",
+    "exampleTranslation": "在這堂課中，「literate」使用的是「有讀寫能力的、有文化的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "literature",
+    "english": "literature",
+    "chinese": "文學",
+    "partOfSpeech": "n.",
+    "definition": "creative writing of recognized artistic value",
+    "explanation": "常用作名詞，表示「文學」。",
+    "exampleSentence": "In this lesson, \"literature\" is used with the meaning \"creative writing of recognized artistic value.\"",
+    "exampleTranslation": "在這堂課中，「literature」使用的是「文學」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "litter",
+    "english": "litter",
+    "chinese": "垃圾；亂扔、使凌亂",
+    "partOfSpeech": "n./v.",
+    "definition": "rubbish carelessly dropped or left about (especially in public places); strew",
+    "explanation": "常用作名詞或動詞，表示「垃圾；亂扔、使凌亂」。",
+    "exampleSentence": "In this lesson, \"litter\" is used with the meaning \"rubbish carelessly dropped or left about (especially in public places); strew.\"",
+    "exampleTranslation": "在這堂課中，「litter」使用的是「垃圾；亂扔、使凌亂」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "little",
+    "english": "little",
+    "chinese": "小的；少",
+    "partOfSpeech": "adj./pron./adv.",
+    "definition": "small and of little importance; not much",
+    "explanation": "常用作形容詞、代名詞或副詞，表示「小的；少」。",
+    "exampleSentence": "In this lesson, \"little\" is used with the meaning \"small and of little importance; not much.\"",
+    "exampleTranslation": "在這堂課中，「little」使用的是「小的；少」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "live",
+    "english": "live",
+    "chinese": "實況的、現場演出的、活的",
+    "partOfSpeech": "adj.",
+    "definition": "actually being performed at the time of hearing or viewing",
+    "explanation": "常用作形容詞，表示「實況的、現場演出的、活的」。",
+    "exampleSentence": "In this lesson, \"live\" is used with the meaning \"actually being performed at the time of hearing or viewing.\"",
+    "exampleTranslation": "在這堂課中，「live」使用的是「實況的、現場演出的、活的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "live",
+    "english": "live",
+    "chinese": "活",
+    "partOfSpeech": "v.",
+    "definition": "be an inhabitant of or reside in",
+    "explanation": "常用作動詞，表示「活」。",
+    "exampleSentence": "In this lesson, \"live\" is used with the meaning \"be an inhabitant of or reside in.\"",
+    "exampleTranslation": "在這堂課中，「live」使用的是「活」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "live-in",
+    "english": "live-in",
+    "chinese": "住在工作場所的、未婚同居者",
+    "partOfSpeech": "adj.",
+    "definition": "living at the place where one works, or living with a partner without being married",
+    "explanation": "常用作形容詞，表示「住在工作場所的、未婚同居者」。",
+    "exampleSentence": "In this lesson, \"live-in\" is used with the meaning \"living at the place where one works, or living with a partner without being married.\"",
+    "exampleTranslation": "在這堂課中，「live-in」使用的是「住在工作場所的、未婚同居者」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "general vocabulary",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lively",
+    "english": "lively",
+    "chinese": "精力充沛的",
+    "partOfSpeech": "adj.",
+    "definition": "quick and energetic",
+    "explanation": "常用作形容詞，表示「精力充沛的」。",
+    "exampleSentence": "In this lesson, \"lively\" is used with the meaning \"quick and energetic.\"",
+    "exampleTranslation": "在這堂課中，「lively」使用的是「精力充沛的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "liver",
+    "english": "liver",
+    "chinese": "肝臟",
+    "partOfSpeech": "n.",
+    "definition": "large and complicated reddish-brown glandular organ located in the upper right portion of the abdominal cavity; secretes bile and functions in metabolism of protein and carbohydrate and fat; synthesizes substances involved in the clotting…",
+    "explanation": "常用作名詞，表示「肝臟」。",
+    "exampleSentence": "In this lesson, \"liver\" is used with the meaning \"large and complicated reddish-brown glandular organ located in the upper right portion of the abdominal cavity; secretes bile and functions in….\"",
+    "exampleTranslation": "在這堂課中，「liver」使用的是「肝臟」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "body",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "livestock",
+    "english": "livestock",
+    "chinese": "牲畜、家畜",
+    "partOfSpeech": "n.",
+    "definition": "any animals kept for use or profit",
+    "explanation": "常用作名詞，表示「牲畜、家畜」。",
+    "exampleSentence": "In this lesson, \"livestock\" is used with the meaning \"any animals kept for use or profit.\"",
+    "exampleTranslation": "在這堂課中，「livestock」使用的是「牲畜、家畜」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "living",
+    "english": "living",
+    "chinese": "生計、收入；活著的、在使用的",
+    "partOfSpeech": "n./adj.",
+    "definition": "the financial means whereby one lives; pertaining to living persons",
+    "explanation": "常用作名詞或形容詞，表示「生計、收入；活著的、在使用的」。",
+    "exampleSentence": "In this lesson, \"living\" is used with the meaning \"the financial means whereby one lives; pertaining to living persons.\"",
+    "exampleTranslation": "在這堂課中，「living」使用的是「生計、收入；活著的、在使用的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "living room",
+    "english": "living room",
+    "chinese": "客廳",
+    "partOfSpeech": "n.",
+    "definition": "a room in a private house or establishment where people can sit and talk and relax",
+    "explanation": "常用作名詞，表示「客廳」。",
+    "exampleSentence": "In this lesson, \"living room\" is used with the meaning \"a room in a private house or establishment where people can sit and talk and relax.\"",
+    "exampleTranslation": "在這堂課中，「living room」使用的是「客廳」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lizard",
+    "english": "lizard",
+    "chinese": "蜥蜴",
+    "partOfSpeech": "n.",
+    "definition": "relatively long-bodied reptile with usually two pairs of legs and a tapering tail",
+    "explanation": "常用作名詞，表示「蜥蜴」。",
+    "exampleSentence": "In this lesson, \"lizard\" is used with the meaning \"relatively long-bodied reptile with usually two pairs of legs and a tapering tail.\"",
+    "exampleTranslation": "在這堂課中，「lizard」使用的是「蜥蜴」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "llama",
+    "english": "llama",
+    "chinese": "美洲駝",
+    "partOfSpeech": "n.",
+    "definition": "wild or domesticated South American cud-chewing animal related to camels but smaller and lacking a hump",
+    "explanation": "常用作名詞，表示「美洲駝」。",
+    "exampleSentence": "In this lesson, \"llama\" is used with the meaning \"wild or domesticated South American cud-chewing animal related to camels but smaller and lacking a hump.\"",
+    "exampleTranslation": "在這堂課中，「llama」使用的是「美洲駝」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "load",
+    "english": "load",
+    "chinese": "負載（量）；裝載",
+    "partOfSpeech": "n./v.",
+    "definition": "weight to be borne or conveyed; fill or place a load on",
+    "explanation": "常用作名詞或動詞，表示「負載（量）；裝載」。",
+    "exampleSentence": "In this lesson, \"load\" is used with the meaning \"weight to be borne or conveyed; fill or place a load on.\"",
+    "exampleTranslation": "在這堂課中，「load」使用的是「負載（量）；裝載」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "loaded",
+    "english": "loaded",
+    "chinese": "滿的、富有的、意味深長的",
+    "partOfSpeech": "adj.",
+    "definition": "having an abundant supply of money or possessions of value; filled with a great quantity",
+    "explanation": "常用作形容詞，表示「滿的、富有的、意味深長的」。",
+    "exampleSentence": "In this lesson, \"loaded\" is used with the meaning \"having an abundant supply of money or possessions of value; filled with a great quantity.\"",
+    "exampleTranslation": "在這堂課中，「loaded」使用的是「滿的、富有的、意味深長的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "loaf",
+    "english": "loaf",
+    "chinese": "一條（塊）包",
+    "partOfSpeech": "n.",
+    "definition": "a shaped mass of baked bread that is usually sliced before eating",
+    "explanation": "常用作名詞，表示「一條（塊）包」。",
+    "exampleSentence": "In this lesson, \"loaf\" is used with the meaning \"a shaped mass of baked bread that is usually sliced before eating.\"",
+    "exampleTranslation": "在這堂課中，「loaf」使用的是「一條（塊）包」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "loan",
+    "english": "loan",
+    "chinese": "貸款、借款；借出、貸與",
+    "partOfSpeech": "n./v.",
+    "definition": "the temporary provision of money (usually at interest); give temporarily; let have for a limited time",
+    "explanation": "常用作名詞或動詞，表示「貸款、借款；借出、貸與」。",
+    "exampleSentence": "In this lesson, \"loan\" is used with the meaning \"the temporary provision of money (usually at interest); give temporarily; let have for a limited time.\"",
+    "exampleTranslation": "在這堂課中，「loan」使用的是「貸款、借款；借出、貸與」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lobby",
+    "english": "lobby",
+    "chinese": "大廳",
+    "partOfSpeech": "n.",
+    "definition": "a large entrance or reception room or area",
+    "explanation": "常用作名詞，表示「大廳」。",
+    "exampleSentence": "In this lesson, \"lobby\" is used with the meaning \"a large entrance or reception room or area.\"",
+    "exampleTranslation": "在這堂課中，「lobby」使用的是「大廳」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lobster",
+    "english": "lobster",
+    "chinese": "龍蝦",
+    "partOfSpeech": "n.",
+    "definition": "flesh of a lobster",
+    "explanation": "常用作名詞，表示「龍蝦」。",
+    "exampleSentence": "In this lesson, \"lobster\" is used with the meaning \"flesh of a lobster.\"",
+    "exampleTranslation": "在這堂課中，「lobster」使用的是「龍蝦」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "local",
+    "english": "local",
+    "chinese": "當地的；本地人",
+    "partOfSpeech": "adj./n.",
+    "definition": "relating to a particular nearby area; a person who lives in that area",
+    "explanation": "常用作形容詞或名詞，表示「當地的；本地人」。",
+    "exampleSentence": "A local showed us the best local market.",
+    "exampleTranslation": "一位本地人帶我們參觀最好的當地市場。",
+    "difficulty": "A2",
+    "tags": [
+      "places",
+      "people",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locality",
+    "english": "locality",
+    "chinese": "地區、地點",
+    "partOfSpeech": "n.",
+    "definition": "a surrounding or nearby region",
+    "explanation": "常用作名詞，表示「地區、地點」。",
+    "exampleSentence": "In this lesson, \"locality\" is used with the meaning \"a surrounding or nearby region.\"",
+    "exampleTranslation": "在這堂課中，「locality」使用的是「地區、地點」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locate",
+    "english": "locate",
+    "chinese": "位於、確定位置",
+    "partOfSpeech": "v.",
+    "definition": "discover the location of; determine the place of; find by searching or examining",
+    "explanation": "常用作動詞，表示「位於、確定位置」。 原表另標記為學術字彙 L3。",
+    "exampleSentence": "In this lesson, \"locate\" is used with the meaning \"discover the location of; determine the place of; find by searching or examining.\"",
+    "exampleTranslation": "在這堂課中，「locate」使用的是「位於、確定位置」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "ownership",
+      "verb",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "location",
+    "english": "location",
+    "chinese": "地點、位置",
+    "partOfSpeech": "n.",
+    "definition": "the act of putting something in a certain place; a determination of the place where something is",
+    "explanation": "常用作名詞，表示「地點、位置」。",
+    "exampleSentence": "In this lesson, \"location\" is used with the meaning \"the act of putting something in a certain place; a determination of the place where something is.\"",
+    "exampleTranslation": "在這堂課中，「location」使用的是「地點、位置」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "actions",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lock",
+    "english": "lock",
+    "chinese": "鎖上；鎖",
+    "partOfSpeech": "v./n.",
+    "definition": "fasten with a lock; a fastener fitted to a door or drawer to keep it firmly closed",
+    "explanation": "常用作動詞或名詞，表示「鎖上；鎖」。",
+    "exampleSentence": "In this lesson, \"lock\" is used with the meaning \"fasten with a lock; a fastener fitted to a door or drawer to keep it firmly closed.\"",
+    "exampleTranslation": "在這堂課中，「lock」使用的是「鎖上；鎖」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "contact",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locked",
+    "english": "locked",
+    "chinese": "鎖住的、陷入困境、爭執的",
+    "partOfSpeech": "adj.",
+    "definition": "fastened with a lock, fixed in position, or unable to escape a difficult situation or dispute",
+    "explanation": "常用作形容詞，表示「鎖住的、陷入困境、爭執的」。",
+    "exampleSentence": "In this lesson, \"locked\" is used with the meaning \"fastened with a lock, fixed in position, or unable to escape a difficult situation or dispute.\"",
+    "exampleTranslation": "在這堂課中，「locked」使用的是「鎖住的、陷入困境、爭執的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "general vocabulary",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locker",
+    "english": "locker",
+    "chinese": "寄物櫃",
+    "partOfSpeech": "n.",
+    "definition": "a storage compartment for clothes and valuables; usually it has a lock",
+    "explanation": "常用作名詞，表示「寄物櫃」。",
+    "exampleSentence": "In this lesson, \"locker\" is used with the meaning \"a storage compartment for clothes and valuables; usually it has a lock.\"",
+    "exampleTranslation": "在這堂課中，「locker」使用的是「寄物櫃」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locomotive",
+    "english": "locomotive",
+    "chinese": "機車、火車頭",
+    "partOfSpeech": "n.",
+    "definition": "a wheeled vehicle consisting of a self-propelled engine that is used to draw trains along railway tracks",
+    "explanation": "常用作名詞，表示「機車、火車頭」。",
+    "exampleSentence": "In this lesson, \"locomotive\" is used with the meaning \"a wheeled vehicle consisting of a self-propelled engine that is used to draw trains along railway tracks.\"",
+    "exampleTranslation": "在這堂課中，「locomotive」使用的是「機車、火車頭」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locomotive",
+    "english": "locomotive",
+    "chinese": "移動的、運動的",
+    "partOfSpeech": "adj.",
+    "definition": "of or relating to locomotion",
+    "explanation": "常用作形容詞，表示「移動的、運動的」。",
+    "exampleSentence": "In this lesson, \"locomotive\" is used with the meaning \"of or relating to locomotion.\"",
+    "exampleTranslation": "在這堂課中，「locomotive」使用的是「移動的、運動的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "description",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "locust",
+    "english": "locust",
+    "chinese": "蝗蟲",
+    "partOfSpeech": "n.",
+    "definition": "migratory grasshoppers of warm regions having short antennae",
+    "explanation": "常用作名詞，表示「蝗蟲」。",
+    "exampleSentence": "In this lesson, \"locust\" is used with the meaning \"migratory grasshoppers of warm regions having short antennae.\"",
+    "exampleTranslation": "在這堂課中，「locust」使用的是「蝗蟲」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "animals",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lodge",
+    "english": "lodge",
+    "chinese": "鄉間小屋；（向當局）正式提出（聲明等）",
+    "partOfSpeech": "n./v.",
+    "definition": "a small country house or cabin; to formally submit a complaint, claim, or statement to an authority",
+    "explanation": "常用作名詞或動詞，表示「鄉間小屋；（向當局）正式提出（聲明等）」。",
+    "exampleSentence": "They stayed in a mountain lodge and later lodged a complaint.",
+    "exampleTranslation": "他們住在山間小屋，後來正式提出申訴。",
+    "difficulty": "B2",
+    "tags": [
+      "housing",
+      "official procedure",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lofty",
+    "english": "lofty",
+    "chinese": "（建築、山）高聳的、（思想）崇高的",
+    "partOfSpeech": "adj.",
+    "definition": "having or displaying great dignity or nobility; of imposing height; especially standing out above others",
+    "explanation": "常用作形容詞，表示「（建築、山）高聳的、（思想）崇高的」。",
+    "exampleSentence": "In this lesson, \"lofty\" is used with the meaning \"having or displaying great dignity or nobility; of imposing height; especially standing out above others.\"",
+    "exampleTranslation": "在這堂課中，「lofty」使用的是「（建築、山）高聳的、（思想）崇高的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "log",
+    "english": "log",
+    "chinese": "原木；伐木",
+    "partOfSpeech": "n./v.",
+    "definition": "a segment of the trunk of a tree when stripped of branches; enter into a log, as on ships and planes",
+    "explanation": "常用作名詞或動詞，表示「原木；伐木」。",
+    "exampleSentence": "In this lesson, \"log\" is used with the meaning \"a segment of the trunk of a tree when stripped of branches; enter into a log, as on ships and planes.\"",
+    "exampleTranslation": "在這堂課中，「log」使用的是「原木；伐木」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "materials",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "logic",
+    "english": "logic",
+    "chinese": "邏輯",
+    "partOfSpeech": "n.",
+    "definition": "the branch of philosophy that analyzes inference",
+    "explanation": "常用作名詞，表示「邏輯」。 原表另標記為學術字彙 L5。",
+    "exampleSentence": "In this lesson, \"logic\" is used with the meaning \"the branch of philosophy that analyzes inference.\"",
+    "exampleTranslation": "在這堂課中，「logic」使用的是「邏輯」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "thinking",
+      "noun",
+      "GEPT intermediate",
+      "academic vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "logical",
+    "english": "logical",
+    "chinese": "按照邏輯的、合乎情理的",
+    "partOfSpeech": "adj.",
+    "definition": "capable of or reflecting the capability for correct and valid reasoning",
+    "explanation": "常用作形容詞，表示「按照邏輯的、合乎情理的」。",
+    "exampleSentence": "In this lesson, \"logical\" is used with the meaning \"capable of or reflecting the capability for correct and valid reasoning.\"",
+    "exampleTranslation": "在這堂課中，「logical」使用的是「按照邏輯的、合乎情理的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "logo",
+    "english": "logo",
+    "chinese": "（公司或機構的）標誌、標識",
+    "partOfSpeech": "n.",
+    "definition": "a company emblem or device",
+    "explanation": "常用作名詞，表示「（公司或機構的）標誌、標識」。",
+    "exampleSentence": "In this lesson, \"logo\" is used with the meaning \"a company emblem or device.\"",
+    "exampleTranslation": "在這堂課中，「logo」使用的是「（公司或機構的）標誌、標識」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "communication",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lollipop",
+    "english": "lollipop",
+    "chinese": "棒棒糖",
+    "partOfSpeech": "n.",
+    "definition": "ice cream or water ice on a small wooden stick",
+    "explanation": "常用作名詞，表示「棒棒糖」。",
+    "exampleSentence": "In this lesson, \"lollipop\" is used with the meaning \"ice cream or water ice on a small wooden stick.\"",
+    "exampleTranslation": "在這堂課中，「lollipop」使用的是「棒棒糖」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "food",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lone",
+    "english": "lone",
+    "chinese": "獨自的、單親的",
+    "partOfSpeech": "adj.",
+    "definition": "lacking companions or companionship",
+    "explanation": "常用作形容詞，表示「獨自的、單親的」。",
+    "exampleSentence": "In this lesson, \"lone\" is used with the meaning \"lacking companions or companionship.\"",
+    "exampleTranslation": "在這堂課中，「lone」使用的是「獨自的、單親的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "loneliness",
+    "english": "loneliness",
+    "chinese": "寂寞",
+    "partOfSpeech": "n.",
+    "definition": "the state of being alone in solitary isolation",
+    "explanation": "常用作名詞，表示「寂寞」。",
+    "exampleSentence": "In this lesson, \"loneliness\" is used with the meaning \"the state of being alone in solitary isolation.\"",
+    "exampleTranslation": "在這堂課中，「loneliness」使用的是「寂寞」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "states",
+      "noun",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lonely",
+    "english": "lonely",
+    "chinese": "寂寞的",
+    "partOfSpeech": "adj.",
+    "definition": "marked by dejection from being alone",
+    "explanation": "常用作形容詞，表示「寂寞的」。",
+    "exampleSentence": "In this lesson, \"lonely\" is used with the meaning \"marked by dejection from being alone.\"",
+    "exampleTranslation": "在這堂課中，「lonely」使用的是「寂寞的」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "lonesome",
+    "english": "lonesome",
+    "chinese": "孤獨的、寂寞的、人煙稀少的",
+    "partOfSpeech": "adj.",
+    "definition": "being the only one; single and isolated from others; marked by dejection from being alone",
+    "explanation": "常用作形容詞，表示「孤獨的、寂寞的、人煙稀少的」。",
+    "exampleSentence": "In this lesson, \"lonesome\" is used with the meaning \"being the only one; single and isolated from others; marked by dejection from being alone.\"",
+    "exampleTranslation": "在這堂課中，「lonesome」使用的是「孤獨的、寂寞的、人煙稀少的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "long",
+    "english": "long",
+    "chinese": "渴望、期盼",
+    "partOfSpeech": "v.",
+    "definition": "desire strongly or persistently",
+    "explanation": "常用作動詞，表示「渴望、期盼」。",
+    "exampleSentence": "In this lesson, \"long\" is used with the meaning \"desire strongly or persistently.\"",
+    "exampleTranslation": "在這堂課中，「long」使用的是「渴望、期盼」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "feelings",
+      "verb",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "long",
+    "english": "long",
+    "chinese": "長的、久的；長久地",
+    "partOfSpeech": "adj./adv.",
+    "definition": "primarily temporal sense; being or indicating a relatively great or greater than average duration or passage of time or a duration as specified; for an extended time or at a distant time",
+    "explanation": "常用作形容詞或副詞，表示「長的、久的；長久地」。",
+    "exampleSentence": "In this lesson, \"long\" is used with the meaning \"primarily temporal sense; being or indicating a relatively great or greater than average duration or passage of time or a duration as specified; for….\"",
+    "exampleTranslation": "在這堂課中，「long」使用的是「長的、久的；長久地」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "longevity",
+    "english": "longevity",
+    "chinese": "長壽、持久",
+    "partOfSpeech": "n.",
+    "definition": "duration of service",
+    "explanation": "常用作名詞，表示「長壽、持久」。",
+    "exampleSentence": "In this lesson, \"longevity\" is used with the meaning \"duration of service.\"",
+    "exampleTranslation": "在這堂課中，「longevity」使用的是「長壽、持久」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "longitude",
+    "english": "longitude",
+    "chinese": "經度",
+    "partOfSpeech": "n.",
+    "definition": "the angular distance between a point on any meridian and the prime meridian at Greenwich",
+    "explanation": "常用作名詞，表示「經度」。",
+    "exampleSentence": "In this lesson, \"longitude\" is used with the meaning \"the angular distance between a point on any meridian and the prime meridian at Greenwich.\"",
+    "exampleTranslation": "在這堂課中，「longitude」使用的是「經度」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "places",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "long-standing",
+    "english": "long-standing",
+    "chinese": "存在已久的、悠久的",
+    "partOfSpeech": "adj.",
+    "definition": "having existed for a long time",
+    "explanation": "常用作形容詞，表示「存在已久的、悠久的」。",
+    "exampleSentence": "In this lesson, \"long-standing\" is used with the meaning \"having existed for a long time.\"",
+    "exampleTranslation": "在這堂課中，「long-standing」使用的是「存在已久的、悠久的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "long-term",
+    "english": "long-term",
+    "chinese": "長期的",
+    "partOfSpeech": "adj.",
+    "definition": "relating to or extending over a relatively long time",
+    "explanation": "常用作形容詞，表示「長期的」。",
+    "exampleSentence": "In this lesson, \"long-term\" is used with the meaning \"relating to or extending over a relatively long time.\"",
+    "exampleTranslation": "在這堂課中，「long-term」使用的是「長期的」這個意思。",
+    "difficulty": "B1",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "longtime",
+    "english": "longtime",
+    "chinese": "為時甚久的",
+    "partOfSpeech": "adj.",
+    "definition": "having existed or persisted or continued in a particular role or state for a long time",
+    "explanation": "常用作形容詞，表示「為時甚久的」。",
+    "exampleSentence": "In this lesson, \"longtime\" is used with the meaning \"having existed or persisted or continued in a particular role or state for a long time.\"",
+    "exampleTranslation": "在這堂課中，「longtime」使用的是「為時甚久的」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "qualities",
+      "adjective",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "look",
+    "english": "look",
+    "chinese": "看",
+    "partOfSpeech": "v./n.",
+    "definition": "perceive with attention; direct one's gaze towards; the act of directing the eyes toward something and perceiving it visually",
+    "explanation": "常用作動詞或名詞，表示「看」。",
+    "exampleSentence": "In this lesson, \"look\" is used with the meaning \"perceive with attention; direct one's gaze towards; the act of directing the eyes toward something and perceiving it visually.\"",
+    "exampleTranslation": "在這堂課中，「look」使用的是「看」這個意思。",
+    "difficulty": "A2",
+    "tags": [
+      "perception",
+      "verb",
+      "GEPT elementary"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "loom",
+    "english": "loom",
+    "chinese": "織布機",
+    "partOfSpeech": "n.",
+    "definition": "a textile machine for weaving yarn into a textile",
+    "explanation": "常用作名詞，表示「織布機」。",
+    "exampleSentence": "In this lesson, \"loom\" is used with the meaning \"a textile machine for weaving yarn into a textile.\"",
+    "exampleTranslation": "在這堂課中，「loom」使用的是「織布機」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "objects",
+      "noun",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  },
+  {
+    "contentType": "word",
+    "title": "loom",
+    "english": "loom",
+    "chinese": "赫然聳現、逼近",
+    "partOfSpeech": "v.",
+    "definition": "come into view indistinctly, often threateningly",
+    "explanation": "常用作動詞，表示「赫然聳現、逼近」。",
+    "exampleSentence": "In this lesson, \"loom\" is used with the meaning \"come into view indistinctly, often threateningly.\"",
+    "exampleTranslation": "在這堂課中，「loom」使用的是「赫然聳現、逼近」這個意思。",
+    "difficulty": "B2",
+    "tags": [
+      "states",
+      "verb",
+      "GEPT high-intermediate"
+    ],
+    "status": "draft"
+  }
+]

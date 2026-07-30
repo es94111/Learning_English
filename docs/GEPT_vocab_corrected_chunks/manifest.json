@@ -1,0 +1,387 @@
+{
+  "source": "GEPT_High-Intermediate_vocab.json",
+  "correctedFullFile": "GEPT_High-Intermediate_vocab_corrected.json",
+  "totalRecords": 8388,
+  "maximumRecordsPerFile": 200,
+  "chunkCount": 42,
+  "files": [
+    {
+      "file": "GEPT_vocab_001.json",
+      "count": 200,
+      "startRecord": 1,
+      "endRecord": 200,
+      "firstWord": "a",
+      "lastWord": "agreement",
+      "sha256": "c14b0b03e2d34f91c1bfd43e471e61a30f2e9d84c9639063ad7d774fd1e6fd4c"
+    },
+    {
+      "file": "GEPT_vocab_002.json",
+      "count": 200,
+      "startRecord": 201,
+      "endRecord": 400,
+      "firstWord": "agricultural",
+      "lastWord": "architecture",
+      "sha256": "45c60b7fb4731a88e9f75e61ae8a28f113a44f2de8e664db3d4308ddca682cec"
+    },
+    {
+      "file": "GEPT_vocab_003.json",
+      "count": 200,
+      "startRecord": 401,
+      "endRecord": 600,
+      "firstWord": "archive",
+      "lastWord": "banker",
+      "sha256": "0e5dce8679d0062111d8b8ac32bff553ced1c8099fba4375ec19c74610b44d1c"
+    },
+    {
+      "file": "GEPT_vocab_004.json",
+      "count": 200,
+      "startRecord": 601,
+      "endRecord": 800,
+      "firstWord": "banking",
+      "lastWord": "blouse",
+      "sha256": "1a3b4776d3ad07b720117677588d9e0f875222d83ad0152bd7e3db59ffc5e823"
+    },
+    {
+      "file": "GEPT_vocab_005.json",
+      "count": 200,
+      "startRecord": 801,
+      "endRecord": 1000,
+      "firstWord": "blow",
+      "lastWord": "bureau",
+      "sha256": "63f21a8a39adbe078239bedfed9e9aecddaf31bd716ba042ca352ce247b4614e"
+    },
+    {
+      "file": "GEPT_vocab_006.json",
+      "count": 200,
+      "startRecord": 1001,
+      "endRecord": 1200,
+      "firstWord": "bureaucracy",
+      "lastWord": "chant",
+      "sha256": "c3daa26202723b9b8f715caee71f914673b9ccdb63a986d6bcb352b17e37610f"
+    },
+    {
+      "file": "GEPT_vocab_007.json",
+      "count": 200,
+      "startRecord": 1201,
+      "endRecord": 1400,
+      "firstWord": "chant",
+      "lastWord": "coconut",
+      "sha256": "3a9659f7d478f8988d485b2393f885065fa3e60cd6ca87ff792140865d175b2d"
+    },
+    {
+      "file": "GEPT_vocab_008.json",
+      "count": 200,
+      "startRecord": 1401,
+      "endRecord": 1600,
+      "firstWord": "cocoon",
+      "lastWord": "conscientious",
+      "sha256": "70f073936975c99498591a13937d1451cb7086dae1dc79bd2c523cd2592126be"
+    },
+    {
+      "file": "GEPT_vocab_009.json",
+      "count": 200,
+      "startRecord": 1601,
+      "endRecord": 1800,
+      "firstWord": "conscious",
+      "lastWord": "cradle",
+      "sha256": "012ef104f6334e53bcb79ad37d3b1cf2f4140efb4d0b7f25d7030eaae92ef5f0"
+    },
+    {
+      "file": "GEPT_vocab_010.json",
+      "count": 200,
+      "startRecord": 1801,
+      "endRecord": 2000,
+      "firstWord": "cradle",
+      "lastWord": "deed",
+      "sha256": "dcb9cf27f5ce9943e09165befce1286810446bff960b70196d905f5c2755aedd"
+    },
+    {
+      "file": "GEPT_vocab_011.json",
+      "count": 200,
+      "startRecord": 2001,
+      "endRecord": 2200,
+      "firstWord": "deem",
+      "lastWord": "disabled",
+      "sha256": "a82242e7f3907a8fe2466f9ad97966a152903edffe425760cf3532057ecd8c8f"
+    },
+    {
+      "file": "GEPT_vocab_012.json",
+      "count": 200,
+      "startRecord": 2201,
+      "endRecord": 2400,
+      "firstWord": "disadvantage",
+      "lastWord": "dryer",
+      "sha256": "f2d3a218f79ad6e015abd6b9cdce07a5d01c202e5cad179d1800170a9cd4d443"
+    },
+    {
+      "file": "GEPT_vocab_013.json",
+      "count": 200,
+      "startRecord": 2401,
+      "endRecord": 2600,
+      "firstWord": "dual",
+      "lastWord": "enterprise",
+      "sha256": "b69a0b318e4c2af4e72da657696d475a77cd0a31ab2686c0f8997bf1f2f743d1"
+    },
+    {
+      "file": "GEPT_vocab_014.json",
+      "count": 200,
+      "startRecord": 2601,
+      "endRecord": 2800,
+      "firstWord": "entertain",
+      "lastWord": "extract",
+      "sha256": "a85d22e3c04b821f212f865195699a3e3863400a7629511b8a8dddc3e445291f"
+    },
+    {
+      "file": "GEPT_vocab_015.json",
+      "count": 200,
+      "startRecord": 2801,
+      "endRecord": 3000,
+      "firstWord": "extract",
+      "lastWord": "flooding",
+      "sha256": "4f4dbdcd3f3d4eca660553e84c95a5ce75cb82a7e72a7be850b2e45120bc6371"
+    },
+    {
+      "file": "GEPT_vocab_016.json",
+      "count": 200,
+      "startRecord": 3001,
+      "endRecord": 3200,
+      "firstWord": "floor",
+      "lastWord": "gaseous",
+      "sha256": "6049f067c06d4ac468787283d24f89c171a114e7acdb6f29b781093b151e9acd"
+    },
+    {
+      "file": "GEPT_vocab_017.json",
+      "count": 200,
+      "startRecord": 3201,
+      "endRecord": 3400,
+      "firstWord": "gasoline",
+      "lastWord": "guitarist",
+      "sha256": "740aca204983acf1b36e0c9b7eebb5db5c1880ff41ec2618f13df28a2b01a335"
+    },
+    {
+      "file": "GEPT_vocab_018.json",
+      "count": 200,
+      "startRecord": 3401,
+      "endRecord": 3600,
+      "firstWord": "gulf",
+      "lastWord": "historian",
+      "sha256": "8cf3e522d7ffb682537371321bd02e8cbf38f05fb0a4a455de3d329a916a621d"
+    },
+    {
+      "file": "GEPT_vocab_019.json",
+      "count": 200,
+      "startRecord": 3601,
+      "endRecord": 3800,
+      "firstWord": "historic",
+      "lastWord": "incline",
+      "sha256": "adbbdf17986377d347b905e26308b592577ce0b67f2697064f59f1b4d68ea166"
+    },
+    {
+      "file": "GEPT_vocab_020.json",
+      "count": 200,
+      "startRecord": 3801,
+      "endRecord": 4000,
+      "firstWord": "include",
+      "lastWord": "investigate",
+      "sha256": "577ba938fd96f3b08c15db9a801551786b6e0fa6fbe9dc43acf84b98d16d67de"
+    },
+    {
+      "file": "GEPT_vocab_021.json",
+      "count": 200,
+      "startRecord": 4001,
+      "endRecord": 4200,
+      "firstWord": "investigation",
+      "lastWord": "latitude",
+      "sha256": "6ce60b2e6817777cc4a950d8b9f6e42e7af70bf7fbcfc3ba4417b92efdd8e261"
+    },
+    {
+      "file": "GEPT_vocab_022.json",
+      "count": 200,
+      "startRecord": 4201,
+      "endRecord": 4400,
+      "firstWord": "latter",
+      "lastWord": "loom",
+      "sha256": "a4fe2ca4cf523e8b4afbd036cbc2f4f663038742bb6b71724c83360f1218d8c3"
+    },
+    {
+      "file": "GEPT_vocab_023.json",
+      "count": 200,
+      "startRecord": 4401,
+      "endRecord": 4600,
+      "firstWord": "loop",
+      "lastWord": "melon",
+      "sha256": "a8ebf4e07bcd403810af8e97ce74cd5b638b6c75d152c40fa7c404eedd7b9a21"
+    },
+    {
+      "file": "GEPT_vocab_024.json",
+      "count": 200,
+      "startRecord": 4601,
+      "endRecord": 4800,
+      "firstWord": "melt",
+      "lastWord": "mouse",
+      "sha256": "3f041885f5c9aef498f00cb107a3fade087cf08cc12be2469178de5ed1439d9c"
+    },
+    {
+      "file": "GEPT_vocab_025.json",
+      "count": 200,
+      "startRecord": 4801,
+      "endRecord": 5000,
+      "firstWord": "moustache",
+      "lastWord": "nude",
+      "sha256": "8d150cc567407d0967434c6178bd7318ffcbe6fbfc42b94abc3897fa12766ec5"
+    },
+    {
+      "file": "GEPT_vocab_026.json",
+      "count": 200,
+      "startRecord": 5001,
+      "endRecord": 5200,
+      "firstWord": "nuisance",
+      "lastWord": "overhear",
+      "sha256": "5ef9212746a1d973bbda2e952d746b43aaf369516756ef6e52b98fc4028178ac"
+    },
+    {
+      "file": "GEPT_vocab_027.json",
+      "count": 200,
+      "startRecord": 5201,
+      "endRecord": 5400,
+      "firstWord": "overlap",
+      "lastWord": "permission",
+      "sha256": "13678d13b424708803619554d9548da9b99bb336de42da7e9367e6102eded3b7"
+    },
+    {
+      "file": "GEPT_vocab_028.json",
+      "count": 200,
+      "startRecord": 5401,
+      "endRecord": 5600,
+      "firstWord": "permit",
+      "lastWord": "post",
+      "sha256": "664be72adc7e9b81606d28ba1e8af5b76fef1becfbee725fad920f6521a3f294"
+    },
+    {
+      "file": "GEPT_vocab_029.json",
+      "count": 200,
+      "startRecord": 5601,
+      "endRecord": 5800,
+      "firstWord": "post office",
+      "lastWord": "propose",
+      "sha256": "118dd195bef1ccf9164a3d5eb64fae53a1d266fc8d91f2d0e667309b51664bf0"
+    },
+    {
+      "file": "GEPT_vocab_030.json",
+      "count": 200,
+      "startRecord": 5801,
+      "endRecord": 6000,
+      "firstWord": "proposition",
+      "lastWord": "really",
+      "sha256": "457cd55a6c017022629ef24b21a92c79fa6cf27cb962a529103e2967b92517b5"
+    },
+    {
+      "file": "GEPT_vocab_031.json",
+      "count": 200,
+      "startRecord": 6001,
+      "endRecord": 6200,
+      "firstWord": "realm",
+      "lastWord": "resign",
+      "sha256": "a77a694c4d3a630c0e11057da700ccaab27f8e5b17d9b45312affb263df0a276"
+    },
+    {
+      "file": "GEPT_vocab_032.json",
+      "count": 200,
+      "startRecord": 6201,
+      "endRecord": 6400,
+      "firstWord": "resignation",
+      "lastWord": "saddle",
+      "sha256": "9d13577efaaffa5352e020258c2509238a195daaa9a5493966498867f7c2864c"
+    },
+    {
+      "file": "GEPT_vocab_033.json",
+      "count": 200,
+      "startRecord": 6401,
+      "endRecord": 6600,
+      "firstWord": "safari",
+      "lastWord": "several",
+      "sha256": "e982dee5dcb136dfdf190ce00015c601d3e4d4c0a41c85c044e11315e4765177"
+    },
+    {
+      "file": "GEPT_vocab_034.json",
+      "count": 200,
+      "startRecord": 6601,
+      "endRecord": 6800,
+      "firstWord": "severe",
+      "lastWord": "slick",
+      "sha256": "6468f5a34770cd08adea73516d921a3e359079cf2738ca1b28335388eaf72a9f"
+    },
+    {
+      "file": "GEPT_vocab_035.json",
+      "count": 200,
+      "startRecord": 6801,
+      "endRecord": 7000,
+      "firstWord": "slide",
+      "lastWord": "spoon",
+      "sha256": "a28393260e975329b43793b2995e71d78c1a6aa7bf28cd4e6ad838d09b9eb5c7"
+    },
+    {
+      "file": "GEPT_vocab_036.json",
+      "count": 200,
+      "startRecord": 7001,
+      "endRecord": 7200,
+      "firstWord": "sport",
+      "lastWord": "stunt",
+      "sha256": "4c2f84b66f478348fc56b52b19d968c6723aebfbe3505beed7de24f89ec18c43"
+    },
+    {
+      "file": "GEPT_vocab_037.json",
+      "count": 200,
+      "startRecord": 7201,
+      "endRecord": 7400,
+      "firstWord": "stupid",
+      "lastWord": "takeover",
+      "sha256": "59c0c437495cc1396e55b80036b532b27589732d1fcef80a5fdc4d2ed6b65446"
+    },
+    {
+      "file": "GEPT_vocab_038.json",
+      "count": 200,
+      "startRecord": 7401,
+      "endRecord": 7600,
+      "firstWord": "tale",
+      "lastWord": "tie",
+      "sha256": "2db3aeaaabc6afad66f7446550302274f5c7a1c99050c779c98c793b7ad9a111"
+    },
+    {
+      "file": "GEPT_vocab_039.json",
+      "count": 200,
+      "startRecord": 7601,
+      "endRecord": 7800,
+      "firstWord": "tie",
+      "lastWord": "troublesome",
+      "sha256": "cbd0e85febb479d75a0794f54b79186c579f9515474d06b55d312722b7ea6902"
+    },
+    {
+      "file": "GEPT_vocab_040.json",
+      "count": 200,
+      "startRecord": 7801,
+      "endRecord": 8000,
+      "firstWord": "trousers",
+      "lastWord": "vehicle",
+      "sha256": "d56639934e461983cdbedb42155932fc88cc4f1e3623a9fed6b11fe309c616cc"
+    },
+    {
+      "file": "GEPT_vocab_041.json",
+      "count": 200,
+      "startRecord": 8001,
+      "endRecord": 8200,
+      "firstWord": "veil",
+      "lastWord": "west",
+      "sha256": "f692b56ab08e8de122901a4d812f01246739828fafa77c3b167a50ba5590e6cb"
+    },
+    {
+      "file": "GEPT_vocab_042.json",
+      "count": 188,
+      "startRecord": 8201,
+      "endRecord": 8388,
+      "firstWord": "western",
+      "lastWord": "zoom",
+      "sha256": "88ee4fb4e4b7aeac823c2d178fe8fb5be5464738f296977c603a65f976c2cea8"
+    }
+  ]
+}
