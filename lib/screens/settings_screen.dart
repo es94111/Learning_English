@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -241,6 +243,65 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ? null
                         : (value) => controller.updateSettings(
                             settings.copyWith(dailyGoal: value.round()),
+                          ),
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.format_list_numbered_rounded),
+                  title: const Text('一次練習題數'),
+                  subtitle: Text('${settings.sessionSize} 題'),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: Slider(
+                    value: settings.sessionSize.toDouble(),
+                    min: 5,
+                    max: 40,
+                    divisions: 7,
+                    label: '${settings.sessionSize} 題',
+                    onChanged: _busy
+                        ? null
+                        : (value) {
+                            final size = value.round();
+                            // 新詞數不可超過 session 題數，自動收斂。
+                            final newWords = settings.newWordsPerSession
+                                .clamp(0, size);
+                            controller.updateSettings(
+                              settings.copyWith(
+                                sessionSize: size,
+                                newWordsPerSession: newWords,
+                              ),
+                            );
+                          },
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.auto_awesome_outlined),
+                  title: const Text('每次新單字數'),
+                  subtitle: Text('${settings.newWordsPerSession} 題'),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: Slider(
+                    value: math.min(
+                      settings.newWordsPerSession.toDouble(),
+                      settings.sessionSize.toDouble(),
+                    ),
+                    min: 0,
+                    max: settings.sessionSize.toDouble(),
+                    divisions: settings.sessionSize,
+                    label: '${settings.newWordsPerSession} 題',
+                    onChanged: _busy
+                        ? null
+                        : (value) => controller.updateSettings(
+                            settings.copyWith(
+                              newWordsPerSession: value.round().clamp(
+                                0,
+                                settings.sessionSize,
+                              ),
+                            ),
                           ),
                   ),
                 ),

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
@@ -74,7 +75,8 @@ class LearningRepository {
   }
 
   Future<StudySession> getOrCreateTodaySession(
-    int goal, {
+    int sessionSize, {
+    int newWordsPerSession = 0,
     List<String>? preferredItemIds,
   }) async {
     final active = await getActiveSession();
@@ -106,28 +108,50 @@ class LearningRepository {
     ''');
 
     final queue = <String>[];
-    void appendUnique(Iterable<String> values) {
-      for (final id in values) {
-        if (queue.length >= goal) break;
+    // 指定練習（從單字本／錯題本起練）時，直接用指定清單，不套用新詞額度。
+    if (preferredItemIds != null && preferredItemIds.isNotEmpty) {
+      for (final id in preferredItemIds) {
+        if (queue.length >= sessionSize) break;
         if (!queue.contains(id)) queue.add(id);
       }
-    }
-
-    if (preferredItemIds != null && preferredItemIds.isNotEmpty) {
-      appendUnique(preferredItemIds);
     } else {
-      appendUnique(dueRows.map((row) => row['id']! as String));
-      appendUnique(mistakeRows.map((row) => row['id']! as String));
-      appendUnique(newRows.map((row) => row['id']! as String));
+      final newIds = newRows.map((row) => row['id']! as String).toList();
+      // 保留新詞額度：到期＋錯題最多隻能吃 reviewBudget，其餘留給新詞。
+      final newQuota = newWordsPerSession.clamp(0, sessionSize);
+      final reviewBudget = sessionSize - newQuota;
+      for (final id in dueRows.map((row) => row['id']! as String)) {
+        if (queue.length >= reviewBudget) break;
+        if (!queue.contains(id)) queue.add(id);
+      }
+      for (final id in mistakeRows.map((row) => row['id']! as String)) {
+        if (queue.length >= reviewBudget) break;
+        if (!queue.contains(id)) queue.add(id);
+      }
+      // 新詞（保證額度）
+      for (final id in newIds) {
+        if (queue.length >= sessionSize) break;
+        if (!queue.contains(id)) queue.add(id);
+      }
+      // 仍不足 → 用剩餘新詞補；再不足則隨機 fallback。
+      if (queue.length < sessionSize) {
+        for (final id in newIds) {
+          if (queue.length >= sessionSize) break;
+          if (!queue.contains(id)) queue.add(id);
+        }
+      }
     }
     if (queue.isEmpty) {
       final fallback = await db.query(
         'learning_items',
         columns: ['id'],
         orderBy: 'RANDOM()',
-        limit: math.max(1, goal),
+        limit: math.max(1, sessionSize),
       );
-      appendUnique(fallback.map((row) => row['id']! as String));
+      for (final row in fallback) {
+        if (queue.length >= sessionSize) break;
+        final id = row['id']! as String;
+        if (!queue.contains(id)) queue.add(id);
+      }
     }
     final session = StudySession(
       id: now.microsecondsSinceEpoch.toString(),
@@ -137,6 +161,7 @@ class LearningRepository {
       startedAt: now,
       draft: '',
       isCompleted: false,
+      passedIds: const [],
     );
     await db.insert('study_sessions', session.toMap());
     return session;
@@ -157,13 +182,14 @@ class LearningRepository {
     );
   }
 
-  Future<ReviewResult> recordResult({
+  Future<({ReviewResult result, StudySession session})> recordResult({
     required StudySession session,
     required LearningItem item,
     required ExerciseType exerciseType,
     required String firstAnswer,
     required String finalAnswer,
     required bool independentCorrect,
+    required bool passed,
     required int hintCount,
     required bool revealedAnswer,
     required Duration elapsed,
@@ -178,6 +204,22 @@ class LearningRepository {
       hintCount: hintCount,
       elapsed: elapsed,
       now: now,
+    );
+    // 過關判定：首次答對才過關，排入 passedIds；未過關則把這題 append 到題序末端重練。
+    final passedIds = [...session.passedIds];
+    final itemIds = [...session.itemIds];
+    if (passed && !passedIds.contains(item.id)) {
+      passedIds.add(item.id);
+    } else if (!passed) {
+      // 只在「後段尚未排入同一題」時才 append，避免同一題重複佔多個重練槽。
+      final alreadyQueued = itemIds
+          .skip(session.currentIndex + 1)
+          .contains(item.id);
+      if (!alreadyQueued) itemIds.add(item.id);
+    }
+    final updatedSession = session.copyWith(
+      itemIds: itemIds,
+      passedIds: passedIds,
     );
     await db.transaction((txn) async {
       await txn.insert(
@@ -234,17 +276,27 @@ class LearningRepository {
       }
       await txn.update(
         'study_sessions',
-        {'draft': ''},
+        {
+          'draft': '',
+          'item_ids': jsonEncode(itemIds),
+          'passed_ids': jsonEncode(passedIds),
+        },
         where: 'id = ?',
         whereArgs: [session.id],
       );
     });
-    return result;
+    return (result: result, session: updatedSession);
   }
 
   Future<StudySession> moveNext(StudySession session) async {
     final nextIndex = session.currentIndex + 1;
-    final complete = nextIndex >= session.itemIds.length;
+    // 完成＝走完題序末端，且最後一題本身已過關（已入 passedIds）。
+    // 因每個未過關題都會被 append 到末端，只要還有未過關題，itemIds 會持續
+    // 增長直到它被首次答對；走完末端且末端題已過關，即代表全部都曾首次答對。
+    final lastItemPassed = session.passedIds.contains(
+      session.itemIds[session.currentIndex],
+    );
+    final complete = nextIndex >= session.itemIds.length && lastItemPassed;
     final updated = session.copyWith(
       currentIndex: nextIndex,
       draft: '',

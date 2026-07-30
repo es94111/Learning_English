@@ -159,6 +159,8 @@ class AppSettings {
     this.onboardingDone = false,
     this.level = 'A2–B1',
     this.dailyGoal = 20,
+    this.sessionSize = 20,
+    this.newWordsPerSession = 4,
     this.playbackSpeed = 1.0,
     this.autoPlay = false,
     this.ttsSource = TtsSource.cloud,
@@ -172,6 +174,8 @@ class AppSettings {
   final bool onboardingDone;
   final String level;
   final int dailyGoal;
+  final int sessionSize;
+  final int newWordsPerSession;
   final double playbackSpeed;
   final bool autoPlay;
   final TtsSource ttsSource;
@@ -185,6 +189,8 @@ class AppSettings {
     bool? onboardingDone,
     String? level,
     int? dailyGoal,
+    int? sessionSize,
+    int? newWordsPerSession,
     double? playbackSpeed,
     bool? autoPlay,
     TtsSource? ttsSource,
@@ -197,6 +203,8 @@ class AppSettings {
     onboardingDone: onboardingDone ?? this.onboardingDone,
     level: level ?? this.level,
     dailyGoal: dailyGoal ?? this.dailyGoal,
+    sessionSize: sessionSize ?? this.sessionSize,
+    newWordsPerSession: newWordsPerSession ?? this.newWordsPerSession,
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
     autoPlay: autoPlay ?? this.autoPlay,
     ttsSource: ttsSource ?? this.ttsSource,
@@ -211,6 +219,8 @@ class AppSettings {
     'onboardingDone': onboardingDone,
     'level': level,
     'dailyGoal': dailyGoal,
+    'sessionSize': sessionSize,
+    'newWordsPerSession': newWordsPerSession,
     'playbackSpeed': playbackSpeed,
     'autoPlay': autoPlay,
     'ttsSource': ttsSource.value,
@@ -227,6 +237,8 @@ class AppSettings {
       onboardingDone: json['onboardingDone'] as bool? ?? false,
       level: json['level'] as String? ?? 'A2–B1',
       dailyGoal: json['dailyGoal'] as int? ?? 20,
+      sessionSize: json['sessionSize'] as int? ?? 20,
+      newWordsPerSession: json['newWordsPerSession'] as int? ?? 4,
       playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
       autoPlay: json['autoPlay'] as bool? ?? false,
       ttsSource: TtsSourceX.fromValue(json['ttsSource'] as String?),
@@ -290,6 +302,7 @@ class StudySession {
     required this.startedAt,
     required this.draft,
     required this.isCompleted,
+    this.passedIds = const [],
   });
 
   final String id;
@@ -299,19 +312,23 @@ class StudySession {
   final DateTime startedAt;
   final String draft;
   final bool isCompleted;
+  final List<String> passedIds;
 
   StudySession copyWith({
+    List<String>? itemIds,
     int? currentIndex,
     String? draft,
     bool? isCompleted,
+    List<String>? passedIds,
   }) => StudySession(
     id: id,
     localDate: localDate,
-    itemIds: itemIds,
+    itemIds: itemIds ?? this.itemIds,
     currentIndex: currentIndex ?? this.currentIndex,
     startedAt: startedAt,
     draft: draft ?? this.draft,
     isCompleted: isCompleted ?? this.isCompleted,
+    passedIds: passedIds ?? this.passedIds,
   );
 
   Map<String, Object?> toMap() => {
@@ -322,6 +339,7 @@ class StudySession {
     'started_at': startedAt.toIso8601String(),
     'draft': draft,
     'is_completed': isCompleted ? 1 : 0,
+    'passed_ids': jsonEncode(passedIds),
   };
 
   factory StudySession.fromMap(Map<String, Object?> map) => StudySession(
@@ -332,6 +350,9 @@ class StudySession {
     startedAt: DateTime.parse(map['started_at']! as String),
     draft: map['draft']! as String,
     isCompleted: (map['is_completed']! as int) == 1,
+    passedIds: map['passed_ids'] == null
+        ? const []
+        : List<String>.from(jsonDecode(map['passed_ids']! as String)),
   );
 }
 

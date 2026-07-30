@@ -115,7 +115,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ),
           title: state.phase == StudyPhase.completed
               ? const Text('本次完成')
-              : Text('${state.questionNumber} / ${state.totalQuestions}'),
+              : Text('${state.passedCount} / ${state.uniqueTotal}'),
           centerTitle: true,
           actions: [
             if (state.item != null)
@@ -131,11 +131,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               ),
           ],
           bottom:
-              state.totalQuestions > 0 && state.phase != StudyPhase.completed
+              state.uniqueTotal > 0 && state.phase != StudyPhase.completed
               ? PreferredSize(
                   preferredSize: const Size.fromHeight(5),
                   child: LinearProgressIndicator(
-                    value: state.questionNumber / state.totalQuestions,
+                    value: state.passedCount / state.uniqueTotal,
                     minHeight: 5,
                     backgroundColor: AppTheme.mint,
                   ),
@@ -214,6 +214,11 @@ class _QuestionBody extends StatelessWidget {
               ),
               Chip(label: Text('難度 ${item.difficulty}')),
               Chip(label: Text(state.reviewState?.status ?? '新學')),
+              if (state.isReview)
+                Chip(
+                  avatar: const Icon(Icons.replay_rounded, size: 18),
+                  label: const Text('再次練習'),
+                ),
             ],
           ),
           const SizedBox(height: 18),
@@ -640,7 +645,8 @@ class _StudyActions extends StatelessWidget {
                         )
                       : const Icon(Icons.arrow_forward_rounded),
                   label: Text(
-                    state.questionNumber >= state.totalQuestions
+                    (state.session?.currentIndex ?? 0) + 1 >=
+                            (state.session?.itemIds.length ?? 0)
                         ? '查看本次結果'
                         : '下一題',
                   ),

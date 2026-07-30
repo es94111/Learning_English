@@ -30,6 +30,7 @@ class StudyState {
     this.isFavorite = false,
     this.correctCount = 0,
     this.needsReviewCount = 0,
+    this.isReview = false,
     this.error,
   });
 
@@ -52,10 +53,14 @@ class StudyState {
   final bool isFavorite;
   final int correctCount;
   final int needsReviewCount;
+  final bool isReview;
   final Object? error;
 
-  int get questionNumber => (session?.currentIndex ?? 0) + 1;
-  int get totalQuestions => session?.itemIds.length ?? 0;
+  // X / Y 題號：X = 已過關題數（完成數字），Y = 不重複總題數。
+  int get passedCount => session?.passedIds.length ?? 0;
+  int get uniqueTotal => session?.itemIds.toSet().length ?? 0;
+  int get questionNumber => passedCount;
+  int get totalQuestions => uniqueTotal;
 
   StudyState copyWith({
     bool? isLoading,
@@ -77,6 +82,7 @@ class StudyState {
     bool? isFavorite,
     int? correctCount,
     int? needsReviewCount,
+    bool? isReview,
     Object? error,
     bool clearHint = false,
     bool clearFeedback = false,
@@ -101,6 +107,7 @@ class StudyState {
     isFavorite: isFavorite ?? this.isFavorite,
     correctCount: correctCount ?? this.correctCount,
     needsReviewCount: needsReviewCount ?? this.needsReviewCount,
+    isReview: isReview ?? this.isReview,
     error: clearError ? null : error ?? this.error,
   );
 }
@@ -119,7 +126,8 @@ class StudyController extends StateNotifier<StudyState> {
   Future<void> initialize() async {
     try {
       final session = await _repository.getOrCreateTodaySession(
-        _settings.dailyGoal,
+        _settings.sessionSize,
+        newWordsPerSession: _settings.newWordsPerSession,
         preferredItemIds: preferredItemIds,
       );
       await _loadQuestion(session);
@@ -137,9 +145,12 @@ class StudyController extends StateNotifier<StudyState> {
       );
       return;
     }
-    final item = await _repository.getItem(
-      session.itemIds[session.currentIndex],
-    );
+    final itemId = session.itemIds[session.currentIndex];
+    // 重練題：同一 itemId 在 currentIndex 之前已出現過，代表這題之前答錯被排回重練。
+    final isReview = session.itemIds
+        .sublist(0, session.currentIndex)
+        .contains(itemId);
+    final item = await _repository.getItem(itemId);
     final review = await _repository.getReviewState(item.id);
     final favorite = await _repository.isFavorite(item.id);
     var answer = '';
@@ -182,6 +193,7 @@ class StudyController extends StateNotifier<StudyState> {
       isFavorite: favorite,
       correctCount: state.correctCount,
       needsReviewCount: state.needsReviewCount,
+      isReview: isReview,
     );
   }
 
@@ -310,32 +322,36 @@ class StudyController extends StateNotifier<StudyState> {
     final item = state.item!;
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      final result = await _repository.recordResult(
+      // 過關＝首次答對（retry 後才答對、用過提示、查看答案都算未過關）。
+      final passed = independentCorrect;
+      final outcome = await _repository.recordResult(
         session: session,
         item: item,
         exerciseType: state.exerciseType,
         firstAnswer: firstAnswer,
         finalAnswer: finalAnswer,
         independentCorrect: independentCorrect,
+        passed: passed,
         hintCount: state.hintCount,
         revealedAnswer: revealed,
         elapsed: DateTime.now().difference(_questionStartedAt),
       );
       final feedback = independentCorrect
-          ? '獨立答對，做得很好。'
+          ? (state.isReview ? '重練過關！這次首次就答對。' : '獨立答對，做得很好。')
           : finalCorrect
-          ? '修正成功；第一次錯誤仍保留，稍後會較快複習。'
+          ? '修正成功，但首次答錯仍會排入重練，直到首次答對才算過關。'
           : revealed
-          ? '已顯示答案，這題會安排近期重學。'
-          : '這次先記住正解，稍後再挑戰一次。';
+          ? '已顯示答案，這題稍後會再練一次。'
+          : '這題稍後會再練一次，直到首次答對才算過關。';
       state = state.copyWith(
         isLoading: false,
+        session: outcome.session,
         phase: StudyPhase.feedback,
         finalCorrect: finalCorrect,
         revealedAnswer: revealed || !finalCorrect,
         feedbackText: feedback,
-        nextDue: result.state.dueAt,
-        reviewState: result.state,
+        nextDue: outcome.result.state.dueAt,
+        reviewState: outcome.result.state,
         correctCount: state.correctCount + (independentCorrect ? 1 : 0),
         needsReviewCount: state.needsReviewCount + (independentCorrect ? 0 : 1),
       );

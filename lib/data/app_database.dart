@@ -10,7 +10,7 @@ class AppDatabase {
   AppDatabase._();
 
   static final AppDatabase instance = AppDatabase._();
-  static const int schemaVersion = 1;
+  static const int schemaVersion = 2;
   Database? _database;
 
   Future<Database> get database async {
@@ -103,7 +103,8 @@ class AppDatabase {
             current_index INTEGER NOT NULL,
             started_at TEXT NOT NULL,
             draft TEXT NOT NULL DEFAULT '',
-            is_completed INTEGER NOT NULL DEFAULT 0
+            is_completed INTEGER NOT NULL DEFAULT 0,
+            passed_ids TEXT NOT NULL DEFAULT '[]'
           )
         ''');
         await db.execute(
@@ -112,6 +113,15 @@ class AppDatabase {
         await db.execute(
           'CREATE INDEX idx_logs_local_date ON review_logs(local_date)',
         );
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          // v2: study_sessions 新增 passed_ids，記錄本次練習中已首次答對的題目，
+          // 用於「錯題重練直到正確、全對才算完成」的進度判定。
+          await db.execute(
+            "ALTER TABLE study_sessions ADD COLUMN passed_ids TEXT NOT NULL DEFAULT '[]'",
+          );
+        }
       },
     );
     return _database!;
@@ -212,6 +222,9 @@ class AppDatabase {
     if (version == null || version > schemaVersion) {
       throw const FormatException('備份版本比目前 App 新，無法還原');
     }
+    // v1 備份的 study_sessions 沒有 passed_ids 欄位；importData 逐列 insert 時，
+    // StudySession.fromMap 對缺欄容錯為 []，舊未完成 session 會被當作全未過關，
+    // 但既存舊 session 多已完成，影響極小。
     final db = await database;
     const tables = [
       'app_settings',
