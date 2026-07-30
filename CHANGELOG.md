@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.10.0...learning-english-v0.11.0) (2026-07-30)
+
+
+### Features
+
+* 管理後台登入新增機器人驗證，阻擋自動化登入攻擊 ([#30](https://github.com/es94111/Learning_English/issues/30)) ([5171a1b](https://github.com/es94111/Learning_English/commit/5171a1b3870ed28e606d3ba4e5ed0b409f992ddf))
+
 ## [0.10.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.9.0...learning-english-v0.10.0) (2026-07-30)
 
 
