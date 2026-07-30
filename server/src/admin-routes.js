@@ -133,8 +133,9 @@ const CONTENT_SELECT = `
          license_id, attribution, status, created_at, updated_at
     FROM content_items`;
 
-const MAX_IMPORT_ITEMS = 500;
 const MAX_BATCH_IDS = 500;
+const CONTENT_PAGE_SIZE_DEFAULT = 50;
+const CONTENT_PAGE_SIZE_MAX = 200;
 
 async function insertContentRow(pool, input) {
   const result = await pool.query(
@@ -455,20 +456,44 @@ export function registerAdminRoutes(
     const q = cleanString(request.query?.q, 120);
     const type = cleanString(request.query?.type, 20);
     const status = cleanString(request.query?.status, 20);
+    const page = Math.max(1, Number.parseInt(request.query?.page, 10) || 1);
+    const pageSize = Math.min(
+      CONTENT_PAGE_SIZE_MAX,
+      Math.max(
+        1,
+        Number.parseInt(request.query?.pageSize, 10) || CONTENT_PAGE_SIZE_DEFAULT,
+      ),
+    );
+    const where = `WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
+          AND ($2 = '' OR content_type = $2)
+          AND ($3 = '' OR status = $3)`;
+    const whereParams = [
+      q ? `%${q}%` : '',
+      CONTENT_TYPES.has(type) ? type : '',
+      CONTENT_STATUSES.has(status) ? status : '',
+    ];
+    const countResult = await pool.query(
+      `SELECT count(*)::int AS total FROM content_items ${where}`,
+      whereParams,
+    );
+    const total = countResult.rows[0].total;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const safePage = Math.min(page, totalPages);
+    const offset = (safePage - 1) * pageSize;
     const result = await pool.query(
       `${CONTENT_SELECT}
-        WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
-          AND ($2 = '' OR content_type = $2)
-          AND ($3 = '' OR status = $3)
+        ${where}
         ORDER BY updated_at DESC
-        LIMIT 250`,
-      [
-        q ? `%${q}%` : '',
-        CONTENT_TYPES.has(type) ? type : '',
-        CONTENT_STATUSES.has(status) ? status : '',
-      ],
+        LIMIT $4 OFFSET $5`,
+      [...whereParams, pageSize, offset],
     );
-    return { items: result.rows.map(publicContent) };
+    return {
+      items: result.rows.map(publicContent),
+      page: safePage,
+      pageSize,
+      total,
+      totalPages,
+    };
   });
 
   app.patch('/v1/admin/content/status', async (request, reply) => {
@@ -508,7 +533,10 @@ export function registerAdminRoutes(
     return reply.code(201).send({ item: publicContent(row) });
   });
 
-  app.post('/v1/admin/content/import', async (request, reply) => {
+  app.post(
+    '/v1/admin/content/import',
+    { bodyLimit: 50 * 1024 * 1024 },
+    async (request, reply) => {
     const body = request.body;
     const rawItems = Array.isArray(body)
       ? body
@@ -525,12 +553,6 @@ export function registerAdminRoutes(
       return reply.code(400).send({
         error: 'invalid_import',
         message: 'JSON 陣列中沒有任何內容',
-      });
-    }
-    if (rawItems.length > MAX_IMPORT_ITEMS) {
-      return reply.code(400).send({
-        error: 'invalid_import',
-        message: `單次匯入最多 ${MAX_IMPORT_ITEMS} 筆，請分批上傳`,
       });
     }
 

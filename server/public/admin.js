@@ -6,6 +6,10 @@ const state = {
   currentSection: 'dashboard',
   selectedContentIds: new Set(),
   selectedUserIds: new Set(),
+  contentPage: 1,
+  contentPageSize: 50,
+  contentTotal: 0,
+  contentTotalPages: 1,
 };
 
 const sectionMeta = {
@@ -174,15 +178,76 @@ async function loadContent() {
     q: element('content-search').value.trim(),
     type: element('content-type-filter').value,
     status: element('content-status-filter').value,
+    page: String(state.contentPage),
+    pageSize: String(state.contentPageSize),
   });
   try {
     const data = await api(`/v1/admin/content?${params}`);
     state.content = data.items;
-    state.selectedContentIds.clear();
+    state.contentPage = data.page;
+    state.contentPageSize = data.pageSize;
+    state.contentTotal = data.total;
+    state.contentTotalPages = data.totalPages;
     renderContentList();
+    renderContentPager();
   } catch (error) {
     setMessage(error.message, true);
   }
+}
+
+function renderContentPager() {
+  const pager = element('content-pager');
+  const { contentPage, contentTotalPages, contentTotal } = state;
+  if (contentTotalPages <= 1) {
+    pager.hidden = true;
+    pager.innerHTML = '';
+    return;
+  }
+  pager.hidden = false;
+
+  const pages = [];
+  const add = (n) => pages.push({ n, current: n === contentPage });
+  const addGap = () => pages.push({ gap: true });
+
+  const window = 2;
+  for (let n = 1; n <= contentTotalPages; n++) {
+    if (
+      n === 1 ||
+      n === contentTotalPages ||
+      (n >= contentPage - window && n <= contentPage + window)
+    ) {
+      add(n);
+    } else if (pages[pages.length - 1]?.gap !== true) {
+      addGap();
+    }
+  }
+
+  const button = (label, page, disabled, ariaLabel) =>
+    `<button class="pager-button${disabled ? ' disabled' : ''}" type="button"
+      ${disabled ? 'disabled' : `data-content-page="${page}"`} aria-label="${ariaLabel}">${label}</button>`;
+
+  pager.innerHTML = `
+    <span class="pager-info">第 ${contentPage} / ${contentTotalPages} 頁 · 共 ${contentTotal} 筆</span>
+    <div class="pager-controls">
+      ${button('‹ 上一頁', contentPage - 1, contentPage <= 1, '上一頁')}
+      ${pages
+        .map((p) =>
+          p.gap
+            ? '<span class="pager-gap">…</span>'
+            : `<button class="pager-button${p.current ? ' active' : ''}" type="button"
+                data-content-page="${p.n}"${p.current ? ' disabled aria-current="page"' : ''}>${p.n}</button>`,
+        )
+        .join('')}
+      ${button('下一頁 ›', contentPage + 1, contentPage >= contentTotalPages, '下一頁')}
+    </div>`;
+
+  pager.querySelectorAll('[data-content-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.contentPage = Number(btn.dataset.contentPage);
+      loadContent();
+      element('content-list').scrollIntoView({ block: 'start' });
+    });
+  });
 }
 
 function typeLabel(type) {
@@ -198,8 +263,14 @@ function updateContentBatchBar() {
   element('content-batch-bar').hidden = count === 0;
   element('content-selected-count').textContent = `已選取 ${count} 筆`;
   const selectAll = element('content-select-all');
-  selectAll.checked = state.content.length > 0 && count === state.content.length;
-  selectAll.indeterminate = count > 0 && count < state.content.length;
+  const pageIds = state.content.map((item) => item.id);
+  const pageSelected = pageIds.filter((id) =>
+    state.selectedContentIds.has(id),
+  ).length;
+  selectAll.checked =
+    pageIds.length > 0 && pageSelected === pageIds.length;
+  selectAll.indeterminate =
+    pageSelected > 0 && pageSelected < pageIds.length;
 }
 
 function renderContentList() {
@@ -306,7 +377,7 @@ async function runBatchTts() {
   }
   if (
     !window.confirm(
-      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句），已產生過的會自動略過。`,
+      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句），已產生過的會自動略過。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
     )
   ) {
     return;
@@ -878,14 +949,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     'input',
     debounce(() => refreshTtsStatus('example'), 500),
   );
-  element('content-search').addEventListener('input', debounce(loadContent));
-  element('content-type-filter').addEventListener('change', loadContent);
-  element('content-status-filter').addEventListener('change', loadContent);
+  element('content-search').addEventListener(
+    'input',
+    debounce(() => {
+      state.contentPage = 1;
+      loadContent();
+    }),
+  );
+  element('content-type-filter').addEventListener('change', () => {
+    state.contentPage = 1;
+    loadContent();
+  });
+  element('content-status-filter').addEventListener('change', () => {
+    state.contentPage = 1;
+    loadContent();
+  });
   element('content-select-all').addEventListener('change', (event) => {
     if (event.currentTarget.checked) {
       state.content.forEach((item) => state.selectedContentIds.add(item.id));
     } else {
-      state.selectedContentIds.clear();
+      state.content.forEach((item) =>
+        state.selectedContentIds.delete(item.id),
+      );
     }
     renderContentList();
   });
