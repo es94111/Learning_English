@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.9.0...learning-english-v0.10.0) (2026-07-30)
+
+
+### Features
+
+* 管理後台學習內容新增批次產生語音功能 ([#28](https://github.com/es94111/Learning_English/issues/28)) ([66f7a56](https://github.com/es94111/Learning_English/commit/66f7a56d7e22d404a628b1e741025ad8e7d66026))
+
 ## [0.9.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.8.0...learning-english-v0.9.0) (2026-07-30)
 
 
