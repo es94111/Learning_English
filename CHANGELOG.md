@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.3...learning-english-v0.4.0) (2026-07-30)
+
+
+### Features
+
+* add bulk JSON import for admin learning content ([bdd8bbd](https://github.com/es94111/Learning_English/commit/bdd8bbdff7240d919ebd76a558134c956c838a80))
+
 ## [0.3.3](https://github.com/es94111/Learning_English/compare/learning-english-v0.3.2...learning-english-v0.3.3) (2026-07-29)
 
 
