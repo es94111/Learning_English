@@ -162,7 +162,12 @@
                 <option value="archived">設為已封存</option>
               </select>
               <button id="content-batch-apply" class="button button-secondary" type="button">套用至已選取</button>
+              <button id="content-batch-tts" class="button button-secondary" type="button">批次產生語音</button>
             </div>
+          </div>
+          <div id="content-batch-tts-bar" class="batch-bar" hidden>
+            <span id="content-batch-tts-progress" class="tts-status"></span>
+            <button id="content-batch-tts-cancel" class="mini-button danger" type="button">取消批次產生</button>
           </div>
           <div class="content-workspace">
             <div class="panel list-panel">
