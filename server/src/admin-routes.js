@@ -9,6 +9,7 @@ import {
   parseCookies,
   secureEqual,
 } from './auth.js';
+import { verifyTurnstileToken } from './turnstile.js';
 
 const ADMIN_SESSION_SECONDS = 12 * 60 * 60;
 const CONTENT_TYPES = new Set(['word', 'grammar', 'sentence']);
@@ -170,7 +171,7 @@ async function insertContentRow(pool, input) {
   return result.rows[0];
 }
 
-export function registerAdminRoutes(app, { config, pool }) {
+export function registerAdminRoutes(app, { config, pool, fetchImpl = fetch }) {
   app.decorateRequest('adminAuth', null);
 
   app.addHook('preHandler', async (request, reply) => {
@@ -204,6 +205,20 @@ export function registerAdminRoutes(app, { config, pool }) {
     '/v1/admin/auth/login',
     { config: { rateLimit: { max: 6, timeWindow: '10 minutes' } } },
     async (request, reply) => {
+      if (config.turnstile.secret) {
+        const verified = await verifyTurnstileToken({
+          secret: config.turnstile.secret,
+          token: request.body?.['cf-turnstile-response'],
+          remoteip: request.ip,
+          fetchImpl,
+        });
+        if (!verified) {
+          return reply.code(403).send({
+            error: 'turnstile_failed',
+            message: '請完成機器人驗證後再試一次',
+          });
+        }
+      }
       const email = normalizeEmail(request.body?.email);
       const password =
         typeof request.body?.password === 'string' ? request.body.password : '';

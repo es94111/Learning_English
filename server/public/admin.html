@@ -8,6 +8,7 @@
     <title>管理中心｜RecallLoop</title>
     <link rel="icon" href="/assets/app-icon.png">
     <link rel="stylesheet" href="/assets/site.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script src="/assets/admin.js" defer></script>
   </head>
   <body class="admin-page">
@@ -37,6 +38,7 @@
             <span>密碼</span>
             <input name="password" type="password" autocomplete="current-password" minlength="12" required>
           </label>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEB7WEJ11ljodggw" data-action="turnstile-spin-v2"></div>
           <p id="login-error" class="form-message error-message" role="alert"></p>
           <button class="button button-primary button-wide" type="submit">安全登入</button>
           <a class="back-link" href="/">← 回公開首頁</a>

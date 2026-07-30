@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.10.0",
+  "currentVersion": "0.11.0",
   "releases": [
+    {
+      "version": "0.11.0",
+      "date": "2026-07-30",
+      "title": "管理後台登入新增機器人驗證，阻擋自動化登入攻擊",
+      "type": "new",
+      "changes": [
+        { "tag": "new", "text": "管理後台的登入頁面新增 Cloudflare Turnstile 機器人驗證，登入前需先完成驗證才能繼續，可有效阻擋自動化程式反覆嘗試登入，強化管理帳號的安全性。" }
+      ]
+    },
     {
       "version": "0.10.0",
       "date": "2026-07-30",
