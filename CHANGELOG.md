@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.13.0...learning-english-v0.14.0) (2026-07-30)
+
+
+### Features
+
+* 練習新增題數與新單字數設定，錯題於本次練習重新測驗至答對，並更新版號至 0.14.0 ([#36](https://github.com/es94111/Learning_English/issues/36)) ([a905d42](https://github.com/es94111/Learning_English/commit/a905d42ab675a9ea4fdc776e0799824b1a252c5f))
+
 ## [0.13.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.12.0...learning-english-v0.13.0) (2026-07-30)
 
 
