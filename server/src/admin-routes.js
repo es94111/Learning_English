@@ -16,7 +16,7 @@ const CONTENT_TYPES = new Set(['word', 'grammar', 'sentence']);
 const CONTENT_STATUSES = new Set(['draft', 'published', 'archived']);
 const USER_STATUSES = new Set(['active', 'suspended']);
 
-async function authenticateAdmin(pool, request, config) {
+export async function authenticateAdmin(pool, request, config) {
   const key = request.headers['x-admin-key'];
   if (
     typeof key === 'string' &&
@@ -171,7 +171,10 @@ async function insertContentRow(pool, input) {
   return result.rows[0];
 }
 
-export function registerAdminRoutes(app, { config, pool, fetchImpl = fetch }) {
+export function registerAdminRoutes(
+  app,
+  { config, pool, fetchImpl = fetch, requireLogin },
+) {
   app.decorateRequest('adminAuth', null);
 
   app.addHook('preHandler', async (request, reply) => {
@@ -657,7 +660,7 @@ export function registerAdminRoutes(app, { config, pool, fetchImpl = fetch }) {
     return { entries: result.rows };
   });
 
-  app.get('/v1/content', async (request) => {
+  app.get('/v1/content', { preHandler: requireLogin }, async (request) => {
     const type = cleanString(request.query?.type, 20);
     const result = await pool.query(
       `${CONTENT_SELECT}

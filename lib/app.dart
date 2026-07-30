@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/app_theme.dart';
 import 'providers/app_providers.dart';
+import 'screens/login_screen.dart';
 import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 
@@ -12,17 +13,22 @@ class RecallLoopApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appControllerProvider);
+    final accountState = ref.watch(accountControllerProvider);
     return MaterialApp(
       title: 'RecallLoop 英語練習',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: appState.isLoading
+      home: appState.isLoading || accountState.isLoading
           ? const _AppSplash()
           : appState.error != null
           ? _StartupError(error: appState.error!)
-          : appState.settings.onboardingDone
+          : !appState.settings.onboardingDone
+          ? const OnboardingScreen()
+          // A session that expires or gets revoked mid-use flips
+          // isSignedIn back to false, bouncing the user here immediately.
+          : accountState.isSignedIn
           ? const MainShell()
-          : const OnboardingScreen(),
+          : const LoginScreen(),
     );
   }
 }

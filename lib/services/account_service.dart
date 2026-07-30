@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+/// Shared with other services (TtsService, ContentSyncService) that need to
+/// attach the signed-in user's session token to their own requests.
+const String accountTokenStorageKey = 'shaoloop_account_token';
+
 class AccountException implements Exception {
   const AccountException(this.message, {this.code});
 
@@ -97,7 +101,7 @@ class AccountService {
     'CONTENT_API_URL',
     defaultValue: 'https://aie.shao.one/',
   );
-  static const String _tokenKey = 'shaoloop_account_token';
+  static const String _tokenKey = accountTokenStorageKey;
 
   final http.Client _client;
   final FlutterSecureStorage _storage;

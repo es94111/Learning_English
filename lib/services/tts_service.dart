@@ -2,20 +2,29 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:http/http.dart' as http;
 import 'package:just_audio/just_audio.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'account_service.dart' show accountTokenStorageKey;
+
 class TtsService {
-  TtsService({http.Client? client, String? contentApiUrl, String? voice})
-    : _client = client ?? http.Client(),
-      _contentApiUrl = (contentApiUrl ?? _configuredApiUrl).replaceAll(
-        RegExp(r'/$'),
-        '',
-      ),
-      _voiceOverride = voice ?? _configuredVoice {
+  TtsService({
+    http.Client? client,
+    String? contentApiUrl,
+    String? voice,
+    FlutterSecureStorage? storage,
+  }) : _client = client ?? http.Client(),
+       _contentApiUrl = (contentApiUrl ?? _configuredApiUrl).replaceAll(
+         RegExp(r'/$'),
+         '',
+       ),
+       _voiceOverride = voice ?? _configuredVoice,
+       _storage = storage ?? const FlutterSecureStorage() {
     _tts.setLanguage('en-US');
     _tts.setVolume(1);
     _tts.setPitch(1);
@@ -34,7 +43,25 @@ class TtsService {
   final http.Client _client;
   final String _contentApiUrl;
   final String _voiceOverride;
+  final FlutterSecureStorage _storage;
   String? _serverVoice;
+
+  Future<Map<String, String>> _authHeaders() async {
+    String? token;
+    try {
+      token = await _storage.read(key: accountTokenStorageKey);
+    } catch (_) {
+      token = null;
+    }
+    return token == null || token.isEmpty
+        ? const {}
+        : {'Authorization': 'Bearer $token'};
+  }
+
+  /// True when [uri] points at our own content API rather than, e.g., a
+  /// presigned S3 download URL — the app's session token must only ever be
+  /// sent to our API, never to a third-party storage host.
+  bool _isApiHost(Uri uri) => uri.host == Uri.parse(_contentApiUrl).host;
 
   Future<void> speak(
     String text, {
@@ -46,8 +73,9 @@ class TtsService {
       try {
         await _speakCachedAudio(text, speed);
         return;
-      } catch (_) {
+      } catch (e, st) {
         // 離線、尚未預先合成或校驗失敗時，保留裝置 TTS 備援。
+        debugPrint('[TTS] 雲端語音失敗，回退裝置 TTS: $e\n$st');
       }
     }
     await _speakWithDeviceTts(text, speed);
@@ -59,7 +87,7 @@ class TtsService {
     if (cached != null) return cached;
     final voiceUri = Uri.parse('$_contentApiUrl/v1/audio/voice');
     final response = await _client
-        .get(voiceUri)
+        .get(voiceUri, headers: await _authHeaders())
         .timeout(const Duration(seconds: 5));
     if (response.statusCode != 200) {
       throw HttpException(
@@ -82,7 +110,7 @@ class TtsService {
       '$_contentApiUrl/v1/audio/resolve',
     ).replace(queryParameters: {'text': text, 'voice': voice});
     final metadataResponse = await _client
-        .get(resolveUri)
+        .get(resolveUri, headers: await _authHeaders())
         .timeout(const Duration(seconds: 8));
     if (metadataResponse.statusCode != 200) {
       throw HttpException(
@@ -96,8 +124,11 @@ class TtsService {
     final mimeType = metadata['mimeType'] as String? ?? 'audio/mpeg';
     final cacheFile = await _cacheFile(expectedSha, mimeType);
     if (!await cacheFile.exists()) {
+      final audioHeaders = _isApiHost(url)
+          ? await _authHeaders()
+          : const <String, String>{};
       final audioResponse = await _client
-          .get(url)
+          .get(url, headers: audioHeaders)
           .timeout(const Duration(seconds: 30));
       if (audioResponse.statusCode != 200) {
         throw HttpException(

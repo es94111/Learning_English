@@ -265,7 +265,7 @@ class AccountController extends StateNotifier<AccountState> {
       try {
         user = await _service.restoreAccount();
       } catch (_) {
-        // 帳號服務暫時離線時不阻擋本機核心學習。
+        // 視為尚未登入；LoginScreen 會顯示錯誤並提供重試。
       }
       state = AccountState(isLoading: false, access: access, user: user);
     } catch (error) {

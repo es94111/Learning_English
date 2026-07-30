@@ -6,7 +6,7 @@
 2. 將 Open English WordNet（OEWN）的詞義、詞性、同義詞、例句及 syntactic frames 匯入 PostgreSQL。
 3. 提供公開首頁、隱私權政策與管理後台。
 4. 管理單字、文法、句子及發布狀態，並從 OEWN 開源資料帶入候選內容。
-5. 提供選擇性的使用者註冊／登入，以及學習備份上傳與還原。
+5. 提供使用者註冊／登入（App 需登入才能使用內容與語音功能），以及學習備份上傳與還原。
 
 App 的學習進度以本機 SQLite 為主要來源；只有使用者在 App 內主動選擇
 「上傳學習備份」時，完整 JSON 備份才會保存到伺服器。
@@ -76,7 +76,7 @@ ADMIN_API_KEY=<至少 32 字元、供自動化腳本使用的獨立金鑰>
 
 ## 使用者備份
 
-App 登入是選擇性的，且不會自動同步。使用者可在「設定 → 帳號與同步」：
+App 需要登入才能使用，但備份同步仍是手動觸發、不會自動上傳。使用者可在「設定 → 帳號與同步」：
 
 - 建立帳號或登入。
 - 以目前本機資料覆蓋伺服器最新版備份。
@@ -236,19 +236,20 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 |---|---|---|---|
 | GET | `/healthz` | 公開 | liveness |
 | GET | `/readyz` | 公開 | PostgreSQL + S3 readiness |
-| GET | `/v1/sources` | 公開 | 資料來源與授權 |
+| GET | `/v1/sources` | Bearer token／管理員 | 資料來源與授權 |
 | GET | `/v1/app/config` | 公開 | 註冊、登入與同步開放狀態 |
 | POST | `/v1/auth/register` | 公開／可關閉 | 建立使用者帳號 |
 | POST | `/v1/auth/login` | 公開／可關閉 | 使用者登入 |
 | POST | `/v1/auth/logout` | Bearer token | 使用者登出 |
 | GET/PATCH | `/v1/account` | Bearer token | 取得／更新帳號 |
 | GET/PUT | `/v1/sync` | Bearer token | 下載／上傳學習備份 |
-| GET | `/v1/content` | 公開 | 讀取已發布內容 |
-| GET | `/v1/dictionary/search?q=...` | 公開 | OEWN prefix search |
-| GET | `/v1/dictionary/:id` | 公開 | 單一 sense |
-| GET | `/v1/audio/voice` | 公開 | 目前使用的 TTS 供應商與 voice |
-| GET | `/v1/audio/resolve?text=...&voice=...` | 公開 | 解析已合成音訊 |
-| GET | `/v1/audio/:id/file` | 公開 | proxy 下載 |
+| GET | `/v1/content` | Bearer token／管理員 | 讀取已發布內容 |
+| GET | `/v1/dictionary/search?q=...` | Bearer token／管理員 | OEWN prefix search |
+| GET | `/v1/dictionary/:id` | Bearer token／管理員 | 單一 sense |
+| GET | `/v1/audio/voice` | Bearer token／管理員 | 目前使用的 TTS 供應商與 voice |
+| GET | `/v1/audio/resolve?text=...&voice=...` | Bearer token／管理員 | 解析已合成音訊 |
+| GET | `/v1/audio/:id` | Bearer token／管理員 | 取音訊 metadata |
+| GET | `/v1/audio/:id/file` | Bearer token／管理員 | proxy 下載 |
 | POST | `/v1/admin/audio/synthesize` | `X-Admin-Key` | 合成、去重並寫入 S3 |
 | POST | `/v1/admin/auth/login` | 管理員帳密 | 建立管理工作階段 |
 | GET/POST/PUT/DELETE | `/v1/admin/content...` | 管理員 | 管理學習內容 |
