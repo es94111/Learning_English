@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.5.0...learning-english-v0.6.0) (2026-07-30)
+
+
+### Features
+
+* rebrand ShaoLoop to RecallLoop across app and web ([#17](https://github.com/es94111/Learning_English/issues/17)) ([d1d3806](https://github.com/es94111/Learning_English/commit/d1d380614543222a676b8839ee9941a9ed261dec))
+
 ## [0.5.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.4.0...learning-english-v0.5.0) (2026-07-30)
 
 
