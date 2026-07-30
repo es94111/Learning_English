@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.11.0...learning-english-v0.12.0) (2026-07-30)
+
+
+### Features
+
+* App 新增強制登入機制，內容與語音 API 改為需登入存取，並更新版號至 0.12.0 ([#32](https://github.com/es94111/Learning_English/issues/32)) ([fdb6912](https://github.com/es94111/Learning_English/commit/fdb6912d06ec8cde294b9f40d0bda89a1f5813a0))
+
 ## [0.11.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.10.0...learning-english-v0.11.0) (2026-07-30)
 
 
