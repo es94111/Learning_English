@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.17.0...learning-english-v0.17.1) (2026-07-31)
+
+
+### Bug Fixes
+
+* 管理後台內容清單下載改為自動分批，突破 5000 筆上限並更新版號至 0.17.1 ([#48](https://github.com/es94111/Learning_English/issues/48)) ([a803afd](https://github.com/es94111/Learning_English/commit/a803afdd04d695511b91a20befd0d2fc4fe7588e))
+
 ## [0.17.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.16.1...learning-english-v0.17.0) (2026-07-31)
 
 
