@@ -130,30 +130,56 @@ jobs:
         env:
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
 
-      - name: Generate release notes from CHANGELOG
+      - name: Generate release notes from changelog.json
         env:
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
         run: |
-          # 從 CHANGELOG.md 抽出當次版本區段，轉成純文字 release notes
+          # 使用者導向的說明來自 changelog.json（update-docs skill 產生），
+          # 而不是 release-please 自動產生、混有 PR 編號／commit hash 的 CHANGELOG.md。
           VERSION="${TAG_NAME#learning-english-v}"
           export VERSION
           mkdir -p distribution/whatsnew
           python3 - <<'PY'
-          import os, re
+          import json, os, re
+
           version = os.environ["VERSION"]
-          with open("CHANGELOG.md", encoding="utf-8") as f:
-              text = f.read()
-          m = re.search(
-              r"^## \[" + re.escape(version) + r"\].*?\n(.*?)(?=^## \[|\Z)",
-              text, re.S | re.M,
-          )
-          body = m.group(1).strip() if m else ""
-          # 把 markdown 降成 Play Console 可接受的純文字
-          body = re.sub(r"\*\*(.+?)\*\*", r"\1", body)        # **粗體** → 純文字
-          body = re.sub(r"\[(.*?)\]\((.*?)\)", r"\1", body)    # [文字](連結) → 文字
-          body = re.sub(r"^###\s+", "", body, flags=re.M)      # ### 標題 → 純文字
-          body = re.sub(r"^\*\s+", "• ", body, flags=re.M)     # * 項目 → • 項目
-          body = re.sub(r"\n{3,}", "\n\n", body).strip()
+
+          def from_changelog_json():
+              with open("changelog.json", encoding="utf-8") as f:
+                  data = json.load(f)
+              release = next(
+                  (r for r in data.get("releases", []) if r.get("version") == version),
+                  None,
+              )
+              if release is None:
+                  return None
+              lines = []
+              for change in release.get("changes", []):
+                  text = (change.get("text") or "").strip()
+                  if text:
+                      lines.append(f"• {text}")
+              return "\n".join(lines).strip() or None
+
+          def from_changelog_md():
+              # 備援：changelog.json 找不到對應版本時（例如版號尚未同步），
+              # 退回舊的 CHANGELOG.md 抽取方式，避免上架說明整個開天窗。
+              print(f"::warning::changelog.json 找不到版本 {version} 的說明，改用 CHANGELOG.md 備援")
+              with open("CHANGELOG.md", encoding="utf-8") as f:
+                  text = f.read()
+              m = re.search(
+                  r"^## \[" + re.escape(version) + r"\].*?\n(.*?)(?=^## \[|\Z)",
+                  text, re.S | re.M,
+              )
+              body = m.group(1).strip() if m else ""
+              body = re.sub(r"\*\*(.+?)\*\*", r"\1", body)
+              body = re.sub(r"\[(.*?)\]\((.*?)\)", r"\1", body)
+              body = re.sub(r"^###\s+", "", body, flags=re.M)
+              body = re.sub(r"^\*\s+", "• ", body, flags=re.M)
+              body = re.sub(r"\n{3,}", "\n\n", body).strip()
+              return body
+
+          body = from_changelog_json() or from_changelog_md()
+
           # Play Console 每個語系上限 500 字元
           if len(body) > 500:
               body = body[:497].rstrip() + "…"
