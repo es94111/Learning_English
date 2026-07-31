@@ -79,6 +79,25 @@ test('serves the public homepage, privacy policy, and admin login', async () => 
   await app.close();
 });
 
+test('serves each admin section under its own second-level path', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  for (const url of [
+    '/admin/overview',
+    '/admin/learning_library',
+    '/admin/people',
+    '/admin/access_control',
+  ]) {
+    const response = await app.inject({ method: 'GET', url });
+    assert.equal(response.statusCode, 200, `expected ${url} to serve the admin shell`);
+    assert.match(response.headers['content-type'], /text\/html/);
+  }
+  await app.close();
+});
+
 test('allows the Turnstile script and challenge frame through the admin CSP', async () => {
   const fixture = fixtures();
   const app = await buildApp({
@@ -243,9 +262,11 @@ test('imports content items in bulk, skipping duplicates and reporting invalid r
     fixture.calls.push({ sql, values });
     if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
     if (sql.includes('content_type = ANY')) {
-      return { rows: [{ content_type: 'word', title: 'neighbor' }] };
+      return {
+        rows: [{ id: 'existing-neighbor', content_type: 'word', title: 'neighbor' }],
+      };
     }
-    return { rows: [], rowCount: 0 };
+    return { rows: [{ id: 'new-id' }], rowCount: 1 };
   };
   const app = await buildApp({
     ...fixture,
@@ -263,10 +284,54 @@ test('imports content items in bulk, skipping duplicates and reporting invalid r
   });
   assert.equal(response.statusCode, 201);
   const body = response.json();
+  assert.equal(body.mode, 'insert');
   assert.equal(body.created, 1);
+  assert.equal(body.updated, 0);
   assert.equal(body.skipped, 1);
   assert.deepEqual(body.skippedTitles, ['neighbor']);
   assert.equal(body.errors.length, 1);
+  await app.close();
+});
+
+test('upserts matching content during import instead of skipping duplicates', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('content_type = ANY')) {
+      return {
+        rows: [{ id: 'existing-1', content_type: 'word', title: 'neighbor' }],
+      };
+    }
+    if (sql.includes('UPDATE content_items')) {
+      return { rows: [{ id: 'existing-1' }], rowCount: 1 };
+    }
+    return { rows: [{ id: 'new-1' }], rowCount: 1 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content/import?mode=upsert',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: [
+      { contentType: 'word', title: 'neighbor', english: 'neighbor updated' },
+      { contentType: 'word', title: 'relative', english: 'relative' },
+    ],
+  });
+  assert.equal(response.statusCode, 201);
+  const body = response.json();
+  assert.equal(body.mode, 'upsert');
+  assert.equal(body.created, 1);
+  assert.equal(body.updated, 1);
+  assert.equal(body.skipped, 0);
+  const updateCall = fixture.calls.find((call) =>
+    call.sql.includes('UPDATE content_items'),
+  );
+  assert.ok(updateCall, 'expected an UPDATE query for the matching item');
+  assert.equal(updateCall.values[0], 'existing-1');
   await app.close();
 });
 
@@ -486,6 +551,63 @@ test('serves a downloadable content import example that the current schema accep
   const body = importResponse.json();
   assert.equal(body.created, example.items.length);
   assert.equal(body.errors.length, 0);
+  await app.close();
+});
+
+test('exports content matching current filters in an import-compatible shape', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('ORDER BY content_type, title')) {
+      return {
+        rows: [
+          {
+            id: 'a',
+            content_type: 'word',
+            title: 'improve',
+            english: 'improve',
+            chinese: '改善',
+            part_of_speech: 'v.',
+            definition: 'to become better',
+            explanation: '',
+            example_sentence: '',
+            example_translation: '',
+            additional_examples: [],
+            difficulty: 'A2-B1',
+            tags: ['學習'],
+            source_name: 'RecallLoop editorial',
+            source_url: '',
+            source_record_id: '',
+            license_id: 'Original',
+            attribution: 'RecallLoop',
+            status: 'draft',
+            created_at: '2026-01-01T00:00:00.000Z',
+            updated_at: '2026-01-01T00:00:00.000Z',
+          },
+        ],
+        rowCount: 1,
+      };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/admin/content/export?type=word',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 200);
+  const body = response.json();
+  assert.equal(body.items.length, 1);
+  const [item] = body.items;
+  assert.equal(item.contentType, 'word');
+  assert.equal(item.title, 'improve');
+  assert.ok(!('id' in item), 'exported items should not carry a database id');
+  assert.ok(!('createdAt' in item) && !('updatedAt' in item));
   await app.close();
 });
 

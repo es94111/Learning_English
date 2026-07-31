@@ -20,6 +20,22 @@ const sectionMeta = {
   access: ['ACCOUNT CONTROLS', '存取設定'],
 };
 
+// Keep in sync with ADMIN_SECTION_PATHS in server/src/site-routes.js so a
+// hard refresh on any of these paths still serves the admin shell.
+const sectionPaths = {
+  dashboard: '/admin/overview',
+  content: '/admin/learning_library',
+  users: '/admin/people',
+  access: '/admin/access_control',
+};
+const pathToSection = Object.fromEntries(
+  Object.entries(sectionPaths).map(([section, path]) => [path, section]),
+);
+
+function sectionFromLocation() {
+  return pathToSection[window.location.pathname] || 'dashboard';
+}
+
 function element(id) {
   return document.getElementById(id);
 }
@@ -93,11 +109,15 @@ function showAdmin(admin) {
   element('admin-email').textContent = admin.email;
   element('login-view').hidden = true;
   element('admin-view').hidden = false;
+  const section = sectionFromLocation();
+  showSection(section, { updateHistory: false });
+  window.history.replaceState({ section }, '', sectionPaths[section]);
   void loadDashboard();
   void loadSettings();
 }
 
-function showSection(section) {
+function showSection(section, { updateHistory = true } = {}) {
+  if (!sectionPaths[section]) section = 'dashboard';
   state.currentSection = section;
   document.querySelectorAll('.admin-section').forEach((node) => {
     node.hidden = node.id !== `section-${section}`;
@@ -107,6 +127,9 @@ function showSection(section) {
   });
   element('section-kicker').textContent = sectionMeta[section][0];
   element('section-title').textContent = sectionMeta[section][1];
+  if (updateHistory && window.location.pathname !== sectionPaths[section]) {
+    window.history.pushState({ section }, '', sectionPaths[section]);
+  }
   if (section === 'content') void loadContent();
   if (section === 'users') void loadUsers();
   if (section === 'access') void loadSettings();
@@ -692,20 +715,51 @@ async function importContentFile(file) {
     setMessage('JSON 檔案格式錯誤，請確認內容可正確解析', true);
     return;
   }
+  const mode = element('content-import-mode').value === 'upsert' ? 'upsert' : 'insert';
   try {
-    const data = await api('/v1/admin/content/import', {
+    const data = await api(`/v1/admin/content/import?mode=${mode}`, {
       method: 'POST',
       body: JSON.stringify(items),
     });
     await loadContent();
     await loadDashboard();
     const parts = [`已新增 ${data.created} 筆`];
+    if (data.updated) parts.push(`已更新 ${data.updated} 筆`);
     if (data.skipped) parts.push(`略過 ${data.skipped} 筆（已存在）`);
     if (data.errors.length) parts.push(`${data.errors.length} 筆格式錯誤`);
-    setMessage(parts.join('，'), data.errors.length > 0 && data.created === 0);
+    setMessage(
+      parts.join('，'),
+      data.errors.length > 0 && data.created === 0 && data.updated === 0,
+    );
     if (data.errors.length) {
       console.warn('內容匯入錯誤', data.errors);
     }
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+async function downloadContentExport() {
+  const params = new URLSearchParams({
+    q: element('content-search').value.trim(),
+    type: element('content-type-filter').value,
+    status: element('content-status-filter').value,
+  });
+  try {
+    const data = await api(`/v1/admin/content/export?${params}`);
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const stamp = new Date().toISOString().slice(0, 10);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `recallloop-content-${stamp}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setMessage(`已下載 ${data.items.length} 筆內容`);
   } catch (error) {
     setMessage(error.message, true);
   }
@@ -984,9 +1038,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('[data-go-section]').forEach((button) => {
     button.addEventListener('click', () => showSection(button.dataset.goSection));
   });
+  window.addEventListener('popstate', () => {
+    if (!state.admin) return;
+    showSection(sectionFromLocation(), { updateHistory: false });
+  });
 
   element('save-access-button').addEventListener('click', saveSettings);
   element('new-content-button').addEventListener('click', resetContentForm);
+  element('content-export-button').addEventListener('click', downloadContentExport);
   element('content-import-button').addEventListener('click', () => {
     element('content-import-input').click();
   });

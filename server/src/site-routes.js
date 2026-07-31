@@ -19,6 +19,16 @@ async function htmlAsset(name, request) {
   return html.replaceAll('{{PUBLIC_BASE_URL}}', baseUrl);
 }
 
+// Each admin section gets its own second-level path so it's bookmarkable and
+// has real browser history; admin.js maps these same paths to sections
+// (sectionPaths in admin.js must stay in sync with this list).
+const ADMIN_SECTION_PATHS = [
+  '/admin/overview',
+  '/admin/learning_library',
+  '/admin/people',
+  '/admin/access_control',
+];
+
 export function registerSiteRoutes(app) {
   app.get('/', async (request, reply) => {
     reply
@@ -38,6 +48,14 @@ export function registerSiteRoutes(app) {
       .header('Cache-Control', 'no-store');
     return asset('admin.html');
   });
+  for (const sectionPath of ADMIN_SECTION_PATHS) {
+    app.get(sectionPath, async (_request, reply) => {
+      reply
+        .type('text/html; charset=utf-8')
+        .header('Cache-Control', 'no-store');
+      return asset('admin.html');
+    });
+  }
   app.get('/assets/site.css', async (_request, reply) => {
     reply.type('text/css; charset=utf-8').header('Cache-Control', 'public, max-age=3600');
     return asset('site.css');

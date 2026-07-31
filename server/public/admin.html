@@ -148,6 +148,11 @@
             </div>
             <div class="toolbar-actions">
               <a id="content-import-example" class="button button-secondary" href="/assets/content-import-example.json" download>下載 JSON 範例</a>
+              <button id="content-export-button" class="button button-secondary" type="button">下載目前清單 JSON</button>
+              <select id="content-import-mode" aria-label="批次匯入模式">
+                <option value="insert">新增（略過已存在標題）</option>
+                <option value="upsert">新增或更新（依內容類型＋標題比對）</option>
+              </select>
               <input id="content-import-input" type="file" accept="application/json,.json" hidden>
               <button id="content-import-button" class="button button-secondary" type="button">上傳 JSON 批次新增</button>
               <button id="new-content-button" class="button button-primary" type="button">＋ 新增內容</button>
