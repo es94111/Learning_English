@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.19.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.18.0...learning-english-v0.19.0) (2026-07-31)
+
+
+### Features
+
+* AI 助教回答改用 Markdown 排版顯示並更新版號至 0.18.1 ([#52](https://github.com/es94111/Learning_English/issues/52)) ([eb6a41b](https://github.com/es94111/Learning_English/commit/eb6a41bee194d538389de4fcb7a34d5463f60315))
+
+
+### Bug Fixes
+
+* 修正 changelog.json 版號對齊 release-please 實際產生的 0.19.0 ([#54](https://github.com/es94111/Learning_English/issues/54)) ([0217278](https://github.com/es94111/Learning_English/commit/02172780ad481fbcace88c9909106483d6fc34c3))
+
 ## [0.18.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.17.1...learning-english-v0.18.0) (2026-07-31)
 
 
