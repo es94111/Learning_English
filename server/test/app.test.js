@@ -674,6 +674,57 @@ test('batch updates content status for the selected ids', async () => {
   await app.close();
 });
 
+test('rejects bulk content status update with an invalid status', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/content/status/all',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { status: 'deleted' },
+  });
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.json().error, 'invalid_status');
+  await app.close();
+});
+
+test('bulk updates content status for the current filters', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('UPDATE content_items')) {
+      return { rows: [{ id: 'a' }, { id: 'b' }], rowCount: 2 };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/content/status/all',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: {
+      q: 'make',
+      type: 'word',
+      status_filter: 'draft',
+      status: 'published',
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  const body = response.json();
+  assert.equal(body.updated, 2);
+  assert.deepEqual(body.ids, ['a', 'b']);
+  const query = fixture.calls.find((call) => call.sql.includes('UPDATE content_items'));
+  assert.deepEqual(query.values, ['%make%', 'word', 'draft', 'published']);
+  await app.close();
+});
+
 test('batch suspending users also revokes their sessions', async () => {
   const fixture = fixtures();
   fixture.pool.query = async (sql, values) => {

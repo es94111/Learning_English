@@ -4,7 +4,6 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import 'models.dart';
-import 'seed_data.dart';
 
 class AppDatabase {
   AppDatabase._();
@@ -137,15 +136,6 @@ class AppDatabase {
 
   Future<void> initialize() async {
     final db = await database;
-    final batch = db.batch();
-    for (final item in seedItems) {
-      batch.insert(
-        'learning_items',
-        item.toMap(),
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-    }
-    await batch.commit(noResult: true);
     final settings = await db.query(
       'app_settings',
       where: 'key = ?',
