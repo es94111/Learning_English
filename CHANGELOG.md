@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.16.1...learning-english-v0.17.0) (2026-07-31)
+
+
+### Features
+
+* AI 助教改為針對目前例句提問，管理後台新增一鍵發布與批次語音，並更新版號至 0.17.0 ([#46](https://github.com/es94111/Learning_English/issues/46)) ([b770c8c](https://github.com/es94111/Learning_English/commit/b770c8c300d21e8a0ade692eef1e3cb73634b9dc))
+
 ## [0.16.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.16.0...learning-english-v0.16.1) (2026-07-31)
 
 
