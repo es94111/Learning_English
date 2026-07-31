@@ -885,15 +885,30 @@ async function importContentFile(file) {
   }
 }
 
-async function downloadContentExport() {
-  const params = new URLSearchParams({
+// 逐頁呼叫 export 端點(每頁上限 5000 筆),合併後一次下載完整清單。
+async function fetchAllContentExport() {
+  const baseParams = {
     q: element('content-search').value.trim(),
     type: element('content-type-filter').value,
     status: element('content-status-filter').value,
-  });
-  try {
+  };
+  const items = [];
+  let offset = 0;
+  let hasMore = true;
+  while (hasMore) {
+    const params = new URLSearchParams({ ...baseParams, offset: String(offset) });
     const data = await api(`/v1/admin/content/export?${params}`);
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
+    items.push(...data.items);
+    hasMore = Boolean(data.hasMore);
+    offset += data.items.length;
+  }
+  return items;
+}
+
+async function downloadContentExport() {
+  try {
+    const items = await fetchAllContentExport();
+    const blob = new Blob([JSON.stringify({ items }, null, 2)], {
       type: 'application/json',
     });
     const url = URL.createObjectURL(blob);
@@ -905,7 +920,7 @@ async function downloadContentExport() {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setMessage(`已下載 ${data.items.length} 筆內容`);
+    setMessage(`已下載 ${items.length} 筆內容`);
   } catch (error) {
     setMessage(error.message, true);
   }

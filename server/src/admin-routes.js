@@ -152,6 +152,7 @@ const CONTENT_SELECT = `
 const MAX_BATCH_IDS = 500;
 const CONTENT_PAGE_SIZE_DEFAULT = 50;
 const CONTENT_PAGE_SIZE_MAX = 200;
+const CONTENT_EXPORT_PAGE_SIZE = 5000;
 
 async function insertContentRow(pool, input) {
   const result = await pool.query(
@@ -712,20 +713,25 @@ export function registerAdminRoutes(
     const q = cleanString(request.query?.q, 120);
     const type = cleanString(request.query?.type, 20);
     const status = cleanString(request.query?.status, 20);
+    const offset = Math.max(0, Number.parseInt(request.query?.offset, 10) || 0);
     const result = await pool.query(
       `${CONTENT_SELECT}
         WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
           AND ($2 = '' OR content_type = $2)
           AND ($3 = '' OR status = $3)
         ORDER BY content_type, title
-        LIMIT 5000`,
+        LIMIT ${CONTENT_EXPORT_PAGE_SIZE} OFFSET $4`,
       [
         q ? `%${q}%` : '',
         CONTENT_TYPES.has(type) ? type : '',
         CONTENT_STATUSES.has(status) ? status : '',
+        offset,
       ],
     );
-    return { items: result.rows.map(exportableContent) };
+    return {
+      items: result.rows.map(exportableContent),
+      hasMore: result.rows.length === CONTENT_EXPORT_PAGE_SIZE,
+    };
   });
 
   app.put('/v1/admin/content/:id', async (request, reply) => {
