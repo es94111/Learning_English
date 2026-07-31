@@ -447,6 +447,12 @@ function collectBatchTtsTasks(ids) {
       const text = (item[field.key] || '').trim();
       if (text) tasks.push({ itemTitle: item.title, field: field.label, text });
     }
+    (item.additionalExamples || []).forEach((example, index) => {
+      const text = (example.text || '').trim();
+      if (text) {
+        tasks.push({ itemTitle: item.title, field: `更多例句 ${index + 1}`, text });
+      }
+    });
   }
   return tasks;
 }
@@ -462,7 +468,7 @@ async function runBatchTts() {
   }
   if (
     !window.confirm(
-      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句），已產生過的會自動略過。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
+      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句＋更多例句），已產生過的會自動略過。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
     )
   ) {
     return;
@@ -593,6 +599,12 @@ async function runAllBatchTts() {
     if (english) tasks.push({ itemTitle: item.title, field: '單字/英文內容', text: english });
     const example = (item.exampleSentence || '').trim();
     if (example) tasks.push({ itemTitle: item.title, field: '例句', text: example });
+    (item.additionalExamples || []).forEach((additionalExample, index) => {
+      const text = (additionalExample.text || '').trim();
+      if (text) {
+        tasks.push({ itemTitle: item.title, field: `更多例句 ${index + 1}`, text });
+      }
+    });
   }
   if (!tasks.length) {
     setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
@@ -600,7 +612,7 @@ async function runAllBatchTts() {
   }
   if (
     !window.confirm(
-      `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句），已產生過的會自動略過。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+      `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句＋更多例句），已產生過的會自動略過。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
     )
   ) {
     return;
@@ -633,11 +645,7 @@ async function fetchTtsAsset(text) {
   return response.json();
 }
 
-async function refreshTtsStatus(key) {
-  const field = ttsFields[key];
-  const text = element(field.textId).value.trim();
-  const statusEl = element(field.statusId);
-  const audioEl = element(field.audioId);
+async function refreshTtsStatusFor(text, statusEl, audioEl) {
   if (!text) {
     statusEl.textContent = '—';
     statusEl.className = 'tts-status';
@@ -667,20 +675,11 @@ async function refreshTtsStatus(key) {
   }
 }
 
-function refreshAllTtsStatus() {
-  void refreshTtsStatus('english');
-  void refreshTtsStatus('example');
-}
-
-async function generateTts(key) {
-  const field = ttsFields[key];
-  const text = element(field.textId).value.trim();
-  const statusEl = element(field.statusId);
+async function generateTtsFor(text, { statusEl, audioEl, button }) {
   if (!text) {
     setMessage('請先輸入文字內容才能產生語音', true);
     return;
   }
-  const button = element(field.buttonId);
   button.disabled = true;
   statusEl.textContent = '產生中…';
   statusEl.className = 'tts-status tts-generating';
@@ -696,7 +695,6 @@ async function generateTts(key) {
     }
     statusEl.textContent = '已產生語音';
     statusEl.className = 'tts-status tts-ready';
-    const audioEl = element(field.audioId);
     audioEl.src = data.url;
     audioEl.hidden = false;
     setMessage(data.generated ? '語音已產生完成' : '語音先前已產生，可直接播放確認');
@@ -709,8 +707,74 @@ async function generateTts(key) {
   }
 }
 
+async function refreshTtsStatus(key) {
+  const field = ttsFields[key];
+  const text = element(field.textId).value.trim();
+  await refreshTtsStatusFor(text, element(field.statusId), element(field.audioId));
+}
+
+async function generateTts(key) {
+  const field = ttsFields[key];
+  const text = element(field.textId).value.trim();
+  await generateTtsFor(text, {
+    statusEl: element(field.statusId),
+    audioEl: element(field.audioId),
+    button: element(field.buttonId),
+  });
+}
+
+function additionalExampleRow(index) {
+  return document.querySelector(
+    `#content-additional-examples [data-example-index="${index}"]`,
+  );
+}
+
+async function refreshExampleTtsStatus(index) {
+  const row = additionalExampleRow(index);
+  if (!row) return;
+  const text = (state.additionalExamples[index]?.text || '').trim();
+  await refreshTtsStatusFor(
+    text,
+    row.querySelector('[data-example-tts-status]'),
+    row.querySelector('[data-example-tts-audio]'),
+  );
+}
+
+function refreshAllExampleTtsStatus() {
+  state.additionalExamples.forEach((_, index) => void refreshExampleTtsStatus(index));
+}
+
+async function generateExampleTts(index) {
+  const row = additionalExampleRow(index);
+  if (!row) return;
+  const text = (state.additionalExamples[index]?.text || '').trim();
+  await generateTtsFor(text, {
+    statusEl: row.querySelector('[data-example-tts-status]'),
+    audioEl: row.querySelector('[data-example-tts-audio]'),
+    button: row.querySelector('[data-example-tts-generate]'),
+  });
+}
+
+function refreshAllTtsStatus() {
+  void refreshTtsStatus('english');
+  void refreshTtsStatus('example');
+  refreshAllExampleTtsStatus();
+}
+
+let exampleTtsDebouncers = new Map();
+function exampleTtsDebouncer(index) {
+  if (!exampleTtsDebouncers.has(index)) {
+    exampleTtsDebouncers.set(
+      index,
+      debounce(() => refreshExampleTtsStatus(index), 500),
+    );
+  }
+  return exampleTtsDebouncers.get(index);
+}
+
 function renderAdditionalExamples() {
   const target = element('content-additional-examples');
+  exampleTtsDebouncers = new Map();
   if (!state.additionalExamples.length) {
     target.innerHTML = '<p class="table-muted">尚未新增更多例句。</p>';
     return;
@@ -722,6 +786,11 @@ function renderAdditionalExamples() {
           <div class="example-row-fields">
             <textarea class="example-text" rows="2" maxlength="4000"
               placeholder="英文例句" data-example-field="text">${escapeHtml(example.text || '')}</textarea>
+            <div class="tts-row">
+              <span class="tts-status" data-example-tts-status="${index}">—</span>
+              <button class="mini-button" type="button" data-example-tts-generate="${index}">產生語音</button>
+              <audio data-example-tts-audio="${index}" controls hidden></audio>
+            </div>
             <textarea class="example-translation" rows="2" maxlength="4000"
               placeholder="中文翻譯（選填）" data-example-field="translation">${escapeHtml(example.translation || '')}</textarea>
           </div>
@@ -735,12 +804,21 @@ function renderAdditionalExamples() {
       const index = Number(row.dataset.exampleIndex);
       state.additionalExamples[index][event.currentTarget.dataset.exampleField] =
         event.currentTarget.value;
+      if (event.currentTarget.dataset.exampleField === 'text') {
+        exampleTtsDebouncer(index)();
+      }
     });
   });
   target.querySelectorAll('[data-remove-example]').forEach((button) => {
     button.addEventListener('click', () => {
       state.additionalExamples.splice(Number(button.dataset.removeExample), 1);
       renderAdditionalExamples();
+      refreshAllExampleTtsStatus();
+    });
+  });
+  target.querySelectorAll('[data-example-tts-generate]').forEach((button) => {
+    button.addEventListener('click', () => {
+      generateExampleTts(Number(button.dataset.exampleTtsGenerate));
     });
   });
 }
