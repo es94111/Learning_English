@@ -1226,6 +1226,40 @@ textarea:focus {
   grid-column: 1 / -1;
 }
 
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #475650;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.example-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.example-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f9f6ef;
+}
+
+.example-row-fields {
+  display: grid;
+  gap: 8px;
+}
+
+.example-row textarea {
+  min-height: 0;
+}
+
 .source-details {
   margin: 22px 0;
   border-top: 1px solid var(--line);

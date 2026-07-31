@@ -10,6 +10,7 @@ const state = {
   contentPageSize: 50,
   contentTotal: 0,
   contentTotalPages: 1,
+  additionalExamples: [],
 };
 
 const sectionMeta = {
@@ -539,6 +540,42 @@ async function generateTts(key) {
   }
 }
 
+function renderAdditionalExamples() {
+  const target = element('content-additional-examples');
+  if (!state.additionalExamples.length) {
+    target.innerHTML = '<p class="table-muted">尚未新增更多例句。</p>';
+    return;
+  }
+  target.innerHTML = state.additionalExamples
+    .map(
+      (example, index) => `
+        <div class="example-row" data-example-index="${index}">
+          <div class="example-row-fields">
+            <textarea class="example-text" rows="2" maxlength="4000"
+              placeholder="英文例句" data-example-field="text">${escapeHtml(example.text || '')}</textarea>
+            <textarea class="example-translation" rows="2" maxlength="4000"
+              placeholder="中文翻譯（選填）" data-example-field="translation">${escapeHtml(example.translation || '')}</textarea>
+          </div>
+          <button class="mini-button danger" type="button" data-remove-example="${index}">刪除</button>
+        </div>`,
+    )
+    .join('');
+  target.querySelectorAll('[data-example-field]').forEach((field) => {
+    field.addEventListener('input', (event) => {
+      const row = event.currentTarget.closest('[data-example-index]');
+      const index = Number(row.dataset.exampleIndex);
+      state.additionalExamples[index][event.currentTarget.dataset.exampleField] =
+        event.currentTarget.value;
+    });
+  });
+  target.querySelectorAll('[data-remove-example]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.additionalExamples.splice(Number(button.dataset.removeExample), 1);
+      renderAdditionalExamples();
+    });
+  });
+}
+
 function resetContentForm() {
   element('content-form').reset();
   element('content-id').value = '';
@@ -548,6 +585,8 @@ function resetContentForm() {
   element('content-source-name').value = 'RecallLoop editorial';
   element('content-license').value = 'Original';
   element('content-attribution').value = 'RecallLoop';
+  state.additionalExamples = [];
+  renderAdditionalExamples();
   element('editor-title').textContent = '新增學習內容';
   element('delete-content-button').hidden = true;
   renderContentList();
@@ -567,6 +606,13 @@ function fillContentForm(item) {
   element('content-explanation').value = item.explanation;
   element('content-example').value = item.exampleSentence;
   element('content-example-translation').value = item.exampleTranslation;
+  state.additionalExamples = Array.isArray(item.additionalExamples)
+    ? item.additionalExamples.map((example) => ({
+        text: example.text || '',
+        translation: example.translation || '',
+      }))
+    : [];
+  renderAdditionalExamples();
   element('content-tags').value = (item.tags || []).join(', ');
   element('content-source-name').value = item.sourceName;
   element('content-source-url').value = item.sourceUrl;
@@ -592,6 +638,7 @@ function contentPayload() {
     explanation: element('content-explanation').value,
     exampleSentence: element('content-example').value,
     exampleTranslation: element('content-example-translation').value,
+    additionalExamples: state.additionalExamples,
     tags: element('content-tags').value,
     sourceName: element('content-source-name').value,
     sourceUrl: element('content-source-url').value,
@@ -679,12 +726,14 @@ async function searchDictionary() {
     }
     target.innerHTML = data.entries
       .map((entry, index) => {
-        const example = Array.isArray(entry.examples) ? entry.examples[0] || '' : '';
+        const examples = Array.isArray(entry.examples) ? entry.examples : [];
+        const example = examples[0] || '';
         return `
           <article class="dictionary-entry">
             <strong>${escapeHtml(entry.lemma)} <small>${escapeHtml(entry.part_of_speech)}</small></strong>
             <p>${escapeHtml(entry.definition)}</p>
             ${example ? `<p><em>${escapeHtml(example)}</em></p>` : ''}
+            ${examples.length > 1 ? `<p class="table-muted">共 ${examples.length} 句例句，帶入時會一併加入「更多例句」</p>` : ''}
             <button class="mini-button" type="button" data-entry-index="${index}">帶入</button>
           </article>`;
       })
@@ -700,13 +749,18 @@ async function searchDictionary() {
 }
 
 function importDictionaryEntry(entry) {
-  const example = Array.isArray(entry.examples) ? entry.examples[0] || '' : '';
+  const examples = Array.isArray(entry.examples) ? entry.examples : [];
+  const [primary, ...rest] = examples;
   element('content-type').value = 'word';
   element('content-title').value = entry.lemma;
   element('content-english').value = entry.lemma;
   element('content-pos').value = entry.part_of_speech;
   element('content-definition').value = entry.definition;
-  element('content-example').value = example;
+  element('content-example').value = primary || '';
+  state.additionalExamples = rest
+    .filter((text) => typeof text === 'string' && text.trim())
+    .map((text) => ({ text, translation: '' }));
+  renderAdditionalExamples();
   element('content-tags').value = Array.isArray(entry.synonyms)
     ? entry.synonyms.slice(0, 8).join(', ')
     : '';
@@ -717,7 +771,11 @@ function importDictionaryEntry(entry) {
   element('content-attribution').value = entry.attribution;
   element('dictionary-dialog').close();
   refreshAllTtsStatus();
-  setMessage('已帶入開源字典資料；請補上中文翻譯並確認內容');
+  setMessage(
+    rest.length
+      ? `已帶入開源字典資料（含 ${rest.length} 句更多例句）；請補上中文翻譯並確認內容`
+      : '已帶入開源字典資料；請補上中文翻譯並確認內容',
+  );
 }
 
 async function loadUsers() {
@@ -939,6 +997,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   element('content-form').addEventListener('submit', saveContent);
   element('delete-content-button').addEventListener('click', deleteContent);
+  element('add-additional-example').addEventListener('click', () => {
+    state.additionalExamples.push({ text: '', translation: '' });
+    renderAdditionalExamples();
+    const fields = document.querySelectorAll(
+      '#content-additional-examples .example-text',
+    );
+    fields[fields.length - 1]?.focus();
+  });
   element('tts-generate-english').addEventListener('click', () => generateTts('english'));
   element('tts-generate-example').addEventListener('click', () => generateTts('example'));
   element('content-english').addEventListener(

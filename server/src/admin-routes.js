@@ -59,6 +59,19 @@ function cleanIdList(value, max = MAX_BATCH_IDS) {
   ].slice(0, max);
 }
 
+const MAX_ADDITIONAL_EXAMPLES = 20;
+
+function exampleList(value, max = MAX_ADDITIONAL_EXAMPLES) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((entry) => ({
+      text: cleanString(entry?.text, 4000),
+      translation: cleanString(entry?.translation, 4000),
+    }))
+    .filter((example) => example.text)
+    .slice(0, max);
+}
+
 function contentInput(body = {}) {
   const tags = Array.isArray(body.tags)
     ? body.tags
@@ -81,6 +94,7 @@ function contentInput(body = {}) {
     explanation: cleanString(body.explanation, 8000),
     exampleSentence: cleanString(body.exampleSentence, 4000),
     exampleTranslation: cleanString(body.exampleTranslation, 4000),
+    additionalExamples: exampleList(body.additionalExamples),
     difficulty: cleanString(body.difficulty, 40, 'A2-B1') || 'A2-B1',
     tags,
     sourceName:
@@ -113,6 +127,7 @@ function publicContent(row) {
     explanation: row.explanation,
     exampleSentence: row.example_sentence,
     exampleTranslation: row.example_translation,
+    additionalExamples: row.additional_examples,
     difficulty: row.difficulty,
     tags: row.tags,
     sourceName: row.source_name,
@@ -129,8 +144,9 @@ function publicContent(row) {
 const CONTENT_SELECT = `
   SELECT id, content_type, title, english, chinese, part_of_speech,
          definition, explanation, example_sentence, example_translation,
-         difficulty, tags, source_name, source_url, source_record_id,
-         license_id, attribution, status, created_at, updated_at
+         additional_examples, difficulty, tags, source_name, source_url,
+         source_record_id, license_id, attribution, status, created_at,
+         updated_at
     FROM content_items`;
 
 const MAX_BATCH_IDS = 500;
@@ -142,10 +158,10 @@ async function insertContentRow(pool, input) {
     `INSERT INTO content_items (
        id, content_type, title, english, chinese, part_of_speech,
        definition, explanation, example_sentence, example_translation,
-       difficulty, tags, source_name, source_url, source_record_id,
-       license_id, attribution, status
+       additional_examples, difficulty, tags, source_name, source_url,
+       source_record_id, license_id, attribution, status
      ) VALUES (
-       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18
+       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18,$19
      )
      RETURNING *`,
     [
@@ -159,6 +175,7 @@ async function insertContentRow(pool, input) {
       input.explanation,
       input.exampleSentence,
       input.exampleTranslation,
+      JSON.stringify(input.additionalExamples),
       input.difficulty,
       JSON.stringify(input.tags),
       input.sourceName,
@@ -616,10 +633,11 @@ export function registerAdminRoutes(
       `UPDATE content_items
           SET content_type=$2, title=$3, english=$4, chinese=$5,
               part_of_speech=$6, definition=$7, explanation=$8,
-              example_sentence=$9, example_translation=$10, difficulty=$11,
-              tags=$12::jsonb, source_name=$13, source_url=$14,
-              source_record_id=$15, license_id=$16, attribution=$17,
-              status=$18, updated_at=now()
+              example_sentence=$9, example_translation=$10,
+              additional_examples=$11::jsonb, difficulty=$12,
+              tags=$13::jsonb, source_name=$14, source_url=$15,
+              source_record_id=$16, license_id=$17, attribution=$18,
+              status=$19, updated_at=now()
         WHERE id=$1
         RETURNING *`,
       [
@@ -633,6 +651,7 @@ export function registerAdminRoutes(
         input.explanation,
         input.exampleSentence,
         input.exampleTranslation,
+        JSON.stringify(input.additionalExamples),
         input.difficulty,
         JSON.stringify(input.tags),
         input.sourceName,

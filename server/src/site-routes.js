@@ -48,6 +48,16 @@ export function registerSiteRoutes(app) {
       .header('Cache-Control', 'no-cache');
     return asset('admin.js');
   });
+  app.get('/assets/content-import-example.json', async (_request, reply) => {
+    reply
+      .type('application/json; charset=utf-8')
+      .header('Cache-Control', 'public, max-age=3600')
+      .header(
+        'Content-Disposition',
+        'attachment; filename="content-import-example.json"',
+      );
+    return asset('content-import-example.json');
+  });
   app.get('/assets/og.png', async (_request, reply) => {
     reply
       .type('image/png')
