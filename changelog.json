@@ -1,8 +1,8 @@
 {
-  "currentVersion": "0.18.1",
+  "currentVersion": "0.19.0",
   "releases": [
     {
-      "version": "0.18.1",
+      "version": "0.19.0",
       "date": "2026-07-31",
       "title": "AI 助教回答新增排版樣式",
       "type": "improved",
