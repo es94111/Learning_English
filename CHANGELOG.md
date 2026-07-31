@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.14.0...learning-english-v0.15.0) (2026-07-31)
+
+
+### Features
+
+* 單字新增多句例句，練習隨機出題並新增匯入範例下載，並更新版號至 0.15.0 ([#40](https://github.com/es94111/Learning_English/issues/40)) ([ad6047a](https://github.com/es94111/Learning_English/commit/ad6047abff7281baae053d54da442ce1e9c3e5c0))
+
 ## [0.14.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.13.0...learning-english-v0.14.0) (2026-07-30)
 
 
