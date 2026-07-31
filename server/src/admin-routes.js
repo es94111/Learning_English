@@ -579,6 +579,39 @@ export function registerAdminRoutes(
     return { updated: result.rowCount, ids: result.rows.map((row) => row.id) };
   });
 
+  // 依目前搜尋/篩選條件一次更新所有符合內容的狀態（不受 500 筆 id 上限與分頁影響）。
+  // 與內容清單、下載 JSON 的篩選範圍一致,供「一鍵全部設為已發布」使用。
+  app.patch('/v1/admin/content/status/all', async (request, reply) => {
+    const status = cleanString(request.body?.status, 20);
+    if (!CONTENT_STATUSES.has(status)) {
+      return reply.code(400).send({
+        error: 'invalid_status',
+        message: '內容狀態不正確',
+      });
+    }
+    const q = cleanString(request.body?.q, 120);
+    const type = cleanString(request.body?.type, 20);
+    const currentStatus = cleanString(request.body?.status_filter, 20);
+    const where = `WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
+          AND ($2 = '' OR content_type = $2)
+          AND ($3 = '' OR status = $3)`;
+    const whereParams = [
+      q ? `%${q}%` : '',
+      CONTENT_TYPES.has(type) ? type : '',
+      CONTENT_STATUSES.has(currentStatus) ? currentStatus : '',
+    ];
+    const result = await pool.query(
+      `UPDATE content_items SET status = $4, updated_at = now()
+        ${where}
+        RETURNING id`,
+      [...whereParams, status],
+    );
+    return {
+      updated: result.rowCount,
+      ids: result.rows.map((row) => row.id),
+    };
+  });
+
   app.post('/v1/admin/content', async (request, reply) => {
     const input = contentInput(request.body);
     const error = validateContent(input);

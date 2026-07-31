@@ -153,6 +153,11 @@ class LearningRepository {
         if (!queue.contains(id)) queue.add(id);
       }
     }
+    if (queue.isEmpty) {
+      // 內容全部來自伺服器；尚未同步成功前本機沒有題目可練，此時不建立
+      // 空白 session（否則會卡住一筆 itemIds 為空、永遠不會標記完成的紀錄）。
+      throw StateError('尚未有可學習的內容，請確認網路連線後再試一次');
+    }
     final session = StudySession(
       id: now.microsecondsSinceEpoch.toString(),
       localDate: _dateFormat.format(now),

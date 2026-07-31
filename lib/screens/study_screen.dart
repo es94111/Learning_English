@@ -6,7 +6,9 @@ import '../core/app_theme.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
 import '../providers/study_controller.dart';
+import '../widgets/ai_assistant_sheet.dart';
 import '../widgets/common_widgets.dart';
+import 'settings_screen.dart';
 
 class StudyScreen extends ConsumerStatefulWidget {
   const StudyScreen({super.key, this.preferredItemIds});
@@ -49,6 +51,19 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     }
   }
 
+  Future<void> _openAiAssistant(StudyState state) async {
+    final item = state.item;
+    final example = state.activeExample;
+    if (item == null || example == null) return;
+    await showAiAssistantSheet(context, item: item, example: example);
+  }
+
+  Future<void> _openAiSettings() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (context) => const SettingsScreen()),
+    );
+  }
+
   Future<void> _requestExit(StudyState state) async {
     if (state.phase == StudyPhase.completed ||
         state.phase == StudyPhase.feedback ||
@@ -81,7 +96,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final provider = studyControllerProvider(widget.preferredItemIds);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
-    final settings = ref.watch(appControllerProvider).settings;
+    final appState = ref.watch(appControllerProvider);
+    final settings = appState.settings;
+    final aiReady = settings.aiEnabled && appState.hasAiApiKey;
 
     if (state.item != null && _loadedItemId != state.item!.id) {
       _loadedItemId = state.item!.id;
@@ -118,6 +135,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               : Text('${state.passedCount} / ${state.uniqueTotal}'),
           centerTitle: true,
           actions: [
+            if (state.item != null && state.activeExample != null)
+              IconButton(
+                tooltip: aiReady ? '詢問 AI 助教' : '設定 AI 助教',
+                onPressed: aiReady
+                    ? () => _openAiAssistant(state)
+                    : _openAiSettings,
+                icon: Icon(
+                  aiReady
+                      ? Icons.auto_awesome_rounded
+                      : Icons.auto_awesome_outlined,
+                ),
+              ),
             if (state.item != null)
               IconButton(
                 tooltip: state.isFavorite ? '取消收藏' : '加入單字本',

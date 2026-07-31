@@ -73,6 +73,7 @@ class AiAssistantService {
   Future<String> askAboutItem({
     required AppSettings settings,
     required LearningItem item,
+    ExampleSentence? example,
     required String question,
   }) {
     final normalizedQuestion = question.trim();
@@ -82,6 +83,7 @@ class AiAssistantService {
     if (normalizedQuestion.length > 1000) {
       throw const AiAssistantException('問題請控制在 1000 個字元以內');
     }
+    final activeExample = example ?? item.examples.first;
     final prompt =
         '''
 目前學習內容：
@@ -90,8 +92,8 @@ class AiAssistantService {
 - 詞性：${item.partOfSpeech}
 - 中文：${item.translation}
 - 英文解釋：${item.definitionEn}
-- 例句：${item.example}
-- 例句翻譯：${item.exampleTranslation}
+- 目前例句：${activeExample.text}
+- 例句翻譯：${activeExample.translation}
 
 學習者問題：$normalizedQuestion''';
     return _request(settings: settings, prompt: prompt);

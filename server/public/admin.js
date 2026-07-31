@@ -467,15 +467,24 @@ async function runBatchTts() {
   ) {
     return;
   }
+  await executeBatchTts(tasks);
+}
 
+// 把指定的 TTS 任務佇列逐筆跑完，已產生過的自動略過；共用進度條與取消機制。
+async function executeBatchTts(tasks) {
+  if (batchTtsRunning) return;
   batchTtsRunning = true;
   batchTtsCancelled = false;
-  const triggerButton = element('content-batch-tts');
-  const applyButton = element('content-batch-apply');
+  const selectionTriggerButton = element('content-batch-tts');
+  const selectionApplyButton = element('content-batch-apply');
+  const allTtsButton = element('content-tts-all-button');
+  const publishAllButton = element('content-publish-all-button');
   const progressBar = element('content-batch-tts-bar');
   const progressText = element('content-batch-tts-progress');
-  triggerButton.disabled = true;
-  applyButton.disabled = true;
+  selectionTriggerButton.disabled = true;
+  selectionApplyButton.disabled = true;
+  allTtsButton.disabled = true;
+  publishAllButton.disabled = true;
   progressBar.hidden = false;
 
   let done = 0;
@@ -512,8 +521,10 @@ async function runBatchTts() {
   }
 
   batchTtsRunning = false;
-  triggerButton.disabled = false;
-  applyButton.disabled = false;
+  selectionTriggerButton.disabled = false;
+  selectionApplyButton.disabled = false;
+  allTtsButton.disabled = false;
+  publishAllButton.disabled = false;
   progressBar.hidden = true;
   refreshAllTtsStatus();
   const cancelledSuffix = batchTtsCancelled ? '（使用者已取消，僅處理部分項目）' : '';
@@ -521,6 +532,80 @@ async function runBatchTts() {
     `批次語音處理完成：新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}${cancelledSuffix}`,
     failed > 0,
   );
+}
+
+async function publishAllContent() {
+  const filters = {
+    q: element('content-search').value.trim(),
+    type: element('content-type-filter').value,
+    status_filter: element('content-status-filter').value,
+  };
+  if (
+    !window.confirm(
+      `確定要將目前搜尋/篩選條件下的「全部」內容設為「已發布」嗎？\n（不限於目前頁面或已選取項目，符合條件的內容都會一起更新。）`,
+    )
+  ) {
+    return;
+  }
+  const button = element('content-publish-all-button');
+  button.disabled = true;
+  try {
+    const data = await api('/v1/admin/content/status/all', {
+      method: 'PATCH',
+      body: JSON.stringify({ ...filters, status: 'published' }),
+    });
+    await loadContent();
+    await loadDashboard();
+    setMessage(`已將 ${data.updated} 筆內容設為已發布`);
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// 透過 export 端點取得目前篩選條件下的全部內容,組成 TTS 任務後逐筆產生。
+async function runAllBatchTts() {
+  if (batchTtsRunning) {
+    setMessage('已有批次語音處理進行中,請稍候或先取消', true);
+    return;
+  }
+  const params = new URLSearchParams({
+    q: element('content-search').value.trim(),
+    type: element('content-type-filter').value,
+    status: element('content-status-filter').value,
+  });
+  let items;
+  try {
+    const data = await api(`/v1/admin/content/export?${params}`);
+    items = data.items;
+  } catch (error) {
+    setMessage(error.message, true);
+    return;
+  }
+  if (!items.length) {
+    setMessage('目前搜尋/篩選條件下沒有可產生語音的內容', true);
+    return;
+  }
+  const tasks = [];
+  for (const item of items) {
+    const english = (item.english || '').trim();
+    if (english) tasks.push({ itemTitle: item.title, field: '單字/英文內容', text: english });
+    const example = (item.exampleSentence || '').trim();
+    if (example) tasks.push({ itemTitle: item.title, field: '例句', text: example });
+  }
+  if (!tasks.length) {
+    setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
+    return;
+  }
+  if (
+    !window.confirm(
+      `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句），已產生過的會自動略過。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+    )
+  ) {
+    return;
+  }
+  await executeBatchTts(tasks);
 }
 
 const ttsFields = {
@@ -1163,6 +1248,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   element('content-batch-apply').addEventListener('click', applyContentBatchStatus);
   element('content-batch-tts').addEventListener('click', runBatchTts);
+  element('content-publish-all-button').addEventListener('click', publishAllContent);
+  element('content-tts-all-button').addEventListener('click', runAllBatchTts);
   element('content-batch-tts-cancel').addEventListener('click', () => {
     batchTtsCancelled = true;
   });
