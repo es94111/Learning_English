@@ -147,6 +147,7 @@
               </select>
             </div>
             <div class="toolbar-actions">
+              <a id="content-import-example" class="button button-secondary" href="/assets/content-import-example.json" download>下載 JSON 範例</a>
               <input id="content-import-input" type="file" accept="application/json,.json" hidden>
               <button id="content-import-button" class="button button-secondary" type="button">上傳 JSON 批次新增</button>
               <button id="new-content-button" class="button button-primary" type="button">＋ 新增內容</button>
@@ -253,6 +254,11 @@
                   <span>例句翻譯</span>
                   <textarea id="content-example-translation" rows="2" maxlength="4000"></textarea>
                 </label>
+                <div class="span-two">
+                  <span class="field-label">更多例句（同一個字/片語的其他用法或情境，選填）</span>
+                  <div id="content-additional-examples" class="example-list"></div>
+                  <button id="add-additional-example" class="mini-button" type="button">+ 新增例句</button>
+                </div>
                 <label class="span-two">
                   <span>標籤（以逗號分隔）</span>
                   <input id="content-tags" maxlength="500" placeholder="日常, 工作, 搭配詞">

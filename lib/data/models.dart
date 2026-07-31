@@ -76,6 +76,35 @@ extension TtsSourceX on TtsSource {
   }
 }
 
+class ExampleSentence {
+  const ExampleSentence({
+    required this.text,
+    required this.translation,
+    required this.blanked,
+    required this.chunks,
+  });
+
+  final String text;
+  final String translation;
+  final String blanked;
+  final List<String> chunks;
+
+  Map<String, Object?> toJson() => {
+    'text': text,
+    'translation': translation,
+    'blanked': blanked,
+    'chunks': chunks,
+  };
+
+  factory ExampleSentence.fromJson(Map<String, Object?> json) =>
+      ExampleSentence(
+        text: json['text'] as String? ?? '',
+        translation: json['translation'] as String? ?? '',
+        blanked: json['blanked'] as String? ?? '',
+        chunks: List<String>.from(json['chunks'] as List? ?? const []),
+      );
+}
+
 class LearningItem {
   const LearningItem({
     required this.id,
@@ -94,7 +123,8 @@ class LearningItem {
     required this.license,
     required this.chunks,
     this.contentVersion = 1,
-  });
+    List<ExampleSentence> examples = const [],
+  }) : _examples = examples;
 
   final String id;
   final String term;
@@ -112,6 +142,59 @@ class LearningItem {
   final String license;
   final List<String> chunks;
   final int contentVersion;
+  final List<ExampleSentence> _examples;
+
+  /// 這個字/片語收錄的所有例句；至少會有一句。內容尚未收錄多例句時（例如舊資料
+  /// 或內建題庫），回退為只用 [example]／[exampleTranslation] 組成的單句清單。
+  List<ExampleSentence> get examples => _examples.isNotEmpty
+      ? _examples
+      : [
+          ExampleSentence(
+            text: example,
+            translation: exampleTranslation,
+            blanked: blankedExample,
+            chunks: chunks,
+          ),
+        ];
+
+  /// 由一份完整例句清單建立學習項目；[example]／[blankedExample]／[chunks]
+  /// 等舊欄位會自動取用第一句（主要例句），讓既有畫面與練習邏輯無需改動即可運作。
+  factory LearningItem.fromExamples({
+    required String id,
+    required String term,
+    required String itemType,
+    required String partOfSpeech,
+    required String translation,
+    required String definitionEn,
+    required List<ExampleSentence> examples,
+    required List<String> acceptableAnswers,
+    required int difficulty,
+    required List<String> tags,
+    required String source,
+    required String license,
+    int contentVersion = 1,
+  }) {
+    final primary = examples.first;
+    return LearningItem(
+      id: id,
+      term: term,
+      itemType: itemType,
+      partOfSpeech: partOfSpeech,
+      translation: translation,
+      definitionEn: definitionEn,
+      example: primary.text,
+      exampleTranslation: primary.translation,
+      blankedExample: primary.blanked,
+      acceptableAnswers: acceptableAnswers,
+      difficulty: difficulty,
+      tags: tags,
+      source: source,
+      license: license,
+      chunks: primary.chunks,
+      contentVersion: contentVersion,
+      examples: examples,
+    );
+  }
 
   Map<String, Object?> toMap() => {
     'id': id,
@@ -130,28 +213,41 @@ class LearningItem {
     'license': license,
     'chunks': jsonEncode(chunks),
     'content_version': contentVersion,
+    'examples': jsonEncode(_examples.map((item) => item.toJson()).toList()),
   };
 
-  factory LearningItem.fromMap(Map<String, Object?> map) => LearningItem(
-    id: map['id']! as String,
-    term: map['term']! as String,
-    itemType: map['item_type']! as String,
-    partOfSpeech: map['part_of_speech']! as String,
-    translation: map['translation']! as String,
-    definitionEn: map['definition_en']! as String,
-    example: map['example']! as String,
-    exampleTranslation: map['example_translation']! as String,
-    blankedExample: map['blanked_example']! as String,
-    acceptableAnswers: List<String>.from(
-      jsonDecode(map['acceptable_answers']! as String),
-    ),
-    difficulty: map['difficulty']! as int,
-    tags: List<String>.from(jsonDecode(map['tags']! as String)),
-    source: map['source']! as String,
-    license: map['license']! as String,
-    chunks: List<String>.from(jsonDecode(map['chunks']! as String)),
-    contentVersion: map['content_version']! as int,
-  );
+  factory LearningItem.fromMap(Map<String, Object?> map) {
+    final rawExamples = map['examples'] as String?;
+    final decoded = rawExamples == null || rawExamples.isEmpty
+        ? const []
+        : jsonDecode(rawExamples) as List;
+    return LearningItem(
+      id: map['id']! as String,
+      term: map['term']! as String,
+      itemType: map['item_type']! as String,
+      partOfSpeech: map['part_of_speech']! as String,
+      translation: map['translation']! as String,
+      definitionEn: map['definition_en']! as String,
+      example: map['example']! as String,
+      exampleTranslation: map['example_translation']! as String,
+      blankedExample: map['blanked_example']! as String,
+      acceptableAnswers: List<String>.from(
+        jsonDecode(map['acceptable_answers']! as String),
+      ),
+      difficulty: map['difficulty']! as int,
+      tags: List<String>.from(jsonDecode(map['tags']! as String)),
+      source: map['source']! as String,
+      license: map['license']! as String,
+      chunks: List<String>.from(jsonDecode(map['chunks']! as String)),
+      contentVersion: map['content_version']! as int,
+      examples: decoded
+          .map(
+            (entry) =>
+                ExampleSentence.fromJson(Map<String, Object?>.from(entry as Map)),
+          )
+          .toList(),
+    );
+  }
 }
 
 class AppSettings {

@@ -1,0 +1,88 @@
+{
+  "_readme": [
+    "這是「上傳 JSON 批次新增」用的範例檔，內容可直接原封不動上傳測試，會匯入 3 筆草稿內容。",
+    "最外層可以是陣列 [ ... ]，也可以像這個檔案一樣包在 { \"items\": [ ... ] } 裡；底線開頭的欄位（例如 _readme）會被忽略，可放說明文字。",
+    "必填欄位：contentType（word｜grammar｜sentence）、title、english；缺少任一個該筆會匯入失敗（但不影響其他筆）。",
+    "status 必須是 draft｜published｜archived 其中之一，省略則預設 draft；建議先以草稿匯入，後台確認內容無誤後再設為已發布。",
+    "difficulty 建議填 A1-A2｜A2-B1｜B1-B2｜B2-C1 四個等級之一；填其他字串 App 端會一律當作 A2-B1 處理。",
+    "exampleSentence／exampleTranslation 是這個字/片語的主要例句，練習題會以它為主；additionalExamples 可再列出同一個字/片語的其他例句（每句都可以有自己的 translation），最多 20 句，text 空白的例句會被忽略，此欄位可省略。",
+    "title 與 contentType 都相同視為重複內容，批次匯入時會自動略過已存在的資料，不會覆蓋既有內容。",
+    "tags 可以是字串陣列，也可以是逗號分隔的字串，例如 \"生活, 動詞\"。",
+    "sourceName／sourceUrl／sourceRecordId／licenseId／attribution 用來記錄內容來源與授權，沒有特定來源時可整組省略，會自動帶入預設值（RecallLoop editorial／Original／RecallLoop）。"
+  ],
+  "items": [
+    {
+      "contentType": "word",
+      "title": "improve",
+      "english": "improve",
+      "chinese": "改善；進步",
+      "partOfSpeech": "v.",
+      "definition": "to become better, or to make something better",
+      "explanation": "常見用法是 improve + 受詞（improve your English），也可以不接受詞單獨使用，表示情況本身變好，例如 The weather is improving。",
+      "exampleSentence": "Daily practice can improve your listening skills.",
+      "exampleTranslation": "每天練習能改善你的聽力。",
+      "additionalExamples": [
+        {
+          "text": "The weather improved after lunch.",
+          "translation": "午餐後天氣好轉了。"
+        },
+        {
+          "text": "We need to improve communication between teams.",
+          "translation": "我們需要改善團隊之間的溝通。"
+        }
+      ],
+      "difficulty": "A2-B1",
+      "tags": ["學習", "動詞"],
+      "sourceName": "RecallLoop editorial",
+      "sourceUrl": "",
+      "sourceRecordId": "",
+      "licenseId": "Original",
+      "attribution": "RecallLoop",
+      "status": "draft"
+    },
+    {
+      "contentType": "grammar",
+      "title": "used to + 原形動詞",
+      "english": "used to + Verb",
+      "chinese": "過去經常；過去曾經（現在已不是這樣）",
+      "partOfSpeech": "",
+      "definition": "used to describe a habit or state that was true in the past but is not true now",
+      "explanation": "used to 後面一定接原形動詞，用來表示過去的習慣或狀態，並暗示現在已經不同了。否定句是 didn't use to（use 不加 d），疑問句是 Did ... use to ...?。",
+      "exampleSentence": "I used to live in Taichung, but now I live in Taipei.",
+      "exampleTranslation": "我以前住在台中，但現在我住在台北。",
+      "additionalExamples": [
+        {
+          "text": "She used to play the piano every day.",
+          "translation": "她以前每天彈鋼琴。"
+        }
+      ],
+      "difficulty": "B1-B2",
+      "tags": ["文法", "時態"],
+      "sourceName": "RecallLoop editorial",
+      "sourceUrl": "",
+      "sourceRecordId": "",
+      "licenseId": "Original",
+      "attribution": "RecallLoop",
+      "status": "draft"
+    },
+    {
+      "contentType": "sentence",
+      "title": "Could you tell me how to get to the station?",
+      "english": "Could you tell me how to get to the station?",
+      "chinese": "可以告訴我怎麼去車站嗎？",
+      "partOfSpeech": "",
+      "definition": "a polite way to ask a stranger for directions",
+      "explanation": "用 Could you tell me...? 開頭比直接問 How do I get to...? 更委婉客氣，適合向陌生人問路時使用；additionalExamples 屬選填欄位，這筆示範省略不寫。",
+      "exampleSentence": "Excuse me, could you tell me how to get to the station?",
+      "exampleTranslation": "不好意思，可以告訴我怎麼去車站嗎？",
+      "difficulty": "A2-B1",
+      "tags": ["生活", "問路", "禮貌用語"],
+      "sourceName": "RecallLoop editorial",
+      "sourceUrl": "",
+      "sourceRecordId": "",
+      "licenseId": "Original",
+      "attribution": "RecallLoop",
+      "status": "draft"
+    }
+  ]
+}

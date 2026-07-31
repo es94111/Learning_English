@@ -164,38 +164,20 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
           ),
           const SizedBox(height: 14),
           _DetailSection(
-            title: '例句',
+            title: item.examples.length > 1
+                ? '例句（共 ${item.examples.length} 句）'
+                : '例句',
             icon: Icons.format_quote_rounded,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.example,
-                  style: const TextStyle(
-                    color: AppTheme.ink,
-                    fontSize: 18,
-                    height: 1.5,
-                    fontWeight: FontWeight.w700,
+                for (var i = 0; i < item.examples.length; i++) ...[
+                  if (i > 0) const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    child: Divider(height: 1),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(item.exampleTranslation),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: () => _speak(item.example),
-                      icon: const Icon(Icons.volume_up_rounded),
-                      label: const Text('播放'),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () => _speak(item.example, speed: 0.75),
-                      icon: const Icon(Icons.slow_motion_video_rounded),
-                      label: const Text('慢速'),
-                    ),
-                  ],
-                ),
+                  _ExampleBlock(example: item.examples[i], onSpeak: _speak),
+                ],
               ],
             ),
           ),
@@ -553,6 +535,49 @@ class _DetailSection extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ExampleBlock extends StatelessWidget {
+  const _ExampleBlock({required this.example, required this.onSpeak});
+
+  final ExampleSentence example;
+  final Future<void> Function(String text, {double? speed}) onSpeak;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          example.text,
+          style: const TextStyle(
+            color: AppTheme.ink,
+            fontSize: 18,
+            height: 1.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(example.translation),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => onSpeak(example.text),
+              icon: const Icon(Icons.volume_up_rounded),
+              label: const Text('播放'),
+            ),
+            OutlinedButton.icon(
+              onPressed: () => onSpeak(example.text, speed: 0.75),
+              icon: const Icon(Icons.slow_motion_video_rounded),
+              label: const Text('慢速'),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

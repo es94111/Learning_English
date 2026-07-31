@@ -1,6 +1,5 @@
+import '../core/example_utils.dart';
 import 'models.dart';
-
-const String _blank = '____';
 
 int _mapDifficulty(Object? bucket) {
   return switch (bucket) {
@@ -19,47 +18,50 @@ List<String> _asStringList(Object? value) {
   return value.whereType<String>().toList();
 }
 
-List<String> _deriveChunks(String example) {
-  final chunks = example
-      .split(RegExp(r'\s+'))
-      .map((chunk) => chunk.trim())
-      .where((chunk) => chunk.isNotEmpty)
+List<Map<String, dynamic>> _asMapList(Object? value) {
+  if (value is! List) return const [];
+  return value
+      .whereType<Map>()
+      .map((entry) => Map<String, dynamic>.from(entry))
       .toList();
-  return chunks;
-}
-
-String _deriveBlankedExample(String example, String term) {
-  if (term.isEmpty) return example;
-  final index = example.toLowerCase().indexOf(term.toLowerCase());
-  if (index < 0) return '$_blank.';
-  return example.replaceRange(index, index + term.length, _blank);
 }
 
 /// Maps a single raw JSON item from `GET /v1/content` into a [LearningItem].
 ///
 /// Server content has no authored fields for the fill-blank/spelling/ordering
-/// exercises, so [blankedExample], [acceptableAnswers], and [chunks] are
-/// derived heuristically from [example] and [term].
+/// exercises, so each example's blanked/chunks are derived heuristically from
+/// its text and [term]. `exampleSentence`/`exampleTranslation` are the primary
+/// example; `additionalExamples` (if any) are appended after it.
 LearningItem mapContentToLearningItem(Map<String, dynamic> json) {
   final term = _asString(json['english']);
   final rawExample = _asString(json['exampleSentence']);
-  final example = rawExample.isEmpty ? term : rawExample;
-  final chunks = _deriveChunks(example);
-  return LearningItem(
+  final primaryText = rawExample.isEmpty ? term : rawExample;
+  final examples = [
+    ExampleUtils.build(
+      text: primaryText,
+      translation: _asString(json['exampleTranslation']),
+      term: term,
+    ),
+    for (final entry in _asMapList(json['additionalExamples']))
+      if (_asString(entry['text']).isNotEmpty)
+        ExampleUtils.build(
+          text: _asString(entry['text']),
+          translation: _asString(entry['translation']),
+          term: term,
+        ),
+  ];
+  return LearningItem.fromExamples(
     id: _asString(json['id']),
     term: term,
     itemType: _asString(json['contentType']),
     partOfSpeech: _asString(json['partOfSpeech']),
     translation: _asString(json['chinese']),
     definitionEn: _asString(json['definition']),
-    example: example,
-    exampleTranslation: _asString(json['exampleTranslation']),
-    blankedExample: _deriveBlankedExample(example, term),
+    examples: examples,
     acceptableAnswers: [term],
     difficulty: _mapDifficulty(json['difficulty']),
     tags: _asStringList(json['tags']),
     source: _asString(json['sourceName']),
     license: _asString(json['licenseId']),
-    chunks: chunks.isEmpty ? [term] : chunks,
   );
 }

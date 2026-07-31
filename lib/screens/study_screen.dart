@@ -95,7 +95,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         _autoPlayedItemId != state.item!.id) {
       _autoPlayedItemId = state.item!.id;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _speak(state.item!.example, settings.playbackSpeed);
+        _speak(state.activeExample!.text, settings.playbackSpeed);
       });
     }
 
@@ -197,6 +197,7 @@ class _QuestionBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final item = state.item!;
+    final example = state.activeExample!;
     final canEdit = state.phase != StudyPhase.feedback;
     return SingleChildScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -231,21 +232,21 @@ class _QuestionBody extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            item.exampleTranslation,
+            example.translation,
             style: Theme.of(context).textTheme.headlineMedium,
           ),
           const SizedBox(height: 18),
           Row(
             children: [
               OutlinedButton.icon(
-                onPressed: () => onSpeak(item.example, settings.playbackSpeed),
+                onPressed: () => onSpeak(example.text, settings.playbackSpeed),
                 icon: const Icon(Icons.volume_up_rounded),
                 label: Text('${settings.playbackSpeed}× AI 例句'),
               ),
               const SizedBox(width: 8),
               IconButton.filledTonal(
                 tooltip: '慢速播放例句',
-                onPressed: () => onSpeak(item.example, 0.75),
+                onPressed: () => onSpeak(example.text, 0.75),
                 icon: const Icon(Icons.slow_motion_video_rounded),
               ),
             ],
@@ -256,7 +257,7 @@ class _QuestionBody extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               child: switch (state.exerciseType) {
                 ExerciseType.fill => _TextExercise(
-                  prompt: item.blankedExample,
+                  prompt: example.blanked,
                   hint: '輸入缺少的單字或片語',
                   controller: textController,
                   focusNode: focusNode,
@@ -490,6 +491,7 @@ class _FeedbackCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final item = state.item!;
+    final example = state.activeExample!;
     final independent =
         state.finalCorrect &&
         state.firstAnswer.isEmpty &&
@@ -532,7 +534,7 @@ class _FeedbackCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             state.exerciseType == ExerciseType.ordering
-                ? item.example
+                ? example.text
                 : state.exerciseType == ExerciseType.spelling
                 ? item.term
                 : item.acceptableAnswers.first,
@@ -543,7 +545,7 @@ class _FeedbackCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text(item.example),
+          Text(example.text),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,
@@ -554,7 +556,7 @@ class _FeedbackCard extends StatelessWidget {
                 label: const Text('聽字詞'),
               ),
               OutlinedButton.icon(
-                onPressed: () => onSpeak(item.example, speed),
+                onPressed: () => onSpeak(example.text, speed),
                 icon: const Icon(Icons.replay_rounded),
                 label: const Text('重聽例句'),
               ),

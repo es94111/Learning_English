@@ -10,7 +10,7 @@ class AppDatabase {
   AppDatabase._();
 
   static final AppDatabase instance = AppDatabase._();
-  static const int schemaVersion = 2;
+  static const int schemaVersion = 3;
   Database? _database;
 
   Future<Database> get database async {
@@ -43,7 +43,8 @@ class AppDatabase {
             source TEXT NOT NULL,
             license TEXT NOT NULL,
             chunks TEXT NOT NULL,
-            content_version INTEGER NOT NULL
+            content_version INTEGER NOT NULL,
+            examples TEXT NOT NULL DEFAULT '[]'
           )
         ''');
         await db.execute('''
@@ -120,6 +121,13 @@ class AppDatabase {
           // 用於「錯題重練直到正確、全對才算完成」的進度判定。
           await db.execute(
             "ALTER TABLE study_sessions ADD COLUMN passed_ids TEXT NOT NULL DEFAULT '[]'",
+          );
+        }
+        if (oldVersion < 3) {
+          // v3: learning_items 新增 examples，收錄同一個字/片語的多句例句
+          // （JSON 陣列）；缺省為 '[]'，沿用舊的單句 example 欄位回退顯示。
+          await db.execute(
+            "ALTER TABLE learning_items ADD COLUMN examples TEXT NOT NULL DEFAULT '[]'",
           );
         }
       },

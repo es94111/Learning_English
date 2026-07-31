@@ -10,6 +10,7 @@ Map<String, dynamic> _content({
   String definition = 'to stop trying',
   String exampleSentence = "Don't give up on your dream.",
   String exampleTranslation = '不要放棄你的夢想。',
+  Object? additionalExamples,
   Object? difficulty = 'A2-B1',
   Object? tags = const ['motivation'],
   String sourceName = 'RecallLoop editorial',
@@ -23,6 +24,7 @@ Map<String, dynamic> _content({
   'definition': definition,
   'exampleSentence': exampleSentence,
   'exampleTranslation': exampleTranslation,
+  if (additionalExamples != null) 'additionalExamples': additionalExamples,
   'difficulty': difficulty,
   'tags': tags,
   'sourceName': sourceName,
@@ -104,6 +106,64 @@ void main() {
     test('defaults tags to an empty list when missing or malformed', () {
       expect(mapContentToLearningItem(_content(tags: null)).tags, isEmpty);
       expect(mapContentToLearningItem(_content(tags: 'not-a-list')).tags, isEmpty);
+    });
+
+    test('examples only contains the primary example when additionalExamples is absent', () {
+      final item = mapContentToLearningItem(_content());
+
+      expect(item.examples, hasLength(1));
+      expect(item.examples.single.text, item.example);
+      expect(item.examples.single.translation, item.exampleTranslation);
+    });
+
+    test('appends additionalExamples after the primary example, each with its own blank/chunks', () {
+      final item = mapContentToLearningItem(
+        _content(
+          english: 'give up',
+          exampleSentence: "Don't give up on your dream.",
+          additionalExamples: [
+            {'text': 'She refused to give up.', 'translation': '她拒絕放棄。'},
+            {'text': 'Never give up on your dreams.'},
+          ],
+        ),
+      );
+
+      expect(item.examples, hasLength(3));
+      expect(item.examples[0].text, "Don't give up on your dream.");
+      expect(item.examples[1].text, 'She refused to give up.');
+      expect(item.examples[1].translation, '她拒絕放棄。');
+      expect(item.examples[1].blanked, 'She refused to ____.');
+      expect(item.examples[1].chunks, [
+        'She',
+        'refused',
+        'to',
+        'give',
+        'up.',
+      ]);
+      expect(item.examples[2].text, 'Never give up on your dreams.');
+      expect(item.examples[2].translation, '');
+    });
+
+    test('drops additionalExamples entries with blank or missing text', () {
+      final item = mapContentToLearningItem(
+        _content(
+          additionalExamples: [
+            {'text': '   '},
+            {'translation': 'no english text'},
+            'not a map',
+          ],
+        ),
+      );
+
+      expect(item.examples, hasLength(1));
+    });
+
+    test('ignores additionalExamples when it is not a list', () {
+      final item = mapContentToLearningItem(
+        _content(additionalExamples: 'not a list'),
+      );
+
+      expect(item.examples, hasLength(1));
     });
   });
 }

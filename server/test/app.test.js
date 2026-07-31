@@ -335,6 +335,160 @@ test('returns paginated content list with page metadata', async () => {
   await app.close();
 });
 
+test('sanitizes additionalExamples when creating content, dropping blank text', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('INSERT INTO content_items')) {
+      return {
+        rows: [{ id: 'new-id', additional_examples: JSON.parse(values[10]) }],
+        rowCount: 1,
+      };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: {
+      contentType: 'word',
+      title: 'give up',
+      english: 'give up',
+      additionalExamples: [
+        { text: 'She refused to give up.', translation: '她拒絕放棄。' },
+        { text: '   ' },
+        { text: 'Never give up on your dreams.' },
+      ],
+    },
+  });
+  assert.equal(response.statusCode, 201);
+  const expected = [
+    { text: 'She refused to give up.', translation: '她拒絕放棄。' },
+    { text: 'Never give up on your dreams.', translation: '' },
+  ];
+  const insertCall = fixture.calls.find((call) =>
+    call.sql.includes('INSERT INTO content_items'),
+  );
+  assert.deepEqual(JSON.parse(insertCall.values[10]), expected);
+  assert.deepEqual(response.json().item.additionalExamples, expected);
+  await app.close();
+});
+
+test('caps additionalExamples at 20 entries when creating content', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('INSERT INTO content_items')) {
+      return { rows: [{ id: 'new-id' }], rowCount: 1 };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const additionalExamples = Array.from({ length: 25 }, (_, i) => ({
+    text: `Example sentence number ${i}.`,
+  }));
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { contentType: 'word', title: 'many', english: 'many', additionalExamples },
+  });
+  assert.equal(response.statusCode, 201);
+  const insertCall = fixture.calls.find((call) =>
+    call.sql.includes('INSERT INTO content_items'),
+  );
+  assert.equal(JSON.parse(insertCall.values[10]).length, 20);
+  await app.close();
+});
+
+test('updates additionalExamples through PUT /v1/admin/content/:id', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('UPDATE content_items')) {
+      return {
+        rows: [{ id: 'existing-id', additional_examples: JSON.parse(values[10]) }],
+        rowCount: 1,
+      };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'PUT',
+    url: '/v1/admin/content/existing-id',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: {
+      contentType: 'word',
+      title: 'give up',
+      english: 'give up',
+      additionalExamples: [{ text: 'Updated example.', translation: '更新例句。' }],
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.json().item.additionalExamples, [
+    { text: 'Updated example.', translation: '更新例句。' },
+  ]);
+  const updateCall = fixture.calls.find((call) =>
+    call.sql.includes('UPDATE content_items'),
+  );
+  assert.match(updateCall.sql, /additional_examples=\$11::jsonb/);
+  await app.close();
+});
+
+test('serves a downloadable content import example that the current schema accepts', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('content_type = ANY')) return { rows: [] };
+    if (sql.includes('INSERT INTO content_items')) {
+      return { rows: [{ id: 'x' }], rowCount: 1 };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+
+  const download = await app.inject({
+    method: 'GET',
+    url: '/assets/content-import-example.json',
+  });
+  assert.equal(download.statusCode, 200);
+  assert.match(download.headers['content-type'], /application\/json/);
+  assert.match(download.headers['content-disposition'], /attachment/);
+  const example = download.json();
+  assert.ok(Array.isArray(example.items) && example.items.length > 0);
+
+  const importResponse = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/content/import',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: example,
+  });
+  assert.equal(importResponse.statusCode, 201);
+  const body = importResponse.json();
+  assert.equal(body.created, example.items.length);
+  assert.equal(body.errors.length, 0);
+  await app.close();
+});
+
 test('rejects batch content status update without selected ids', async () => {
   const fixture = fixtures();
   const app = await buildApp({

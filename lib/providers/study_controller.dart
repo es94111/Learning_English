@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +15,7 @@ class StudyState {
     this.isLoading = true,
     this.session,
     this.item,
+    this.activeExample,
     this.reviewState,
     this.exerciseType = ExerciseType.fill,
     this.phase = StudyPhase.asking,
@@ -37,6 +39,7 @@ class StudyState {
   final bool isLoading;
   final StudySession? session;
   final LearningItem? item;
+  final ExampleSentence? activeExample;
   final ReviewState? reviewState;
   final ExerciseType exerciseType;
   final StudyPhase phase;
@@ -66,6 +69,7 @@ class StudyState {
     bool? isLoading,
     StudySession? session,
     LearningItem? item,
+    ExampleSentence? activeExample,
     ReviewState? reviewState,
     ExerciseType? exerciseType,
     StudyPhase? phase,
@@ -91,6 +95,7 @@ class StudyState {
     isLoading: isLoading ?? this.isLoading,
     session: session ?? this.session,
     item: item ?? this.item,
+    activeExample: activeExample ?? this.activeExample,
     reviewState: reviewState ?? this.reviewState,
     exerciseType: exerciseType ?? this.exerciseType,
     phase: phase ?? this.phase,
@@ -121,7 +126,9 @@ class StudyController extends StateNotifier<StudyState> {
   final LearningRepository _repository;
   final AppSettings _settings;
   final List<String>? preferredItemIds;
+  final math.Random _random = math.Random();
   DateTime _questionStartedAt = DateTime.now();
+  int _activeExampleIndex = 0;
 
   Future<void> initialize() async {
     try {
@@ -159,6 +166,7 @@ class StudyController extends StateNotifier<StudyState> {
     var hintCount = 0;
     var phase = StudyPhase.asking;
     String? hintText;
+    int? draftExampleIndex;
     if (session.draft.isNotEmpty) {
       try {
         final draft = jsonDecode(session.draft) as Map<String, dynamic>;
@@ -167,20 +175,34 @@ class StudyController extends StateNotifier<StudyState> {
         firstAnswer = draft['firstAnswer'] as String? ?? '';
         hintCount = draft['hintCount'] as int? ?? 0;
         hintText = draft['hintText'] as String?;
+        draftExampleIndex = draft['exampleIndex'] as int?;
         if (draft['phase'] == 'retry') phase = StudyPhase.retry;
       } catch (_) {
         answer = session.draft;
       }
     }
-    final remaining = [...item.chunks];
+    // 同一題（含答錯重試、或 App 重啟後續作）要固定用同一句例句，否則挖空文字、
+    // 排序詞塊會跟使用者已輸入/已選的內容對不上；只有全新題目（無 draft）才
+    // 重新隨機挑一句例句出題。
+    final examples = item.examples;
+    final exampleIndex =
+        draftExampleIndex != null &&
+            draftExampleIndex >= 0 &&
+            draftExampleIndex < examples.length
+        ? draftExampleIndex
+        : _random.nextInt(examples.length);
+    final activeExample = examples[exampleIndex];
+    final remaining = [...activeExample.chunks];
     for (final chunk in selected) {
       remaining.remove(chunk);
     }
     _questionStartedAt = DateTime.now();
+    _activeExampleIndex = exampleIndex;
     state = StudyState(
       isLoading: false,
       session: session,
       item: item,
+      activeExample: activeExample,
       reviewState: review,
       exerciseType: _repository.exerciseTypeFor(session),
       phase: phase,
@@ -209,6 +231,7 @@ class StudyController extends StateNotifier<StudyState> {
         'hintCount': state.hintCount,
         'hintText': state.hintText,
         'phase': state.phase == StudyPhase.retry ? 'retry' : 'asking',
+        'exampleIndex': _activeExampleIndex,
       }),
     );
   }
@@ -260,8 +283,8 @@ class StudyController extends StateNotifier<StudyState> {
     return switch (state.exerciseType) {
       ExerciseType.fill => AnswerUtils.matches(answer, item.acceptableAnswers),
       ExerciseType.spelling => AnswerUtils.matches(answer, [item.term]),
-      ExerciseType.ordering =>
-        AnswerUtils.normalize(answer) == AnswerUtils.normalize(item.example),
+      ExerciseType.ordering => AnswerUtils.normalize(answer) ==
+          AnswerUtils.normalize(state.activeExample!.text),
     };
   }
 
@@ -368,7 +391,8 @@ class StudyController extends StateNotifier<StudyState> {
         '提示：${item.acceptableAnswers.first.split(' ').map((word) => '${word[0]}${'＿' * (word.length - 1)}').join(' ')}',
       ExerciseType.spelling =>
         '提示：共 ${item.term.replaceAll(' ', '').length} 個字母，以「${item.term[0].toUpperCase()}」開頭。',
-      ExerciseType.ordering => '提示：句子以「${item.chunks.first}」開頭；片語詞塊不需拆開。',
+      ExerciseType.ordering =>
+        '提示：句子以「${state.activeExample!.chunks.first}」開頭；片語詞塊不需拆開。',
     };
     state = state.copyWith(hintCount: state.hintCount + 1, hintText: hint);
     await _persistDraft();
