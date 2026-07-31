@@ -189,6 +189,48 @@ async function insertContentRow(pool, input) {
   return result.rows[0];
 }
 
+async function updateContentRow(pool, id, input) {
+  const result = await pool.query(
+    `UPDATE content_items
+        SET content_type=$2, title=$3, english=$4, chinese=$5,
+            part_of_speech=$6, definition=$7, explanation=$8,
+            example_sentence=$9, example_translation=$10,
+            additional_examples=$11::jsonb, difficulty=$12,
+            tags=$13::jsonb, source_name=$14, source_url=$15,
+            source_record_id=$16, license_id=$17, attribution=$18,
+            status=$19, updated_at=now()
+      WHERE id=$1
+      RETURNING *`,
+    [
+      id,
+      input.contentType,
+      input.title,
+      input.english,
+      input.chinese,
+      input.partOfSpeech,
+      input.definition,
+      input.explanation,
+      input.exampleSentence,
+      input.exampleTranslation,
+      JSON.stringify(input.additionalExamples),
+      input.difficulty,
+      JSON.stringify(input.tags),
+      input.sourceName,
+      input.sourceUrl,
+      input.sourceRecordId,
+      input.licenseId,
+      input.attribution,
+      input.status,
+    ],
+  );
+  return result.rows[0];
+}
+
+function exportableContent(row) {
+  const { id, createdAt, updatedAt, ...rest } = publicContent(row);
+  return rest;
+}
+
 export function registerAdminRoutes(
   app,
   { config, pool, fetchImpl = fetch, requireLogin },
@@ -555,6 +597,7 @@ export function registerAdminRoutes(
     { bodyLimit: 50 * 1024 * 1024 },
     async (request, reply) => {
     const body = request.body;
+    const mode = request.query?.mode === 'upsert' ? 'upsert' : 'insert';
     const rawItems = Array.isArray(body)
       ? body
       : Array.isArray(body?.items)
@@ -582,17 +625,21 @@ export function registerAdminRoutes(
     ];
     const existingResult = typesInBatch.length
       ? await pool.query(
-          `SELECT content_type, lower(title) AS title
+          `SELECT id, content_type, lower(title) AS title
              FROM content_items
             WHERE content_type = ANY($1::text[])`,
           [typesInBatch],
         )
       : { rows: [] };
-    const existingKeys = new Set(
-      existingResult.rows.map((row) => `${row.content_type}:${row.title}`),
+    const existingIdByKey = new Map(
+      existingResult.rows.map((row) => [
+        `${row.content_type}:${row.title}`,
+        row.id,
+      ]),
     );
 
     let created = 0;
+    let updated = 0;
     const skippedTitles = [];
     const errors = [];
     for (const [index, rawItem] of rawItems.entries()) {
@@ -603,21 +650,49 @@ export function registerAdminRoutes(
         continue;
       }
       const key = `${input.contentType}:${input.title.toLowerCase()}`;
-      if (existingKeys.has(key)) {
-        skippedTitles.push(input.title);
+      const existingId = existingIdByKey.get(key);
+      if (existingId) {
+        if (mode === 'upsert') {
+          await updateContentRow(pool, existingId, input);
+          updated += 1;
+        } else {
+          skippedTitles.push(input.title);
+        }
         continue;
       }
-      await insertContentRow(pool, input);
-      existingKeys.add(key);
+      const row = await insertContentRow(pool, input);
+      existingIdByKey.set(key, row.id);
       created += 1;
     }
 
     return reply.code(201).send({
+      mode,
       created,
+      updated,
       skipped: skippedTitles.length,
       skippedTitles,
       errors,
     });
+  });
+
+  app.get('/v1/admin/content/export', async (request) => {
+    const q = cleanString(request.query?.q, 120);
+    const type = cleanString(request.query?.type, 20);
+    const status = cleanString(request.query?.status, 20);
+    const result = await pool.query(
+      `${CONTENT_SELECT}
+        WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
+          AND ($2 = '' OR content_type = $2)
+          AND ($3 = '' OR status = $3)
+        ORDER BY content_type, title
+        LIMIT 5000`,
+      [
+        q ? `%${q}%` : '',
+        CONTENT_TYPES.has(type) ? type : '',
+        CONTENT_STATUSES.has(status) ? status : '',
+      ],
+    );
+    return { items: result.rows.map(exportableContent) };
   });
 
   app.put('/v1/admin/content/:id', async (request, reply) => {
@@ -629,43 +704,11 @@ export function registerAdminRoutes(
         message: error,
       });
     }
-    const result = await pool.query(
-      `UPDATE content_items
-          SET content_type=$2, title=$3, english=$4, chinese=$5,
-              part_of_speech=$6, definition=$7, explanation=$8,
-              example_sentence=$9, example_translation=$10,
-              additional_examples=$11::jsonb, difficulty=$12,
-              tags=$13::jsonb, source_name=$14, source_url=$15,
-              source_record_id=$16, license_id=$17, attribution=$18,
-              status=$19, updated_at=now()
-        WHERE id=$1
-        RETURNING *`,
-      [
-        request.params.id,
-        input.contentType,
-        input.title,
-        input.english,
-        input.chinese,
-        input.partOfSpeech,
-        input.definition,
-        input.explanation,
-        input.exampleSentence,
-        input.exampleTranslation,
-        JSON.stringify(input.additionalExamples),
-        input.difficulty,
-        JSON.stringify(input.tags),
-        input.sourceName,
-        input.sourceUrl,
-        input.sourceRecordId,
-        input.licenseId,
-        input.attribution,
-        input.status,
-      ],
-    );
-    if (!result.rows[0]) {
+    const row = await updateContentRow(pool, request.params.id, input);
+    if (!row) {
       return reply.code(404).send({ error: 'not_found' });
     }
-    return { item: publicContent(result.rows[0]) };
+    return { item: publicContent(row) };
   });
 
   app.delete('/v1/admin/content/:id', async (request, reply) => {
