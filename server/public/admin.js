@@ -36,6 +36,51 @@ function sectionFromLocation() {
   return pathToSection[window.location.pathname] || 'dashboard';
 }
 
+// 各分區可透過查詢字串共享的檢視狀態；貼上含查詢字串的連結即可還原同樣畫面。
+function sectionSearchParams(section) {
+  const params = new URLSearchParams();
+  if (section === 'content') {
+    params.set('q', element('content-search').value.trim());
+    params.set('type', element('content-type-filter').value);
+    params.set('status', element('content-status-filter').value);
+    params.set('page', String(state.contentPage));
+  } else if (section === 'users') {
+    params.set('q', element('user-search').value.trim());
+    params.set('status', element('user-status-filter').value);
+  }
+  return params;
+}
+
+function sectionUrl(section) {
+  const search = sectionSearchParams(section).toString();
+  return sectionPaths[section] + (search ? `?${search}` : '');
+}
+
+// 從當前網址的查詢字串還原分區檢視狀態到 UI 與 state。
+function applySectionParamsFromUrl(section) {
+  const params = new URLSearchParams(window.location.search);
+  if (section === 'content') {
+    element('content-search').value = params.get('q') ?? '';
+    element('content-type-filter').value = params.get('type') ?? '';
+    element('content-status-filter').value = params.get('status') ?? '';
+    const page = Number.parseInt(params.get('page') ?? '', 10);
+    state.contentPage = Number.isInteger(page) && page > 0 ? page : 1;
+  } else if (section === 'users') {
+    element('user-search').value = params.get('q') ?? '';
+    element('user-status-filter').value = params.get('status') ?? '';
+  }
+}
+
+// 把目前分區的檢視狀態同步回網址（replace，不新增瀏覽歷史）。
+function syncSectionUrl() {
+  const section = state.currentSection;
+  const url = sectionUrl(section);
+  const current = window.location.pathname + window.location.search;
+  if (current !== url) {
+    window.history.replaceState({ section }, '', url);
+  }
+}
+
 function element(id) {
   return document.getElementById(id);
 }
@@ -111,13 +156,15 @@ function showAdmin(admin) {
   element('admin-view').hidden = false;
   const section = sectionFromLocation();
   showSection(section, { updateHistory: false });
-  window.history.replaceState({ section }, '', sectionPaths[section]);
+  // 保留登入前連結帶的查詢字串，讓初次進入就能還原檢視狀態。
+  window.history.replaceState({ section }, '', sectionUrl(section));
   void loadDashboard();
   void loadSettings();
 }
 
 function showSection(section, { updateHistory = true } = {}) {
   if (!sectionPaths[section]) section = 'dashboard';
+  const previous = state.currentSection;
   state.currentSection = section;
   document.querySelectorAll('.admin-section').forEach((node) => {
     node.hidden = node.id !== `section-${section}`;
@@ -127,8 +174,21 @@ function showSection(section, { updateHistory = true } = {}) {
   });
   element('section-kicker').textContent = sectionMeta[section][0];
   element('section-title').textContent = sectionMeta[section][1];
-  if (updateHistory && window.location.pathname !== sectionPaths[section]) {
-    window.history.pushState({ section }, '', sectionPaths[section]);
+  // 切換分區前，先把舊分區的檢視狀態寫回網址，確保上一頁/重新整理能還原。
+  if (updateHistory && previous !== section && sectionPaths[previous]) {
+    window.history.replaceState(
+      { section: previous },
+      '',
+      sectionUrl(previous),
+    );
+  }
+  // 從查詢字串還原目標分區的檢視狀態，再以該狀態載入資料。
+  applySectionParamsFromUrl(section);
+  if (updateHistory) {
+    const target = sectionUrl(section);
+    if (window.location.pathname + window.location.search !== target) {
+      window.history.pushState({ section }, '', target);
+    }
   }
   if (section === 'content') void loadContent();
   if (section === 'users') void loadUsers();
@@ -214,6 +274,7 @@ async function loadContent() {
     state.contentTotalPages = data.totalPages;
     renderContentList();
     renderContentPager();
+    syncSectionUrl();
   } catch (error) {
     setMessage(error.message, true);
   }
@@ -842,6 +903,7 @@ async function loadUsers() {
     state.users = data.users;
     state.selectedUserIds.clear();
     renderUsers();
+    syncSectionUrl();
   } catch (error) {
     setMessage(error.message, true);
   }
