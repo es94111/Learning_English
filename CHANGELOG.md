@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.17.1...learning-english-v0.18.0) (2026-07-31)
+
+
+### Features
+
+* 管理後台「更多例句」新增語音功能並更新版號至 0.18.0 ([#50](https://github.com/es94111/Learning_English/issues/50)) ([6cb6131](https://github.com/es94111/Learning_English/commit/6cb61318ff981c4d8a8242c7398f1e15f55ffd8b))
+
 ## [0.17.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.17.0...learning-english-v0.17.1) (2026-07-31)
 
 
