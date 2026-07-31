@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/app_theme.dart';
@@ -237,9 +238,22 @@ class _AiAssistantSheetState extends ConsumerState<AiAssistantSheet> {
                             ),
                             const SizedBox(height: 12),
                             SelectionArea(
-                              child: Text(
-                                _answer!,
-                                style: Theme.of(context).textTheme.bodyLarge,
+                              child: MarkdownBody(
+                                data: _answer!,
+                                styleSheet: MarkdownStyleSheet.fromTheme(
+                                  Theme.of(context),
+                                ).copyWith(
+                                  p: Theme.of(context).textTheme.bodyLarge,
+                                  code: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(
+                                        fontFamily: 'monospace',
+                                        backgroundColor: AppTheme.mint,
+                                      ),
+                                  codeblockDecoration: BoxDecoration(
+                                    color: AppTheme.mint,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
                               ),
                             ),
                             const SizedBox(height: 12),

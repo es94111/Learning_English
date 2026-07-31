@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.18.0",
+  "currentVersion": "0.18.1",
   "releases": [
+    {
+      "version": "0.18.1",
+      "date": "2026-07-31",
+      "title": "AI 助教回答新增排版樣式",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "AI 助教的回答現在會自動呈現粗體、清單與程式碼區塊等排版樣式，重點內容與程式碼範例更容易閱讀。" }
+      ]
+    },
     {
       "version": "0.18.0",
       "date": "2026-07-31",
