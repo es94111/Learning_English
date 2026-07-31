@@ -576,15 +576,22 @@ async function runAllBatchTts() {
     setMessage('已有批次語音處理進行中,請稍候或先取消', true);
     return;
   }
-  const params = new URLSearchParams({
+  const baseParams = {
     q: element('content-search').value.trim(),
     type: element('content-type-filter').value,
     status: element('content-status-filter').value,
-  });
-  let items;
+  };
+  let items = [];
   try {
-    const data = await api(`/v1/admin/content/export?${params}`);
-    items = data.items;
+    let offset = 0;
+    let hasMore = true;
+    while (hasMore) {
+      const params = new URLSearchParams({ ...baseParams, offset: String(offset) });
+      const data = await api(`/v1/admin/content/export?${params}`);
+      items = items.concat(data.items);
+      hasMore = data.hasMore;
+      offset += data.items.length;
+    }
   } catch (error) {
     setMessage(error.message, true);
     return;
