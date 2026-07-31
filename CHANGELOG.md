@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.16.0...learning-english-v0.16.1) (2026-07-31)
+
+
+### Bug Fixes
+
+* 管理後台內容與使用者頁面的搜尋、篩選、頁碼同步至網址，並更新版號至 0.16.1 ([#44](https://github.com/es94111/Learning_English/issues/44)) ([c0ca149](https://github.com/es94111/Learning_English/commit/c0ca149c39927e2e992683289d8e85060a3aea18))
+
 ## [0.16.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.15.0...learning-english-v0.16.0) (2026-07-31)
 
 
