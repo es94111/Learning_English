@@ -1,0 +1,78 @@
+{
+  "_readme": [
+    "多例句英文單字範例檔：示範如何用 additionalExamples 為同一個單字補充多個例句。",
+    "格式與 server/public/content-import-example.json 相同，可直接用「上傳 JSON 批次新增」匯入。",
+    "additionalExamples 每筆為 { text, translation }，最多 20 句，text 空白者會被忽略。",
+    "exampleSentence／exampleTranslation 是主例句（練習題以此為主），additionalExamples 是補充例句。"
+  ],
+  "items": [
+    {
+      "contentType": "word",
+      "title": "improve",
+      "english": "improve",
+      "chinese": "改善；進步",
+      "partOfSpeech": "v.",
+      "definition": "to become better, or to make something better",
+      "explanation": "可接受詞（improve your English），也可單獨使用表示情況本身變好。",
+      "exampleSentence": "Daily practice can improve your listening skills.",
+      "exampleTranslation": "每天練習能改善你的聽力。",
+      "additionalExamples": [
+        { "text": "The weather improved after lunch.", "translation": "午餐後天氣好轉了。" },
+        { "text": "We need to improve communication between teams.", "translation": "我們需要改善團隊之間的溝通。" },
+        { "text": "Her English has improved a lot this year.", "translation": "今年她的英文進步很多。" },
+        { "text": "The new system improved our efficiency.", "translation": "新系統提升了我們的效率。" }
+      ],
+      "difficulty": "A2-B1",
+      "tags": ["學習", "動詞"],
+      "sourceName": "RecallLoop editorial",
+      "licenseId": "Original",
+      "attribution": "RecallLoop",
+      "status": "draft"
+    },
+    {
+      "contentType": "word",
+      "title": "consider",
+      "english": "consider",
+      "chinese": "考慮；認為",
+      "partOfSpeech": "v.",
+      "definition": "to think carefully about something before making a decision",
+      "explanation": "後面常接 V-ing（consider doing）或 that 子句。",
+      "exampleSentence": "I am considering changing my job.",
+      "exampleTranslation": "我正在考慮換工作。",
+      "additionalExamples": [
+        { "text": "Please consider all the options before you decide.", "translation": "請在做決定前考慮所有選項。" },
+        { "text": "We consider him a reliable friend.", "translation": "我們認為他是個可靠的朋友。" },
+        { "text": "Have you considered studying abroad?", "translation": "你有考慮過出國留學嗎？" },
+        { "text": "She considered the problem carefully.", "translation": "她仔細考慮了這個問題。" }
+      ],
+      "difficulty": "B1-B2",
+      "tags": ["思考", "動詞"],
+      "sourceName": "RecallLoop editorial",
+      "licenseId": "Original",
+      "attribution": "RecallLoop",
+      "status": "draft"
+    },
+    {
+      "contentType": "word",
+      "title": "rely on",
+      "english": "rely on",
+      "chinese": "依賴；依靠",
+      "partOfSpeech": "phr.",
+      "definition": "to depend on someone or something",
+      "explanation": "片語動詞，後接受詞；也可說 depend on，意思相近。",
+      "exampleSentence": "You can't rely on the weather in spring.",
+      "exampleTranslation": "春天時你不能指望天氣。",
+      "additionalExamples": [
+        { "text": "Many students rely on public transport.", "translation": "許多學生依賴大眾運輸。" },
+        { "text": "Don't rely on luck; prepare yourself.", "translation": "別靠運氣，要做好準備。" },
+        { "text": "The project relies on everyone's cooperation.", "translation": "這個專案仰賴大家的合作。" }
+      ],
+      "difficulty": "A2-B1",
+      "tags": ["生活", "片語"],
+      "sourceName": "RecallLoop editorial",
+      "licenseId": "Original",
+      "attribution": "RecallLoop",
+      "status": "draft"
+    }
+  ]
+}
