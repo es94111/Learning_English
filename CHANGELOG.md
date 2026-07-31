@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.19.0...learning-english-v0.19.1) (2026-07-31)
+
+
+### Bug Fixes
+
+* 一鍵全部批次產生語音改分批讀取全部內容，移除 5000 筆上限並更新版號至 0.19.1 ([#55](https://github.com/es94111/Learning_English/issues/55)) ([6da79ef](https://github.com/es94111/Learning_English/commit/6da79efa4b5e90d7e2bf639061c2eeabe23efea6))
+
 ## [0.19.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.18.0...learning-english-v0.19.0) (2026-07-31)
 
 
