@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.15.0...learning-english-v0.16.0) (2026-07-31)
+
+
+### Features
+
+* 管理後台批次匯入新增 upsert 模式、內容清單下載 JSON 與各區塊獨立網址，並更新版號至 0.16.0 ([#42](https://github.com/es94111/Learning_English/issues/42)) ([d21eb74](https://github.com/es94111/Learning_English/commit/d21eb742a3509a08a804d1f1380e01a2251fef82))
+
 ## [0.15.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.14.0...learning-english-v0.15.0) (2026-07-31)
 
 
