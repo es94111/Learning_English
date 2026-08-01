@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.21.0...learning-english-v0.22.0) (2026-08-01)
+
+
+### Features
+
+* 語音服務新增可自架的 Kokoro-FastAPI 供應商並支援指定音色與語速並更新版號至 0.22.0 ([#65](https://github.com/es94111/Learning_English/issues/65)) ([396f3a5](https://github.com/es94111/Learning_English/commit/396f3a5b3074ce7b12b6d99bdbe2f60758ddcd26))
+
 ## [0.21.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.20.1...learning-english-v0.21.0) (2026-08-01)
 
 
