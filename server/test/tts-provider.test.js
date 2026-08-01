@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { ProxyAgent } from 'undici';
 
 import {
   FakeTtsProvider,
@@ -200,6 +201,55 @@ test('Kokoro provider falls back to configured voice/speed and only sends an aut
     response_format: 'mp3',
     speed: 0.9,
   });
+});
+
+test('Kokoro provider routes through a proxy dispatcher when KOKORO_PROXY_URL is configured', async () => {
+  let captured;
+  const provider = new KokoroTtsProvider(
+    {
+      baseUrl: 'http://100.64.1.2:8880/v1',
+      model: 'kokoro',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      speed: 1,
+      proxyUrl: 'http://tailscale.zeabur.internal:1055',
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  await provider.synthesize({ text: 'Hello.' });
+
+  assert.ok(captured.options.dispatcher instanceof ProxyAgent);
+});
+
+test('Kokoro provider does not set a dispatcher without KOKORO_PROXY_URL', async () => {
+  let captured;
+  const provider = new KokoroTtsProvider(
+    {
+      baseUrl: 'http://localhost:8880/v1',
+      model: 'kokoro',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      speed: 1,
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  await provider.synthesize({ text: 'Hello.' });
+
+  assert.equal(captured.options.dispatcher, undefined);
 });
 
 test('Kokoro provider surfaces upstream errors', async () => {

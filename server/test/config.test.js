@@ -85,7 +85,18 @@ test('requires a voice for the kokoro provider and applies KOKORO_* defaults', (
   assert.equal(config.tts.kokoro.voice, 'af_bella');
   assert.equal(config.tts.kokoro.responseFormat, 'mp3');
   assert.equal(config.tts.kokoro.speed, 1);
+  assert.equal(config.tts.kokoro.proxyUrl, '');
   assert.equal(config.tts.defaultVoice, 'af_bella');
+});
+
+test('reads KOKORO_PROXY_URL for routing through a SOCKS5/HTTP proxy sidecar', () => {
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+    KOKORO_PROXY_URL: 'http://tailscale.zeabur.internal:1055',
+  });
+  assert.equal(config.tts.kokoro.proxyUrl, 'http://tailscale.zeabur.internal:1055');
 });
 
 test('clamps KOKORO_SPEED into the 0.25-4.0 range', () => {

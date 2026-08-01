@@ -1,3 +1,5 @@
+import { ProxyAgent } from 'undici';
+
 function createSilentWav(durationMs = 120) {
   const sampleRate = 24_000;
   const samples = Math.floor((sampleRate * durationMs) / 1000);
@@ -125,6 +127,11 @@ export class KokoroTtsProvider {
     this.fetch = fetchImpl;
     this.name = 'kokoro';
     this.outputFormat = config.responseFormat || 'mp3';
+    // Kokoro 常架在只能透過 Tailscale 之類私有網路連到的主機上；設定
+    // KOKORO_PROXY_URL 時，改經由該 SOCKS5/HTTP proxy(例如同專案內的
+    // Tailscale userspace-networking sidecar)發出這一個請求,不影響其他
+    // provider 或 S3 的連線。
+    this.dispatcher = config.proxyUrl ? new ProxyAgent(config.proxyUrl) : undefined;
   }
 
   async synthesize({ text, model, voice, speed }) {
@@ -145,6 +152,7 @@ export class KokoroTtsProvider {
         speed: speed || this.config.speed,
       }),
       signal: AbortSignal.timeout(120_000),
+      ...(this.dispatcher ? { dispatcher: this.dispatcher } : {}),
     });
     if (!response.ok) {
       const detail = await response.text();
