@@ -434,6 +434,9 @@ const BATCH_TTS_FIELDS = [
   { key: 'english', label: '單字/英文內容' },
   { key: 'exampleSentence', label: '例句' },
 ];
+// 同時處理的 TTS 請求數，取代逐筆等待以加快大量文字的產生速度。
+const BATCH_TTS_CONCURRENCY = 5;
+// 遇到 429 時，若回應沒有 Retry-After，退避等待的預設秒數基準。
 const BATCH_TTS_SYNTHESIZE_DELAY_MS = 2200;
 const BATCH_TTS_RESOLVE_CHUNK_SIZE = 500;
 const BATCH_TTS_MAX_RETRIES = 3;
@@ -588,22 +591,33 @@ async function executeBatchTts(tasks, missingTexts) {
   };
   updateProgress();
 
-  for (const task of tasks) {
-    if (batchTtsCancelled) break;
-    if (!missingTexts.has(normalizeSpeechText(task.text))) {
-      alreadyReady += 1;
-    } else {
-      try {
-        await sleep(BATCH_TTS_SYNTHESIZE_DELAY_MS);
-        await synthesizeTtsWithRetry(task.text);
-        generated += 1;
-      } catch {
-        failed += 1;
+  // 用固定數量的 worker 併行從共用佇列取任務，取代逐筆等待，
+  // 一次同時呼叫多筆 TTS 以加快整體處理速度；單一任務內的限流退避
+  // （synthesizeTtsWithRetry）不會擋住其他 worker 繼續處理。
+  let nextIndex = 0;
+  async function runWorker() {
+    while (!batchTtsCancelled) {
+      const index = nextIndex;
+      nextIndex += 1;
+      if (index >= tasks.length) return;
+      const task = tasks[index];
+      if (!missingTexts.has(normalizeSpeechText(task.text))) {
+        alreadyReady += 1;
+      } else {
+        try {
+          await synthesizeTtsWithRetry(task.text);
+          generated += 1;
+        } catch {
+          failed += 1;
+        }
       }
+      done += 1;
+      updateProgress();
     }
-    done += 1;
-    updateProgress();
   }
+
+  const workerCount = Math.min(BATCH_TTS_CONCURRENCY, tasks.length);
+  await Promise.all(Array.from({ length: workerCount }, runWorker));
 
   batchTtsRunning = false;
   selectionTriggerButton.disabled = false;
