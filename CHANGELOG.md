@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.19.1...learning-english-v0.19.2) (2026-08-01)
+
+
+### Bug Fixes
+
+* 批次產生語音改為先掃描再產生，避免觸發限流並更新版號至 0.19.2 ([#57](https://github.com/es94111/Learning_English/issues/57)) ([1a2054f](https://github.com/es94111/Learning_English/commit/1a2054f1f686df0ef3ea7157e00d9e3febedb0d8))
+
 ## [0.19.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.19.0...learning-english-v0.19.1) (2026-07-31)
 
 
