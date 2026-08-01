@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.22.0",
+  "currentVersion": "0.23.0",
   "releases": [
+    {
+      "version": "0.23.0",
+      "date": "2026-08-01",
+      "title": "Kokoro 語音服務新增私人網路連線支援",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "自架的 Kokoro 語音服務如果只能透過 Tailscale 等私人網路連線（例如架設在家用主機或 NAS 上，沒有對外公開），現在可以另外設定一個連線中繼站，讓伺服器改經由中繼站連到該服務，不需要把語音服務暴露在公開網路上。" }
+      ]
+    },
     {
       "version": "0.22.0",
       "date": "2026-08-01",

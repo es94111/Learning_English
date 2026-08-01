@@ -204,6 +204,33 @@ KOKORO_SPEED=1.0
 
 Kokoro 端點為與 OpenAI 相容的 `POST /v1/audio/speech`，本服務會帶入 `model`、`voice`、`input`、`response_format`、`speed`。自架服務預設不需要驗證；若架在會檢查 `Authorization` 的反向代理後方，才需要另外設定 `KOKORO_API_KEY`。`/v1/admin/audio/synthesize` 也接受請求內帶入 `speed`（0.25–4.0）覆寫單次合成的語速，未帶入時使用 `KOKORO_SPEED`。
 
+#### Kokoro 架在私有網路（Tailscale）後方
+
+若 Kokoro 架在家用 NAS／主機上、只能透過 Tailscale 這類私有網路連線的位址（例如
+`http://100.x.x.x:8880/v1`），部署本服務的平台（Zeabur、Fly.io、Render…）本身通常沒有
+Tailscale 連線能力，會連線逾時（`ConnectTimeoutError`）。解法是另外跑一個 Tailscale
+userspace-networking 的 SOCKS5/HTTP proxy，讓本服務只把「連往 Kokoro 的這一個請求」轉發
+過去，其他對外連線（S3、OpenAI、ElevenLabs）不受影響：
+
+1. 另外部署官方 [`tailscale/tailscale`](https://hub.docker.com/r/tailscale/tailscale) image
+   作為一個獨立服務（例如同一個 Zeabur 專案內的另一個服務），設定：
+   - `TS_AUTHKEY`：從 [Tailscale 管理後台](https://login.tailscale.com/admin/settings/keys)
+     產生的 auth key
+   - `TS_USERSPACE=true`（沒有 TUN 裝置權限的容器環境必須用這個模式）
+   - `TS_OUTBOUND_HTTP_PROXY_LISTEN=:1055`
+   - `TS_STATE_DIR=/var/lib/tailscale`，並掛一個持久化 volume，否則每次重啟都會在
+     Tailscale 後台變成新節點
+2. 確認該服務的 1055 port 有開放給同專案內部連線（Zeabur 為 Private Networking／
+   `<服務名>.zeabur.internal:1055`）。
+3. 本服務設定：
+
+```dotenv
+KOKORO_BASE_URL=http://100.x.x.x:8880/v1
+KOKORO_PROXY_URL=http://<tailscale 服務內部位址>:1055
+```
+
+`KOKORO_PROXY_URL` 留空（預設）時完全不影響現有行為，直接連線 `KOKORO_BASE_URL`。
+
 ## S3 相容空間
 
 內建 MinIO 適合本機／自架。改用 Cloudflare R2、AWS S3、Backblaze B2 或其他 S3 相容供應商時，對 API container 設定：

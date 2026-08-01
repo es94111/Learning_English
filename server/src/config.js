@@ -116,6 +116,10 @@ export function loadConfig(env = process.env) {
         voice: env.KOKORO_VOICE || '',
         responseFormat: env.KOKORO_RESPONSE_FORMAT || 'mp3',
         speed: floatValue(env.KOKORO_SPEED, 1, { min: 0.25, max: 4 }),
+        // 選填。KOKORO_BASE_URL 若指向只能透過私有網路(例如 Tailscale)才連得到
+        // 的主機，設定這個 SOCKS5/HTTP proxy 位址(例如
+        // http://tailscale.zeabur.internal:1055)讓合成請求改走該 proxy。
+        proxyUrl: env.KOKORO_PROXY_URL || '',
       },
     },
     adminApiKey: required('ADMIN_API_KEY', env.ADMIN_API_KEY),
