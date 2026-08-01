@@ -394,10 +394,63 @@ test('returns paginated content list with page metadata', async () => {
   assert.equal(body.pageSize, 50);
   assert.equal(body.items.length, 1);
   const listQuery = fixture.calls.find((call) =>
-    call.sql.includes('LIMIT $4 OFFSET $5'),
+    call.sql.includes('LIMIT $6 OFFSET $7'),
   );
   assert.ok(listQuery, 'content list query uses LIMIT/OFFSET');
   assert.deepEqual(listQuery.values.slice(-2), [50, 100]);
+  await app.close();
+});
+
+test('filters the content list by TTS audio status', async () => {
+  const fixture = fixtures();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('count(*)')) {
+      return { rows: [{ total: 1 }] };
+    }
+    return {
+      rows: [
+        {
+          id: 'a',
+          content_type: 'word',
+          title: 'apple',
+          status: 'published',
+          english_audio_provider: 'openai',
+          english_audio_voice: 'marin',
+          english_audio_model: 'gpt-4o-mini-tts',
+        },
+      ],
+      rowCount: 1,
+    };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'GET',
+    url: '/v1/admin/content?audio=ready',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 200);
+  const [item] = response.json().items;
+  assert.deepEqual(item.englishAudio, {
+    provider: 'openai',
+    voice: 'marin',
+    model: 'gpt-4o-mini-tts',
+  });
+  assert.equal(item.exampleAudio, null);
+  const listQuery = fixture.calls.find((call) =>
+    call.sql.includes('LIMIT $6 OFFSET $7'),
+  );
+  assert.deepEqual(listQuery.values.slice(0, 5), [
+    'marin',
+    '',
+    '',
+    '',
+    'ready',
+  ]);
   await app.close();
 });
 

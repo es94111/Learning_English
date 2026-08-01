@@ -9,12 +9,14 @@ import {
   parseCookies,
   secureEqual,
 } from './auth.js';
+import { computeContentTextHashes } from './content-audio-hash.js';
 import { verifyTurnstileToken } from './turnstile.js';
 
 const ADMIN_SESSION_SECONDS = 12 * 60 * 60;
 const CONTENT_TYPES = new Set(['word', 'grammar', 'sentence']);
 const CONTENT_STATUSES = new Set(['draft', 'published', 'archived']);
 const USER_STATUSES = new Set(['active', 'suspended']);
+const CONTENT_AUDIO_STATUSES = new Set(['ready', 'missing']);
 
 export async function authenticateAdmin(pool, request, config) {
   const key = request.headers['x-admin-key'];
@@ -115,6 +117,10 @@ function validateContent(input) {
   return null;
 }
 
+function audioSource(provider, voice, model) {
+  return provider ? { provider, voice, model } : null;
+}
+
 function publicContent(row) {
   return {
     id: row.id,
@@ -138,6 +144,19 @@ function publicContent(row) {
     status: row.status,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    // 只有內容清單查詢（見 CONTENT_SELECT_WITH_AUDIO）會帶出這兩個欄位；
+    // 新增/更新內容後直接回傳的那筆資料不會有，畫面上仍會透過即時的
+    // /v1/audio/resolve 查詢顯示正確狀態。
+    englishAudio: audioSource(
+      row.english_audio_provider,
+      row.english_audio_voice,
+      row.english_audio_model,
+    ),
+    exampleAudio: audioSource(
+      row.example_audio_provider,
+      row.example_audio_voice,
+      row.example_audio_model,
+    ),
   };
 }
 
@@ -149,20 +168,66 @@ const CONTENT_SELECT = `
          updated_at
     FROM content_items`;
 
+// 內容清單需要同時顯示「單字/例句是否已產生 TTS 語音、來源是哪個 provider」，並支援
+// 依此篩選。用 LEFT JOIN LATERAL 依 content_items 上快取的文字雜湊（見
+// content-audio-hash.js）去比對 audio_assets.text_hash；voice 一律是這組查詢的
+// 第一個參數（$1）。
+const CONTENT_AUDIO_JOIN = `
+    LEFT JOIN LATERAL (
+      SELECT provider, voice, model FROM audio_assets
+       WHERE text_hash = ci.english_text_hash AND voice = $1 AND status = 'ready'
+       ORDER BY created_at DESC LIMIT 1
+    ) ea ON ci.english_text_hash IS NOT NULL
+    LEFT JOIN LATERAL (
+      SELECT provider, voice, model FROM audio_assets
+       WHERE text_hash = ci.example_text_hash AND voice = $1 AND status = 'ready'
+       ORDER BY created_at DESC LIMIT 1
+    ) xa ON ci.example_text_hash IS NOT NULL`;
+
+const CONTENT_SELECT_WITH_AUDIO = `
+  SELECT ci.id, ci.content_type, ci.title, ci.english, ci.chinese, ci.part_of_speech,
+         ci.definition, ci.explanation, ci.example_sentence, ci.example_translation,
+         ci.additional_examples, ci.difficulty, ci.tags, ci.source_name, ci.source_url,
+         ci.source_record_id, ci.license_id, ci.attribution, ci.status, ci.created_at,
+         ci.updated_at,
+         ea.provider AS english_audio_provider, ea.voice AS english_audio_voice,
+         ea.model AS english_audio_model,
+         xa.provider AS example_audio_provider, xa.voice AS example_audio_voice,
+         xa.model AS example_audio_model
+    FROM content_items ci
+    ${CONTENT_AUDIO_JOIN}`;
+
+// $2=搜尋字串、$3=內容類型、$4=發布狀態、$5=TTS 語音篩選（ready/missing/空字串=不限）。
+// 「有語音」要求 english 已就緒，且 exampleSentence 若非空也要就緒；缺一個就算
+// 「尚未產生」，與批次產生語音鎖定的欄位（單字/英文內容＋例句）一致。
+const CONTENT_AUDIO_WHERE = `
+  WHERE ($2 = '' OR ci.title ILIKE $2 OR ci.english ILIKE $2)
+    AND ($3 = '' OR ci.content_type = $3)
+    AND ($4 = '' OR ci.status = $4)
+    AND (
+      $5 = ''
+      OR ($5 = 'ready' AND ea.provider IS NOT NULL
+          AND (ci.example_text_hash IS NULL OR xa.provider IS NOT NULL))
+      OR ($5 = 'missing' AND (ea.provider IS NULL
+          OR (ci.example_text_hash IS NOT NULL AND xa.provider IS NULL)))
+    )`;
+
 const MAX_BATCH_IDS = 500;
 const CONTENT_PAGE_SIZE_DEFAULT = 50;
 const CONTENT_PAGE_SIZE_MAX = 200;
 const CONTENT_EXPORT_PAGE_SIZE = 5000;
 
 async function insertContentRow(pool, input) {
+  const { englishTextHash, exampleTextHash } = computeContentTextHashes(input);
   const result = await pool.query(
     `INSERT INTO content_items (
        id, content_type, title, english, chinese, part_of_speech,
        definition, explanation, example_sentence, example_translation,
        additional_examples, difficulty, tags, source_name, source_url,
-       source_record_id, license_id, attribution, status
+       source_record_id, license_id, attribution, status,
+       english_text_hash, example_text_hash
      ) VALUES (
-       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18,$19
+       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18,$19,$20,$21
      )
      RETURNING *`,
     [
@@ -185,12 +250,15 @@ async function insertContentRow(pool, input) {
       input.licenseId,
       input.attribution,
       input.status,
+      englishTextHash,
+      exampleTextHash,
     ],
   );
   return result.rows[0];
 }
 
 async function updateContentRow(pool, id, input) {
+  const { englishTextHash, exampleTextHash } = computeContentTextHashes(input);
   const result = await pool.query(
     `UPDATE content_items
         SET content_type=$2, title=$3, english=$4, chinese=$5,
@@ -199,7 +267,8 @@ async function updateContentRow(pool, id, input) {
             additional_examples=$11::jsonb, difficulty=$12,
             tags=$13::jsonb, source_name=$14, source_url=$15,
             source_record_id=$16, license_id=$17, attribution=$18,
-            status=$19, updated_at=now()
+            status=$19, english_text_hash=$20, example_text_hash=$21,
+            updated_at=now()
       WHERE id=$1
       RETURNING *`,
     [
@@ -222,13 +291,16 @@ async function updateContentRow(pool, id, input) {
       input.licenseId,
       input.attribution,
       input.status,
+      englishTextHash,
+      exampleTextHash,
     ],
   );
   return result.rows[0];
 }
 
 function exportableContent(row) {
-  const { id, createdAt, updatedAt, ...rest } = publicContent(row);
+  const { id, createdAt, updatedAt, englishAudio, exampleAudio, ...rest } =
+    publicContent(row);
   return rest;
 }
 
@@ -516,6 +588,7 @@ export function registerAdminRoutes(
     const q = cleanString(request.query?.q, 120);
     const type = cleanString(request.query?.type, 20);
     const status = cleanString(request.query?.status, 20);
+    const audio = cleanString(request.query?.audio, 20);
     const page = Math.max(1, Number.parseInt(request.query?.page, 10) || 1);
     const pageSize = Math.min(
       CONTENT_PAGE_SIZE_MAX,
@@ -524,16 +597,18 @@ export function registerAdminRoutes(
         Number.parseInt(request.query?.pageSize, 10) || CONTENT_PAGE_SIZE_DEFAULT,
       ),
     );
-    const where = `WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
-          AND ($2 = '' OR content_type = $2)
-          AND ($3 = '' OR status = $3)`;
     const whereParams = [
+      config.tts.defaultVoice,
       q ? `%${q}%` : '',
       CONTENT_TYPES.has(type) ? type : '',
       CONTENT_STATUSES.has(status) ? status : '',
+      CONTENT_AUDIO_STATUSES.has(audio) ? audio : '',
     ];
     const countResult = await pool.query(
-      `SELECT count(*)::int AS total FROM content_items ${where}`,
+      `SELECT count(*)::int AS total
+         FROM content_items ci
+         ${CONTENT_AUDIO_JOIN}
+         ${CONTENT_AUDIO_WHERE}`,
       whereParams,
     );
     const total = countResult.rows[0].total;
@@ -541,10 +616,10 @@ export function registerAdminRoutes(
     const safePage = Math.min(page, totalPages);
     const offset = (safePage - 1) * pageSize;
     const result = await pool.query(
-      `${CONTENT_SELECT}
-        ${where}
-        ORDER BY updated_at DESC
-        LIMIT $4 OFFSET $5`,
+      `${CONTENT_SELECT_WITH_AUDIO}
+        ${CONTENT_AUDIO_WHERE}
+        ORDER BY ci.updated_at DESC
+        LIMIT $6 OFFSET $7`,
       [...whereParams, pageSize, offset],
     );
     return {

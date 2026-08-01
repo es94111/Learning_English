@@ -1097,6 +1097,18 @@ textarea:focus {
   color: var(--muted);
 }
 
+.record-tts-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.record-tts-row .tts-status {
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
 .batch-bar {
   margin-bottom: 14px;
   padding: 12px 16px;
