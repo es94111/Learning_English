@@ -41,25 +41,27 @@ export async function findAudioById(pool, id) {
   return result.rows[0] ?? null;
 }
 
-export async function findReadyAudioByText(pool, textHash, voice) {
+// voices 接受單一字串或字串陣列;傳陣列時可同時比對多個 voice slot(見
+// config.tts.resolveVoices),讓切換 TTS_PROVIDER 前後產生的語音都能被找到。
+export async function findReadyAudioByText(pool, textHash, voices) {
   const result = await pool.query(
     `SELECT id, text_value, provider, model, voice, speed, object_key,
             mime_type, byte_size, sha256, status, created_at
        FROM audio_assets
-      WHERE text_hash = $1 AND voice = $2 AND status = 'ready'
+      WHERE text_hash = $1 AND voice = ANY($2::text[]) AND status = 'ready'
       ORDER BY created_at DESC
       LIMIT 1`,
-    [textHash, voice],
+    [textHash, [].concat(voices)],
   );
   return result.rows[0] ?? null;
 }
 
-export async function findReadyAudioTextHashes(pool, textHashes, voice) {
+export async function findReadyAudioTextHashes(pool, textHashes, voices) {
   if (!textHashes.length) return new Set();
   const result = await pool.query(
     `SELECT DISTINCT text_hash FROM audio_assets
-      WHERE text_hash = ANY($1::text[]) AND voice = $2 AND status = 'ready'`,
-    [textHashes, voice],
+      WHERE text_hash = ANY($1::text[]) AND voice = ANY($2::text[]) AND status = 'ready'`,
+    [textHashes, [].concat(voices)],
   );
   return new Set(result.rows.map((row) => row.text_hash));
 }

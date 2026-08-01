@@ -48,6 +48,16 @@ export function loadConfig(env = process.env) {
     throw new Error('AUDIO_DELIVERY_MODE must be proxy or presigned');
   }
 
+  const defaultVoice =
+    env.TTS_VOICE_SLOT ||
+    env.TTS_VOICE ||
+    (ttsProvider === 'elevenlabs'
+      ? env.ELEVENLABS_VOICE_ID
+      : ttsProvider === 'kokoro'
+        ? env.KOKORO_VOICE
+        : env.OPENAI_TTS_VOICE) ||
+    'marin';
+
   const config = {
     host: env.HOST || '0.0.0.0',
     port: integerValue(env.PORT, 8080, { min: 1, max: 65535 }),
@@ -86,15 +96,23 @@ export function loadConfig(env = process.env) {
       // provider 專屬的 voice env 變動，維持既有部署不必改任何設定就相容；
       // 要切換 TTS_PROVIDER 又想讓 /v1/audio/resolve 繼續配對到舊語音時，
       // 顯式設定 TTS_VOICE_SLOT 把它釘住，不要讓它隨 provider 一起變。
-      defaultVoice:
-        env.TTS_VOICE_SLOT ||
-        env.TTS_VOICE ||
-        (ttsProvider === 'elevenlabs'
-          ? env.ELEVENLABS_VOICE_ID
-          : ttsProvider === 'kokoro'
-            ? env.KOKORO_VOICE
-            : env.OPENAI_TTS_VOICE) ||
-        'marin',
+      defaultVoice,
+      // resolveVoices 是查詢時實際比對的 voice 清單:預設只有 defaultVoice
+      // 自己;額外用 TTS_VOICE_SLOT_ALIASES(逗號分隔)列出其他仍想繼續被
+      // /v1/audio/resolve 與後台內容列表找到的舊 voice slot(例如切換
+      // provider 前用過的值),讓不同 provider 產生的語音可以同時可見,不會
+      // 因為切換 TTS_PROVIDER 或改 TTS_VOICE_SLOT 而互相蓋掉彼此的可見性。
+      // 新產生的語音仍只會標記 defaultVoice 這一個值,resolveVoices 只影響
+      // 查詢/篩選,不影響合成。
+      resolveVoices: [
+        ...new Set([
+          defaultVoice,
+          ...(env.TTS_VOICE_SLOT_ALIASES || '')
+            .split(',')
+            .map((voice) => voice.trim())
+            .filter(Boolean),
+        ]),
+      ],
       openai: {
         apiKey: env.OPENAI_API_KEY || '',
         baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''),

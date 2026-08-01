@@ -253,6 +253,19 @@ TTS_VOICE_SLOT=marin   # 沿用切換前 /v1/audio/voice 回傳的舊值
 `TTS_VOICE_SLOT` 只影響查詢/快取身分，不會傳給任何 TTS 供應商，實際合成仍使用
 `KOKORO_VOICE`／`OPENAI_TTS_VOICE`／`ELEVENLABS_VOICE_ID`。留空（預設）時行為與過去相同。
 
+如果想讓多個 provider（例如 Kokoro 和 ElevenLabs）已產生的語音**同時**都能被找到，而不是只能
+擇一，用 `TTS_VOICE_SLOT_ALIASES` 補上其他想繼續可見的舊 voice slot（逗號分隔）：
+
+```dotenv
+TTS_PROVIDER=elevenlabs
+ELEVENLABS_VOICE_ID=pFZP5JQG7iQjIQuC4Bku
+TTS_VOICE_SLOT_ALIASES=af_heart   # Kokoro 那批舊語音使用的 voice slot，一併列入查詢
+```
+
+`/v1/audio/resolve` 與管理後台內容列表會同時比對 `TTS_VOICE_SLOT`（或未設定時的預設值）與
+`TTS_VOICE_SLOT_ALIASES` 列出的每一個值，取最新產生的那筆 ready 音檔回傳；新產生的語音仍只會
+標記單一個 voice slot（`TTS_VOICE_SLOT` 或預設值），`TTS_VOICE_SLOT_ALIASES` 只影響查詢範圍。
+
 ## S3 相容空間
 
 內建 MinIO 適合本機／自架。改用 Cloudflare R2、AWS S3、Backblaze B2 或其他 S3 相容供應商時，對 API container 設定：
