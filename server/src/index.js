@@ -2,6 +2,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
+import { backfillContentAudioTextHashes } from './content-audio-hash.js';
 import { createDatabase, migrateDatabase } from './db.js';
 import { createStorage } from './storage.js';
 import { createTtsProvider } from './tts-provider.js';
@@ -28,6 +29,10 @@ const pool = createDatabase(config.database);
 const storage = createStorage(config.s3);
 
 await retry('database', () => migrateDatabase(pool));
+const backfilledHashes = await backfillContentAudioTextHashes(pool);
+if (backfilledHashes) {
+  console.log(`Backfilled TTS text hash for ${backfilledHashes} content item(s).`);
+}
 await retry('object storage', () => storage.ensureBucket());
 
 const app = await buildApp({

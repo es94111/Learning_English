@@ -43,6 +43,7 @@ function sectionSearchParams(section) {
     params.set('q', element('content-search').value.trim());
     params.set('type', element('content-type-filter').value);
     params.set('status', element('content-status-filter').value);
+    params.set('audio', element('content-audio-filter').value);
     params.set('page', String(state.contentPage));
   } else if (section === 'users') {
     params.set('q', element('user-search').value.trim());
@@ -63,6 +64,7 @@ function applySectionParamsFromUrl(section) {
     element('content-search').value = params.get('q') ?? '';
     element('content-type-filter').value = params.get('type') ?? '';
     element('content-status-filter').value = params.get('status') ?? '';
+    element('content-audio-filter').value = params.get('audio') ?? '';
     const page = Number.parseInt(params.get('page') ?? '', 10);
     state.contentPage = Number.isInteger(page) && page > 0 ? page : 1;
   } else if (section === 'users') {
@@ -266,6 +268,7 @@ async function loadContent() {
     q: element('content-search').value.trim(),
     type: element('content-type-filter').value,
     status: element('content-status-filter').value,
+    audio: element('content-audio-filter').value,
     page: String(state.contentPage),
     pageSize: String(state.contentPageSize),
   });
@@ -347,6 +350,29 @@ function statusLabel(status) {
   return { draft: '草稿', published: '已發布', archived: '已封存' }[status] || status;
 }
 
+const TTS_PROVIDER_LABELS = { openai: 'OpenAI', elevenlabs: 'ElevenLabs', fake: 'Fake' };
+
+function ttsProviderLabel(provider) {
+  return TTS_PROVIDER_LABELS[provider] || provider || '—';
+}
+
+// 內容清單一列要同時看出「單字」「例句」是否已產生語音與來源（provider），
+// 供批次瀏覽時快速標註；沒有例句的內容則不顯示例句這個標籤。
+function contentTtsBadge(label, source) {
+  if (source) {
+    return `<span class="tts-status tts-ready">${escapeHtml(label)}：${escapeHtml(ttsProviderLabel(source.provider))}</span>`;
+  }
+  return `<span class="tts-status tts-missing">${escapeHtml(label)}：尚未產生</span>`;
+}
+
+function contentTtsBadgesHtml(item) {
+  const badges = [contentTtsBadge('單字', item.englishAudio)];
+  if ((item.exampleSentence || '').trim()) {
+    badges.push(contentTtsBadge('例句', item.exampleAudio));
+  }
+  return `<div class="record-tts-row">${badges.join('')}</div>`;
+}
+
 function updateContentBatchBar() {
   const count = state.selectedContentIds.size;
   element('content-batch-bar').hidden = count === 0;
@@ -381,6 +407,7 @@ function renderContentList() {
             <strong>${escapeHtml(item.title)}</strong>
             <span class="record-badge badge-${escapeHtml(item.status)}">${statusLabel(item.status)}</span>
             <small>${typeLabel(item.contentType)} · ${escapeHtml(item.difficulty)}</small>
+            ${contentTtsBadgesHtml(item)}
           </button>
         </div>`,
     )
@@ -788,7 +815,7 @@ async function refreshTtsStatusFor(text, statusEl, audioEl) {
   try {
     const asset = await fetchTtsAsset(text);
     if (asset) {
-      statusEl.textContent = '已產生語音';
+      statusEl.textContent = `已產生語音（${ttsProviderLabel(asset.provider)} · ${asset.voice}）`;
       statusEl.className = 'tts-status tts-ready';
       audioEl.src = asset.url;
       audioEl.hidden = false;
@@ -823,7 +850,7 @@ async function generateTtsFor(text, { statusEl, audioEl, button }) {
       setMessage('語音正在產生，請稍候再檢查狀態');
       return;
     }
-    statusEl.textContent = '已產生語音';
+    statusEl.textContent = `已產生語音（${ttsProviderLabel(data.provider)} · ${data.voice}）`;
     statusEl.className = 'tts-status tts-ready';
     audioEl.src = data.url;
     audioEl.hidden = false;
@@ -1456,6 +1483,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadContent();
   });
   element('content-status-filter').addEventListener('change', () => {
+    state.contentPage = 1;
+    loadContent();
+  });
+  element('content-audio-filter').addEventListener('change', () => {
     state.contentPage = 1;
     loadContent();
   });
