@@ -459,6 +459,26 @@ function chunkList(list, size) {
   return chunks;
 }
 
+function setBatchTtsControlsDisabled(disabled) {
+  element('content-batch-tts').disabled = disabled;
+  element('content-batch-apply').disabled = disabled;
+  element('content-tts-all-button').disabled = disabled;
+  element('content-publish-all-button').disabled = disabled;
+}
+
+// 在讀取內容/掃描階段顯示過渡動畫，讓使用者知道點擊後正在處理中；
+// 此階段尚未真正開始產生語音，取消按鈕先隱藏，避免點擊卻沒有作用。
+function showBatchTtsProgress(text) {
+  const progressBar = element('content-batch-tts-bar');
+  element('content-batch-tts-cancel').hidden = true;
+  element('content-batch-tts-progress').textContent = text;
+  progressBar.hidden = false;
+}
+
+function hideBatchTtsProgress() {
+  element('content-batch-tts-bar').hidden = true;
+}
+
 // 一次把待處理文字送到後端批次查詢是否已有語音，取代逐筆呼叫 /v1/audio/resolve，
 // 避免掃描階段就送出大量請求觸發限流。回傳「尚未產生語音」的正規化文字集合。
 async function fetchMissingTtsTexts(texts) {
@@ -484,6 +504,8 @@ async function scanAndConfirmBatchTts(tasks, buildConfirmMessage) {
     return;
   }
   batchTtsScanning = true;
+  setBatchTtsControlsDisabled(true);
+  showBatchTtsProgress('掃描中，確認尚未產生語音的內容…');
   try {
     let missing;
     try {
@@ -499,12 +521,17 @@ async function scanAndConfirmBatchTts(tasks, buildConfirmMessage) {
       setMessage('掃描完成：所有文字都已產生語音，不需要重新產生');
       return;
     }
+    hideBatchTtsProgress();
     if (!window.confirm(buildConfirmMessage(missingCount, tasks.length))) {
       return;
     }
     await executeBatchTts(tasks, missing);
   } finally {
     batchTtsScanning = false;
+    if (!batchTtsRunning) {
+      setBatchTtsControlsDisabled(false);
+      hideBatchTtsProgress();
+    }
   }
 }
 
@@ -568,17 +595,10 @@ async function executeBatchTts(tasks, missingTexts) {
   if (batchTtsRunning) return;
   batchTtsRunning = true;
   batchTtsCancelled = false;
-  const selectionTriggerButton = element('content-batch-tts');
-  const selectionApplyButton = element('content-batch-apply');
-  const allTtsButton = element('content-tts-all-button');
-  const publishAllButton = element('content-publish-all-button');
-  const progressBar = element('content-batch-tts-bar');
   const progressText = element('content-batch-tts-progress');
-  selectionTriggerButton.disabled = true;
-  selectionApplyButton.disabled = true;
-  allTtsButton.disabled = true;
-  publishAllButton.disabled = true;
-  progressBar.hidden = false;
+  setBatchTtsControlsDisabled(true);
+  showBatchTtsProgress(`處理中… 0/${tasks.length}`);
+  element('content-batch-tts-cancel').hidden = false;
 
   let done = 0;
   let generated = 0;
@@ -589,48 +609,49 @@ async function executeBatchTts(tasks, missingTexts) {
       `處理中… ${done}/${tasks.length}` +
       `（新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}）`;
   };
-  updateProgress();
 
-  // 用固定數量的 worker 併行從共用佇列取任務，取代逐筆等待，
-  // 一次同時呼叫多筆 TTS 以加快整體處理速度；單一任務內的限流退避
-  // （synthesizeTtsWithRetry）不會擋住其他 worker 繼續處理。
-  let nextIndex = 0;
-  async function runWorker() {
-    while (!batchTtsCancelled) {
-      const index = nextIndex;
-      nextIndex += 1;
-      if (index >= tasks.length) return;
-      const task = tasks[index];
-      if (!missingTexts.has(normalizeSpeechText(task.text))) {
-        alreadyReady += 1;
-      } else {
-        try {
-          await synthesizeTtsWithRetry(task.text);
-          generated += 1;
-        } catch {
-          failed += 1;
+  try {
+    // 用固定數量的 worker 併行從共用佇列取任務，取代逐筆等待，
+    // 一次同時呼叫多筆 TTS 以加快整體處理速度；單一任務內的限流退避
+    // （synthesizeTtsWithRetry）不會擋住其他 worker 繼續處理。
+    let nextIndex = 0;
+    async function runWorker() {
+      while (!batchTtsCancelled) {
+        const index = nextIndex;
+        nextIndex += 1;
+        if (index >= tasks.length) return;
+        const task = tasks[index];
+        if (!missingTexts.has(normalizeSpeechText(task.text))) {
+          alreadyReady += 1;
+        } else {
+          try {
+            await synthesizeTtsWithRetry(task.text);
+            generated += 1;
+          } catch {
+            failed += 1;
+          }
         }
+        done += 1;
+        updateProgress();
       }
-      done += 1;
-      updateProgress();
     }
+
+    const workerCount = Math.min(BATCH_TTS_CONCURRENCY, tasks.length);
+    await Promise.all(Array.from({ length: workerCount }, runWorker));
+
+    refreshAllTtsStatus();
+    const cancelledSuffix = batchTtsCancelled ? '（使用者已取消，僅處理部分項目）' : '';
+    setMessage(
+      `批次語音處理完成：新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}${cancelledSuffix}`,
+      failed > 0,
+    );
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    batchTtsRunning = false;
+    setBatchTtsControlsDisabled(false);
+    hideBatchTtsProgress();
   }
-
-  const workerCount = Math.min(BATCH_TTS_CONCURRENCY, tasks.length);
-  await Promise.all(Array.from({ length: workerCount }, runWorker));
-
-  batchTtsRunning = false;
-  selectionTriggerButton.disabled = false;
-  selectionApplyButton.disabled = false;
-  allTtsButton.disabled = false;
-  publishAllButton.disabled = false;
-  progressBar.hidden = true;
-  refreshAllTtsStatus();
-  const cancelledSuffix = batchTtsCancelled ? '（使用者已取消，僅處理部分項目）' : '';
-  setMessage(
-    `批次語音處理完成：新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}${cancelledSuffix}`,
-    failed > 0,
-  );
 }
 
 async function publishAllContent() {
@@ -665,7 +686,7 @@ async function publishAllContent() {
 
 // 透過 export 端點取得目前篩選條件下的全部內容,組成 TTS 任務後逐筆產生。
 async function runAllBatchTts() {
-  if (batchTtsRunning) {
+  if (batchTtsRunning || batchTtsScanning) {
     setMessage('已有批次語音處理進行中,請稍候或先取消', true);
     return;
   }
@@ -674,47 +695,59 @@ async function runAllBatchTts() {
     type: element('content-type-filter').value,
     status: element('content-status-filter').value,
   };
-  let items = [];
+  // 讀取全部內容前先顯示過渡動畫並鎖定相關按鈕，避免使用者以為點擊沒有反應；
+  // 若已進入掃描/產生階段，controls 與進度條交由 scanAndConfirmBatchTts 接手管理。
+  setBatchTtsControlsDisabled(true);
+  showBatchTtsProgress('讀取內容中…');
   try {
-    let offset = 0;
-    let hasMore = true;
-    while (hasMore) {
-      const params = new URLSearchParams({ ...baseParams, offset: String(offset) });
-      const data = await api(`/v1/admin/content/export?${params}`);
-      items = items.concat(data.items);
-      hasMore = data.hasMore;
-      offset += data.items.length;
-    }
-  } catch (error) {
-    setMessage(error.message, true);
-    return;
-  }
-  if (!items.length) {
-    setMessage('目前搜尋/篩選條件下沒有可產生語音的內容', true);
-    return;
-  }
-  const tasks = [];
-  for (const item of items) {
-    const english = (item.english || '').trim();
-    if (english) tasks.push({ itemTitle: item.title, field: '單字/英文內容', text: english });
-    const example = (item.exampleSentence || '').trim();
-    if (example) tasks.push({ itemTitle: item.title, field: '例句', text: example });
-    (item.additionalExamples || []).forEach((additionalExample, index) => {
-      const text = (additionalExample.text || '').trim();
-      if (text) {
-        tasks.push({ itemTitle: item.title, field: `更多例句 ${index + 1}`, text });
+    let items = [];
+    try {
+      let offset = 0;
+      let hasMore = true;
+      while (hasMore) {
+        const params = new URLSearchParams({ ...baseParams, offset: String(offset) });
+        const data = await api(`/v1/admin/content/export?${params}`);
+        items = items.concat(data.items);
+        hasMore = data.hasMore;
+        offset += data.items.length;
+        showBatchTtsProgress(`讀取內容中…已讀取 ${items.length} 筆`);
       }
-    });
+    } catch (error) {
+      setMessage(error.message, true);
+      return;
+    }
+    if (!items.length) {
+      setMessage('目前搜尋/篩選條件下沒有可產生語音的內容', true);
+      return;
+    }
+    const tasks = [];
+    for (const item of items) {
+      const english = (item.english || '').trim();
+      if (english) tasks.push({ itemTitle: item.title, field: '單字/英文內容', text: english });
+      const example = (item.exampleSentence || '').trim();
+      if (example) tasks.push({ itemTitle: item.title, field: '例句', text: example });
+      (item.additionalExamples || []).forEach((additionalExample, index) => {
+        const text = (additionalExample.text || '').trim();
+        if (text) {
+          tasks.push({ itemTitle: item.title, field: `更多例句 ${index + 1}`, text });
+        }
+      });
+    }
+    if (!tasks.length) {
+      setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
+      return;
+    }
+    await scanAndConfirmBatchTts(
+      tasks,
+      (missingCount, totalCount) =>
+        `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+    );
+  } finally {
+    if (!batchTtsRunning && !batchTtsScanning) {
+      setBatchTtsControlsDisabled(false);
+      hideBatchTtsProgress();
+    }
   }
-  if (!tasks.length) {
-    setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
-    return;
-  }
-  await scanAndConfirmBatchTts(
-    tasks,
-    (missingCount, totalCount) =>
-      `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
-  );
 }
 
 const ttsFields = {
