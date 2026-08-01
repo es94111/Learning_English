@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.22.0...learning-english-v0.23.0) (2026-08-01)
+
+
+### Features
+
+* Kokoro 語音服務新增 KOKORO_PROXY_URL 支援經 SOCKS5/HTTP proxy 連線私有網路並更新版號至 0.23.0 ([#67](https://github.com/es94111/Learning_English/issues/67)) ([282f3bf](https://github.com/es94111/Learning_English/commit/282f3bfa5b67a7ff3cb5b29a3ab6365002258b4d))
+
 ## [0.22.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.21.0...learning-english-v0.22.0) (2026-08-01)
 
 
