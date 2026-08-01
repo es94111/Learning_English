@@ -175,12 +175,12 @@ const CONTENT_SELECT = `
 const CONTENT_AUDIO_JOIN = `
     LEFT JOIN LATERAL (
       SELECT provider, voice, model FROM audio_assets
-       WHERE text_hash = ci.english_text_hash AND voice = $1 AND status = 'ready'
+       WHERE text_hash = ci.english_text_hash AND voice = ANY($1::text[]) AND status = 'ready'
        ORDER BY created_at DESC LIMIT 1
     ) ea ON ci.english_text_hash IS NOT NULL
     LEFT JOIN LATERAL (
       SELECT provider, voice, model FROM audio_assets
-       WHERE text_hash = ci.example_text_hash AND voice = $1 AND status = 'ready'
+       WHERE text_hash = ci.example_text_hash AND voice = ANY($1::text[]) AND status = 'ready'
        ORDER BY created_at DESC LIMIT 1
     ) xa ON ci.example_text_hash IS NOT NULL`;
 
@@ -598,7 +598,7 @@ export function registerAdminRoutes(
       ),
     );
     const whereParams = [
-      config.tts.defaultVoice,
+      config.tts.resolveVoices,
       q ? `%${q}%` : '',
       CONTENT_TYPES.has(type) ? type : '',
       CONTENT_STATUSES.has(status) ? status : '',

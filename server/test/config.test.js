@@ -98,6 +98,42 @@ test('TTS_VOICE_SLOT pins defaultVoice independently of the active provider voic
   });
   assert.equal(config.tts.kokoro.voice, 'af_bella');
   assert.equal(config.tts.defaultVoice, 'marin');
+  assert.deepEqual(config.tts.resolveVoices, ['marin']);
+});
+
+test('resolveVoices defaults to just defaultVoice when no aliases are set', () => {
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+  });
+  assert.deepEqual(config.tts.resolveVoices, ['af_bella']);
+});
+
+test('TTS_VOICE_SLOT_ALIASES adds extra voice slots that stay resolvable', () => {
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'elevenlabs',
+    ELEVENLABS_API_KEY: 'eleven-key',
+    ELEVENLABS_VOICE_ID: 'pFZP5JQG7iQjIQuC4Bku',
+    TTS_VOICE_SLOT_ALIASES: ' af_heart , , marin ',
+  });
+  assert.equal(config.tts.defaultVoice, 'pFZP5JQG7iQjIQuC4Bku');
+  assert.deepEqual(config.tts.resolveVoices, [
+    'pFZP5JQG7iQjIQuC4Bku',
+    'af_heart',
+    'marin',
+  ]);
+});
+
+test('TTS_VOICE_SLOT_ALIASES does not duplicate defaultVoice in resolveVoices', () => {
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+    TTS_VOICE_SLOT_ALIASES: 'af_bella,marin',
+  });
+  assert.deepEqual(config.tts.resolveVoices, ['af_bella', 'marin']);
 });
 
 test('reads KOKORO_PROXY_URL for routing through a SOCKS5/HTTP proxy sidecar', () => {

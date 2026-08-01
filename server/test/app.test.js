@@ -29,6 +29,7 @@ function fixtures() {
     tts: {
       provider: 'fake',
       defaultVoice: 'marin',
+      resolveVoices: ['marin'],
       maxTextLength: 2000,
       openai: {
         model: 'gpt-4o-mini-tts',
@@ -495,7 +496,7 @@ test('filters the content list by TTS audio status', async () => {
     call.sql.includes('LIMIT $6 OFFSET $7'),
   );
   assert.deepEqual(listQuery.values.slice(0, 5), [
-    'marin',
+    ['marin'],
     '',
     '',
     '',
@@ -1024,7 +1025,7 @@ test('excludes texts that already have ready audio from the batch resolver resul
     if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
     if (sql.includes('FROM audio_assets') && sql.includes('text_hash = ANY')) {
       assert.deepEqual(new Set(values[0]), new Set([readyHash, sha256Hex(normalizeSpeechText('Goodbye.'))]));
-      assert.equal(values[1], fixture.config.tts.defaultVoice);
+      assert.deepEqual(values[1], fixture.config.tts.resolveVoices);
       return { rows: [{ text_hash: readyHash }] };
     }
     return { rows: [], rowCount: 0 };
