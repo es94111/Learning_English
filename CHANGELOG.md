@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.25.0...learning-english-v0.25.1) (2026-08-01)
+
+
+### Bug Fixes
+
+* 語音查詢不再比對 voice 標籤，避免切換供應商後既有語音查不到並更新版號至 0.25.1 ([#73](https://github.com/es94111/Learning_English/issues/73)) ([d2b9018](https://github.com/es94111/Learning_English/commit/d2b9018377c73033140a8a7918ed2f7171bf7941))
+
 ## [0.25.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.24.0...learning-english-v0.25.0) (2026-08-01)
 
 
