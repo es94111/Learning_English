@@ -31,6 +31,12 @@ function validateText(value, maxLength) {
   return text;
 }
 
+function validateSpeed(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined;
+  if (value < 0.25 || value > 4) return undefined;
+  return value;
+}
+
 function publicAudio(asset, request, config, url) {
   const apiBaseUrl =
     config.publicBaseUrl || `${request.protocol}://${request.host}`;
@@ -40,6 +46,7 @@ function publicAudio(asset, request, config, url) {
     provider: asset.provider,
     model: asset.model,
     voice: asset.voice,
+    speed: asset.speed != null ? Number(asset.speed) : null,
     mimeType: asset.mime_type,
     byteSize: Number(asset.byte_size),
     sha256: asset.sha256,
@@ -295,6 +302,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
           typeof request.body?.instructions === 'string'
             ? request.body.instructions.slice(0, 1000)
             : undefined,
+        speed: validateSpeed(request.body?.speed),
       });
       if (result.pending) {
         return reply.code(202).send({

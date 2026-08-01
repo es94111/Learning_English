@@ -27,6 +27,33 @@ test('normalizes Unicode and repeated whitespace before hashing', () => {
   assert.equal(first.textHash, sha256Hex('Hello world'));
 });
 
+test('omitting speed and passing the default speed (1) produce the same id, keeping existing cache entries valid', () => {
+  const shared = {
+    text: 'A useful sentence.',
+    provider: 'kokoro',
+    model: 'kokoro',
+    voice: 'af_bella',
+    instructions: '',
+  };
+  const omitted = createAudioCacheKey(shared);
+  const explicitDefault = createAudioCacheKey({ ...shared, speed: 1 });
+  assert.equal(omitted.id, explicitDefault.id);
+});
+
+test('a non-default speed changes the cache identity', () => {
+  const shared = {
+    text: 'A useful sentence.',
+    provider: 'kokoro',
+    model: 'kokoro',
+    voice: 'af_bella',
+    instructions: '',
+  };
+  const normal = createAudioCacheKey({ ...shared, speed: 1 });
+  const fast = createAudioCacheKey({ ...shared, speed: 1.3 });
+  assert.notEqual(normal.id, fast.id);
+  assert.equal(normal.textHash, fast.textHash);
+});
+
 test('changes cache identity when the voice changes', () => {
   const shared = {
     text: 'A useful sentence.',

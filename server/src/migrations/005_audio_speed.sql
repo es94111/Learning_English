@@ -1,0 +1,2 @@
+ALTER TABLE audio_assets
+  ADD COLUMN IF NOT EXISTS speed NUMERIC;

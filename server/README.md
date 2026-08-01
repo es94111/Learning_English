@@ -161,7 +161,7 @@ $env:ADMIN_API_KEY = "<與伺服器相同的管理金鑰>"
 node server/scripts/pregenerate.mjs server/examples/audio-texts.json
 ```
 
-相同文字、供應商、模型、voice、instructions 和格式會得到相同內容 ID；重跑不會重複呼叫 TTS。失敗工作可重試，卡住超過 10 分鐘的工作也可重新取得。
+相同文字、供應商、模型、voice、instructions、格式（以及非預設值的 speed）會得到相同內容 ID；重跑不會重複呼叫 TTS。失敗工作可重試，卡住超過 10 分鐘的工作也可重新取得。
 
 OpenAI 的語音端點為 `/v1/audio/speech`，本服務使用 MP3。官方文件也要求向使用者揭露聲音由 AI 生成；App 已在播放區和內容詳情顯示揭露：
 
@@ -184,6 +184,25 @@ ElevenLabs 端點為 `POST /v1/text-to-speech/{voice_id}?output_format=mp3_44100
 
 - [ElevenLabs API quickstart](https://elevenlabs.io/docs/eleven-api/quickstart)
 - [ElevenLabs text-to-speech reference](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)
+
+### Kokoro-FastAPI（自架）
+
+不想依賴付費 API 時，可自架 [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)：
+
+```powershell
+docker run -d -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest
+```
+
+`GET http://localhost:8880/v1/audio/voices` 可查詢可用音色（例如 `af_bella`、`af_heart`），也支援混合語法（`af_bella+af_sky`、`af_bella(2)+af_sky(1)`）。設定：
+
+```dotenv
+TTS_PROVIDER=kokoro
+KOKORO_BASE_URL=http://localhost:8880/v1
+KOKORO_VOICE=af_bella
+KOKORO_SPEED=1.0
+```
+
+Kokoro 端點為與 OpenAI 相容的 `POST /v1/audio/speech`，本服務會帶入 `model`、`voice`、`input`、`response_format`、`speed`。自架服務預設不需要驗證；若架在會檢查 `Authorization` 的反向代理後方，才需要另外設定 `KOKORO_API_KEY`。`/v1/admin/audio/synthesize` 也接受請求內帶入 `speed`（0.25–4.0）覆寫單次合成的語速，未帶入時使用 `KOKORO_SPEED`。
 
 ## S3 相容空間
 

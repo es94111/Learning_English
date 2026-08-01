@@ -9,6 +9,12 @@ function integerValue(value, fallback, { min, max }) {
   return Math.min(max, Math.max(min, parsed));
 }
 
+function floatValue(value, fallback, { min, max }) {
+  const parsed = Number.parseFloat(value ?? '');
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
 function required(name, value) {
   if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;
@@ -35,8 +41,8 @@ function parseVoiceSettings(value) {
 export function loadConfig(env = process.env) {
   const ttsProvider = env.TTS_PROVIDER || 'openai';
   const deliveryMode = env.AUDIO_DELIVERY_MODE || 'proxy';
-  if (!['openai', 'elevenlabs', 'fake'].includes(ttsProvider)) {
-    throw new Error('TTS_PROVIDER must be openai, elevenlabs or fake');
+  if (!['openai', 'elevenlabs', 'kokoro', 'fake'].includes(ttsProvider)) {
+    throw new Error('TTS_PROVIDER must be openai, elevenlabs, kokoro or fake');
   }
   if (!['proxy', 'presigned'].includes(deliveryMode)) {
     throw new Error('AUDIO_DELIVERY_MODE must be proxy or presigned');
@@ -79,7 +85,9 @@ export function loadConfig(env = process.env) {
         env.TTS_VOICE ||
         (ttsProvider === 'elevenlabs'
           ? env.ELEVENLABS_VOICE_ID
-          : env.OPENAI_TTS_VOICE) ||
+          : ttsProvider === 'kokoro'
+            ? env.KOKORO_VOICE
+            : env.OPENAI_TTS_VOICE) ||
         'marin',
       openai: {
         apiKey: env.OPENAI_API_KEY || '',
@@ -97,6 +105,17 @@ export function loadConfig(env = process.env) {
         voice: env.ELEVENLABS_VOICE_ID || '',
         outputFormat: env.ELEVENLABS_OUTPUT_FORMAT || 'mp3_44100_128',
         voiceSettings: parseVoiceSettings(env.ELEVENLABS_VOICE_SETTINGS),
+      },
+      // TTS_PROVIDER=kokoro 時改用自架的 Kokoro-FastAPI
+      // (https://github.com/remsky/Kokoro-FastAPI)，走與 OpenAI 相容的
+      // /audio/speech 端點，可指定 voice 與 speed。
+      kokoro: {
+        baseUrl: (env.KOKORO_BASE_URL || 'http://localhost:8880/v1').replace(/\/$/, ''),
+        apiKey: env.KOKORO_API_KEY || '',
+        model: env.KOKORO_MODEL || 'kokoro',
+        voice: env.KOKORO_VOICE || '',
+        responseFormat: env.KOKORO_RESPONSE_FORMAT || 'mp3',
+        speed: floatValue(env.KOKORO_SPEED, 1, { min: 0.25, max: 4 }),
       },
     },
     adminApiKey: required('ADMIN_API_KEY', env.ADMIN_API_KEY),
@@ -126,6 +145,9 @@ export function loadConfig(env = process.env) {
     if (!config.tts.elevenlabs.voice) {
       throw new Error('ELEVENLABS_VOICE_ID is required when TTS_PROVIDER=elevenlabs');
     }
+  }
+  if (ttsProvider === 'kokoro' && !config.tts.kokoro.voice) {
+    throw new Error('KOKORO_VOICE is required when TTS_PROVIDER=kokoro');
   }
   if (deliveryMode === 'presigned' && !config.s3.publicEndpoint) {
     throw new Error(
