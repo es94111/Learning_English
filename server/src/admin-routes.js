@@ -170,17 +170,18 @@ const CONTENT_SELECT = `
 
 // 內容清單需要同時顯示「單字/例句是否已產生 TTS 語音、來源是哪個 provider」，並支援
 // 依此篩選。用 LEFT JOIN LATERAL 依 content_items 上快取的文字雜湊（見
-// content-audio-hash.js）去比對 audio_assets.text_hash；voice 一律是這組查詢的
-// 第一個參數（$1）。
+// content-audio-hash.js）去比對 audio_assets.text_hash；不比對 voice,只要該
+// 文字有任何一筆「已完成」的語音就算數,避免切換 TTS_PROVIDER 或改語音相關環境
+// 變數後,清單誤判成尚未產生。
 const CONTENT_AUDIO_JOIN = `
     LEFT JOIN LATERAL (
       SELECT provider, voice, model FROM audio_assets
-       WHERE text_hash = ci.english_text_hash AND voice = ANY($1::text[]) AND status = 'ready'
+       WHERE text_hash = ci.english_text_hash AND status = 'ready'
        ORDER BY created_at DESC LIMIT 1
     ) ea ON ci.english_text_hash IS NOT NULL
     LEFT JOIN LATERAL (
       SELECT provider, voice, model FROM audio_assets
-       WHERE text_hash = ci.example_text_hash AND voice = ANY($1::text[]) AND status = 'ready'
+       WHERE text_hash = ci.example_text_hash AND status = 'ready'
        ORDER BY created_at DESC LIMIT 1
     ) xa ON ci.example_text_hash IS NOT NULL`;
 
@@ -197,18 +198,18 @@ const CONTENT_SELECT_WITH_AUDIO = `
     FROM content_items ci
     ${CONTENT_AUDIO_JOIN}`;
 
-// $2=搜尋字串、$3=內容類型、$4=發布狀態、$5=TTS 語音篩選（ready/missing/空字串=不限）。
+// $1=搜尋字串、$2=內容類型、$3=發布狀態、$4=TTS 語音篩選（ready/missing/空字串=不限）。
 // 「有語音」要求 english 已就緒，且 exampleSentence 若非空也要就緒；缺一個就算
 // 「尚未產生」，與批次產生語音鎖定的欄位（單字/英文內容＋例句）一致。
 const CONTENT_AUDIO_WHERE = `
-  WHERE ($2 = '' OR ci.title ILIKE $2 OR ci.english ILIKE $2)
-    AND ($3 = '' OR ci.content_type = $3)
-    AND ($4 = '' OR ci.status = $4)
+  WHERE ($1 = '' OR ci.title ILIKE $1 OR ci.english ILIKE $1)
+    AND ($2 = '' OR ci.content_type = $2)
+    AND ($3 = '' OR ci.status = $3)
     AND (
-      $5 = ''
-      OR ($5 = 'ready' AND ea.provider IS NOT NULL
+      $4 = ''
+      OR ($4 = 'ready' AND ea.provider IS NOT NULL
           AND (ci.example_text_hash IS NULL OR xa.provider IS NOT NULL))
-      OR ($5 = 'missing' AND (ea.provider IS NULL
+      OR ($4 = 'missing' AND (ea.provider IS NULL
           OR (ci.example_text_hash IS NOT NULL AND xa.provider IS NULL)))
     )`;
 
@@ -598,7 +599,6 @@ export function registerAdminRoutes(
       ),
     );
     const whereParams = [
-      config.tts.resolveVoices,
       q ? `%${q}%` : '',
       CONTENT_TYPES.has(type) ? type : '',
       CONTENT_STATUSES.has(status) ? status : '',
@@ -619,7 +619,7 @@ export function registerAdminRoutes(
       `${CONTENT_SELECT_WITH_AUDIO}
         ${CONTENT_AUDIO_WHERE}
         ORDER BY ci.updated_at DESC
-        LIMIT $6 OFFSET $7`,
+        LIMIT $5 OFFSET $6`,
       [...whereParams, pageSize, offset],
     );
     return {

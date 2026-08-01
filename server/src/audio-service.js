@@ -14,12 +14,11 @@ export class AudioService {
     this.provider = provider;
   }
 
-  // 產生與查詢(/v1/audio/resolve)必須使用同一個 voice(slot),否則會出現
-  // 「已產生但 web 顯示尚未產生」的現象。查詢端固定用 config.tts.defaultVoice
-  // (見 app.js),所以這裡的快取身分(voice)也統一走 defaultVoice,不隨
-  // TTS_PROVIDER 切換而變——實際打給 provider 的 voice id 是另一個獨立的
-  // providerVoice,只在呼叫 provider.synthesize() 時使用，兩者刻意分開，
-  // 讓切換 provider 時舊語音仍能被 resolve 端點配對到(見 defaultVoice 註解)。
+  // 查詢端(/v1/audio/resolve 等)不比對 voice,所以這裡的 voice 純粹是寫入
+  // audio_assets.voice 的標籤,用於顯示/除錯與快取鍵(見下方 createAudioCacheKey)
+  // ,固定走 config.tts.defaultVoice,不隨 TTS_PROVIDER 切換而變——實際打給
+  // provider 的 voice id 是另一個獨立的 providerVoice,只在呼叫
+  // provider.synthesize() 時使用，兩者刻意分開(見 config.js 的 defaultVoice 註解)。
   defaults() {
     const tts = this.config.tts;
     switch (this.provider.name) {

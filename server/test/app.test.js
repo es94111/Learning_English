@@ -29,7 +29,6 @@ function fixtures() {
     tts: {
       provider: 'fake',
       defaultVoice: 'marin',
-      resolveVoices: ['marin'],
       maxTextLength: 2000,
       openai: {
         model: 'gpt-4o-mini-tts',
@@ -445,7 +444,7 @@ test('returns paginated content list with page metadata', async () => {
   assert.equal(body.pageSize, 50);
   assert.equal(body.items.length, 1);
   const listQuery = fixture.calls.find((call) =>
-    call.sql.includes('LIMIT $6 OFFSET $7'),
+    call.sql.includes('LIMIT $5 OFFSET $6'),
   );
   assert.ok(listQuery, 'content list query uses LIMIT/OFFSET');
   assert.deepEqual(listQuery.values.slice(-2), [50, 100]);
@@ -493,15 +492,9 @@ test('filters the content list by TTS audio status', async () => {
   });
   assert.equal(item.exampleAudio, null);
   const listQuery = fixture.calls.find((call) =>
-    call.sql.includes('LIMIT $6 OFFSET $7'),
+    call.sql.includes('LIMIT $5 OFFSET $6'),
   );
-  assert.deepEqual(listQuery.values.slice(0, 5), [
-    ['marin'],
-    '',
-    '',
-    '',
-    'ready',
-  ]);
+  assert.deepEqual(listQuery.values.slice(0, 4), ['', '', '', 'ready']);
   await app.close();
 });
 
@@ -1025,7 +1018,6 @@ test('excludes texts that already have ready audio from the batch resolver resul
     if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
     if (sql.includes('FROM audio_assets') && sql.includes('text_hash = ANY')) {
       assert.deepEqual(new Set(values[0]), new Set([readyHash, sha256Hex(normalizeSpeechText('Goodbye.'))]));
-      assert.deepEqual(values[1], fixture.config.tts.resolveVoices);
       return { rows: [{ text_hash: readyHash }] };
     }
     return { rows: [], rowCount: 0 };
