@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.20.0...learning-english-v0.20.1) (2026-08-01)
+
+
+### Bug Fixes
+
+* 批次產生語音按鈕新增處理中提示並修正錯誤未顯示問題並更新版號至 0.20.1 ([#61](https://github.com/es94111/Learning_English/issues/61)) ([234bfda](https://github.com/es94111/Learning_English/commit/234bfdae37dd00362abe37cac17e40454ff6315b))
+
 ## [0.20.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.19.2...learning-english-v0.20.0) (2026-08-01)
 
 
