@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { buildApp } from '../src/app.js';
+import { normalizeSpeechText, sha256Hex } from '../src/audio-key.js';
 import { FakeTtsProvider } from '../src/tts-provider.js';
 
 function fixtures() {
@@ -803,6 +804,7 @@ test('requires login for the previously public content and audio endpoints', asy
     { method: 'GET', url: '/v1/dictionary/some-id' },
     { method: 'GET', url: '/v1/audio/voice' },
     { method: 'GET', url: '/v1/audio/resolve?text=hello' },
+    { method: 'POST', url: '/v1/audio/resolve-batch', payload: { texts: ['hello'] } },
     { method: 'GET', url: '/v1/audio/some-id' },
     { method: 'GET', url: '/v1/audio/some-id/file' },
     { method: 'GET', url: '/v1/content' },
@@ -863,5 +865,78 @@ test('still allows the admin session to preview audio while editing content', as
   });
   assert.equal(response.statusCode, 404);
   assert.equal(response.json().error, 'audio_not_found');
+  await app.close();
+});
+
+test('rejects an empty or oversized texts array on the batch audio resolver', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const headers = { 'x-admin-key': fixture.config.adminApiKey };
+
+  const empty = await app.inject({
+    method: 'POST',
+    url: '/v1/audio/resolve-batch',
+    headers,
+    payload: { texts: [] },
+  });
+  assert.equal(empty.statusCode, 400);
+  assert.equal(empty.json().error, 'invalid_texts');
+
+  const oversized = await app.inject({
+    method: 'POST',
+    url: '/v1/audio/resolve-batch',
+    headers,
+    payload: { texts: Array.from({ length: 501 }, (_, i) => `word ${i}`) },
+  });
+  assert.equal(oversized.statusCode, 400);
+  assert.equal(oversized.json().error, 'invalid_texts');
+  await app.close();
+});
+
+test('reports every text as missing when none have ready audio yet', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/audio/resolve-batch',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { texts: ['Hello.', 'Goodbye.', 'Hello.', '  '] },
+  });
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(new Set(response.json().missing), new Set(['Hello.', 'Goodbye.']));
+  await app.close();
+});
+
+test('excludes texts that already have ready audio from the batch resolver result', async () => {
+  const fixture = fixtures();
+  const readyHash = sha256Hex(normalizeSpeechText('Hello.'));
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('FROM audio_assets') && sql.includes('text_hash = ANY')) {
+      assert.deepEqual(new Set(values[0]), new Set([readyHash, sha256Hex(normalizeSpeechText('Goodbye.'))]));
+      assert.equal(values[1], fixture.config.tts.defaultVoice);
+      return { rows: [{ text_hash: readyHash }] };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/audio/resolve-batch',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { texts: ['Hello.', 'Goodbye.'] },
+  });
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.json().missing, ['Goodbye.']);
   await app.close();
 });
