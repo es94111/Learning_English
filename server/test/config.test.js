@@ -69,6 +69,42 @@ test('requires ElevenLabs API key and voice id for the elevenlabs provider', () 
   );
 });
 
+test('requires a voice for the kokoro provider and applies KOKORO_* defaults', () => {
+  assert.throws(
+    () => loadConfig({ ...base, TTS_PROVIDER: 'kokoro' }),
+    /KOKORO_VOICE/,
+  );
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+  });
+  assert.equal(config.tts.provider, 'kokoro');
+  assert.equal(config.tts.kokoro.baseUrl, 'http://localhost:8880/v1');
+  assert.equal(config.tts.kokoro.model, 'kokoro');
+  assert.equal(config.tts.kokoro.voice, 'af_bella');
+  assert.equal(config.tts.kokoro.responseFormat, 'mp3');
+  assert.equal(config.tts.kokoro.speed, 1);
+  assert.equal(config.tts.defaultVoice, 'af_bella');
+});
+
+test('clamps KOKORO_SPEED into the 0.25-4.0 range', () => {
+  const tooFast = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+    KOKORO_SPEED: '10',
+  });
+  assert.equal(tooFast.tts.kokoro.speed, 4);
+  const custom = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+    KOKORO_SPEED: '1.3',
+  });
+  assert.equal(custom.tts.kokoro.speed, 1.3);
+});
+
 test('rejects an invalid ELEVENLABS_VOICE_SETTINGS JSON', () => {
   assert.throws(
     () =>

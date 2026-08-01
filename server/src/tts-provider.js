@@ -119,6 +119,47 @@ export class ElevenLabsTtsProvider {
   }
 }
 
+export class KokoroTtsProvider {
+  constructor(config, fetchImpl = fetch) {
+    this.config = config;
+    this.fetch = fetchImpl;
+    this.name = 'kokoro';
+    this.outputFormat = config.responseFormat || 'mp3';
+  }
+
+  async synthesize({ text, model, voice, speed }) {
+    const headers = { 'Content-Type': 'application/json' };
+    // Kokoro-FastAPI 自架時預設不需要驗證，但若架在需要驗證的反向代理後方，
+    // 有設定 KOKORO_API_KEY 時仍會附上 Authorization。
+    if (this.config.apiKey) {
+      headers.Authorization = `Bearer ${this.config.apiKey}`;
+    }
+    const response = await this.fetch(`${this.config.baseUrl}/audio/speech`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model: model || this.config.model,
+        voice: voice || this.config.voice,
+        input: text,
+        response_format: this.outputFormat,
+        speed: speed || this.config.speed,
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(
+        `Kokoro TTS failed (${response.status}): ${detail.slice(0, 1000)}`,
+      );
+    }
+    return {
+      body: Buffer.from(await response.arrayBuffer()),
+      contentType: response.headers.get('content-type') || 'audio/mpeg',
+      extension: this.outputFormat,
+    };
+  }
+}
+
 export class FakeTtsProvider {
   constructor() {
     this.name = 'fake';
@@ -138,6 +179,9 @@ export function createTtsProvider(config) {
   if (config.provider === 'fake') return new FakeTtsProvider();
   if (config.provider === 'elevenlabs') {
     return new ElevenLabsTtsProvider(config.elevenlabs);
+  }
+  if (config.provider === 'kokoro') {
+    return new KokoroTtsProvider(config.kokoro);
   }
   return new OpenAiTtsProvider(config.openai);
 }

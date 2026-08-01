@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { FakeTtsProvider, OpenAiTtsProvider, ElevenLabsTtsProvider } from '../src/tts-provider.js';
+import {
+  FakeTtsProvider,
+  OpenAiTtsProvider,
+  ElevenLabsTtsProvider,
+  KokoroTtsProvider,
+} from '../src/tts-provider.js';
 
 test('OpenAI provider calls the speech endpoint without exposing its key', async () => {
   let captured;
@@ -122,6 +127,95 @@ test('ElevenLabs provider requires a voice_id', async () => {
   await assert.rejects(
     provider.synthesize({ text: 'Hello.', model: 'eleven_multilingual_v2' }),
     /voice_id/,
+  );
+});
+
+test('Kokoro provider posts to the OpenAI-compatible speech endpoint with voice and speed', async () => {
+  let captured;
+  const provider = new KokoroTtsProvider(
+    {
+      baseUrl: 'http://localhost:8880/v1',
+      model: 'kokoro',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      speed: 1,
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([4, 5, 6]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  const result = await provider.synthesize({
+    text: 'Hello.',
+    model: 'kokoro',
+    voice: 'af_bella',
+    speed: 1.3,
+  });
+
+  assert.equal(captured.url, 'http://localhost:8880/v1/audio/speech');
+  assert.equal(captured.options.headers.Authorization, undefined);
+  assert.deepEqual(JSON.parse(captured.options.body), {
+    model: 'kokoro',
+    voice: 'af_bella',
+    input: 'Hello.',
+    response_format: 'mp3',
+    speed: 1.3,
+  });
+  assert.equal(result.contentType, 'audio/mpeg');
+  assert.equal(result.extension, 'mp3');
+  assert.deepEqual(result.body, Buffer.from([4, 5, 6]));
+});
+
+test('Kokoro provider falls back to configured voice/speed and only sends an auth header when a key is set', async () => {
+  let captured;
+  const provider = new KokoroTtsProvider(
+    {
+      baseUrl: 'http://localhost:8880/v1',
+      apiKey: 'gateway-key',
+      model: 'kokoro',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      speed: 0.9,
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  await provider.synthesize({ text: 'Hello.' });
+
+  assert.equal(captured.options.headers.Authorization, 'Bearer gateway-key');
+  assert.deepEqual(JSON.parse(captured.options.body), {
+    model: 'kokoro',
+    voice: 'af_bella',
+    input: 'Hello.',
+    response_format: 'mp3',
+    speed: 0.9,
+  });
+});
+
+test('Kokoro provider surfaces upstream errors', async () => {
+  const provider = new KokoroTtsProvider(
+    {
+      baseUrl: 'http://localhost:8880/v1',
+      model: 'kokoro',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      speed: 1,
+    },
+    async () => new Response('bad request', { status: 400 }),
+  );
+  await assert.rejects(
+    provider.synthesize({ text: 'Hello.' }),
+    /Kokoro TTS failed \(400\)/,
   );
 });
 

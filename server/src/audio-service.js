@@ -26,15 +26,24 @@ export class AudioService {
           model: tts.elevenlabs.model,
           voice: tts.defaultVoice,
           instructions: '',
+          speed: undefined,
+        };
+      case 'kokoro':
+        return {
+          model: tts.kokoro.model,
+          voice: tts.defaultVoice,
+          instructions: '',
+          speed: tts.kokoro.speed,
         };
       case 'fake':
-        return { model: '', voice: '', instructions: '' };
+        return { model: '', voice: '', instructions: '', speed: undefined };
       case 'openai':
       default:
         return {
           model: tts.openai.model,
           voice: tts.defaultVoice,
           instructions: tts.openai.instructions,
+          speed: undefined,
         };
     }
   }
@@ -44,6 +53,7 @@ export class AudioService {
     const model = input.model || defaults.model;
     const voice = input.voice || defaults.voice;
     const instructions = input.instructions || defaults.instructions;
+    const speed = input.speed ?? defaults.speed;
     const format = this.provider.outputFormat;
     const key = createAudioCacheKey({
       text: input.text,
@@ -52,6 +62,7 @@ export class AudioService {
       voice,
       instructions,
       format,
+      speed,
     });
     const objectKey =
       `audio/${this.provider.name}/${key.id.slice(0, 2)}/` +
@@ -64,6 +75,7 @@ export class AudioService {
       model,
       voice,
       instructions,
+      speed: speed ?? null,
       objectKey,
       mimeType: format === 'wav' ? 'audio/wav' : 'audio/mpeg',
     });
@@ -82,6 +94,7 @@ export class AudioService {
         model,
         voice,
         instructions,
+        speed,
       });
       const digest = sha256Hex(audio.body);
       await this.storage.put(

@@ -32,8 +32,8 @@ export async function migrateDatabase(pool) {
 
 export async function findAudioById(pool, id) {
   const result = await pool.query(
-    `SELECT id, text_value, provider, model, voice, object_key, mime_type,
-            byte_size, sha256, status, created_at
+    `SELECT id, text_value, provider, model, voice, speed, object_key,
+            mime_type, byte_size, sha256, status, created_at
        FROM audio_assets
       WHERE id = $1`,
     [id],
@@ -43,8 +43,8 @@ export async function findAudioById(pool, id) {
 
 export async function findReadyAudioByText(pool, textHash, voice) {
   const result = await pool.query(
-    `SELECT id, text_value, provider, model, voice, object_key, mime_type,
-            byte_size, sha256, status, created_at
+    `SELECT id, text_value, provider, model, voice, speed, object_key,
+            mime_type, byte_size, sha256, status, created_at
        FROM audio_assets
       WHERE text_hash = $1 AND voice = $2 AND status = 'ready'
       ORDER BY created_at DESC
@@ -68,8 +68,8 @@ export async function reserveAudio(pool, asset) {
   const result = await pool.query(
     `INSERT INTO audio_assets (
        id, text_hash, text_value, provider, model, voice, instructions,
-       object_key, mime_type, status
-     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'generating')
+       speed, object_key, mime_type, status
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'generating')
      ON CONFLICT (id) DO UPDATE
        SET status = 'generating', error_message = NULL, updated_at = now()
        WHERE audio_assets.status = 'failed'
@@ -86,6 +86,7 @@ export async function reserveAudio(pool, asset) {
       asset.model,
       asset.voice,
       asset.instructions,
+      asset.speed ?? null,
       asset.objectKey,
       asset.mimeType,
     ],

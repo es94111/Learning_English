@@ -209,6 +209,56 @@ test('blocks synthesis without the server-side admin key', async () => {
   await app.close();
 });
 
+test('accepts a speed override on synthesis and persists it on the audio asset', async () => {
+  const fixture = fixtures();
+  let insertedValues;
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('INSERT INTO audio_assets')) {
+      insertedValues = values;
+      return { rows: [{ id: values[0], status: 'generating' }] };
+    }
+    if (sql.includes('UPDATE audio_assets')) {
+      return { rows: [], rowCount: 1 };
+    }
+    if (sql.includes('FROM audio_assets') && sql.includes('WHERE id = $1')) {
+      return {
+        rows: [{
+          id: insertedValues[0],
+          text_value: 'Hello.',
+          provider: 'fake',
+          model: '',
+          voice: '',
+          speed: insertedValues[7],
+          object_key: insertedValues[8],
+          mime_type: insertedValues[9],
+          byte_size: 3,
+          sha256: 'abc',
+          status: 'ready',
+          created_at: new Date().toISOString(),
+        }],
+      };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  fixture.storage.put = async () => {};
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/synthesize',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { text: 'Hello.', speed: 1.3 },
+  });
+  assert.equal(response.statusCode, 201);
+  assert.equal(response.json().speed, 1.3);
+  assert.equal(insertedValues[7], 1.3);
+  await app.close();
+});
+
 test('exempts admin requests from the global rate limit', async () => {
   const fixture = fixtures();
   const app = await buildApp({
