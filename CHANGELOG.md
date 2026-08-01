@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.23.0...learning-english-v0.24.0) (2026-08-01)
+
+
+### Features
+
+* 語音服務新增 TTS_VOICE_SLOT 讓切換供應商時舊語音仍可被查到並更新版號至 0.24.0 ([#69](https://github.com/es94111/Learning_English/issues/69)) ([3a630c7](https://github.com/es94111/Learning_English/commit/3a630c7316be40b2e2ccbf77684270a4dd9761db))
+
 ## [0.23.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.22.0...learning-english-v0.23.0) (2026-08-01)
 
 
