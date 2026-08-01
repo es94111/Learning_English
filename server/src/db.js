@@ -54,6 +54,16 @@ export async function findReadyAudioByText(pool, textHash, voice) {
   return result.rows[0] ?? null;
 }
 
+export async function findReadyAudioTextHashes(pool, textHashes, voice) {
+  if (!textHashes.length) return new Set();
+  const result = await pool.query(
+    `SELECT DISTINCT text_hash FROM audio_assets
+      WHERE text_hash = ANY($1::text[]) AND voice = $2 AND status = 'ready'`,
+    [textHashes, voice],
+  );
+  return new Set(result.rows.map((row) => row.text_hash));
+}
+
 export async function reserveAudio(pool, asset) {
   const result = await pool.query(
     `INSERT INTO audio_assets (

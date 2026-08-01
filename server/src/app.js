@@ -7,10 +7,15 @@ import { authenticateUser, registerAccountRoutes } from './account-routes.js';
 import { authenticateAdmin, registerAdminRoutes } from './admin-routes.js';
 import { normalizeSpeechText, sha256Hex } from './audio-key.js';
 import { AudioService } from './audio-service.js';
-import { findAudioById, findReadyAudioByText } from './db.js';
+import {
+  findAudioById,
+  findReadyAudioByText,
+  findReadyAudioTextHashes,
+} from './db.js';
 import { registerSiteRoutes } from './site-routes.js';
 
 const POS_VALUES = new Set(['n', 'v', 'a', 's', 'r']);
+const MAX_RESOLVE_BATCH_TEXTS = 500;
 
 function parseLimit(value, fallback = 20, max = 100) {
   const parsed = Number.parseInt(value ?? '', 10);
@@ -200,6 +205,48 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
         : null;
     return publicAudio(asset, request, config, url);
   });
+
+  // 批次查詢多段文字是否已有語音，供管理後台「批次產生語音」先掃描、再只對缺少的
+  // 文字呼叫 TTS，避免逐筆查詢造成大量請求觸發限流。
+  app.post(
+    '/v1/audio/resolve-batch',
+    { preHandler: requireLogin },
+    async (request, reply) => {
+      const rawTexts = request.body?.texts;
+      if (!Array.isArray(rawTexts) || !rawTexts.length) {
+        return reply.code(400).send({
+          error: 'invalid_texts',
+          message: 'texts 必須為非空陣列',
+        });
+      }
+      if (rawTexts.length > MAX_RESOLVE_BATCH_TEXTS) {
+        return reply.code(400).send({
+          error: 'invalid_texts',
+          message: `texts 一次最多 ${MAX_RESOLVE_BATCH_TEXTS} 筆`,
+        });
+      }
+      const voice =
+        typeof request.body?.voice === 'string'
+          ? request.body.voice.slice(0, 64)
+          : config.tts.defaultVoice;
+
+      const textByHash = new Map();
+      for (const raw of rawTexts) {
+        const text = validateText(raw, config.tts.maxTextLength);
+        if (!text) continue;
+        textByHash.set(sha256Hex(text), text);
+      }
+      const readyHashes = await findReadyAudioTextHashes(
+        pool,
+        [...textByHash.keys()],
+        voice,
+      );
+      const missing = [...textByHash.entries()]
+        .filter(([hash]) => !readyHashes.has(hash))
+        .map(([, text]) => text);
+      return { missing };
+    },
+  );
 
   app.get('/v1/audio/:id', { preHandler: requireLogin }, async (request, reply) => {
     const asset = await findAudioById(pool, request.params.id);

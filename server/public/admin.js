@@ -127,7 +127,11 @@ async function api(path, options = {}) {
     if (response.status === 401 && !path.endsWith('/auth/login')) {
       showLogin();
     }
-    throw new Error(data.message || '操作失敗，請稍後再試');
+    const error = new Error(data.message || '操作失敗，請稍後再試');
+    error.status = response.status;
+    const retryAfter = Number.parseInt(response.headers.get('retry-after') ?? '', 10);
+    error.retryAfter = Number.isInteger(retryAfter) && retryAfter > 0 ? retryAfter : null;
+    throw error;
   }
   return data;
 }
@@ -431,11 +435,74 @@ const BATCH_TTS_FIELDS = [
   { key: 'exampleSentence', label: '例句' },
 ];
 const BATCH_TTS_SYNTHESIZE_DELAY_MS = 2200;
+const BATCH_TTS_RESOLVE_CHUNK_SIZE = 500;
+const BATCH_TTS_MAX_RETRIES = 3;
 let batchTtsCancelled = false;
 let batchTtsRunning = false;
+let batchTtsScanning = false;
 
 function sleep(ms) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+// 需與 server/src/audio-key.js 的 normalizeSpeechText 保持一致，否則掃描結果對不上文字。
+function normalizeSpeechText(text) {
+  return text.normalize('NFKC').trim().replace(/\s+/g, ' ');
+}
+
+function chunkList(list, size) {
+  const chunks = [];
+  for (let i = 0; i < list.length; i += size) chunks.push(list.slice(i, i + size));
+  return chunks;
+}
+
+// 一次把待處理文字送到後端批次查詢是否已有語音，取代逐筆呼叫 /v1/audio/resolve，
+// 避免掃描階段就送出大量請求觸發限流。回傳「尚未產生語音」的正規化文字集合。
+async function fetchMissingTtsTexts(texts) {
+  const unique = [
+    ...new Set(texts.map((text) => normalizeSpeechText(text)).filter(Boolean)),
+  ];
+  const missing = new Set();
+  for (const batch of chunkList(unique, BATCH_TTS_RESOLVE_CHUNK_SIZE)) {
+    const data = await api('/v1/audio/resolve-batch', {
+      method: 'POST',
+      body: JSON.stringify({ texts: batch }),
+    });
+    for (const text of data.missing) missing.add(normalizeSpeechText(text));
+  }
+  return missing;
+}
+
+// 先掃描 tasks 中哪些文字尚未產生語音，全部已產生時直接告知並跳過確認；否則用實際
+// 缺少的筆數組出確認訊息，使用者按下確定後才真正開始批次產生。
+async function scanAndConfirmBatchTts(tasks, buildConfirmMessage) {
+  if (batchTtsRunning || batchTtsScanning) {
+    setMessage('已有批次語音處理進行中，請稍候或先取消', true);
+    return;
+  }
+  batchTtsScanning = true;
+  try {
+    let missing;
+    try {
+      missing = await fetchMissingTtsTexts(tasks.map((task) => task.text));
+    } catch (error) {
+      setMessage(error.message, true);
+      return;
+    }
+    const missingCount = tasks.filter((task) =>
+      missing.has(normalizeSpeechText(task.text)),
+    ).length;
+    if (missingCount === 0) {
+      setMessage('掃描完成：所有文字都已產生語音，不需要重新產生');
+      return;
+    }
+    if (!window.confirm(buildConfirmMessage(missingCount, tasks.length))) {
+      return;
+    }
+    await executeBatchTts(tasks, missing);
+  } finally {
+    batchTtsScanning = false;
+  }
 }
 
 function collectBatchTtsTasks(ids) {
@@ -466,18 +533,35 @@ async function runBatchTts() {
     setMessage('已選取的內容沒有可產生語音的單字或例句文字', true);
     return;
   }
-  if (
-    !window.confirm(
-      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句＋更多例句），已產生過的會自動略過。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
-    )
-  ) {
-    return;
-  }
-  await executeBatchTts(tasks);
+  await scanAndConfirmBatchTts(
+    tasks,
+    (missingCount, totalCount) =>
+      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
+  );
 }
 
-// 把指定的 TTS 任務佇列逐筆跑完，已產生過的自動略過；共用進度條與取消機制。
-async function executeBatchTts(tasks) {
+// 呼叫 TTS 產生語音；若因限流被拒（429）則依 Retry-After 等待後重試幾次，
+// 而不是直接記為失敗。
+async function synthesizeTtsWithRetry(text) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await api('/v1/admin/audio/synthesize', {
+        method: 'POST',
+        body: JSON.stringify({ text }),
+      });
+      return;
+    } catch (error) {
+      if (error.status !== 429 || attempt >= BATCH_TTS_MAX_RETRIES) throw error;
+      const waitMs = (error.retryAfter ?? BATCH_TTS_SYNTHESIZE_DELAY_MS / 1000) * 1000 + 1000;
+      await sleep(waitMs);
+    }
+  }
+}
+
+// 把指定的 TTS 任務佇列逐筆跑完；missingTexts 是已掃描過、尚未產生語音的正規化文字
+// 集合（由 scanAndConfirmBatchTts 事先算好），不在此再逐筆查詢是否已存在，
+// 只對真的缺少語音的文字呼叫 TTS，並共用進度條與取消機制。
+async function executeBatchTts(tasks, missingTexts) {
   if (batchTtsRunning) return;
   batchTtsRunning = true;
   batchTtsCancelled = false;
@@ -506,21 +590,16 @@ async function executeBatchTts(tasks) {
 
   for (const task of tasks) {
     if (batchTtsCancelled) break;
-    try {
-      const existing = await fetchTtsAsset(task.text);
-      if (existing) {
-        alreadyReady += 1;
-      } else {
-        if (batchTtsCancelled) break;
+    if (!missingTexts.has(normalizeSpeechText(task.text))) {
+      alreadyReady += 1;
+    } else {
+      try {
         await sleep(BATCH_TTS_SYNTHESIZE_DELAY_MS);
-        await api('/v1/admin/audio/synthesize', {
-          method: 'POST',
-          body: JSON.stringify({ text: task.text }),
-        });
+        await synthesizeTtsWithRetry(task.text);
         generated += 1;
+      } catch {
+        failed += 1;
       }
-    } catch {
-      failed += 1;
     }
     done += 1;
     updateProgress();
@@ -617,14 +696,11 @@ async function runAllBatchTts() {
     setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
     return;
   }
-  if (
-    !window.confirm(
-      `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${tasks.length} 段文字（單字＋例句＋更多例句），已產生過的會自動略過。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
-    )
-  ) {
-    return;
-  }
-  await executeBatchTts(tasks);
+  await scanAndConfirmBatchTts(
+    tasks,
+    (missingCount, totalCount) =>
+      `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+  );
 }
 
 const ttsFields = {
