@@ -195,11 +195,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
         message: `text 必須為 1–${config.tts.maxTextLength} 個字元`,
       });
     }
-    const voices =
-      typeof request.query?.voice === 'string'
-        ? [request.query.voice.slice(0, 64)]
-        : config.tts.resolveVoices;
-    const asset = await findReadyAudioByText(pool, sha256Hex(text), voices);
+    const asset = await findReadyAudioByText(pool, sha256Hex(text));
     if (!asset) {
       return reply.code(404).send({
         error: 'audio_not_found',
@@ -232,11 +228,6 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
           message: `texts 一次最多 ${MAX_RESOLVE_BATCH_TEXTS} 筆`,
         });
       }
-      const voices =
-        typeof request.body?.voice === 'string'
-          ? [request.body.voice.slice(0, 64)]
-          : config.tts.resolveVoices;
-
       const textByHash = new Map();
       for (const raw of rawTexts) {
         const text = validateText(raw, config.tts.maxTextLength);
@@ -246,7 +237,6 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
       const readyHashes = await findReadyAudioTextHashes(
         pool,
         [...textByHash.keys()],
-        voices,
       );
       const missing = [...textByHash.entries()]
         .filter(([hash]) => !readyHashes.has(hash))

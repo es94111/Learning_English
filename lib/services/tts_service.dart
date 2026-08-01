@@ -16,14 +16,12 @@ class TtsService {
   TtsService({
     http.Client? client,
     String? contentApiUrl,
-    String? voice,
     FlutterSecureStorage? storage,
   }) : _client = client ?? http.Client(),
        _contentApiUrl = (contentApiUrl ?? _configuredApiUrl).replaceAll(
          RegExp(r'/$'),
          '',
        ),
-       _voiceOverride = voice ?? _configuredVoice,
        _storage = storage ?? const FlutterSecureStorage() {
     _tts.setLanguage('en-US');
     _tts.setVolume(1);
@@ -32,19 +30,11 @@ class TtsService {
 
   static const String _configuredApiUrl = 'https://aie.shao.one/';
 
-  /// 手動覆蓋用；留空時改由 [_resolveVoice] 向伺服器查詢目前實際使用的 voice，
-  /// 避免編譯時寫死的 voice 跟伺服器切換 TTS_PROVIDER 後的設定不同步。
-  static const String _configuredVoice = String.fromEnvironment(
-    'CONTENT_AUDIO_VOICE',
-  );
-
   final FlutterTts _tts = FlutterTts();
   final AudioPlayer _audioPlayer = AudioPlayer();
   final http.Client _client;
   final String _contentApiUrl;
-  final String _voiceOverride;
   final FlutterSecureStorage _storage;
-  String? _serverVoice;
 
   Future<Map<String, String>> _authHeaders() async {
     String? token;
@@ -81,34 +71,12 @@ class TtsService {
     await _speakWithDeviceTts(text, speed);
   }
 
-  Future<String> _resolveVoice() async {
-    if (_voiceOverride.isNotEmpty) return _voiceOverride;
-    final cached = _serverVoice;
-    if (cached != null) return cached;
-    final voiceUri = Uri.parse('$_contentApiUrl/v1/audio/voice');
-    final response = await _client
-        .get(voiceUri, headers: await _authHeaders())
-        .timeout(const Duration(seconds: 5));
-    if (response.statusCode != 200) {
-      throw HttpException(
-        'Voice config fetch failed (${response.statusCode})',
-        uri: voiceUri,
-      );
-    }
-    final data = jsonDecode(response.body) as Map<String, dynamic>;
-    final voice = data['voice'] as String?;
-    if (voice == null || voice.isEmpty) {
-      throw const FormatException('Missing voice in /v1/audio/voice response');
-    }
-    _serverVoice = voice;
-    return voice;
-  }
-
   Future<void> _speakCachedAudio(String text, double speed) async {
-    final voice = await _resolveVoice();
+    // 不帶 voice 篩選：伺服器只要這段文字有任一筆已完成的語音就會回傳，
+    // 不管伺服器端 TTS 供應商/語音相關環境變數後來怎麼改，都不會找不到。
     final resolveUri = Uri.parse(
       '$_contentApiUrl/v1/audio/resolve',
-    ).replace(queryParameters: {'text': text, 'voice': voice});
+    ).replace(queryParameters: {'text': text});
     final metadataResponse = await _client
         .get(resolveUri, headers: await _authHeaders())
         .timeout(const Duration(seconds: 8));

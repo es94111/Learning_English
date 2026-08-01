@@ -91,28 +91,13 @@ export function loadConfig(env = process.env) {
         2000,
         { min: 1, max: 10000 },
       ),
-      // defaultVoice 是快取/查詢用的「voice slot」，非實際打給 provider 的
-      // voice id(那個走各 provider 自己的 xxx.voice，見下方)。預設仍會跟著
-      // provider 專屬的 voice env 變動，維持既有部署不必改任何設定就相容；
-      // 要切換 TTS_PROVIDER 又想讓 /v1/audio/resolve 繼續配對到舊語音時，
-      // 顯式設定 TTS_VOICE_SLOT 把它釘住，不要讓它隨 provider 一起變。
+      // defaultVoice 是新產生語音時記錄在 audio_assets.voice 的標籤,單純用來
+      // 顯示/除錯(見 /v1/audio/voice 與管理後台內容列表),不影響查詢:
+      // /v1/audio/resolve 等端點不比對 voice,只要文字有任一筆已完成的語音就會
+      // 回傳,因此不管環境變數怎麼設定都不會讓既有語音在查詢端消失。預設仍會
+      // 跟著 provider 專屬的 voice env 變動;想讓這個標籤獨立於目前 provider
+      // 之外時,顯式設定 TTS_VOICE_SLOT。
       defaultVoice,
-      // resolveVoices 是查詢時實際比對的 voice 清單:預設只有 defaultVoice
-      // 自己;額外用 TTS_VOICE_SLOT_ALIASES(逗號分隔)列出其他仍想繼續被
-      // /v1/audio/resolve 與後台內容列表找到的舊 voice slot(例如切換
-      // provider 前用過的值),讓不同 provider 產生的語音可以同時可見,不會
-      // 因為切換 TTS_PROVIDER 或改 TTS_VOICE_SLOT 而互相蓋掉彼此的可見性。
-      // 新產生的語音仍只會標記 defaultVoice 這一個值,resolveVoices 只影響
-      // 查詢/篩選,不影響合成。
-      resolveVoices: [
-        ...new Set([
-          defaultVoice,
-          ...(env.TTS_VOICE_SLOT_ALIASES || '')
-            .split(',')
-            .map((voice) => voice.trim())
-            .filter(Boolean),
-        ]),
-      ],
       openai: {
         apiKey: env.OPENAI_API_KEY || '',
         baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''),

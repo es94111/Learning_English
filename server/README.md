@@ -231,40 +231,16 @@ KOKORO_PROXY_URL=http://<tailscale 服務內部位址>:1055
 
 `KOKORO_PROXY_URL` 留空（預設）時完全不影響現有行為，直接連線 `KOKORO_BASE_URL`。
 
-### 切換供應商後讓舊語音繼續被找到
+### 切換供應商不影響既有語音的查詢
 
-`GET /v1/audio/resolve`、`GET /v1/audio/voice` 用來判斷「這段文字是否已經產生過語音」的鍵是
-`config.tts.defaultVoice`（一個查詢/快取用的 voice slot），預設值會跟著目前生效的
-`OPENAI_TTS_VOICE` / `ELEVENLABS_VOICE_ID` / `KOKORO_VOICE` 走。因此若只是切換
-`TTS_PROVIDER`（例如 openai → kokoro）而不做任何額外設定，這個鍵通常也會跟著換掉，導致
-`/v1/audio/resolve` 對所有既有文字都回 404，App／管理後台會顯示「尚未產生」——舊音檔本身
-沒有被刪除，只是查不到而已。
+`GET /v1/audio/resolve`、`POST /v1/audio/resolve-batch` 與管理後台內容列表判斷「這段文字是否
+已經產生過語音」時不比對 voice，只要該文字有任一筆狀態為 `ready` 的音檔就會回傳最新一筆。因此
+不管怎麼調整 `TTS_PROVIDER` / `OPENAI_TTS_VOICE` / `ELEVENLABS_VOICE_ID` / `KOKORO_VOICE` 等
+環境變數，既有音檔都不會在查詢端消失；只有等該文字用新設定重新產生語音後，才會換成新的一筆。
 
-要避免這個情況、讓切換後舊語音仍能被找到（過渡期間播放的會是舊供應商產生的聲音，等該文字用
-新供應商重新產生後才會自動換成新的），在切換前先用 `GET /v1/audio/voice` 記下目前的有效值，
-改 `TTS_PROVIDER` 時一併設定：
-
-```dotenv
-TTS_PROVIDER=kokoro
-KOKORO_VOICE=af_bella
-TTS_VOICE_SLOT=marin   # 沿用切換前 /v1/audio/voice 回傳的舊值
-```
-
-`TTS_VOICE_SLOT` 只影響查詢/快取身分，不會傳給任何 TTS 供應商，實際合成仍使用
-`KOKORO_VOICE`／`OPENAI_TTS_VOICE`／`ELEVENLABS_VOICE_ID`。留空（預設）時行為與過去相同。
-
-如果想讓多個 provider（例如 Kokoro 和 ElevenLabs）已產生的語音**同時**都能被找到，而不是只能
-擇一，用 `TTS_VOICE_SLOT_ALIASES` 補上其他想繼續可見的舊 voice slot（逗號分隔）：
-
-```dotenv
-TTS_PROVIDER=elevenlabs
-ELEVENLABS_VOICE_ID=pFZP5JQG7iQjIQuC4Bku
-TTS_VOICE_SLOT_ALIASES=af_heart   # Kokoro 那批舊語音使用的 voice slot，一併列入查詢
-```
-
-`/v1/audio/resolve` 與管理後台內容列表會同時比對 `TTS_VOICE_SLOT`（或未設定時的預設值）與
-`TTS_VOICE_SLOT_ALIASES` 列出的每一個值，取最新產生的那筆 ready 音檔回傳；新產生的語音仍只會
-標記單一個 voice slot（`TTS_VOICE_SLOT` 或預設值），`TTS_VOICE_SLOT_ALIASES` 只影響查詢範圍。
+`TTS_VOICE_SLOT` 只是新產生語音時記錄在 `audio_assets.voice` 的標籤，供 `GET /v1/audio/voice`
+與後台內容列表顯示用，不影響查詢，也不會傳給任何 TTS 供應商——實際合成仍使用
+`KOKORO_VOICE`／`OPENAI_TTS_VOICE`／`ELEVENLABS_VOICE_ID`。
 
 ## S3 相容空間
 
@@ -303,14 +279,11 @@ flutter build apk --release `
   --dart-define=CONTENT_API_URL=https://api.example.com
 ```
 
-App 會在解析音訊前先呼叫 `GET /v1/audio/voice` 取得伺服器目前實際使用的
-voice，不需在編譯時手動指定；只有想強制覆蓋時才需要
-`--dart-define=CONTENT_AUDIO_VOICE=<voice>`。切換 `TTS_PROVIDER`（例如
-openai → elevenlabs）後，App 下次連線會自動改用新 voice 解析音訊，前提是
-該 voice 已用 `pregenerate.mjs` 或 `/v1/admin/audio/synthesize` 預先合成過，
-否則會依「設定 → 音訊 → 語音來源」自動或手動回退裝置 TTS——除非切換時有設定
-`TTS_VOICE_SLOT` 讓查詢鍵維持不變（見〈切換供應商後讓舊語音繼續被找到〉），
-這種情況下舊語音會直接被找到，不會回退裝置 TTS。
+App 呼叫 `GET /v1/audio/resolve` 解析音訊時不帶 voice 篩選，伺服器端不管
+`TTS_PROVIDER` / `OPENAI_TTS_VOICE` / `ELEVENLABS_VOICE_ID` / `KOKORO_VOICE`
+怎麼設定都會回傳該文字最新一筆已完成的語音，因此切換供應商不會讓 App 突然
+回退裝置 TTS；只有等該文字用新供應商重新產生（`pregenerate.mjs` 或
+`/v1/admin/audio/synthesize`）後才會換成新的聲音。
 
 Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺服器提供的 SHA-256 驗證後快取；解析、下載或校驗失敗時自動回退裝置英文 TTS。使用者可在
 「設定 → 音訊」選擇一律使用裝置語音，略過雲端解析。
