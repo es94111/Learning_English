@@ -89,6 +89,17 @@ test('requires a voice for the kokoro provider and applies KOKORO_* defaults', (
   assert.equal(config.tts.defaultVoice, 'af_bella');
 });
 
+test('TTS_VOICE_SLOT pins defaultVoice independently of the active provider voice', () => {
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+    TTS_VOICE_SLOT: 'marin',
+  });
+  assert.equal(config.tts.kokoro.voice, 'af_bella');
+  assert.equal(config.tts.defaultVoice, 'marin');
+});
+
 test('reads KOKORO_PROXY_URL for routing through a SOCKS5/HTTP proxy sidecar', () => {
   const config = loadConfig({
     ...base,
