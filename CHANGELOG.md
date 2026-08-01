@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.20.1...learning-english-v0.21.0) (2026-08-01)
+
+
+### Features
+
+* 管理後台學習內容清單新增語音來源標註與篩選功能並更新版號至 0.21.0 ([#63](https://github.com/es94111/Learning_English/issues/63)) ([21c08d6](https://github.com/es94111/Learning_English/commit/21c08d60fd0dbdeb94814fb514bbf2f69a487bf9))
+
 ## [0.20.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.20.0...learning-english-v0.20.1) (2026-08-01)
 
 
