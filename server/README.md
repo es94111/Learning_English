@@ -231,6 +231,28 @@ KOKORO_PROXY_URL=http://<tailscale 服務內部位址>:1055
 
 `KOKORO_PROXY_URL` 留空（預設）時完全不影響現有行為，直接連線 `KOKORO_BASE_URL`。
 
+### 切換供應商後讓舊語音繼續被找到
+
+`GET /v1/audio/resolve`、`GET /v1/audio/voice` 用來判斷「這段文字是否已經產生過語音」的鍵是
+`config.tts.defaultVoice`（一個查詢/快取用的 voice slot），預設值會跟著目前生效的
+`OPENAI_TTS_VOICE` / `ELEVENLABS_VOICE_ID` / `KOKORO_VOICE` 走。因此若只是切換
+`TTS_PROVIDER`（例如 openai → kokoro）而不做任何額外設定，這個鍵通常也會跟著換掉，導致
+`/v1/audio/resolve` 對所有既有文字都回 404，App／管理後台會顯示「尚未產生」——舊音檔本身
+沒有被刪除，只是查不到而已。
+
+要避免這個情況、讓切換後舊語音仍能被找到（過渡期間播放的會是舊供應商產生的聲音，等該文字用
+新供應商重新產生後才會自動換成新的），在切換前先用 `GET /v1/audio/voice` 記下目前的有效值，
+改 `TTS_PROVIDER` 時一併設定：
+
+```dotenv
+TTS_PROVIDER=kokoro
+KOKORO_VOICE=af_bella
+TTS_VOICE_SLOT=marin   # 沿用切換前 /v1/audio/voice 回傳的舊值
+```
+
+`TTS_VOICE_SLOT` 只影響查詢/快取身分，不會傳給任何 TTS 供應商，實際合成仍使用
+`KOKORO_VOICE`／`OPENAI_TTS_VOICE`／`ELEVENLABS_VOICE_ID`。留空（預設）時行為與過去相同。
+
 ## S3 相容空間
 
 內建 MinIO 適合本機／自架。改用 Cloudflare R2、AWS S3、Backblaze B2 或其他 S3 相容供應商時，對 API container 設定：
@@ -273,7 +295,9 @@ voice，不需在編譯時手動指定；只有想強制覆蓋時才需要
 `--dart-define=CONTENT_AUDIO_VOICE=<voice>`。切換 `TTS_PROVIDER`（例如
 openai → elevenlabs）後，App 下次連線會自動改用新 voice 解析音訊，前提是
 該 voice 已用 `pregenerate.mjs` 或 `/v1/admin/audio/synthesize` 預先合成過，
-否則會依「設定 → 音訊 → 語音來源」自動或手動回退裝置 TTS。
+否則會依「設定 → 音訊 → 語音來源」自動或手動回退裝置 TTS——除非切換時有設定
+`TTS_VOICE_SLOT` 讓查詢鍵維持不變（見〈切換供應商後讓舊語音繼續被找到〉），
+這種情況下舊語音會直接被找到，不會回退裝置 TTS。
 
 Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺服器提供的 SHA-256 驗證後快取；解析、下載或校驗失敗時自動回退裝置英文 TTS。使用者可在
 「設定 → 音訊」選擇一律使用裝置語音，略過雲端解析。

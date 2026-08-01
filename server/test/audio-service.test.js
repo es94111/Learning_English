@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { AudioService } from '../src/audio-service.js';
+
+class SpyProvider {
+  constructor(name = 'kokoro') {
+    this.name = name;
+    this.outputFormat = 'mp3';
+    this.calls = [];
+  }
+
+  async synthesize(args) {
+    this.calls.push(args);
+    return {
+      body: Buffer.from('audio'),
+      contentType: 'audio/mpeg',
+      extension: 'mp3',
+    };
+  }
+}
+
+function fixtures() {
+  let insertedValues;
+  const pool = {
+    async query(sql, values) {
+      if (sql.includes('INSERT INTO audio_assets')) {
+        insertedValues = values;
+        return { rows: [{ id: values[0], status: 'generating' }] };
+      }
+      if (sql.includes('UPDATE audio_assets')) {
+        return { rows: [], rowCount: 1 };
+      }
+      if (sql.includes('FROM audio_assets') && sql.includes('WHERE id = $1')) {
+        return {
+          rows: [{
+            id: insertedValues[0],
+            text_value: insertedValues[2],
+            provider: insertedValues[3],
+            model: insertedValues[4],
+            voice: insertedValues[5],
+            speed: insertedValues[7],
+            object_key: insertedValues[8],
+            mime_type: insertedValues[9],
+            byte_size: 5,
+            sha256: 'abc',
+            status: 'ready',
+            created_at: new Date().toISOString(),
+          }],
+        };
+      }
+      return { rows: [], rowCount: 0 };
+    },
+  };
+  const storage = { async put() {} };
+  return { pool, storage, insertedValues: () => insertedValues };
+}
+
+test('synthesize keeps the cached voice slot stable while calling the provider with its own voice id', async () => {
+  const { pool, storage, insertedValues } = fixtures();
+  const provider = new SpyProvider('kokoro');
+  const config = {
+    tts: {
+      // defaultVoice(slot)刻意跟 kokoro.voice(實際傳給 provider 的 id)不同，
+      // 模擬「切換 TTS_PROVIDER 後用 TTS_VOICE_SLOT 釘住舊查詢鍵」的情境。
+      defaultVoice: 'marin',
+      kokoro: { model: 'kokoro', voice: 'af_bella', speed: 1 },
+    },
+  };
+  const service = new AudioService({ config, pool, storage, provider });
+
+  await service.synthesize({ text: 'Daily practice helps.' });
+
+  assert.equal(insertedValues()[5], 'marin');
+  assert.equal(provider.calls.length, 1);
+  assert.equal(provider.calls[0].voice, 'af_bella');
+});
+
+test('an explicit voice override in the request applies to both the cache slot and the provider call', async () => {
+  const { pool, storage, insertedValues } = fixtures();
+  const provider = new SpyProvider('kokoro');
+  const config = {
+    tts: {
+      defaultVoice: 'marin',
+      kokoro: { model: 'kokoro', voice: 'af_bella', speed: 1 },
+    },
+  };
+  const service = new AudioService({ config, pool, storage, provider });
+
+  await service.synthesize({ text: 'Daily practice helps.', voice: 'af_sky' });
+
+  assert.equal(insertedValues()[5], 'af_sky');
+  assert.equal(provider.calls[0].voice, 'af_sky');
+});

@@ -81,7 +81,13 @@ export function loadConfig(env = process.env) {
         2000,
         { min: 1, max: 10000 },
       ),
+      // defaultVoice 是快取/查詢用的「voice slot」，非實際打給 provider 的
+      // voice id(那個走各 provider 自己的 xxx.voice，見下方)。預設仍會跟著
+      // provider 專屬的 voice env 變動，維持既有部署不必改任何設定就相容；
+      // 要切換 TTS_PROVIDER 又想讓 /v1/audio/resolve 繼續配對到舊語音時，
+      // 顯式設定 TTS_VOICE_SLOT 把它釘住，不要讓它隨 provider 一起變。
       defaultVoice:
+        env.TTS_VOICE_SLOT ||
         env.TTS_VOICE ||
         (ttsProvider === 'elevenlabs'
           ? env.ELEVENLABS_VOICE_ID
