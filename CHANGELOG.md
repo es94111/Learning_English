@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.26.0...learning-english-v0.27.0) (2026-08-02)
+
+
+### Features
+
+* 管理後台新增刪除已產生 TTS 語音功能並更新版號至 0.27.0 ([#77](https://github.com/es94111/Learning_English/issues/77)) ([427828f](https://github.com/es94111/Learning_English/commit/427828fe420ef4d4f5baeba68413028268b39256))
+
 ## [0.26.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.25.1...learning-english-v0.26.0) (2026-08-02)
 
 
