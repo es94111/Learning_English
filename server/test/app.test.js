@@ -259,6 +259,71 @@ test('accepts a speed override on synthesis and persists it on the audio asset',
   await app.close();
 });
 
+test('blocks audio deletion without the server-side admin key', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'DELETE',
+    url: `/v1/admin/audio?${new URLSearchParams({ text: 'Hello.' })}`,
+  });
+  assert.equal(response.statusCode, 401);
+  assert.equal(response.json().error, 'unauthorized');
+  await app.close();
+});
+
+test('reports 404 when deleting audio for text with no ready asset', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'DELETE',
+    url: `/v1/admin/audio?${new URLSearchParams({ text: 'Hello.' })}`,
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 404);
+  assert.equal(response.json().error, 'audio_not_found');
+  await app.close();
+});
+
+test('deletes every audio_assets row for the text and removes the underlying objects from storage', async () => {
+  const fixture = fixtures();
+  const textHash = sha256Hex(normalizeSpeechText('Hello.'));
+  const rows = [
+    { id: 'asset-1', object_key: 'audio/openai/he/asset-1.mp3' },
+    { id: 'asset-2', object_key: 'audio/kokoro/he/asset-2.mp3' },
+  ];
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('DELETE FROM audio_assets')) {
+      assert.equal(values[0], textHash);
+      return { rows };
+    }
+    return { rows: [], rowCount: 0 };
+  };
+  const deletedKeys = [];
+  fixture.storage.delete = async (key) => {
+    deletedKeys.push(key);
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'DELETE',
+    url: `/v1/admin/audio?${new URLSearchParams({ text: 'Hello.' })}`,
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 204);
+  assert.deepEqual(new Set(deletedKeys), new Set(rows.map((row) => row.object_key)));
+  await app.close();
+});
+
 test('exempts admin requests from the global rate limit', async () => {
   const fixture = fixtures();
   const app = await buildApp({

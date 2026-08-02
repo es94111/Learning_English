@@ -9,6 +9,7 @@ import { authenticateAdmin, registerAdminRoutes } from './admin-routes.js';
 import { normalizeSpeechText, sha256Hex } from './audio-key.js';
 import { AudioService } from './audio-service.js';
 import {
+  deleteAudioAssetsByTextHash,
   findAudioById,
   findReadyAudioByText,
   findReadyAudioTextHashes,
@@ -296,6 +297,34 @@ export async function buildApp({
       });
     },
   );
+
+  app.delete('/v1/admin/audio', async (request, reply) => {
+    const text = validateText(request.query?.text, config.tts.maxTextLength);
+    if (!text) {
+      return reply.code(400).send({
+        error: 'invalid_text',
+        message: `text 必須為 1–${config.tts.maxTextLength} 個字元`,
+      });
+    }
+    const removed = await deleteAudioAssetsByTextHash(pool, sha256Hex(text));
+    if (!removed.length) {
+      return reply.code(404).send({
+        error: 'audio_not_found',
+        message: '尚未產生過這段語音',
+      });
+    }
+    await Promise.all(
+      removed.map((row) =>
+        storage.delete(row.object_key).catch((error) => {
+          request.log.warn(
+            { err: error, objectKey: row.object_key },
+            'failed to delete audio object from storage',
+          );
+        }),
+      ),
+    );
+    return reply.code(204).send();
+  });
 
   app.setErrorHandler((error, request, reply) => {
     request.log.error({ err: error }, 'request failed');
