@@ -899,7 +899,12 @@ export function registerAdminRoutes(
 
   app.get('/v1/content', { preHandler: requireLogin }, async (request) => {
     const type = cleanString(request.query?.type, 20);
-    const rows = await listPublishedContent(pool, { type });
-    return { items: rows.map(publicContent) };
+    const limit = Math.min(
+      1000,
+      Math.max(1, Number.parseInt(request.query?.limit, 10) || 500),
+    );
+    const offset = Math.max(0, Number.parseInt(request.query?.offset, 10) || 0);
+    const rows = await listPublishedContent(pool, { type, limit, offset });
+    return { items: rows.map(publicContent), hasMore: rows.length === limit };
   });
 }
