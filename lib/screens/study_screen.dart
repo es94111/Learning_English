@@ -159,8 +159,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 ),
               ),
           ],
-          bottom:
-              state.uniqueTotal > 0 && state.phase != StudyPhase.completed
+          bottom: state.uniqueTotal > 0 && state.phase != StudyPhase.completed
               ? PreferredSize(
                   preferredSize: const Size.fromHeight(5),
                   child: LinearProgressIndicator(
@@ -574,7 +573,10 @@ class _FeedbackCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text(example.text),
+          TappableSentenceText(
+            text: example.text,
+            onWordTap: (word) => onSpeak(word, speed),
+          ),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,

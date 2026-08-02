@@ -6,6 +6,7 @@ import '../core/app_theme.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
 import '../widgets/ai_assistant_sheet.dart';
+import '../widgets/common_widgets.dart';
 import 'settings_screen.dart';
 
 class ItemDetailScreen extends ConsumerStatefulWidget {
@@ -168,10 +169,11 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (var i = 0; i < item.examples.length; i++) ...[
-                  if (i > 0) const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    child: Divider(height: 1),
-                  ),
+                  if (i > 0)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 14),
+                      child: Divider(height: 1),
+                    ),
                   _ExampleBlock(
                     example: item.examples[i],
                     onSpeak: _speak,
@@ -323,14 +325,15 @@ class _ExampleBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          example.text,
+        TappableSentenceText(
+          text: example.text,
           style: const TextStyle(
             color: AppTheme.ink,
             fontSize: 18,
             height: 1.5,
             fontWeight: FontWeight.w700,
           ),
+          onWordTap: (word) => onSpeak(word),
         ),
         const SizedBox(height: 8),
         Text(example.translation),
