@@ -348,9 +348,9 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 - `content:read`：`search_dictionary`、`get_dictionary_entry`、
   `list_content`、`get_sources`。
 - `content:admin`：`admin_list_content`、`admin_create_content`、
-  `admin_update_content`、`admin_set_content_status`、
-  `admin_delete_content`（不可復原）、`admin_list_users`、
-  `admin_set_user_status`、`admin_dashboard`。
+  `admin_update_content`、`admin_export_content`、`admin_import_content`、
+  `admin_set_content_status`、`admin_delete_content`（不可復原）、
+  `admin_list_users`、`admin_set_user_status`、`admin_dashboard`。
 
 一個 access token 只會拿到它 scope 允許的工具，`tools/list` 不會列出沒有權限的工具。
 

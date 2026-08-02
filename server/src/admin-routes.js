@@ -313,6 +313,88 @@ function exportableContent(row) {
   return rest;
 }
 
+export async function exportAdminContent(
+  pool,
+  { q = '', type = '', status = '', offset = 0 } = {},
+) {
+  const safeOffset = Math.max(0, Number.parseInt(offset, 10) || 0);
+  const result = await pool.query(
+    `${CONTENT_SELECT}
+      WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
+        AND ($2 = '' OR content_type = $2)
+        AND ($3 = '' OR status = $3)
+      ORDER BY content_type, title
+      LIMIT ${CONTENT_EXPORT_PAGE_SIZE} OFFSET $4`,
+    [
+      q ? `%${q}%` : '',
+      CONTENT_TYPES.has(type) ? type : '',
+      CONTENT_STATUSES.has(status) ? status : '',
+      safeOffset,
+    ],
+  );
+  return {
+    items: result.rows.map(exportableContent),
+    hasMore: result.rows.length === CONTENT_EXPORT_PAGE_SIZE,
+  };
+}
+
+// mode='insert' 略過既有的 contentType+title 相同項目；mode='upsert' 會用
+// updateContentRow 完整覆寫該筆內容，呼叫端須自行帶齊欲保留的欄位（例如
+// additionalExamples），否則會被清空。比對鍵刻意不用 id，讓
+// exportAdminContent 匯出（不含 id）的內容可以直接改完寫回。
+export async function importAdminContent(pool, rawItems, mode = 'insert') {
+  const typesInBatch = [
+    ...new Set(
+      rawItems
+        .map((item) => cleanString(item?.contentType, 20))
+        .filter((type) => CONTENT_TYPES.has(type)),
+    ),
+  ];
+  const existingResult = typesInBatch.length
+    ? await pool.query(
+        `SELECT id, content_type, lower(title) AS title
+           FROM content_items
+          WHERE content_type = ANY($1::text[])`,
+        [typesInBatch],
+      )
+    : { rows: [] };
+  const existingIdByKey = new Map(
+    existingResult.rows.map((row) => [
+      `${row.content_type}:${row.title}`,
+      row.id,
+    ]),
+  );
+
+  let created = 0;
+  let updated = 0;
+  const skippedTitles = [];
+  const errors = [];
+  for (const [index, rawItem] of rawItems.entries()) {
+    const input = contentInput(rawItem);
+    const error = validateContent(input);
+    if (error) {
+      errors.push({ index, title: input.title, message: error });
+      continue;
+    }
+    const key = `${input.contentType}:${input.title.toLowerCase()}`;
+    const existingId = existingIdByKey.get(key);
+    if (existingId) {
+      if (mode === 'upsert') {
+        await updateContentRow(pool, existingId, input);
+        updated += 1;
+      } else {
+        skippedTitles.push(input.title);
+      }
+      continue;
+    }
+    const row = await insertContentRow(pool, input);
+    existingIdByKey.set(key, row.id);
+    created += 1;
+  }
+
+  return { mode, created, updated, skipped: skippedTitles.length, skippedTitles, errors };
+}
+
 export async function getAdminDashboard(pool) {
   const [users, content, backups] = await Promise.all([
     pool.query(
@@ -756,88 +838,17 @@ export function registerAdminRoutes(
       });
     }
 
-    const typesInBatch = [
-      ...new Set(
-        rawItems
-          .map((item) => cleanString(item?.contentType, 20))
-          .filter((type) => CONTENT_TYPES.has(type)),
-      ),
-    ];
-    const existingResult = typesInBatch.length
-      ? await pool.query(
-          `SELECT id, content_type, lower(title) AS title
-             FROM content_items
-            WHERE content_type = ANY($1::text[])`,
-          [typesInBatch],
-        )
-      : { rows: [] };
-    const existingIdByKey = new Map(
-      existingResult.rows.map((row) => [
-        `${row.content_type}:${row.title}`,
-        row.id,
-      ]),
-    );
-
-    let created = 0;
-    let updated = 0;
-    const skippedTitles = [];
-    const errors = [];
-    for (const [index, rawItem] of rawItems.entries()) {
-      const input = contentInput(rawItem);
-      const error = validateContent(input);
-      if (error) {
-        errors.push({ index, title: input.title, message: error });
-        continue;
-      }
-      const key = `${input.contentType}:${input.title.toLowerCase()}`;
-      const existingId = existingIdByKey.get(key);
-      if (existingId) {
-        if (mode === 'upsert') {
-          await updateContentRow(pool, existingId, input);
-          updated += 1;
-        } else {
-          skippedTitles.push(input.title);
-        }
-        continue;
-      }
-      const row = await insertContentRow(pool, input);
-      existingIdByKey.set(key, row.id);
-      created += 1;
-    }
-
-    return reply.code(201).send({
-      mode,
-      created,
-      updated,
-      skipped: skippedTitles.length,
-      skippedTitles,
-      errors,
-    });
+    const result = await importAdminContent(pool, rawItems, mode);
+    return reply.code(201).send(result);
   });
 
   app.get('/v1/admin/content/export', async (request) => {
-    const q = cleanString(request.query?.q, 120);
-    const type = cleanString(request.query?.type, 20);
-    const status = cleanString(request.query?.status, 20);
-    const offset = Math.max(0, Number.parseInt(request.query?.offset, 10) || 0);
-    const result = await pool.query(
-      `${CONTENT_SELECT}
-        WHERE ($1 = '' OR title ILIKE $1 OR english ILIKE $1)
-          AND ($2 = '' OR content_type = $2)
-          AND ($3 = '' OR status = $3)
-        ORDER BY content_type, title
-        LIMIT ${CONTENT_EXPORT_PAGE_SIZE} OFFSET $4`,
-      [
-        q ? `%${q}%` : '',
-        CONTENT_TYPES.has(type) ? type : '',
-        CONTENT_STATUSES.has(status) ? status : '',
-        offset,
-      ],
-    );
-    return {
-      items: result.rows.map(exportableContent),
-      hasMore: result.rows.length === CONTENT_EXPORT_PAGE_SIZE,
-    };
+    return exportAdminContent(pool, {
+      q: cleanString(request.query?.q, 120),
+      type: cleanString(request.query?.type, 20),
+      status: cleanString(request.query?.status, 20),
+      offset: request.query?.offset,
+    });
   });
 
   app.put('/v1/admin/content/:id', async (request, reply) => {

@@ -6,7 +6,9 @@ import {
   USER_STATUSES,
   contentInput,
   deleteContentById,
+  exportAdminContent,
   getAdminDashboard,
+  importAdminContent,
   insertContentRow,
   listAdminContent,
   listAdminUsers,
@@ -35,6 +37,11 @@ const CONTENT_TYPE_ENUM = z.enum([...CONTENT_TYPES]);
 const CONTENT_STATUS_ENUM = z.enum([...CONTENT_STATUSES]);
 const USER_STATUS_ENUM = z.enum([...USER_STATUSES]);
 
+const ADDITIONAL_EXAMPLE_SHAPE = z.object({
+  text: z.string().min(1).max(4000),
+  translation: z.string().max(4000).optional(),
+});
+
 const CONTENT_FIELDS_SHAPE = {
   contentType: CONTENT_TYPE_ENUM,
   title: z.string().min(1).max(160),
@@ -45,6 +52,13 @@ const CONTENT_FIELDS_SHAPE = {
   explanation: z.string().max(8000).optional(),
   exampleSentence: z.string().max(4000).optional(),
   exampleTranslation: z.string().max(4000).optional(),
+  additionalExamples: z
+    .array(ADDITIONAL_EXAMPLE_SHAPE)
+    .max(20)
+    .optional()
+    .describe(
+      '除主要例句外的附加例句清單；admin_update_content 為完整覆寫，若省略此欄位會清空既有附加例句，修改前請先用 admin_list_content 或 admin_export_content 讀出原值再一併寫回。',
+    ),
   difficulty: z.string().max(40).optional(),
   tags: z.array(z.string()).optional(),
   sourceName: z.string().max(200).optional(),
@@ -164,7 +178,8 @@ export function registerAdminTools(server, pool) {
     'admin_update_content',
     {
       title: '（管理）更新學習內容',
-      description: '以 ID 覆蓋更新一筆學習內容的完整內容。',
+      description:
+        '以 ID 覆蓋更新一筆學習內容的完整內容（包含 additionalExamples）；請先用 admin_list_content 或 admin_export_content 讀出該筆原始資料，將要修改的欄位改好後整筆傳入，未包含的欄位（例如 additionalExamples）會被清空。',
       inputSchema: { id: z.string().min(1), ...CONTENT_FIELDS_SHAPE },
     },
     async ({ id, ...rest }) => {
@@ -175,6 +190,45 @@ export function registerAdminTools(server, pool) {
       if (!row) return errorResult(`找不到學習內容：${id}`);
       return jsonResult({ item: publicContent(row) });
     },
+  );
+
+  server.registerTool(
+    'admin_export_content',
+    {
+      title: '（管理）匯出學習內容',
+      description:
+        '匯出學習內容的完整欄位（含 additionalExamples），供離線批次校對後以 admin_import_content（mode=upsert）寫回，避免用 admin_update_content 逐筆覆寫時漏帶欄位。每次最多回傳 5000 筆，回傳的 hasMore 為 true 時請帶更大的 offset 取下一批；匯出內容不含 id，寫回時以 contentType+title 比對既有資料。',
+      inputSchema: {
+        q: z.string().max(120).optional().describe('依標題或英文內容關鍵字篩選'),
+        type: CONTENT_TYPE_ENUM.optional(),
+        status: CONTENT_STATUS_ENUM.optional(),
+        offset: z.number().int().min(0).optional().describe('分頁位移，預設 0'),
+      },
+    },
+    async ({ q, type, status, offset }) =>
+      jsonResult(
+        await exportAdminContent(pool, {
+          q: q ?? '',
+          type: type ?? '',
+          status: status ?? '',
+          offset: offset ?? 0,
+        }),
+      ),
+  );
+
+  server.registerTool(
+    'admin_import_content',
+    {
+      title: '（管理）批次新增／更新學習內容',
+      description:
+        '批次新增或更新學習內容（每次最多 200 筆），以 contentType+title 比對既有資料。mode=insert（預設）時遇到相同的既有內容會略過並列在 skippedTitles；mode=upsert 時會用 updateContentRow 完整覆寫該筆內容（包含 additionalExamples），請先用 admin_export_content 取得完整原始內容、修改完再整批傳回，避免遺漏欄位。',
+      inputSchema: {
+        items: z.array(z.object(CONTENT_FIELDS_SHAPE)).min(1).max(200),
+        mode: z.enum(['insert', 'upsert']).optional().describe('預設 insert'),
+      },
+    },
+    async ({ items, mode }) =>
+      jsonResult(await importAdminContent(pool, items, mode ?? 'insert')),
   );
 
   server.registerTool(
