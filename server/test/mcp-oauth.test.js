@@ -169,6 +169,7 @@ test('completes authorize -> token for an admin login, granting both scopes, via
       code_challenge: challenge,
       code_challenge_method: 'S256',
       scope: 'content:read content:admin',
+      login_as: 'admin',
       email: fixture.config.admin.email,
       password: fixture.config.admin.password,
     },
@@ -243,6 +244,7 @@ test('grants only content:read to a regular user login even when content:admin i
       code_challenge: challenge,
       code_challenge_method: 'S256',
       scope: 'content:read content:admin',
+      login_as: 'user',
       email: 'reader@example.com',
       password: 'reader-password-123',
     },
@@ -273,7 +275,7 @@ test('grants progress:read to a regular user login but never to an admin login',
   await seedUser(fixture.pool, { email: 'reader@example.com', password: 'reader-password-123' });
   const app = await buildTestApp(fixture);
 
-  async function authorizeAndExchange({ email, password }) {
+  async function authorizeAndExchange({ email, password, loginAs }) {
     const { verifier, challenge } = createPkcePair();
     const postResponse = await app.inject({
       method: 'POST',
@@ -285,6 +287,7 @@ test('grants progress:read to a regular user login but never to an admin login',
         code_challenge: challenge,
         code_challenge_method: 'S256',
         scope: 'content:read content:admin progress:read',
+        login_as: loginAs,
         email,
         password,
       },
@@ -305,14 +308,73 @@ test('grants progress:read to a regular user login but never to an admin login',
     return tokenResponse.json().scope;
   }
 
-  const userScope = await authorizeAndExchange({ email: 'reader@example.com', password: 'reader-password-123' });
+  const userScope = await authorizeAndExchange({
+    email: 'reader@example.com',
+    password: 'reader-password-123',
+    loginAs: 'user',
+  });
   assert.equal(userScope, 'content:read progress:read');
 
   const adminScope = await authorizeAndExchange({
     email: fixture.config.admin.email,
     password: fixture.config.admin.password,
+    loginAs: 'admin',
   });
   assert.equal(adminScope, 'content:read content:admin');
+
+  await app.close();
+});
+
+// The scenario a real admin hit: their admin credentials and their own
+// regular App account happen to have the identical email AND password.
+// Before login_as existed, admin verification ran first unconditionally,
+// so this combination could only ever resolve to admin — the user branch
+// was unreachable no matter what the caller wanted. login_as removes that
+// ambiguity: the same exact credentials must resolve to whichever identity
+// was explicitly requested, never silently default to admin.
+test('an explicit login_as choice — not credential order — decides identity when admin and user credentials are byte-identical', async () => {
+  const fixture = fixtures();
+  const SHARED_EMAIL = 'both@example.com';
+  const SHARED_PASSWORD = fixture.config.admin.password;
+  await seedUser(fixture.pool, { email: SHARED_EMAIL, password: SHARED_PASSWORD });
+  fixture.config.admin.email = SHARED_EMAIL;
+  const app = await buildTestApp(fixture);
+
+  async function authorizeAs(loginAs) {
+    const { verifier, challenge } = createPkcePair();
+    const postResponse = await app.inject({
+      method: 'POST',
+      url: '/oauth/authorize',
+      payload: {
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        resource: RESOURCE,
+        code_challenge: challenge,
+        code_challenge_method: 'S256',
+        scope: 'content:read content:admin progress:read',
+        login_as: loginAs,
+        email: SHARED_EMAIL,
+        password: SHARED_PASSWORD,
+      },
+    });
+    const [, redirectTarget] = /content="0;url=([^"]+)"/.exec(postResponse.body);
+    const code = new URL(redirectTarget.replace(/&amp;/g, '&')).searchParams.get('code');
+    const tokenResponse = await app.inject({
+      method: 'POST',
+      url: '/oauth/token',
+      payload: {
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: REDIRECT_URI,
+        resource: RESOURCE,
+        code_verifier: verifier,
+      },
+    });
+    return tokenResponse.json().scope;
+  }
+
+  assert.equal(await authorizeAs('admin'), 'content:read content:admin');
+  assert.equal(await authorizeAs('user'), 'content:read progress:read');
 
   await app.close();
 });
@@ -332,6 +394,7 @@ test('rejects the wrong PKCE code_verifier at the token endpoint', async () => {
       code_challenge: challenge,
       code_challenge_method: 'S256',
       scope: 'content:read',
+      login_as: 'admin',
       email: fixture.config.admin.email,
       password: fixture.config.admin.password,
     },
@@ -371,6 +434,7 @@ test('rejects redeeming the same authorization code twice', async () => {
       code_challenge: challenge,
       code_challenge_method: 'S256',
       scope: 'content:read',
+      login_as: 'admin',
       email: fixture.config.admin.email,
       password: fixture.config.admin.password,
     },

@@ -682,6 +682,33 @@ label > span {
   margin-bottom: 18px;
 }
 
+.login-role-picker {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.login-role-picker legend {
+  margin: 0 0 8px;
+  padding: 0;
+  color: #475650;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.role-option:last-child {
+  margin-bottom: 0;
+}
+
 input,
 select,
 textarea {

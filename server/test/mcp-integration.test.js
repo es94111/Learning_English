@@ -93,6 +93,7 @@ test('a real MCP client can authorize, list tools scoped to its grant, and call 
       code_challenge: challenge,
       code_challenge_method: 'S256',
       scope: 'content:read',
+      login_as: 'admin',
       email: config.admin.email,
       password: config.admin.password,
     }),
@@ -216,6 +217,7 @@ test('a user login can list and call get_my_learning_summary scoped to their own
       code_challenge: challenge,
       code_challenge_method: 'S256',
       scope: 'content:read progress:read content:admin',
+      login_as: 'user',
       email: 'reader@example.com',
       password: 'reader-password-123',
     }),
@@ -329,7 +331,7 @@ test('an admin and a regular user sharing the same email stay fully isolated fro
 
   const resource = `${config.publicBaseUrl}/mcp`;
 
-  async function authorizeAndConnect(password) {
+  async function authorizeAndConnect(password, loginAs) {
     const { verifier, challenge } = createPkcePair();
     const authorizePost = await fetch(`${config.publicBaseUrl}/oauth/authorize`, {
       method: 'POST',
@@ -344,6 +346,7 @@ test('an admin and a regular user sharing the same email stay fully isolated fro
         // Deliberately request every scope; grants are still clamped per
         // principal kind regardless of what's asked for.
         scope: 'content:read content:admin progress:read',
+        login_as: loginAs,
         email: 'shared@example.com',
         password,
       }),
@@ -380,15 +383,142 @@ test('an admin and a regular user sharing the same email stay fully isolated fro
 
   // 1. Logging in with the ADMIN password never grants progress:read, and
   //    the personal-progress tool never even appears in tools/list.
-  const admin = await authorizeAndConnect('local-test-admin-password');
+  const admin = await authorizeAndConnect('local-test-admin-password', 'admin');
   assert.equal(admin.scope, 'content:read content:admin');
   const adminTools = (await admin.client.listTools()).tools.map((tool) => tool.name);
   assert.ok(!adminTools.includes('get_my_learning_summary'));
 
   // 2. Logging in with the USER's own password only ever grants that
   //    user's own data, scoped by their real user id — never the admin's.
-  const user = await authorizeAndConnect('reader-password-123');
+  const user = await authorizeAndConnect('reader-password-123', 'user');
   assert.equal(user.scope, 'content:read progress:read');
+  const summaryResult = await user.client.callTool({ name: 'get_my_learning_summary', arguments: {} });
+  const summary = JSON.parse(summaryResult.content[0].text);
+  assert.equal(summary.hasBackup, true);
+  assert.equal(summary.totals.learningItems, 1);
+});
+
+// The exact scenario a real admin reported: their admin credentials and
+// their own regular App account share the identical email AND password.
+// Before login_as existed, admin verification ran unconditionally first,
+// so this exact combination could only ever resolve to admin — an AI tool
+// connecting via MCP would only ever see admin_dashboard-style system
+// totals and could never reach the user's own progress data, no matter
+// what the person actually wanted. This proves login_as fixes it end to
+// end over the real MCP wire protocol: identical credentials, different
+// declared identity, correctly different tools and different data.
+test('with byte-identical admin/user credentials, login_as alone decides which tools and data an MCP client sees', async (t) => {
+  const pool = createFakeMcpPool();
+  const SHARED_EMAIL = 'both@example.com';
+  const SHARED_PASSWORD = 'identical-password-123';
+  const config = {
+    logLevel: 'silent',
+    trustProxy: false,
+    corsOrigins: true,
+    publicBaseUrl: 'http://placeholder',
+    adminApiKey: 'a'.repeat(32),
+    admin: { email: SHARED_EMAIL, password: SHARED_PASSWORD },
+    tts: {
+      provider: 'fake',
+      defaultVoice: 'marin',
+      maxTextLength: 2000,
+      openai: { model: 'gpt-4o-mini-tts', voice: 'marin', instructions: 'Speak clearly.' },
+    },
+    s3: { deliveryMode: 'proxy' },
+    turnstile: { secret: '' },
+  };
+  const userId = await seedUser(pool, { email: SHARED_EMAIL, password: SHARED_PASSWORD });
+  pool.userBackups.set(userId, {
+    payload: {
+      exportedAt: '2026-08-02T10:00:00.000Z',
+      learning_items: [{ id: 'w1', term: 'identical-creds-user', translation: '這位使用者', item_type: 'word' }],
+      review_states: [],
+      mistakes: [],
+      review_logs: [],
+      wordbook: [],
+    },
+    server_updated_at: '2026-08-02T10:00:00.000Z',
+  });
+
+  const cimdFetch = async (clientId) => ({
+    client_id: clientId,
+    client_name: 'Identical Credentials Test Client',
+    redirect_uris: [REDIRECT_URI],
+  });
+  const app = await buildApp({
+    config,
+    pool,
+    storage: { async ready() {} },
+    ttsProvider: new FakeTtsProvider(),
+    cimdFetch,
+  });
+  const address = await app.listen({ host: '127.0.0.1', port: 0 });
+  config.publicBaseUrl = address.replace(/\/$/, '');
+  t.after(async () => {
+    await app.close();
+  });
+
+  const resource = `${config.publicBaseUrl}/mcp`;
+
+  async function authorizeAndConnect(loginAs) {
+    const { verifier, challenge } = createPkcePair();
+    const authorizePost = await fetch(`${config.publicBaseUrl}/oauth/authorize`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        resource,
+        state: 'identical-creds-test',
+        code_challenge: challenge,
+        code_challenge_method: 'S256',
+        scope: 'content:read content:admin progress:read',
+        login_as: loginAs,
+        email: SHARED_EMAIL,
+        password: SHARED_PASSWORD,
+      }),
+    });
+    assert.equal(authorizePost.status, 200);
+    const authorizeHtml = await authorizePost.text();
+    const [, redirectTarget] = /content="0;url=([^"]+)"/.exec(authorizeHtml);
+    const code = new URL(redirectTarget.replace(/&amp;/g, '&')).searchParams.get('code');
+
+    const tokenResponse = await fetch(`${config.publicBaseUrl}/oauth/token`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: REDIRECT_URI,
+        resource,
+        code_verifier: verifier,
+      }),
+    });
+    assert.equal(tokenResponse.status, 200);
+    const tokenBody = await tokenResponse.json();
+
+    const transport = new StreamableHTTPClientTransport(new URL(`${config.publicBaseUrl}/mcp`), {
+      requestInit: { headers: { Authorization: `Bearer ${tokenBody.access_token}` } },
+    });
+    const client = new Client({ name: 'identical-creds-test-client', version: '1.0.0' });
+    await client.connect(transport);
+    t.after(async () => {
+      await client.close();
+    });
+    return { scope: tokenBody.scope, client };
+  }
+
+  const admin = await authorizeAndConnect('admin');
+  assert.equal(admin.scope, 'content:read content:admin');
+  const adminToolNames = (await admin.client.listTools()).tools.map((tool) => tool.name).sort();
+  assert.ok(adminToolNames.includes('admin_dashboard'));
+  assert.ok(!adminToolNames.includes('get_my_learning_summary'));
+
+  const user = await authorizeAndConnect('user');
+  assert.equal(user.scope, 'content:read progress:read');
+  const userToolNames = (await user.client.listTools()).tools.map((tool) => tool.name).sort();
+  assert.ok(userToolNames.includes('get_my_learning_summary'));
+  assert.ok(!userToolNames.includes('admin_dashboard'));
   const summaryResult = await user.client.callTool({ name: 'get_my_learning_summary', arguments: {} });
   const summary = JSON.parse(summaryResult.content[0].text);
   assert.equal(summary.hasBackup, true);

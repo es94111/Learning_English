@@ -324,10 +324,18 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 ### 授權方式
 
 採用 OAuth 2.1 + PKCE（S256 強制）+ Client ID Metadata Document（CIMD），
-不支援已淘汰的 Dynamic Client Registration。登入畫面沿用既有的兩種帳號：
+不支援已淘汰的 Dynamic Client Registration。登入畫面沿用既有的兩種帳號，並要求
+使用者用一個「登入身分」選項明確宣告要以哪個身分登入（`login_as=user` 或
+`login_as=admin`，預設 `user`）：
 
-- 用管理員 Email/密碼登入 → 取得 `content:read` 與 `content:admin` 兩個 scope。
-- 用一般使用者 Email/密碼登入 → 取得 `content:read` 與 `progress:read` 兩個 scope。
+- 選「一般使用者」+ 使用者 Email/密碼 → 取得 `content:read` 與 `progress:read` 兩個 scope。
+- 選「網站管理員」+ 管理員 Email/密碼 → 取得 `content:read` 與 `content:admin` 兩個 scope。
+
+只有宣告的那個身分的帳密會被驗證，不會像早期版本那樣依序嘗試管理員、失敗才
+退回查一般使用者。這是刻意設計：若管理員帳號與某個一般使用者帳號剛好用同一
+組 Email/密碼，光看帳密本身無法判斷登入者想要哪個身分，所以改由使用者在畫
+面上明確選擇，選錯身分／密碼打錯時也只會顯示對應身分的錯誤訊息，不會意外
+切換成另一個身分登入。
 
 | Method | Path | 用途 |
 |---|---|---|
