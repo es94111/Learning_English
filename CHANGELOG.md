@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.27.1...learning-english-v0.28.0) (2026-08-02)
+
+
+### Features
+
+* MCP 新增讀取個人學習進度工具，並重新設計授權登入頁面，更新版號至 0.28.0 ([#82](https://github.com/es94111/Learning_English/issues/82)) ([c3e835e](https://github.com/es94111/Learning_English/commit/c3e835e90e90aefbbdab99cdc68b9c9b09e2a3ca))
+
 ## [0.27.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.27.0...learning-english-v0.27.1) (2026-08-02)
 
 
