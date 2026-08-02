@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { registerAdminTools, registerReadTools } from '../src/mcp/tools.js';
+import { registerAdminTools, registerProgressTools, registerReadTools } from '../src/mcp/tools.js';
 
 function createFakeServer() {
   const tools = new Map();
@@ -272,6 +272,61 @@ test('admin_list_users filters by query and status', async () => {
   const result = await handler({ q: 'read', status: 'active' });
   const payload = JSON.parse(result.content[0].text);
   assert.equal(payload.users.length, 1);
+});
+
+test('registerProgressTools registers exactly one self-service tool', () => {
+  const server = createFakeServer();
+  registerProgressTools(server, {}, { principal_kind: 'user', principal_id: 'u1' });
+  assert.deepEqual([...server.tools.keys()], ['get_my_learning_summary']);
+});
+
+test('get_my_learning_summary refuses an admin principal (no personal learning data)', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({ rows: [] }));
+  registerProgressTools(server, pool, { principal_kind: 'admin', principal_id: 'admin@example.com' });
+  const { handler } = server.tools.get('get_my_learning_summary');
+  const result = await handler({});
+  assert.equal(result.isError, true);
+  assert.equal(pool.calls.length, 0);
+});
+
+test('get_my_learning_summary queries user_backups scoped to the token principal', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql, values) => {
+    if (sql.includes('FROM user_backups WHERE user_id')) {
+      assert.deepEqual(values, ['u1']);
+      return {
+        rows: [{
+          payload: {
+            learning_items: [{ id: 'w1', term: 'neighbor', translation: '鄰居', item_type: 'word' }],
+            review_states: [],
+            mistakes: [],
+            review_logs: [],
+            wordbook: [],
+          },
+          server_updated_at: '2026-08-02T00:00:00.000Z',
+        }],
+      };
+    }
+    return { rows: [] };
+  });
+  registerProgressTools(server, pool, { principal_kind: 'user', principal_id: 'u1' });
+  const { handler } = server.tools.get('get_my_learning_summary');
+  const result = await handler({});
+  assert.equal(result.isError, undefined);
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.hasBackup, true);
+  assert.equal(payload.totals.learningItems, 1);
+});
+
+test('get_my_learning_summary reports hasBackup=false when the account never synced', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({ rows: [] }));
+  registerProgressTools(server, pool, { principal_kind: 'user', principal_id: 'u2' });
+  const { handler } = server.tools.get('get_my_learning_summary');
+  const result = await handler({});
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.hasBackup, false);
 });
 
 test('admin_dashboard aggregates users/content/backups counts', async () => {
