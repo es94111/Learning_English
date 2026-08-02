@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.28.1...learning-english-v0.28.2) (2026-08-02)
+
+
+### Bug Fixes
+
+* 移除學習內容 API 寫死的 500 筆上限，改為分頁抓取，並更新版號至 0.28.2 ([#86](https://github.com/es94111/Learning_English/issues/86)) ([2761404](https://github.com/es94111/Learning_English/commit/2761404acafbf27518dc36cbcd113b536039552c))
+
 ## [0.28.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.28.0...learning-english-v0.28.1) (2026-08-02)
 
 
