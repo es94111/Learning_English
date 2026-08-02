@@ -47,14 +47,19 @@ const CONTENT_SELECT = `
          updated_at
     FROM content_items`;
 
-export async function listPublishedContent(pool, { type = '' } = {}) {
+export async function listPublishedContent(
+  pool,
+  { type = '', limit = 500, offset = 0 } = {},
+) {
+  const safeLimit = Math.min(1000, Math.max(1, Number.parseInt(limit, 10) || 500));
+  const safeOffset = Math.max(0, Number.parseInt(offset, 10) || 0);
   const result = await pool.query(
     `${CONTENT_SELECT}
       WHERE status = 'published'
         AND ($1 = '' OR content_type = $1)
-      ORDER BY updated_at DESC
-      LIMIT 500`,
-    [CONTENT_TYPES.has(type) ? type : ''],
+      ORDER BY updated_at DESC, id DESC
+      LIMIT $2 OFFSET $3`,
+    [CONTENT_TYPES.has(type) ? type : '', safeLimit, safeOffset],
   );
   return result.rows;
 }
