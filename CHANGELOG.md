@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.28.2...learning-english-v0.29.0) (2026-08-02)
+
+
+### Features
+
+* 例句新增點擊單字單獨發音功能，並更新版號至 0.29.0 ([#88](https://github.com/es94111/Learning_English/issues/88)) ([85f1041](https://github.com/es94111/Learning_English/commit/85f1041d6ef886fd5760c80fb189d598d56a5200))
+
 ## [0.28.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.28.1...learning-english-v0.28.2) (2026-08-02)
 
 
