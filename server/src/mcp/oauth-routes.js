@@ -99,7 +99,7 @@ ${pageHead('正在導向...｜RecallLoop')}
 </html>`;
 }
 
-function consentPage({ clientName, scopes, hidden, error }) {
+function consentPage({ clientName, scopes, hidden, error, loginAs = 'user' }) {
   const scopeList = scopes
     .map((scope) => `<li>${escapeHtml(SCOPE_LABELS[scope] || scope)}</li>`)
     .join('');
@@ -107,6 +107,8 @@ function consentPage({ clientName, scopes, hidden, error }) {
     .map(([name, value]) => `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`)
     .join('\n          ');
   const safeClientName = escapeHtml(clientName);
+  const userChecked = loginAs === 'admin' ? '' : ' checked';
+  const adminChecked = loginAs === 'admin' ? ' checked' : '';
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -134,6 +136,17 @@ ${pageHead(`授權 ${clientName}｜RecallLoop`)}
         <ul class="trust-list stacked">${scopeList}</ul>
         <form method="post" action="/oauth/authorize">
           ${hiddenInputs}
+          <fieldset class="login-role-picker">
+            <legend>登入身分</legend>
+            <label class="role-option">
+              <input type="radio" name="login_as" value="user"${userChecked}>
+              <span>一般使用者（App 帳號，可讀取個人學習進度）</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="login_as" value="admin"${adminChecked}>
+              <span>網站管理員（管理內容與使用者帳號）</span>
+            </label>
+          </fieldset>
           <label>
             <span>Email</span>
             <input type="email" name="email" required autofocus autocomplete="username">
@@ -288,12 +301,23 @@ export function registerOAuthRoutes(
 
       const email = normalizeEmail(typeof body.email === 'string' ? body.email : '');
       const password = typeof body.password === 'string' ? body.password : '';
+      // The caller declares which identity they mean to authenticate as,
+      // rather than the server inferring it by trying admin credentials
+      // then falling back to a users-table lookup. A cascade like that is
+      // ambiguous — and unusable — whenever an admin's email/password
+      // happens to be identical to one of their own regular App accounts,
+      // since the admin branch would always win and the user branch would
+      // never even be attempted. Explicit selection also means an
+      // incorrect guess never silently escalates into the other identity.
+      const loginAs = body.login_as === 'admin' ? 'admin' : 'user';
 
       let principalKind = null;
       let principalId = null;
-      if (verifyAdminCredentials(config, email, password)) {
-        principalKind = 'admin';
-        principalId = config.admin.email;
+      if (loginAs === 'admin') {
+        if (verifyAdminCredentials(config, email, password)) {
+          principalKind = 'admin';
+          principalId = config.admin.email;
+        }
       } else {
         const user = await verifyUserCredentials(pool, email, password);
         if (user && user.status === 'active') {
@@ -303,12 +327,14 @@ export function registerOAuthRoutes(
       }
 
       if (!principalKind) {
+        const roleLabel = loginAs === 'admin' ? '管理員' : '使用者';
         return reply.type('text/html').send(
           consentPage({
             clientName: client.clientName,
             scopes: requestedScopes,
             hidden,
-            error: 'Email 或密碼不正確',
+            loginAs,
+            error: `${roleLabel} Email 或密碼不正確`,
           }),
         );
       }
@@ -322,6 +348,7 @@ export function registerOAuthRoutes(
             clientName: client.clientName,
             scopes: requestedScopes,
             hidden,
+            loginAs,
             error: '此帳號沒有足夠的權限授予所要求的範圍',
           }),
         );
