@@ -1,8 +1,8 @@
 {
-  "currentVersion": "0.28.0",
+  "currentVersion": "0.27.1",
   "releases": [
     {
-      "version": "0.28.0",
+      "version": "0.27.1",
       "date": "2026-08-02",
       "title": "AI 工具新增批次匯出入學習內容功能",
       "type": "new",
