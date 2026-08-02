@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.29.0",
+  "currentVersion": "0.30.0",
   "releases": [
+    {
+      "version": "0.30.0",
+      "date": "2026-08-02",
+      "title": "練習畫面例句單字也可點擊發音",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "練習作答時顯示的填空例句，現在同樣可以點擊任一個英文單字，讓系統單獨播放發音，方便在作答前就能確認單字唸法。" }
+      ]
+    },
     {
       "version": "0.29.0",
       "date": "2026-08-02",

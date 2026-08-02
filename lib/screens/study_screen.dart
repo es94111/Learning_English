@@ -291,6 +291,7 @@ class _QuestionBody extends StatelessWidget {
                   focusNode: focusNode,
                   enabled: canEdit,
                   onChanged: controller.updateAnswer,
+                  onWordTap: (word) => onSpeak(word, settings.playbackSpeed),
                 ),
                 ExerciseType.spelling => _TextExercise(
                   prompt: '${item.partOfSpeech}  ${item.translation}',
@@ -363,6 +364,7 @@ class _TextExercise extends StatelessWidget {
     required this.enabled,
     required this.onChanged,
     this.secondary,
+    this.onWordTap,
   });
 
   final String prompt;
@@ -372,21 +374,26 @@ class _TextExercise extends StatelessWidget {
   final FocusNode focusNode;
   final bool enabled;
   final ValueChanged<String> onChanged;
+  final Future<void> Function(String word)? onWordTap;
 
   @override
   Widget build(BuildContext context) {
+    const promptStyle = TextStyle(
+      color: AppTheme.ink,
+      fontSize: 21,
+      height: 1.45,
+      fontWeight: FontWeight.w700,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          prompt,
-          style: const TextStyle(
-            color: AppTheme.ink,
-            fontSize: 21,
-            height: 1.45,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        onWordTap == null
+            ? Text(prompt, style: promptStyle)
+            : TappableSentenceText(
+                text: prompt,
+                style: promptStyle,
+                onWordTap: onWordTap!,
+              ),
         if (secondary != null) ...[
           const SizedBox(height: 8),
           Text(secondary!, style: Theme.of(context).textTheme.bodyMedium),
