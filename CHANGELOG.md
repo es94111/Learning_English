@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.27.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.27.0...learning-english-v0.27.1) (2026-08-02)
+
+
+### Bug Fixes
+
+* MCP 更新內容時補上更多例句欄位，並新增批次匯出入工具並更新版號至 0.28.0 ([#79](https://github.com/es94111/Learning_English/issues/79)) ([1e57708](https://github.com/es94111/Learning_English/commit/1e57708b207a608b7c4b159629e51428f0981c0e))
+* 修正 changelog 版號為 0.27.1 以符合 release-please 實際發布版本 ([#81](https://github.com/es94111/Learning_English/issues/81)) ([a093702](https://github.com/es94111/Learning_English/commit/a09370299b56a4d4fd3d111053a36ed7509082c3))
+
 ## [0.27.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.26.0...learning-english-v0.27.0) (2026-08-02)
 
 
