@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.28.0...learning-english-v0.28.1) (2026-08-02)
+
+
+### Bug Fixes
+
+* MCP 授權頁新增登入身分選項，避免管理員與使用者密碼相同時永遠登入為管理員，更新版號至 0.28.1 ([#84](https://github.com/es94111/Learning_English/issues/84)) ([b663000](https://github.com/es94111/Learning_English/commit/b663000f6be25179107e5969da48a70475650e65))
+
 ## [0.28.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.27.1...learning-english-v0.28.0) (2026-08-02)
 
 
