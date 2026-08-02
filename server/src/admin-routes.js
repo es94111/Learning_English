@@ -10,12 +10,13 @@ import {
   secureEqual,
 } from './auth.js';
 import { computeContentTextHashes } from './content-audio-hash.js';
+import { listPublishedContent } from './dictionary-queries.js';
 import { verifyTurnstileToken } from './turnstile.js';
 
 const ADMIN_SESSION_SECONDS = 12 * 60 * 60;
-const CONTENT_TYPES = new Set(['word', 'grammar', 'sentence']);
-const CONTENT_STATUSES = new Set(['draft', 'published', 'archived']);
-const USER_STATUSES = new Set(['active', 'suspended']);
+export const CONTENT_TYPES = new Set(['word', 'grammar', 'sentence']);
+export const CONTENT_STATUSES = new Set(['draft', 'published', 'archived']);
+export const USER_STATUSES = new Set(['active', 'suspended']);
 const CONTENT_AUDIO_STATUSES = new Set(['ready', 'missing']);
 
 export async function authenticateAdmin(pool, request, config) {
@@ -44,13 +45,20 @@ export async function authenticateAdmin(pool, request, config) {
   return { kind: 'session', email: session.email, sessionId: session.id };
 }
 
-function cleanString(value, maxLength, fallback = '') {
+export function verifyAdminCredentials(config, email, password) {
+  return (
+    secureEqual(email, config.admin.email) &&
+    secureEqual(password, config.admin.password)
+  );
+}
+
+export function cleanString(value, maxLength, fallback = '') {
   return typeof value === 'string'
     ? value.trim().slice(0, maxLength)
     : fallback;
 }
 
-function cleanIdList(value, max = MAX_BATCH_IDS) {
+export function cleanIdList(value, max = MAX_BATCH_IDS) {
   if (!Array.isArray(value)) return [];
   return [
     ...new Set(
@@ -74,7 +82,7 @@ function exampleList(value, max = MAX_ADDITIONAL_EXAMPLES) {
     .slice(0, max);
 }
 
-function contentInput(body = {}) {
+export function contentInput(body = {}) {
   const tags = Array.isArray(body.tags)
     ? body.tags
         .filter((tag) => typeof tag === 'string')
@@ -110,7 +118,7 @@ function contentInput(body = {}) {
   };
 }
 
-function validateContent(input) {
+export function validateContent(input) {
   if (!CONTENT_TYPES.has(input.contentType)) return '內容類型不正確';
   if (!input.title || !input.english) return '標題與英文內容為必填';
   if (!CONTENT_STATUSES.has(input.status)) return '內容狀態不正確';
@@ -121,7 +129,7 @@ function audioSource(provider, voice, model) {
   return provider ? { provider, voice, model } : null;
 }
 
-function publicContent(row) {
+export function publicContent(row) {
   return {
     id: row.id,
     contentType: row.content_type,
@@ -218,7 +226,7 @@ const CONTENT_PAGE_SIZE_DEFAULT = 50;
 const CONTENT_PAGE_SIZE_MAX = 200;
 const CONTENT_EXPORT_PAGE_SIZE = 5000;
 
-async function insertContentRow(pool, input) {
+export async function insertContentRow(pool, input) {
   const { englishTextHash, exampleTextHash } = computeContentTextHashes(input);
   const result = await pool.query(
     `INSERT INTO content_items (
@@ -258,7 +266,7 @@ async function insertContentRow(pool, input) {
   return result.rows[0];
 }
 
-async function updateContentRow(pool, id, input) {
+export async function updateContentRow(pool, id, input) {
   const { englishTextHash, exampleTextHash } = computeContentTextHashes(input);
   const result = await pool.query(
     `UPDATE content_items
@@ -303,6 +311,154 @@ function exportableContent(row) {
   const { id, createdAt, updatedAt, englishAudio, exampleAudio, ...rest } =
     publicContent(row);
   return rest;
+}
+
+export async function getAdminDashboard(pool) {
+  const [users, content, backups] = await Promise.all([
+    pool.query(
+      `SELECT count(*)::int AS total,
+              count(*) FILTER (WHERE status = 'active')::int AS active,
+              count(*) FILTER (
+                WHERE created_at >= now() - interval '30 days'
+              )::int AS new_30_days
+         FROM users`,
+    ),
+    pool.query(
+      `SELECT count(*)::int AS total,
+              count(*) FILTER (WHERE status = 'published')::int AS published,
+              count(*) FILTER (WHERE status = 'draft')::int AS draft
+         FROM content_items`,
+    ),
+    pool.query(
+      `SELECT count(*)::int AS total,
+              coalesce(sum(size_bytes), 0)::bigint AS bytes
+         FROM user_backups`,
+    ),
+  ]);
+  return {
+    users: users.rows[0],
+    content: content.rows[0],
+    backups: backups.rows[0],
+  };
+}
+
+export async function listAdminUsers(pool, { q = '', status = '' } = {}) {
+  const result = await pool.query(
+    `SELECT u.id, u.email, u.display_name, u.status, u.created_at,
+            u.updated_at, u.last_login_at,
+            b.revision AS backup_revision,
+            b.size_bytes AS backup_size_bytes,
+            b.server_updated_at AS backup_updated_at
+       FROM users u
+       LEFT JOIN user_backups b ON b.user_id = u.id
+      WHERE ($1 = '' OR u.email ILIKE $1 OR u.display_name ILIKE $1)
+        AND ($2 = '' OR u.status = $2)
+      ORDER BY u.created_at DESC
+      LIMIT 200`,
+    [q ? `%${q}%` : '', USER_STATUSES.has(status) ? status : ''],
+  );
+  return {
+    users: result.rows.map((row) => ({
+      id: row.id,
+      email: row.email,
+      displayName: row.display_name,
+      status: row.status,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      lastLoginAt: row.last_login_at,
+      backup: row.backup_revision
+        ? {
+            revision: row.backup_revision,
+            sizeBytes: row.backup_size_bytes,
+            updatedAt: row.backup_updated_at,
+          }
+        : null,
+    })),
+  };
+}
+
+export async function setUserStatus(pool, { ids, status }) {
+  if (!ids.length) {
+    return { error: 'invalid_ids', message: '請至少選擇一位使用者' };
+  }
+  if (!USER_STATUSES.has(status)) {
+    return { error: 'invalid_status', message: '使用者狀態不正確' };
+  }
+  const result = await pool.query(
+    `UPDATE users SET status = $1, updated_at = now()
+      WHERE id = ANY($2::text[])
+      RETURNING id`,
+    [status, ids],
+  );
+  const updatedIds = result.rows.map((row) => row.id);
+  if (status === 'suspended' && updatedIds.length) {
+    await pool.query(`DELETE FROM user_sessions WHERE user_id = ANY($1::text[])`, [
+      updatedIds,
+    ]);
+  }
+  return { updated: result.rowCount, ids: updatedIds };
+}
+
+export async function listAdminContent(
+  pool,
+  { q = '', type = '', status = '', audio = '', page = 1, pageSize = CONTENT_PAGE_SIZE_DEFAULT } = {},
+) {
+  const safePageSize = Math.min(CONTENT_PAGE_SIZE_MAX, Math.max(1, pageSize || CONTENT_PAGE_SIZE_DEFAULT));
+  const whereParams = [
+    q ? `%${q}%` : '',
+    CONTENT_TYPES.has(type) ? type : '',
+    CONTENT_STATUSES.has(status) ? status : '',
+    CONTENT_AUDIO_STATUSES.has(audio) ? audio : '',
+  ];
+  const countResult = await pool.query(
+    `SELECT count(*)::int AS total
+       FROM content_items ci
+       ${CONTENT_AUDIO_JOIN}
+       ${CONTENT_AUDIO_WHERE}`,
+    whereParams,
+  );
+  const total = countResult.rows[0].total;
+  const totalPages = Math.max(1, Math.ceil(total / safePageSize));
+  const safePage = Math.min(Math.max(1, page || 1), totalPages);
+  const offset = (safePage - 1) * safePageSize;
+  const result = await pool.query(
+    `${CONTENT_SELECT_WITH_AUDIO}
+      ${CONTENT_AUDIO_WHERE}
+      ORDER BY ci.updated_at DESC
+      LIMIT $5 OFFSET $6`,
+    [...whereParams, safePageSize, offset],
+  );
+  return {
+    items: result.rows.map(publicContent),
+    page: safePage,
+    pageSize: safePageSize,
+    total,
+    totalPages,
+  };
+}
+
+export async function setContentStatus(pool, { ids, status }) {
+  if (!ids.length) {
+    return { error: 'invalid_ids', message: '請至少選擇一筆內容' };
+  }
+  if (!CONTENT_STATUSES.has(status)) {
+    return { error: 'invalid_status', message: '內容狀態不正確' };
+  }
+  const result = await pool.query(
+    `UPDATE content_items SET status = $1, updated_at = now()
+      WHERE id = ANY($2::text[])
+      RETURNING id`,
+    [status, ids],
+  );
+  return { updated: result.rowCount, ids: result.rows.map((row) => row.id) };
+}
+
+export async function deleteContentById(pool, id) {
+  const result = await pool.query(
+    `DELETE FROM content_items WHERE id = $1 RETURNING id`,
+    [id],
+  );
+  return result.rows[0] ?? null;
 }
 
 export function registerAdminRoutes(
@@ -359,10 +515,7 @@ export function registerAdminRoutes(
       const email = normalizeEmail(request.body?.email);
       const password =
         typeof request.body?.password === 'string' ? request.body.password : '';
-      if (
-        !secureEqual(email, config.admin.email) ||
-        !secureEqual(password, config.admin.password)
-      ) {
+      if (!verifyAdminCredentials(config, email, password)) {
         return reply.code(401).send({
           error: 'invalid_credentials',
           message: '管理員 Email 或密碼不正確',
@@ -404,34 +557,7 @@ export function registerAdminRoutes(
     admin: { email: request.adminAuth.email },
   }));
 
-  app.get('/v1/admin/dashboard', async () => {
-    const [users, content, backups] = await Promise.all([
-      pool.query(
-        `SELECT count(*)::int AS total,
-                count(*) FILTER (WHERE status = 'active')::int AS active,
-                count(*) FILTER (
-                  WHERE created_at >= now() - interval '30 days'
-                )::int AS new_30_days
-           FROM users`,
-      ),
-      pool.query(
-        `SELECT count(*)::int AS total,
-                count(*) FILTER (WHERE status = 'published')::int AS published,
-                count(*) FILTER (WHERE status = 'draft')::int AS draft
-           FROM content_items`,
-      ),
-      pool.query(
-        `SELECT count(*)::int AS total,
-                coalesce(sum(size_bytes), 0)::bigint AS bytes
-           FROM user_backups`,
-      ),
-    ]);
-    return {
-      users: users.rows[0],
-      content: content.rows[0],
-      backups: backups.rows[0],
-    };
-  });
+  app.get('/v1/admin/dashboard', async () => getAdminDashboard(pool));
 
   app.get('/v1/admin/settings', async () => {
     const result = await pool.query(
@@ -476,68 +602,17 @@ export function registerAdminRoutes(
   app.get('/v1/admin/users', async (request) => {
     const q = cleanString(request.query?.q, 120);
     const status = cleanString(request.query?.status, 20);
-    const result = await pool.query(
-      `SELECT u.id, u.email, u.display_name, u.status, u.created_at,
-              u.updated_at, u.last_login_at,
-              b.revision AS backup_revision,
-              b.size_bytes AS backup_size_bytes,
-              b.server_updated_at AS backup_updated_at
-         FROM users u
-         LEFT JOIN user_backups b ON b.user_id = u.id
-        WHERE ($1 = '' OR u.email ILIKE $1 OR u.display_name ILIKE $1)
-          AND ($2 = '' OR u.status = $2)
-        ORDER BY u.created_at DESC
-        LIMIT 200`,
-      [q ? `%${q}%` : '', USER_STATUSES.has(status) ? status : ''],
-    );
-    return {
-      users: result.rows.map((row) => ({
-        id: row.id,
-        email: row.email,
-        displayName: row.display_name,
-        status: row.status,
-        createdAt: row.created_at,
-        updatedAt: row.updated_at,
-        lastLoginAt: row.last_login_at,
-        backup: row.backup_revision
-          ? {
-              revision: row.backup_revision,
-              sizeBytes: row.backup_size_bytes,
-              updatedAt: row.backup_updated_at,
-            }
-          : null,
-      })),
-    };
+    return listAdminUsers(pool, { q, status });
   });
 
   app.patch('/v1/admin/users/status', async (request, reply) => {
     const ids = cleanIdList(request.body?.ids);
     const status = cleanString(request.body?.status, 20);
-    if (!ids.length) {
-      return reply.code(400).send({
-        error: 'invalid_ids',
-        message: '請至少選擇一位使用者',
-      });
+    const result = await setUserStatus(pool, { ids, status });
+    if (result.error) {
+      return reply.code(400).send(result);
     }
-    if (!USER_STATUSES.has(status)) {
-      return reply.code(400).send({
-        error: 'invalid_status',
-        message: '使用者狀態不正確',
-      });
-    }
-    const result = await pool.query(
-      `UPDATE users SET status = $1, updated_at = now()
-        WHERE id = ANY($2::text[])
-        RETURNING id`,
-      [status, ids],
-    );
-    const updatedIds = result.rows.map((row) => row.id);
-    if (status === 'suspended' && updatedIds.length) {
-      await pool.query(`DELETE FROM user_sessions WHERE user_id = ANY($1::text[])`, [
-        updatedIds,
-      ]);
-    }
-    return { updated: result.rowCount, ids: updatedIds };
+    return result;
   });
 
   app.patch('/v1/admin/users/:id', async (request, reply) => {
@@ -598,61 +673,17 @@ export function registerAdminRoutes(
         Number.parseInt(request.query?.pageSize, 10) || CONTENT_PAGE_SIZE_DEFAULT,
       ),
     );
-    const whereParams = [
-      q ? `%${q}%` : '',
-      CONTENT_TYPES.has(type) ? type : '',
-      CONTENT_STATUSES.has(status) ? status : '',
-      CONTENT_AUDIO_STATUSES.has(audio) ? audio : '',
-    ];
-    const countResult = await pool.query(
-      `SELECT count(*)::int AS total
-         FROM content_items ci
-         ${CONTENT_AUDIO_JOIN}
-         ${CONTENT_AUDIO_WHERE}`,
-      whereParams,
-    );
-    const total = countResult.rows[0].total;
-    const totalPages = Math.max(1, Math.ceil(total / pageSize));
-    const safePage = Math.min(page, totalPages);
-    const offset = (safePage - 1) * pageSize;
-    const result = await pool.query(
-      `${CONTENT_SELECT_WITH_AUDIO}
-        ${CONTENT_AUDIO_WHERE}
-        ORDER BY ci.updated_at DESC
-        LIMIT $5 OFFSET $6`,
-      [...whereParams, pageSize, offset],
-    );
-    return {
-      items: result.rows.map(publicContent),
-      page: safePage,
-      pageSize,
-      total,
-      totalPages,
-    };
+    return listAdminContent(pool, { q, type, status, audio, page, pageSize });
   });
 
   app.patch('/v1/admin/content/status', async (request, reply) => {
     const ids = cleanIdList(request.body?.ids);
     const status = cleanString(request.body?.status, 20);
-    if (!ids.length) {
-      return reply.code(400).send({
-        error: 'invalid_ids',
-        message: '請至少選擇一筆內容',
-      });
+    const result = await setContentStatus(pool, { ids, status });
+    if (result.error) {
+      return reply.code(400).send(result);
     }
-    if (!CONTENT_STATUSES.has(status)) {
-      return reply.code(400).send({
-        error: 'invalid_status',
-        message: '內容狀態不正確',
-      });
-    }
-    const result = await pool.query(
-      `UPDATE content_items SET status = $1, updated_at = now()
-        WHERE id = ANY($2::text[])
-        RETURNING id`,
-      [status, ids],
-    );
-    return { updated: result.rowCount, ids: result.rows.map((row) => row.id) };
+    return result;
   });
 
   // 依目前搜尋/篩選條件一次更新所有符合內容的狀態（不受 500 筆 id 上限與分頁影響）。
@@ -826,11 +857,8 @@ export function registerAdminRoutes(
   });
 
   app.delete('/v1/admin/content/:id', async (request, reply) => {
-    const result = await pool.query(
-      `DELETE FROM content_items WHERE id = $1 RETURNING id`,
-      [request.params.id],
-    );
-    if (!result.rows[0]) {
+    const deleted = await deleteContentById(pool, request.params.id);
+    if (!deleted) {
       return reply.code(404).send({ error: 'not_found' });
     }
     return reply.code(204).send();
@@ -860,14 +888,7 @@ export function registerAdminRoutes(
 
   app.get('/v1/content', { preHandler: requireLogin }, async (request) => {
     const type = cleanString(request.query?.type, 20);
-    const result = await pool.query(
-      `${CONTENT_SELECT}
-        WHERE status = 'published'
-          AND ($1 = '' OR content_type = $1)
-        ORDER BY updated_at DESC
-        LIMIT 500`,
-      [CONTENT_TYPES.has(type) ? type : ''],
-    );
-    return { items: result.rows.map(publicContent) };
+    const rows = await listPublishedContent(pool, { type });
+    return { items: rows.map(publicContent) };
   });
 }

@@ -48,6 +48,20 @@ async function issueUserSession(pool, userId) {
   return token;
 }
 
+export async function verifyUserCredentials(pool, email, password) {
+  const result = await pool.query(
+    `SELECT id, email, display_name, password_hash, status, created_at,
+            last_login_at
+       FROM users WHERE email = $1 LIMIT 1`,
+    [normalizeEmail(email)],
+  );
+  const user = result.rows[0];
+  if (!user || !(await verifyPassword(password, user.password_hash))) {
+    return null;
+  }
+  return user;
+}
+
 export async function authenticateUser(pool, request) {
   const token = bearerToken(request);
   if (!token) return null;
@@ -147,17 +161,10 @@ export function registerAccountRoutes(app, { pool }) {
           message: '系統目前暫停登入，請稍後再試',
         });
       }
-      const email = normalizeEmail(request.body?.email);
       const password =
         typeof request.body?.password === 'string' ? request.body.password : '';
-      const result = await pool.query(
-        `SELECT id, email, display_name, password_hash, status, created_at,
-                last_login_at
-           FROM users WHERE email = $1 LIMIT 1`,
-        [email],
-      );
-      const user = result.rows[0];
-      if (!user || !(await verifyPassword(password, user.password_hash))) {
+      const user = await verifyUserCredentials(pool, request.body?.email, password);
+      if (!user) {
         return reply.code(401).send({
           error: 'invalid_credentials',
           message: 'Email 或密碼不正確',
