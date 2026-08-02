@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.29.0...learning-english-v0.30.0) (2026-08-02)
+
+
+### Features
+
+* 練習畫面的填空例句新增點擊單字單獨發音，並更新版號至 0.30.0 ([#90](https://github.com/es94111/Learning_English/issues/90)) ([bfa4db5](https://github.com/es94111/Learning_English/commit/bfa4db5eafc1f2cdfe28506760ca37c19db1b295))
+
 ## [0.29.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.28.2...learning-english-v0.29.0) (2026-08-02)
 
 
