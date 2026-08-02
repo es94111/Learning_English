@@ -24,6 +24,7 @@ import {
   searchDictionaryEntries,
   SOURCES,
 } from '../dictionary-queries.js';
+import { getUserLearningSummary } from '../learning-progress.js';
 
 function jsonResult(data) {
   return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] };
@@ -303,5 +304,31 @@ export function registerAdminTools(server, pool) {
       inputSchema: {},
     },
     async () => jsonResult(await getAdminDashboard(pool)),
+  );
+}
+
+export function registerProgressTools(server, pool, grant) {
+  server.registerTool(
+    'get_my_learning_summary',
+    {
+      title: '（個人）取得我的學習進度摘要',
+      description:
+        '取得目前登入帳號的學習進度摘要，包含待複習項目、常錯項目、正確率與每日練習量，可用來分析學習狀況並提供讀書建議。資料來源為 App 最後一次同步到伺服器的備份；若帳號從未同步過會回傳 hasBackup=false。',
+      inputSchema: {
+        dueLimit: z.number().int().min(1).max(100).optional().describe('回傳的待複習項目上限，預設 20'),
+        mistakeLimit: z.number().int().min(1).max(100).optional().describe('回傳的常錯項目上限，預設 20'),
+      },
+    },
+    async ({ dueLimit, mistakeLimit }) => {
+      if (grant.principal_kind !== 'user') {
+        return errorResult('此工具僅供一般使用者帳號查詢自己的學習紀錄，管理員帳號沒有個人學習資料。');
+      }
+      return jsonResult(
+        await getUserLearningSummary(pool, grant.principal_id, {
+          dueLimit: dueLimit ?? 20,
+          mistakeLimit: mistakeLimit ?? 20,
+        }),
+      );
+    },
   );
 }

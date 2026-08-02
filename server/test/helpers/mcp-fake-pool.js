@@ -1,9 +1,11 @@
 // A small stateful in-memory stand-in for Postgres covering exactly the
-// statements server/src/mcp/{store,oauth-routes}.js and account-routes.js's
+// statements server/src/mcp/{store,oauth-routes,tools}.js,
+// server/src/learning-progress.js, and account-routes.js's
 // verifyUserCredentials issue, keyed on the same SQL substrings this repo's
 // other tests already match on (see server/test/app.test.js).
 export function createFakeMcpPool() {
   const users = new Map();
+  const userBackups = new Map();
   const mcpClients = new Map();
   const mcpCodes = new Map();
   const mcpAccessTokens = new Map();
@@ -13,6 +15,11 @@ export function createFakeMcpPool() {
     if (sql.includes('FROM users WHERE email')) {
       const [email] = values;
       const row = [...users.values()].find((u) => u.email === email);
+      return { rows: row ? [row] : [] };
+    }
+    if (sql.includes('FROM user_backups WHERE user_id')) {
+      const [userId] = values;
+      const row = userBackups.get(userId);
       return { rows: row ? [row] : [] };
     }
     if (sql.includes('SELECT client_id, client_name, redirect_uris, fetched_at')) {
@@ -105,5 +112,5 @@ export function createFakeMcpPool() {
     return { rows: [], rowCount: 0 };
   }
 
-  return { query, users };
+  return { query, users, userBackups };
 }

@@ -268,6 +268,55 @@ test('grants only content:read to a regular user login even when content:admin i
   await app.close();
 });
 
+test('grants progress:read to a regular user login but never to an admin login', async () => {
+  const fixture = fixtures();
+  await seedUser(fixture.pool, { email: 'reader@example.com', password: 'reader-password-123' });
+  const app = await buildTestApp(fixture);
+
+  async function authorizeAndExchange({ email, password }) {
+    const { verifier, challenge } = createPkcePair();
+    const postResponse = await app.inject({
+      method: 'POST',
+      url: '/oauth/authorize',
+      payload: {
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        resource: RESOURCE,
+        code_challenge: challenge,
+        code_challenge_method: 'S256',
+        scope: 'content:read content:admin progress:read',
+        email,
+        password,
+      },
+    });
+    const [, redirectTarget] = /content="0;url=([^"]+)"/.exec(postResponse.body);
+    const code = new URL(redirectTarget.replace(/&amp;/g, '&')).searchParams.get('code');
+    const tokenResponse = await app.inject({
+      method: 'POST',
+      url: '/oauth/token',
+      payload: {
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: REDIRECT_URI,
+        resource: RESOURCE,
+        code_verifier: verifier,
+      },
+    });
+    return tokenResponse.json().scope;
+  }
+
+  const userScope = await authorizeAndExchange({ email: 'reader@example.com', password: 'reader-password-123' });
+  assert.equal(userScope, 'content:read progress:read');
+
+  const adminScope = await authorizeAndExchange({
+    email: fixture.config.admin.email,
+    password: fixture.config.admin.password,
+  });
+  assert.equal(adminScope, 'content:read content:admin');
+
+  await app.close();
+});
+
 test('rejects the wrong PKCE code_verifier at the token endpoint', async () => {
   const fixture = fixtures();
   const { challenge } = createPkcePair();

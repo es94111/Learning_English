@@ -12,14 +12,16 @@ import {
   rotateRefreshToken,
 } from './store.js';
 
-const ALL_SCOPES = ['content:read', 'content:admin'];
+const ALL_SCOPES = ['content:read', 'content:admin', 'progress:read'];
 const SCOPE_LABELS = {
   'content:read': '查詢字典與已發布的學習內容',
   'content:admin': '管理學習內容與使用者帳號（含刪除等破壞性操作）',
+  'progress:read': '讀取你自己的學習紀錄與進度，供 AI 分析並提供讀書建議',
 };
 
 function scopesForPrincipal(kind) {
-  return kind === 'admin' ? ['content:read', 'content:admin'] : ['content:read'];
+  if (kind === 'admin') return ['content:read', 'content:admin'];
+  return ['content:read', 'progress:read'];
 }
 
 function issuerUrl(config) {
@@ -36,9 +38,37 @@ function escapeHtml(value) {
   ));
 }
 
+// Shared <head> for the three OAuth-flow pages below, reusing the same
+// site.css tokens/components as the admin login screen (server/public/
+// admin.html) so an external MCP client's login/consent flow still feels
+// like part of RecallLoop rather than an unstyled interstitial.
+function pageHead(title) {
+  return `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#173b34">
+<title>${escapeHtml(title)}</title>
+<link rel="icon" href="/assets/app-icon.png">
+<link rel="stylesheet" href="/assets/site.css">`;
+}
+
 function errorPage(message) {
-  return `<!doctype html><html><head><meta charset="utf-8"><title>授權錯誤</title></head>
-<body><h1>無法完成授權</h1><p>${escapeHtml(message)}</p></body></html>`;
+  return `<!doctype html>
+<html lang="zh-Hant">
+<head>
+${pageHead('授權錯誤｜RecallLoop')}
+</head>
+<body class="admin-page">
+  <main class="auth-shell">
+    <div class="auth-card">
+      <img src="/assets/app-icon.png" alt="" width="48" height="48">
+      <h1>無法完成授權</h1>
+      <p>${escapeHtml(message)}</p>
+      <a class="back-link" href="/">← 回 RecallLoop 首頁</a>
+    </div>
+  </main>
+</body>
+</html>`;
 }
 
 // A 200 response whose *document* performs the cross-origin navigation
@@ -51,9 +81,22 @@ function errorPage(message) {
 // unrestricted navigation.
 function redirectPage(url) {
   const escaped = escapeHtml(url);
-  return `<!doctype html><html><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=${escaped}"><title>正在導向...</title></head>
-<body><p>正在導向回應用程式，如果沒有自動跳轉，請點擊<a href="${escaped}">繼續</a>。</p></body></html>`;
+  return `<!doctype html>
+<html lang="zh-Hant">
+<head>
+${pageHead('正在導向...｜RecallLoop')}
+<meta http-equiv="refresh" content="0;url=${escaped}">
+</head>
+<body class="admin-page">
+  <main class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-spinner" aria-hidden="true"></div>
+      <h1>正在導向回應用程式</h1>
+      <p>如果沒有自動跳轉，請點擊<a href="${escaped}">繼續</a>。</p>
+    </div>
+  </main>
+</body>
+</html>`;
 }
 
 function consentPage({ clientName, scopes, hidden, error }) {
@@ -62,20 +105,52 @@ function consentPage({ clientName, scopes, hidden, error }) {
     .join('');
   const hiddenInputs = Object.entries(hidden)
     .map(([name, value]) => `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`)
-    .join('\n    ');
-  return `<!doctype html><html><head><meta charset="utf-8"><title>授權 ${escapeHtml(clientName)}</title></head>
-<body>
-  <h1>${escapeHtml(clientName)} 要求存取你的 RecallLoop 帳號</h1>
-  <p>此應用程式將取得以下權限：</p>
-  <ul>${scopeList}</ul>
-  ${error ? `<p style="color:#b00020">${escapeHtml(error)}</p>` : ''}
-  <form method="post" action="/oauth/authorize">
-    ${hiddenInputs}
-    <label>Email<br><input type="email" name="email" required autofocus></label><br>
-    <label>密碼<br><input type="password" name="password" required></label><br>
-    <button type="submit">登入並授權</button>
-  </form>
-</body></html>`;
+    .join('\n          ');
+  const safeClientName = escapeHtml(clientName);
+  return `<!doctype html>
+<html lang="zh-Hant">
+<head>
+${pageHead(`授權 ${clientName}｜RecallLoop`)}
+</head>
+<body class="admin-page">
+  <main class="login-shell">
+    <section class="login-brand">
+      <a class="brand brand-light" href="/">
+        <img src="/assets/app-icon.png" alt="" width="52" height="52">
+        <span>RecallLoop</span>
+      </a>
+      <div>
+        <p class="eyebrow">MCP AUTHORIZATION</p>
+        <h1>把學習紀錄交給<br>值得信任的助手。</h1>
+        <p>只有你在下方同意的權限範圍會被授予，隨時可以撤銷。</p>
+      </div>
+      <p class="login-footnote">存取權杖將於 1 小時後過期，重新整理頁面即可再次授權。</p>
+    </section>
+    <section class="login-panel">
+      <div class="login-form">
+        <p class="eyebrow">AUTHORIZE ACCESS</p>
+        <h2>${safeClientName}</h2>
+        <p>要求存取你的 RecallLoop 帳號，登入以授權下列權限：</p>
+        <ul class="trust-list stacked">${scopeList}</ul>
+        <form method="post" action="/oauth/authorize">
+          ${hiddenInputs}
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required autofocus autocomplete="username">
+          </label>
+          <label>
+            <span>密碼</span>
+            <input type="password" name="password" required autocomplete="current-password">
+          </label>
+          <p class="form-message error-message" role="alert">${error ? escapeHtml(error) : ''}</p>
+          <button class="button button-primary button-wide" type="submit">登入並授權</button>
+        </form>
+        <a class="back-link" href="/">← 取消，回 RecallLoop 首頁</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>`;
 }
 
 function parseScopes(value) {

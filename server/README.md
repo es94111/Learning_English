@@ -327,7 +327,7 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 不支援已淘汰的 Dynamic Client Registration。登入畫面沿用既有的兩種帳號：
 
 - 用管理員 Email/密碼登入 → 取得 `content:read` 與 `content:admin` 兩個 scope。
-- 用一般使用者 Email/密碼登入 → 只能取得 `content:read`。
+- 用一般使用者 Email/密碼登入 → 取得 `content:read` 與 `progress:read` 兩個 scope。
 
 | Method | Path | 用途 |
 |---|---|---|
@@ -351,6 +351,11 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
   `admin_update_content`、`admin_export_content`、`admin_import_content`、
   `admin_set_content_status`、`admin_delete_content`（不可復原）、
   `admin_list_users`、`admin_set_user_status`、`admin_dashboard`。
+- `progress:read`：`get_my_learning_summary`——回傳目前登入使用者自己的學習
+  進度摘要（待複習項目、常錯項目、正確率、每日練習量），資料來源是該帳號
+  最後一次同步到伺服器的 App 備份（`/v1/sync`），未同步過則回傳
+  `hasBackup: false`。只有一般使用者登入才會拿到這個 scope，管理員沒有個人
+  學習資料。
 
 一個 access token 只會拿到它 scope 允許的工具，`tools/list` 不會列出沒有權限的工具。
 

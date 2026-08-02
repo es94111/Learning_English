@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 
 import { verifyAccessToken } from './store.js';
-import { registerAdminTools, registerReadTools } from './tools.js';
+import { registerAdminTools, registerProgressTools, registerReadTools } from './tools.js';
 
 function bearerToken(request) {
   const header = request.headers.authorization;
@@ -36,6 +36,7 @@ export function registerMcpRoutes(app, { config, pool }) {
     });
     if (scopes.includes('content:read')) registerReadTools(server, pool);
     if (scopes.includes('content:admin')) registerAdminTools(server, pool);
+    if (scopes.includes('progress:read')) registerProgressTools(server, pool, grant);
 
     // Stateless: a fresh McpServer + transport per request. This scales
     // horizontally without a shared session store, and means a read-scoped
