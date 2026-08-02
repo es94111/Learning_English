@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.25.1...learning-english-v0.26.0) (2026-08-02)
+
+
+### Features
+
+* 新增遠端 MCP OAuth 2.1 授權伺服器，讓 AI 工具可查詢或管理學習內容並更新版號至 0.26.0 ([#75](https://github.com/es94111/Learning_English/issues/75)) ([ca41f4f](https://github.com/es94111/Learning_English/commit/ca41f4fef7bafa25e8ab79332e4f7e95872a2ea6))
+
 ## [0.25.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.25.0...learning-english-v0.25.1) (2026-08-01)
 
 
