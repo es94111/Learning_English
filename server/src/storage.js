@@ -1,5 +1,6 @@
 import {
   CreateBucketCommand,
+  DeleteObjectCommand,
   GetObjectCommand,
   HeadBucketCommand,
   PutObjectCommand,
@@ -67,6 +68,12 @@ export function createStorage(config) {
     async get(key) {
       return client.send(
         new GetObjectCommand({ Bucket: config.bucket, Key: key }),
+      );
+    },
+
+    async delete(key) {
+      await client.send(
+        new DeleteObjectCommand({ Bucket: config.bucket, Key: key }),
       );
     },
 

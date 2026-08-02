@@ -782,12 +782,14 @@ const ttsFields = {
     textId: 'content-english',
     statusId: 'tts-status-english',
     buttonId: 'tts-generate-english',
+    deleteId: 'tts-delete-english',
     audioId: 'tts-audio-english',
   },
   example: {
     textId: 'content-example',
     statusId: 'tts-status-example',
     buttonId: 'tts-generate-example',
+    deleteId: 'tts-delete-example',
     audioId: 'tts-audio-example',
   },
 };
@@ -802,12 +804,13 @@ async function fetchTtsAsset(text) {
   return response.json();
 }
 
-async function refreshTtsStatusFor(text, statusEl, audioEl) {
+async function refreshTtsStatusFor(text, statusEl, audioEl, deleteButton) {
   if (!text) {
     statusEl.textContent = '—';
     statusEl.className = 'tts-status';
     audioEl.hidden = true;
     audioEl.removeAttribute('src');
+    if (deleteButton) deleteButton.disabled = true;
     return;
   }
   statusEl.textContent = '檢查中…';
@@ -819,20 +822,23 @@ async function refreshTtsStatusFor(text, statusEl, audioEl) {
       statusEl.className = 'tts-status tts-ready';
       audioEl.src = asset.url;
       audioEl.hidden = false;
+      if (deleteButton) deleteButton.disabled = false;
     } else {
       statusEl.textContent = '尚未產生語音';
       statusEl.className = 'tts-status tts-missing';
       audioEl.hidden = true;
       audioEl.removeAttribute('src');
+      if (deleteButton) deleteButton.disabled = true;
     }
   } catch {
     statusEl.textContent = '查詢失敗';
     statusEl.className = 'tts-status tts-failed';
     audioEl.hidden = true;
+    if (deleteButton) deleteButton.disabled = true;
   }
 }
 
-async function generateTtsFor(text, { statusEl, audioEl, button }) {
+async function generateTtsFor(text, { statusEl, audioEl, button, deleteButton }) {
   if (!text) {
     setMessage('請先輸入文字內容才能產生語音', true);
     return;
@@ -854,6 +860,7 @@ async function generateTtsFor(text, { statusEl, audioEl, button }) {
     statusEl.className = 'tts-status tts-ready';
     audioEl.src = data.url;
     audioEl.hidden = false;
+    if (deleteButton) deleteButton.disabled = false;
     setMessage(data.generated ? '語音已產生完成' : '語音先前已產生，可直接播放確認');
   } catch (error) {
     statusEl.textContent = '產生失敗';
@@ -864,10 +871,42 @@ async function generateTtsFor(text, { statusEl, audioEl, button }) {
   }
 }
 
+async function deleteTtsFor(text, { statusEl, audioEl, deleteButton }) {
+  if (!text) {
+    setMessage('請先輸入文字內容', true);
+    return;
+  }
+  if (!window.confirm('確定要刪除這段已產生的語音嗎？刪除後需要重新產生。')) return;
+  deleteButton.disabled = true;
+  try {
+    await api(`/v1/admin/audio?${new URLSearchParams({ text })}`, {
+      method: 'DELETE',
+    });
+    statusEl.textContent = '尚未產生語音';
+    statusEl.className = 'tts-status tts-missing';
+    audioEl.hidden = true;
+    audioEl.removeAttribute('src');
+    setMessage('語音已刪除');
+  } catch (error) {
+    if (error.status === 404) {
+      setMessage('這段文字尚未產生語音，不需刪除', true);
+      await refreshTtsStatusFor(text, statusEl, audioEl, deleteButton);
+    } else {
+      deleteButton.disabled = false;
+      setMessage(error.message, true);
+    }
+  }
+}
+
 async function refreshTtsStatus(key) {
   const field = ttsFields[key];
   const text = element(field.textId).value.trim();
-  await refreshTtsStatusFor(text, element(field.statusId), element(field.audioId));
+  await refreshTtsStatusFor(
+    text,
+    element(field.statusId),
+    element(field.audioId),
+    element(field.deleteId),
+  );
 }
 
 async function generateTts(key) {
@@ -877,6 +916,17 @@ async function generateTts(key) {
     statusEl: element(field.statusId),
     audioEl: element(field.audioId),
     button: element(field.buttonId),
+    deleteButton: element(field.deleteId),
+  });
+}
+
+async function deleteTts(key) {
+  const field = ttsFields[key];
+  const text = element(field.textId).value.trim();
+  await deleteTtsFor(text, {
+    statusEl: element(field.statusId),
+    audioEl: element(field.audioId),
+    deleteButton: element(field.deleteId),
   });
 }
 
@@ -894,6 +944,7 @@ async function refreshExampleTtsStatus(index) {
     text,
     row.querySelector('[data-example-tts-status]'),
     row.querySelector('[data-example-tts-audio]'),
+    row.querySelector('[data-example-tts-delete]'),
   );
 }
 
@@ -909,6 +960,18 @@ async function generateExampleTts(index) {
     statusEl: row.querySelector('[data-example-tts-status]'),
     audioEl: row.querySelector('[data-example-tts-audio]'),
     button: row.querySelector('[data-example-tts-generate]'),
+    deleteButton: row.querySelector('[data-example-tts-delete]'),
+  });
+}
+
+async function deleteExampleTts(index) {
+  const row = additionalExampleRow(index);
+  if (!row) return;
+  const text = (state.additionalExamples[index]?.text || '').trim();
+  await deleteTtsFor(text, {
+    statusEl: row.querySelector('[data-example-tts-status]'),
+    audioEl: row.querySelector('[data-example-tts-audio]'),
+    deleteButton: row.querySelector('[data-example-tts-delete]'),
   });
 }
 
@@ -946,6 +1009,7 @@ function renderAdditionalExamples() {
             <div class="tts-row">
               <span class="tts-status" data-example-tts-status="${index}">—</span>
               <button class="mini-button" type="button" data-example-tts-generate="${index}">產生語音</button>
+              <button class="mini-button danger" type="button" data-example-tts-delete="${index}" disabled>刪除語音</button>
               <audio data-example-tts-audio="${index}" controls hidden></audio>
             </div>
             <textarea class="example-translation" rows="2" maxlength="4000"
@@ -976,6 +1040,11 @@ function renderAdditionalExamples() {
   target.querySelectorAll('[data-example-tts-generate]').forEach((button) => {
     button.addEventListener('click', () => {
       generateExampleTts(Number(button.dataset.exampleTtsGenerate));
+    });
+  });
+  target.querySelectorAll('[data-example-tts-delete]').forEach((button) => {
+    button.addEventListener('click', () => {
+      deleteExampleTts(Number(button.dataset.exampleTtsDelete));
     });
   });
 }
@@ -1463,6 +1532,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   element('tts-generate-english').addEventListener('click', () => generateTts('english'));
   element('tts-generate-example').addEventListener('click', () => generateTts('example'));
+  element('tts-delete-english').addEventListener('click', () => deleteTts('english'));
+  element('tts-delete-example').addEventListener('click', () => deleteTts('example'));
   element('content-english').addEventListener(
     'input',
     debounce(() => refreshTtsStatus('english'), 500),

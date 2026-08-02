@@ -107,6 +107,17 @@ export async function markAudioReady(pool, id, { byteSize, sha256 }) {
   );
 }
 
+// 管理後台「刪除語音」用：同一段文字可能因切換 provider/voice 而留下多筆
+// audio_assets(見 TTS_VOICE_SLOT_ALIASES),一併刪除全部,讓該文字回到「尚未
+// 產生語音」狀態,可以乾淨地重新產生。回傳被刪除的 object_key 供呼叫端清 S3。
+export async function deleteAudioAssetsByTextHash(pool, textHash) {
+  const result = await pool.query(
+    `DELETE FROM audio_assets WHERE text_hash = $1 RETURNING id, object_key`,
+    [textHash],
+  );
+  return result.rows;
+}
+
 export async function markAudioFailed(pool, id, error) {
   await pool.query(
     `UPDATE audio_assets
