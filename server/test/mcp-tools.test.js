@@ -40,6 +40,8 @@ test('registers exactly the expected read and admin tool names', () => {
       'admin_create_content',
       'admin_dashboard',
       'admin_delete_content',
+      'admin_export_content',
+      'admin_import_content',
       'admin_list_content',
       'admin_list_users',
       'admin_set_content_status',
@@ -133,6 +135,78 @@ test('admin_create_content inserts valid content and returns the created item', 
   const result = await handler({ contentType: 'word', title: 'neighbor', english: 'neighbor' });
   const payload = JSON.parse(result.content[0].text);
   assert.equal(payload.item.id, 'new-id');
+});
+
+test('admin_update_content passes additionalExamples through instead of stripping them', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({
+    rows: [{ id: 'w1', content_type: 'word', title: 'request', english: 'request', tags: [] }],
+    rowCount: 1,
+  }));
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_update_content');
+  const result = await handler({
+    id: 'w1',
+    contentType: 'word',
+    title: 'request',
+    english: 'request',
+    additionalExamples: [{ text: 'We filed a request.', translation: '我們提出了一項請求。' }],
+  });
+  assert.equal(result.isError, undefined);
+  const updateCall = pool.calls.find((call) => call.sql.includes('UPDATE content_items'));
+  assert.equal(
+    updateCall.values[10],
+    JSON.stringify([{ text: 'We filed a request.', translation: '我們提出了一項請求。' }]),
+  );
+});
+
+test('admin_export_content strips id/createdAt/updatedAt so items round-trip through admin_import_content', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('FROM content_items')) {
+      return {
+        rows: [{
+          id: 'w1', content_type: 'word', title: 'improve', english: 'improve',
+          additional_examples: [{ text: 'x', translation: 'y' }],
+          tags: [], status: 'published',
+          created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z',
+        }],
+        rowCount: 1,
+      };
+    }
+    return { rows: [] };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_export_content');
+  const result = await handler({ type: 'word' });
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.items.length, 1);
+  assert.ok(!('id' in payload.items[0]));
+  assert.ok(!('createdAt' in payload.items[0]) && !('updatedAt' in payload.items[0]));
+  assert.deepEqual(payload.items[0].additionalExamples, [{ text: 'x', translation: 'y' }]);
+});
+
+test('admin_import_content upserts a matching item and creates a new one', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('content_type = ANY')) {
+      return { rows: [{ id: 'existing-1', content_type: 'word', title: 'neighbor' }] };
+    }
+    if (sql.includes('UPDATE content_items')) return { rows: [{ id: 'existing-1' }], rowCount: 1 };
+    return { rows: [{ id: 'new-1' }], rowCount: 1 };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_import_content');
+  const result = await handler({
+    mode: 'upsert',
+    items: [
+      { contentType: 'word', title: 'neighbor', english: 'neighbor updated' },
+      { contentType: 'word', title: 'relative', english: 'relative' },
+    ],
+  });
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.created, 1);
+  assert.equal(payload.updated, 1);
 });
 
 test('admin_delete_content reports an error for a missing id', async () => {
