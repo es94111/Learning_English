@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
@@ -220,6 +222,95 @@ class EmptyState extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// 例句文字，每個英文單字皆可點擊並單獨發音。
+///
+/// 標點與空白維持原樣顯示、不可點擊；只有 [_wordPattern] 判定的英文單字部分
+/// 才附上 [TapGestureRecognizer]，點擊時把「乾淨」的單字（不含標點）交給
+/// [onWordTap] 去發音。
+class TappableSentenceText extends StatefulWidget {
+  const TappableSentenceText({
+    super.key,
+    required this.text,
+    required this.onWordTap,
+    this.style,
+  });
+
+  final String text;
+  final Future<void> Function(String word) onWordTap;
+  final TextStyle? style;
+
+  @override
+  State<TappableSentenceText> createState() => _TappableSentenceTextState();
+}
+
+class _TappableSentenceTextState extends State<TappableSentenceText> {
+  static final _wordPattern = RegExp(r"[A-Za-z]+(?:['’][A-Za-z]+)*");
+
+  final List<TapGestureRecognizer> _recognizers = [];
+  int? _activeStart;
+  Timer? _highlightTimer;
+
+  @override
+  void dispose() {
+    _highlightTimer?.cancel();
+    for (final recognizer in _recognizers) {
+      recognizer.dispose();
+    }
+    super.dispose();
+  }
+
+  void _handleTap(int start, String word) {
+    _highlightTimer?.cancel();
+    setState(() => _activeStart = start);
+    widget.onWordTap(word);
+    _highlightTimer = Timer(const Duration(milliseconds: 500), () {
+      if (mounted) setState(() => _activeStart = null);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    for (final recognizer in _recognizers) {
+      recognizer.dispose();
+    }
+    _recognizers.clear();
+
+    final baseStyle = widget.style ?? DefaultTextStyle.of(context).style;
+    final spans = <InlineSpan>[];
+    var cursor = 0;
+    for (final match in _wordPattern.allMatches(widget.text)) {
+      if (match.start > cursor) {
+        spans.add(TextSpan(text: widget.text.substring(cursor, match.start)));
+      }
+      final word = match.group(0)!;
+      final start = match.start;
+      final recognizer = TapGestureRecognizer()
+        ..onTap = () => _handleTap(start, word);
+      _recognizers.add(recognizer);
+      final active = _activeStart == start;
+      spans.add(
+        TextSpan(
+          text: word,
+          recognizer: recognizer,
+          style: TextStyle(
+            color: active ? AppTheme.gold : AppTheme.forest,
+            fontWeight: active ? FontWeight.w900 : baseStyle.fontWeight,
+            decoration: TextDecoration.underline,
+            decorationStyle: TextDecorationStyle.dotted,
+            decorationColor: AppTheme.forest.withValues(alpha: 0.5),
+          ),
+        ),
+      );
+      cursor = match.end;
+    }
+    if (cursor < widget.text.length) {
+      spans.add(TextSpan(text: widget.text.substring(cursor)));
+    }
+
+    return Text.rich(TextSpan(style: baseStyle, children: spans));
   }
 }
 
