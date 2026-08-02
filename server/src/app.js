@@ -1,4 +1,5 @@
 import cors from '@fastify/cors';
+import formbody from '@fastify/formbody';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
@@ -12,17 +13,18 @@ import {
   findReadyAudioByText,
   findReadyAudioTextHashes,
 } from './db.js';
+import {
+  getDictionaryEntryById,
+  normalizePos,
+  parseLimit,
+  searchDictionaryEntries,
+  SOURCES,
+} from './dictionary-queries.js';
+import { registerMcpRoutes } from './mcp/routes.js';
+import { registerOAuthRoutes } from './mcp/oauth-routes.js';
 import { registerSiteRoutes } from './site-routes.js';
 
-const POS_VALUES = new Set(['n', 'v', 'a', 's', 'r']);
 const MAX_RESOLVE_BATCH_TEXTS = 500;
-
-function parseLimit(value, fallback = 20, max = 100) {
-  const parsed = Number.parseInt(value ?? '', 10);
-  return Number.isInteger(parsed)
-    ? Math.min(max, Math.max(1, parsed))
-    : fallback;
-}
 
 function validateText(value, maxLength) {
   if (typeof value !== 'string') return null;
@@ -68,7 +70,14 @@ function createLoginGuard(pool, config) {
   };
 }
 
-export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl = fetch }) {
+export async function buildApp({
+  config,
+  pool,
+  storage,
+  ttsProvider,
+  fetchImpl = fetch,
+  cimdFetch,
+}) {
   const app = Fastify({
     logger: { level: config.logLevel },
     trustProxy: config.trustProxy,
@@ -96,6 +105,11 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
     origin: config.corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   });
+  // The /oauth/authorize consent screen is a plain HTML <form method="post">
+  // (no enctype set), so browsers submit it as
+  // application/x-www-form-urlencoded — Fastify only parses JSON by
+  // default.
+  await app.register(formbody);
   await app.register(rateLimit, {
     max: 120,
     timeWindow: '1 minute',
@@ -112,6 +126,18 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
   registerAccountRoutes(app, { pool });
   registerAdminRoutes(app, { config, pool, fetchImpl, requireLogin });
 
+  // MCP (Model Context Protocol) 需要一個穩定、不受請求 Host 標頭影響的
+  // issuer/resource 識別碼，因此只在設定了 PUBLIC_BASE_URL 時才註冊；本機
+  // 開發若未設定，其餘功能不受影響。
+  if (config.publicBaseUrl) {
+    registerOAuthRoutes(app, { config, pool, cimdFetch });
+    registerMcpRoutes(app, { config, pool });
+  } else {
+    app.log.warn(
+      'PUBLIC_BASE_URL not set — skipping MCP OAuth/tool routes',
+    );
+  }
+
   app.get('/healthz', async () => ({ status: 'ok' }));
   app.get('/readyz', async () => {
     await pool.query('SELECT 1');
@@ -120,18 +146,7 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
   });
 
   app.get('/v1/sources', { preHandler: requireLogin }, async () => ({
-    sources: [
-      {
-        name: 'Open English WordNet',
-        version: '2025',
-        url: 'https://en-word.net/',
-        license: 'CC-BY-4.0',
-        attribution:
-          'Open English WordNet by the Open English WordNet Community.',
-        usage:
-          '詞義、詞性、同義詞、例句與動詞次分類框架；完整文法課程需另行撰寫與審核。',
-      },
-    ],
+    sources: SOURCES,
   }));
 
   app.get('/v1/dictionary/search', { preHandler: requireLogin }, async (request, reply) => {
@@ -144,42 +159,17 @@ export async function buildApp({ config, pool, storage, ttsProvider, fetchImpl =
         message: 'q 為必填搜尋字串',
       });
     }
-    const requestedPos = request.query?.pos;
-    const pos =
-      typeof requestedPos === 'string' && POS_VALUES.has(requestedPos)
-        ? requestedPos
-        : null;
+    const pos = normalizePos(request.query?.pos);
     const limit = parseLimit(request.query?.limit, 20, 100);
-    const result = await pool.query(
-      `SELECT id, lemma, part_of_speech, definition, examples,
-              syntactic_frames, synonyms, source_name, source_version,
-              source_url, license_id, attribution
-         FROM dictionary_entries
-        WHERE lemma ILIKE $1
-          AND ($2::text IS NULL OR part_of_speech = $2)
-        ORDER BY CASE
-                   WHEN lower(lemma) = lower(rtrim($1::text, '%')) THEN 0
-                   ELSE 1
-                 END,
-                 length(lemma), lemma
-        LIMIT $3`,
-      [`${q}%`, pos, limit],
-    );
-    return { entries: result.rows, count: result.rowCount };
+    return searchDictionaryEntries(pool, { q, pos, limit });
   });
 
   app.get('/v1/dictionary/:id', { preHandler: requireLogin }, async (request, reply) => {
-    const result = await pool.query(
-      `SELECT id, lemma, part_of_speech, definition, examples,
-              syntactic_frames, synonyms, source_name, source_version,
-              source_url, license_id, attribution
-         FROM dictionary_entries WHERE id = $1`,
-      [request.params.id],
-    );
-    if (!result.rows[0]) {
+    const entry = await getDictionaryEntryById(pool, request.params.id);
+    if (!entry) {
       return reply.code(404).send({ error: 'not_found' });
     }
-    return result.rows[0];
+    return entry;
   });
 
   app.get('/v1/audio/voice', { preHandler: requireLogin }, async () => ({

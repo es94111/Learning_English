@@ -1,0 +1,217 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { registerAdminTools, registerReadTools } from '../src/mcp/tools.js';
+
+function createFakeServer() {
+  const tools = new Map();
+  return {
+    registerTool(name, config, handler) {
+      tools.set(name, { config, handler });
+    },
+    tools,
+  };
+}
+
+function createFakePool(handler) {
+  const calls = [];
+  return {
+    calls,
+    async query(sql, values) {
+      calls.push({ sql, values });
+      return handler(sql, values);
+    },
+  };
+}
+
+test('registers exactly the expected read and admin tool names', () => {
+  const readServer = createFakeServer();
+  registerReadTools(readServer, {});
+  assert.deepEqual(
+    [...readServer.tools.keys()].sort(),
+    ['get_dictionary_entry', 'get_sources', 'list_content', 'search_dictionary'],
+  );
+
+  const adminServer = createFakeServer();
+  registerAdminTools(adminServer, {});
+  assert.deepEqual(
+    [...adminServer.tools.keys()].sort(),
+    [
+      'admin_create_content',
+      'admin_dashboard',
+      'admin_delete_content',
+      'admin_list_content',
+      'admin_list_users',
+      'admin_set_content_status',
+      'admin_set_user_status',
+      'admin_update_content',
+    ],
+  );
+});
+
+test('search_dictionary queries with normalized args and returns JSON content', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('FROM dictionary_entries')) {
+      return { rows: [{ id: 'x', lemma: 'run' }], rowCount: 1 };
+    }
+    return { rows: [] };
+  });
+  registerReadTools(server, pool);
+  const { handler } = server.tools.get('search_dictionary');
+  const result = await handler({ q: 'run', pos: 'v', limit: 5 });
+  assert.equal(result.isError, undefined);
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.count, 1);
+  assert.deepEqual(pool.calls.at(-1).values, ['run%', 'v', 5]);
+});
+
+test('get_dictionary_entry returns an error result for a missing id', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({ rows: [] }));
+  registerReadTools(server, pool);
+  const { handler } = server.tools.get('get_dictionary_entry');
+  const result = await handler({ id: 'missing' });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /找不到字典條目/);
+});
+
+test('list_content only returns published items', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes("status = 'published'")) {
+      return {
+        rows: [{ id: 'a', content_type: 'word', title: 'apple', status: 'published' }],
+        rowCount: 1,
+      };
+    }
+    return { rows: [] };
+  });
+  registerReadTools(server, pool);
+  const { handler } = server.tools.get('list_content');
+  const result = await handler({ type: 'word' });
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.items.length, 1);
+  assert.equal(payload.items[0].title, 'apple');
+});
+
+test('get_sources returns the static source list', async () => {
+  const server = createFakeServer();
+  registerReadTools(server, {});
+  const { handler } = server.tools.get('get_sources');
+  const result = await handler({});
+  const payload = JSON.parse(result.content[0].text);
+  assert.ok(payload.sources.some((source) => source.name === 'Open English WordNet'));
+});
+
+test('admin_create_content rejects invalid input without touching the database', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({ rows: [], rowCount: 0 }));
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_create_content');
+  const result = await handler({ contentType: 'word', title: '', english: '' });
+  assert.equal(result.isError, true);
+  assert.equal(pool.calls.length, 0);
+});
+
+test('admin_create_content inserts valid content and returns the created item', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('INSERT INTO content_items')) {
+      return {
+        rows: [{
+          id: 'new-id', content_type: 'word', title: 'neighbor', english: 'neighbor',
+          status: 'draft', tags: [], additional_examples: [],
+        }],
+        rowCount: 1,
+      };
+    }
+    return { rows: [] };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_create_content');
+  const result = await handler({ contentType: 'word', title: 'neighbor', english: 'neighbor' });
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.item.id, 'new-id');
+});
+
+test('admin_delete_content reports an error for a missing id', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({ rows: [], rowCount: 0 }));
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_delete_content');
+  const result = await handler({ id: 'missing' });
+  assert.equal(result.isError, true);
+});
+
+test('admin_set_content_status rejects an empty ids array (defense in depth beyond the zod schema)', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool(() => ({ rows: [] }));
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_set_content_status');
+  const result = await handler({ ids: [], status: 'published' });
+  assert.equal(result.isError, true);
+});
+
+test('admin_set_user_status suspends users and revokes their sessions', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('UPDATE users')) return { rows: [{ id: 'u1' }], rowCount: 1 };
+    return { rows: [] };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_set_user_status');
+  const result = await handler({ ids: ['u1'], status: 'suspended' });
+  const payload = JSON.parse(result.content[0].text);
+  assert.deepEqual(payload.ids, ['u1']);
+  const revoke = pool.calls.find((call) => call.sql.includes('DELETE FROM user_sessions'));
+  assert.ok(revoke, 'expected sessions to be revoked');
+});
+
+test('admin_list_content paginates using listAdminContent', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('count(*)')) return { rows: [{ total: 1 }] };
+    return {
+      rows: [{ id: 'a', content_type: 'word', title: 'apple', status: 'published' }],
+      rowCount: 1,
+    };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_list_content');
+  const result = await handler({ page: 1, pageSize: 10 });
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.total, 1);
+  assert.equal(payload.items[0].title, 'apple');
+});
+
+test('admin_list_users filters by query and status', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql, values) => {
+    assert.deepEqual(values, ['%read%', 'active']);
+    return {
+      rows: [{ id: 'u1', email: 'reader@example.com', display_name: 'Reader', status: 'active' }],
+    };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_list_users');
+  const result = await handler({ q: 'read', status: 'active' });
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.users.length, 1);
+});
+
+test('admin_dashboard aggregates users/content/backups counts', async () => {
+  const server = createFakeServer();
+  const pool = createFakePool((sql) => {
+    if (sql.includes('FROM users')) return { rows: [{ total: 2, active: 1, new_30_days: 1 }] };
+    if (sql.includes('FROM content_items')) return { rows: [{ total: 5, published: 3, draft: 2 }] };
+    if (sql.includes('FROM user_backups')) return { rows: [{ total: 1, bytes: 100 }] };
+    return { rows: [] };
+  });
+  registerAdminTools(server, pool);
+  const { handler } = server.tools.get('admin_dashboard');
+  const result = await handler({});
+  const payload = JSON.parse(result.content[0].text);
+  assert.equal(payload.users.total, 2);
+  assert.equal(payload.content.published, 3);
+});

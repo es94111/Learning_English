@@ -314,6 +314,57 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 | GET/PATCH | `/v1/admin/users...` | 管理員 | 管理使用者與工作階段 |
 | GET/PATCH | `/v1/admin/settings` | 管理員 | 控制使用者註冊與登入 |
 
+## MCP（Model Context Protocol）
+
+設定 `PUBLIC_BASE_URL` 後，Server 會額外提供一個遠端 MCP endpoint（`/mcp`），
+讓 Claude Desktop、Claude Code 等 MCP 用戶端可以直接連線查詢字典/學習內容，
+或（管理員身分）執行內容發布、使用者管理等操作。未設定 `PUBLIC_BASE_URL`
+時這些路由完全不會註冊，其餘功能不受影響。
+
+### 授權方式
+
+採用 OAuth 2.1 + PKCE（S256 強制）+ Client ID Metadata Document（CIMD），
+不支援已淘汰的 Dynamic Client Registration。登入畫面沿用既有的兩種帳號：
+
+- 用管理員 Email/密碼登入 → 取得 `content:read` 與 `content:admin` 兩個 scope。
+- 用一般使用者 Email/密碼登入 → 只能取得 `content:read`。
+
+| Method | Path | 用途 |
+|---|---|---|
+| GET | `/.well-known/oauth-protected-resource` | RFC 9728 |
+| GET | `/.well-known/oauth-authorization-server` | RFC 8414 |
+| GET/POST | `/oauth/authorize` | 登入＋同意畫面 |
+| POST | `/oauth/token` | 換發／刷新 access token |
+| POST | `/mcp` | MCP Streamable HTTP endpoint（stateless） |
+
+### 連線到 Claude Desktop / Claude Code
+
+在 Claude 的 MCP 連接器設定中新增一個遠端 MCP server，網址填
+`https://<PUBLIC_BASE_URL>/mcp`；Claude 會自動走上表的 OAuth discovery 流程，
+彈出瀏覽器登入頁。
+
+### 提供的工具
+
+- `content:read`：`search_dictionary`、`get_dictionary_entry`、
+  `list_content`、`get_sources`。
+- `content:admin`：`admin_list_content`、`admin_create_content`、
+  `admin_update_content`、`admin_set_content_status`、
+  `admin_delete_content`（不可復原）、`admin_list_users`、
+  `admin_set_user_status`、`admin_dashboard`。
+
+一個 access token 只會拿到它 scope 允許的工具，`tools/list` 不會列出沒有權限的工具。
+
+### 手動測試（MCP Inspector）
+
+```powershell
+docker compose up -d --build
+npx @modelcontextprotocol/inspector
+```
+
+Inspector 開啟後選擇 Streamable HTTP，網址填
+`http://localhost:8080/mcp`，會自動導向瀏覽器完成 OAuth 登入；成功後即可在
+Inspector 內呼叫 `tools/list`、`tools/call` 驗證。
+
 ## 驗證
 
 ```powershell
