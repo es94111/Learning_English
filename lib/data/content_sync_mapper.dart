@@ -65,3 +65,10 @@ LearningItem mapContentToLearningItem(Map<String, dynamic> json) {
     license: _asString(json['licenseId']),
   );
 }
+
+/// Maps a full content page/catalog in one call so it can run via [compute]
+/// on a background isolate — the per-example regex work in [ExampleUtils]
+/// adds up across a large catalog and otherwise blocks the UI isolate (main
+/// thread) for the whole duration of a sync, freezing all gesture handling.
+List<LearningItem> mapContentToLearningItems(List<Map<String, dynamic>> raw) =>
+    raw.map(mapContentToLearningItem).toList();

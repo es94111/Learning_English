@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/app_database.dart';
@@ -120,7 +121,10 @@ class AppController extends StateNotifier<AppState> {
 
   Future<int> syncContent() async {
     final rawItems = await _syncService.fetchPublishedContentRaw();
-    final items = rawItems.map(mapContentToLearningItem).toList();
+    // 內容目錄可能有數千筆，逐筆推導挖空/詞塊的 regex 運算量加總起來會卡住 UI
+    // isolate（主執行緒）好幾秒，導致這段同步期間畫面完全無法點擊；丟到背景
+    // isolate 執行就不會擋住手勢處理。
+    final items = await compute(mapContentToLearningItems, rawItems);
     final added = await _repository.syncPublishedContent(items);
     final home = await _repository.getHomeSnapshot();
     state = state.copyWith(home: home, lastContentSyncAt: DateTime.now());

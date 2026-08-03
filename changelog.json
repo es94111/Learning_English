@@ -1,6 +1,16 @@
 {
-  "currentVersion": "0.32.0",
+  "currentVersion": "0.32.1",
   "releases": [
+    {
+      "version": "0.32.1",
+      "date": "2026-08-03",
+      "title": "修正點擊練習模式沒反應的問題",
+      "type": "fixed",
+      "changes": [
+        { "tag": "improved", "text": "改進 App 開啟時同步練習內容的方式，內容較多時也不會讓介面暫時卡頓。" },
+        { "tag": "fixed", "text": "修正部分裝置上點擊首頁「單字」「文法」「聽力」練習模式完全沒有反應、畫面卡住的問題。" }
+      ]
+    },
     {
       "version": "0.32.0",
       "date": "2026-08-03",
