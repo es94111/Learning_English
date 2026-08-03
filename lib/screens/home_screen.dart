@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/app_theme.dart';
+import '../data/models.dart';
 import '../providers/app_providers.dart';
 import '../widgets/common_widgets.dart';
 import 'study_screen.dart';
@@ -11,10 +12,14 @@ class HomeScreen extends ConsumerWidget {
 
   final ValueChanged<int> onOpenTab;
 
-  Future<void> _openStudy(BuildContext context, WidgetRef ref) async {
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => const StudyScreen()));
+  Future<void> _openStudy(
+    BuildContext context,
+    WidgetRef ref,
+    PracticeCategory category,
+  ) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => StudyScreen(category: category)),
+    );
     await ref.read(appControllerProvider.notifier).refresh();
   }
 
@@ -87,8 +92,28 @@ class HomeScreen extends ConsumerWidget {
                     goal: settings.dailyGoal,
                     dueCount: home.dueCount,
                     newCount: home.newCount,
-                    hasActiveSession: home.hasActiveSession,
-                    onStart: () => _openStudy(context, ref),
+                  ),
+                  const SizedBox(height: 26),
+                  const SectionHeader(
+                    title: '選擇練習模式',
+                    subtitle: '單字、文法、聽力各自累積進度，不會混在一起出題',
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final category in PracticeCategory.values) ...[
+                        if (category != PracticeCategory.values.first)
+                          const SizedBox(width: 10),
+                        _CategoryCard(
+                          category: category,
+                          isActive: home.activeCategories.contains(
+                            category.value,
+                          ),
+                          onTap: () => _openStudy(context, ref, category),
+                        ),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: 26),
                   const SectionHeader(
@@ -206,16 +231,12 @@ class _DailyHero extends StatelessWidget {
     required this.goal,
     required this.dueCount,
     required this.newCount,
-    required this.hasActiveSession,
-    required this.onStart,
   });
 
   final int completed;
   final int goal;
   final int dueCount;
   final int newCount;
-  final bool hasActiveSession;
-  final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -302,21 +323,6 @@ class _DailyHero extends StatelessWidget {
                 _HeroCount(label: '可學新詞', value: newCount),
               ],
             ),
-            const SizedBox(height: 18),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: AppTheme.forest,
-                minimumSize: const Size(double.infinity, 54),
-              ),
-              onPressed: onStart,
-              icon: Icon(
-                hasActiveSession
-                    ? Icons.play_arrow_rounded
-                    : Icons.school_rounded,
-              ),
-              label: Text(hasActiveSession ? '繼續上次進度' : '開始今日練習'),
-            ),
           ],
         ),
       ),
@@ -357,6 +363,66 @@ class _HeroCount extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({
+    required this.category,
+    required this.isActive,
+    required this.onTap,
+  });
+
+  final PracticeCategory category;
+  final bool isActive;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Card(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  practiceCategoryIcon(category),
+                  size: 28,
+                  color: AppTheme.forest,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  category.label,
+                  style: const TextStyle(
+                    color: AppTheme.ink,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  category.description,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 10),
+                Chip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text(
+                    isActive ? '繼續上次' : '開始練習',
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
