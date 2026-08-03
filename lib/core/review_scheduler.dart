@@ -14,6 +14,7 @@ class ReviewScheduler {
 
   static ReviewResult schedule({
     required String itemId,
+    required String category,
     required ReviewState? previous,
     required bool independentCorrect,
     required int hintCount,
@@ -64,6 +65,7 @@ class ReviewScheduler {
       interval: interval,
       state: ReviewState(
         itemId: itemId,
+        category: category,
         status: status,
         difficulty: difficulty,
         stability: stability,

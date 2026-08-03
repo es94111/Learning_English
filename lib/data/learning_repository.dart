@@ -52,15 +52,34 @@ class LearningRepository {
     return LearningItem.fromMap(rows.first);
   }
 
-  Future<ReviewState?> getReviewState(String itemId) async {
+  Future<ReviewState?> getReviewState(
+    String itemId,
+    PracticeCategory category,
+  ) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      'review_states',
+      where: 'item_id = ? AND category = ?',
+      whereArgs: [itemId, category.value],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : ReviewState.fromMap(rows.first);
+  }
+
+  /// 單一學習項目在三種練習模式下「各自」的複習狀態；用於單字詳情頁一次顯示
+  /// 單字／文法／聽力三條各自獨立的複習排程。
+  Future<Map<String, ReviewState>> getReviewStates(String itemId) async {
     final db = await _appDatabase.database;
     final rows = await db.query(
       'review_states',
       where: 'item_id = ?',
       whereArgs: [itemId],
-      limit: 1,
     );
-    return rows.isEmpty ? null : ReviewState.fromMap(rows.first);
+    return {
+      for (final row in rows)
+        (row['category'] as String? ?? PracticeCategory.vocabulary.value):
+            ReviewState.fromMap(row),
+    };
   }
 
   Future<StudySession?> getActiveSession({PracticeCategory? category}) async {
@@ -87,29 +106,43 @@ class LearningRepository {
     if (active != null) return active;
     final db = await _appDatabase.database;
     final now = DateTime.now();
+    // 到期複習／新詞都只看「這個模式自己的」review_states 紀錄，讓單字／文法／
+    // 聽力各自累積獨立進度：同一個項目在別的模式已複習過，這裡仍算新詞。
     final dueRows = await db.rawQuery(
       '''
       SELECT learning_items.id
       FROM learning_items
-      JOIN review_states ON review_states.item_id = learning_items.id
+      JOIN review_states
+        ON review_states.item_id = learning_items.id
+        AND review_states.category = ?
       WHERE review_states.due_at <= ?
       ORDER BY review_states.due_at ASC
     ''',
-      [now.toIso8601String()],
+      [category.value, now.toIso8601String()],
     );
+    final mistakeErrorTypes = category.mistakeErrorTypes;
+    final mistakePlaceholders = List.filled(
+      mistakeErrorTypes.length,
+      '?',
+    ).join(',');
     final mistakeRows = await db.rawQuery('''
       SELECT item_id AS id
       FROM mistakes
-      WHERE is_active = 1
+      WHERE is_active = 1 AND error_type IN ($mistakePlaceholders)
       ORDER BY last_mistake_at DESC
-    ''');
-    final newRows = await db.rawQuery('''
+    ''', mistakeErrorTypes);
+    final newRows = await db.rawQuery(
+      '''
       SELECT learning_items.id
       FROM learning_items
-      LEFT JOIN review_states ON review_states.item_id = learning_items.id
+      LEFT JOIN review_states
+        ON review_states.item_id = learning_items.id
+        AND review_states.category = ?
       WHERE review_states.item_id IS NULL
       ORDER BY learning_items.difficulty ASC, learning_items.id ASC
-    ''');
+    ''',
+      [category.value],
+    );
 
     final queue = <String>[];
     // 指定練習（從單字本／錯題本起練）時，直接用指定清單，不套用新詞額度。
@@ -238,9 +271,11 @@ class LearningRepository {
   }) async {
     final db = await _appDatabase.database;
     final now = DateTime.now();
-    final previous = await getReviewState(item.id);
+    final category = PracticeCategoryX.fromValue(session.category);
+    final previous = await getReviewState(item.id, category);
     final result = ReviewScheduler.schedule(
       itemId: item.id,
+      category: category.value,
       previous: previous,
       independentCorrect: independentCorrect,
       hintCount: hintCount,
@@ -292,12 +327,7 @@ class LearningRepository {
       if (!independentCorrect) {
         await txn.insert('mistakes', {
           'item_id': item.id,
-          'error_type': switch (exerciseType) {
-            ExerciseType.spelling => '拼字錯誤',
-            ExerciseType.ordering => '語序錯誤',
-            ExerciseType.listening => '聽力錯誤',
-            ExerciseType.fill => '回想錯誤',
-          },
+          'error_type': exerciseType.mistakeErrorType,
           'first_answer': firstAnswer,
           'correct_answer': item.acceptableAnswers.first,
           'count': existingMistake.isEmpty
@@ -437,26 +467,40 @@ class LearningRepository {
     ''',
       [today],
     );
-    final dueCount =
-        Sqflite.firstIntValue(
-          await db.rawQuery(
-            'SELECT COUNT(*) FROM review_states WHERE due_at <= ?',
-            [now.toIso8601String()],
-          ),
-        ) ??
-        0;
-    final newCount =
-        Sqflite.firstIntValue(
-          await db.rawQuery('''
-          SELECT COUNT(*) FROM learning_items
-          LEFT JOIN review_states ON review_states.item_id = learning_items.id
-          WHERE review_states.item_id IS NULL
-        '''),
-        ) ??
-        0;
+    // 單字／文法／聽力各自獨立的到期複習／可學新詞數量；三種模式各有各的
+    // review_states 紀錄，不能只查一次全域數字，否則會誤以為三者共用進度。
+    final categoryProgress = <String, CategoryProgress>{};
+    for (final category in PracticeCategory.values) {
+      final dueCount =
+          Sqflite.firstIntValue(
+            await db.rawQuery(
+              'SELECT COUNT(*) FROM review_states WHERE category = ? AND due_at <= ?',
+              [category.value, now.toIso8601String()],
+            ),
+          ) ??
+          0;
+      final newCount =
+          Sqflite.firstIntValue(
+            await db.rawQuery(
+              '''
+            SELECT COUNT(*) FROM learning_items
+            LEFT JOIN review_states
+              ON review_states.item_id = learning_items.id
+              AND review_states.category = ?
+            WHERE review_states.item_id IS NULL
+          ''',
+              [category.value],
+            ),
+          ) ??
+          0;
+      categoryProgress[category.value] = CategoryProgress(
+        dueCount: dueCount,
+        newCount: newCount,
+      );
+    }
     final totalLearned =
         Sqflite.firstIntValue(
-          await db.rawQuery('SELECT COUNT(*) FROM review_states'),
+          await db.rawQuery('SELECT COUNT(DISTINCT item_id) FROM review_states'),
         ) ??
         0;
     final favorites =
@@ -485,8 +529,7 @@ class LearningRepository {
     return HomeSnapshot(
       todayCompleted: todayRows.first['total']! as int,
       todayCorrect: todayRows.first['correct']! as int,
-      dueCount: dueCount,
-      newCount: newCount,
+      categoryProgress: categoryProgress,
       streak: await _calculateStreak(db, now),
       totalLearned: totalLearned,
       favoriteCount: favorites,

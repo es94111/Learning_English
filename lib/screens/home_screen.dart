@@ -111,6 +111,7 @@ class HomeScreen extends ConsumerWidget {
                             isActive: home.activeCategories.contains(
                               category.value,
                             ),
+                            progress: home.progressFor(category),
                             onTap: () => _openStudy(context, ref, category),
                           ),
                         ],
@@ -375,11 +376,13 @@ class _CategoryCard extends StatelessWidget {
   const _CategoryCard({
     required this.category,
     required this.isActive,
+    required this.progress,
     required this.onTap,
   });
 
   final PracticeCategory category;
   final bool isActive;
+  final CategoryProgress progress;
   final VoidCallback onTap;
 
   @override
@@ -413,6 +416,14 @@ class _CategoryCard extends StatelessWidget {
                   category.description,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '到期 ${progress.dueCount}・新詞 ${progress.newCount}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppTheme.forest,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Chip(

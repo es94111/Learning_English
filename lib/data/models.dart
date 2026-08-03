@@ -12,6 +12,14 @@ extension ExerciseTypeX on ExerciseType {
     ExerciseType.listening => '聽力寫作',
   };
 
+  /// 這個題型答錯時，記錄到錯題本的錯誤類型標籤。
+  String get mistakeErrorType => switch (this) {
+    ExerciseType.spelling => '拼字錯誤',
+    ExerciseType.ordering => '語序錯誤',
+    ExerciseType.listening => '聽力錯誤',
+    ExerciseType.fill => '回想錯誤',
+  };
+
   static ExerciseType fromValue(String value) {
     return ExerciseType.values.firstWhere(
       (type) => type.name == value,
@@ -47,6 +55,11 @@ extension PracticeCategoryX on PracticeCategory {
     ],
     PracticeCategory.listening => const [ExerciseType.listening],
   };
+
+  /// 這個模式對應的錯題本錯誤類型；用來把「到期複習＋錯題優先」的排隊邏輯
+  /// 限定在同一個模式內，讓三種練習的複習進度真正互不影響。
+  List<String> get mistakeErrorTypes =>
+      exerciseTypes.map((type) => type.mistakeErrorType).toList();
 
   static PracticeCategory fromValue(String? value) {
     return PracticeCategory.values.firstWhere(
@@ -418,6 +431,7 @@ class AppSettings {
 class ReviewState {
   const ReviewState({
     required this.itemId,
+    required this.category,
     required this.status,
     required this.difficulty,
     required this.stability,
@@ -427,6 +441,9 @@ class ReviewState {
   });
 
   final String itemId;
+  // 單字／文法／聽力各自的複習排程；同一個學習項目在三種模式下各有一筆
+  // 獨立的到期時間與穩定度，彼此不共用同一個 SRS 時鐘。
+  final String category;
   final String status;
   final double difficulty;
   final double stability;
@@ -436,6 +453,7 @@ class ReviewState {
 
   Map<String, Object?> toMap() => {
     'item_id': itemId,
+    'category': category,
     'status': status,
     'difficulty': difficulty,
     'stability': stability,
@@ -446,6 +464,8 @@ class ReviewState {
 
   factory ReviewState.fromMap(Map<String, Object?> map) => ReviewState(
     itemId: map['item_id']! as String,
+    category:
+        (map['category'] as String?) ?? PracticeCategory.vocabulary.value,
     status: map['status']! as String,
     difficulty: (map['difficulty']! as num).toDouble(),
     stability: (map['stability']! as num).toDouble(),
@@ -526,12 +546,19 @@ class StudySession {
   );
 }
 
+/// 單一練習模式（單字／文法／聽力）各自的到期複習／可學新詞數量。
+class CategoryProgress {
+  const CategoryProgress({this.dueCount = 0, this.newCount = 0});
+
+  final int dueCount;
+  final int newCount;
+}
+
 class HomeSnapshot {
   const HomeSnapshot({
     this.todayCompleted = 0,
     this.todayCorrect = 0,
-    this.dueCount = 0,
-    this.newCount = 0,
+    this.categoryProgress = const <String, CategoryProgress>{},
     this.streak = 0,
     this.totalLearned = 0,
     this.favoriteCount = 0,
@@ -542,8 +569,8 @@ class HomeSnapshot {
 
   final int todayCompleted;
   final int todayCorrect;
-  final int dueCount;
-  final int newCount;
+  // 三種練習模式各自的到期／新詞數量；彼此獨立，不共用同一份複習排程。
+  final Map<String, CategoryProgress> categoryProgress;
   final int streak;
   final int totalLearned;
   final int favoriteCount;
@@ -551,7 +578,18 @@ class HomeSnapshot {
   final List<int> weeklyCounts;
   final Set<String> activeCategories;
 
-  double progressFor(int goal) =>
+  CategoryProgress progressFor(PracticeCategory category) =>
+      categoryProgress[category.value] ?? const CategoryProgress();
+
+  /// 三種模式加總的到期複習數，給首頁整體提示使用。
+  int get dueCount =>
+      categoryProgress.values.fold(0, (sum, p) => sum + p.dueCount);
+
+  /// 三種模式加總的可學新詞數，給首頁整體提示使用。
+  int get newCount =>
+      categoryProgress.values.fold(0, (sum, p) => sum + p.newCount);
+
+  double dailyProgressFor(int goal) =>
       goal == 0 ? 0 : (todayCorrect / goal).clamp(0, 1);
 }
 

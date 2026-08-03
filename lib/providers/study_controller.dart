@@ -164,7 +164,7 @@ class StudyController extends StateNotifier<StudyState> {
         .sublist(0, session.currentIndex)
         .contains(itemId);
     final item = await _repository.getItem(itemId);
-    final review = await _repository.getReviewState(item.id);
+    final review = await _repository.getReviewState(item.id, category);
     final favorite = await _repository.isFavorite(item.id);
     var answer = '';
     var selected = <String>[];
@@ -288,7 +288,10 @@ class StudyController extends StateNotifier<StudyState> {
     final item = state.item!;
     return switch (state.exerciseType) {
       ExerciseType.fill => AnswerUtils.matches(answer, item.acceptableAnswers),
-      ExerciseType.spelling => AnswerUtils.matches(answer, [item.term]),
+      ExerciseType.spelling => AnswerUtils.matches(
+        answer,
+        item.acceptableAnswers,
+      ),
       ExerciseType.ordering ||
       ExerciseType.listening => AnswerUtils.normalize(answer) ==
           AnswerUtils.normalize(state.activeExample!.text),
@@ -305,7 +308,10 @@ class StudyController extends StateNotifier<StudyState> {
     if (state.phase == StudyPhase.asking && !correct) {
       final item = state.item!;
       final hint = switch (state.exerciseType) {
-        ExerciseType.spelling => AnswerUtils.differenceHint(answer, item.term),
+        ExerciseType.spelling => AnswerUtils.differenceHint(
+          answer,
+          AnswerUtils.closestMatch(answer, item.acceptableAnswers),
+        ),
         ExerciseType.ordering => '語序還不正確。點選已排詞塊可撤回，再重新排列。',
         ExerciseType.listening => '聽起來還有落差，請重新播放音檔，留意每個單字與空格。',
         ExerciseType.fill => '答案還差一點。請留意片語的每個單字與空格。',

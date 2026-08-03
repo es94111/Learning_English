@@ -8,6 +8,7 @@ void main() {
   test('wrong answer creates a short relearning interval', () {
     final result = ReviewScheduler.schedule(
       itemId: 'test',
+      category: 'vocabulary',
       previous: null,
       independentCorrect: false,
       hintCount: 0,
@@ -23,6 +24,7 @@ void main() {
   test('stable correct answers extend the adaptive interval', () {
     final previous = ReviewState(
       itemId: 'test',
+      category: 'vocabulary',
       status: '學習中',
       difficulty: 5,
       stability: 2,
@@ -32,6 +34,7 @@ void main() {
     );
     final result = ReviewScheduler.schedule(
       itemId: 'test',
+      category: 'vocabulary',
       previous: previous,
       independentCorrect: true,
       hintCount: 0,
@@ -46,6 +49,7 @@ void main() {
   test('hints produce a shorter interval than independent recall', () {
     final previous = ReviewState(
       itemId: 'test',
+      category: 'vocabulary',
       status: '學習中',
       difficulty: 5,
       stability: 1.5,
@@ -55,6 +59,7 @@ void main() {
     );
     final independent = ReviewScheduler.schedule(
       itemId: 'test',
+      category: 'vocabulary',
       previous: previous,
       independentCorrect: true,
       hintCount: 0,
@@ -63,6 +68,7 @@ void main() {
     );
     final hinted = ReviewScheduler.schedule(
       itemId: 'test',
+      category: 'vocabulary',
       previous: previous,
       independentCorrect: true,
       hintCount: 2,

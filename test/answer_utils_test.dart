@@ -18,6 +18,19 @@ void main() {
     });
   });
 
+  group('AnswerUtils.closestMatch', () {
+    test('picks the accepted spelling variant nearest to the input', () {
+      expect(
+        AnswerUtils.closestMatch('colour', ['color', 'colour']),
+        'colour',
+      );
+      expect(
+        AnswerUtils.closestMatch('colr', ['color', 'colour']),
+        'color',
+      );
+    });
+  });
+
   group('Damerau-Levenshtein', () {
     test('detects insertion', () {
       expect(AnswerUtils.damerauLevenshtein('reliablee', 'reliable'), 1);

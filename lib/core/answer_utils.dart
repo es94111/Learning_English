@@ -22,6 +22,22 @@ class AnswerUtils {
     return acceptableAnswers.any((answer) => normalize(answer) == normalized);
   }
 
+  /// 從多個可接受答案（例如美英拼法差異）中，找出跟使用者輸入編輯距離最短的
+  /// 一個，讓拼字提示／差異說明可以對齊使用者真正想拼的那個答案。
+  static String closestMatch(String input, List<String> candidates) {
+    if (candidates.isEmpty) return input;
+    var best = candidates.first;
+    var bestDistance = damerauLevenshtein(input, best);
+    for (final candidate in candidates.skip(1)) {
+      final distance = damerauLevenshtein(input, candidate);
+      if (distance < bestDistance) {
+        best = candidate;
+        bestDistance = distance;
+      }
+    }
+    return best;
+  }
+
   static int damerauLevenshtein(String source, String target) {
     final a = normalize(source, ignoreEndPunctuation: false);
     final b = normalize(target, ignoreEndPunctuation: false);
