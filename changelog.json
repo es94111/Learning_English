@@ -1,6 +1,24 @@
 {
-  "currentVersion": "0.30.1",
+  "currentVersion": "0.30.3",
   "releases": [
+    {
+      "version": "0.30.3",
+      "date": "2026-08-03",
+      "title": "開發流程自動化工具設定再次微調",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "延續上一版的開發流程自動化工具設定調整，僅影響開發流程本身，不影響 App 功能與使用者體驗，不需要注意任何事項。" }
+      ]
+    },
+    {
+      "version": "0.30.2",
+      "date": "2026-08-03",
+      "title": "開發流程自動化工具設定微調",
+      "type": "improved",
+      "changes": [
+        { "tag": "improved", "text": "此版本僅調整開發流程使用的自動化工具設定，不涉及 App 本身的任何功能，使用上不會有任何變化。" }
+      ]
+    },
     {
       "version": "0.30.1",
       "date": "2026-08-03",
