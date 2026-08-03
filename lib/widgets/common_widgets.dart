@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
+import '../data/models.dart';
 
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
@@ -342,6 +343,144 @@ class ErrorPane extends StatelessWidget {
               icon: const Icon(Icons.refresh_rounded),
               label: const Text('再試一次'),
             ),
+    );
+  }
+}
+
+IconData practiceCategoryIcon(PracticeCategory category) => switch (category) {
+  PracticeCategory.vocabulary => Icons.spellcheck_rounded,
+  PracticeCategory.grammar => Icons.rule_rounded,
+  PracticeCategory.listening => Icons.headphones_rounded,
+};
+
+/// 顯示「選擇練習模式」彈窗；使用者選擇後回傳該 [PracticeCategory]，取消則回傳 null。
+/// 給沒有三張獨立入口卡片、只有單一「開始練習」按鈕的畫面（例如錯題本）使用。
+Future<PracticeCategory?> showPracticeCategoryPicker(BuildContext context) {
+  return showModalBottomSheet<PracticeCategory>(
+    context: context,
+    useSafeArea: true,
+    builder: (context) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 20, 20, 4),
+            child: Text(
+              '選擇練習模式',
+              style: TextStyle(
+                color: AppTheme.ink,
+                fontSize: 19,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+          for (final category in PracticeCategory.values)
+            ListTile(
+              leading: Icon(
+                practiceCategoryIcon(category),
+                color: AppTheme.forest,
+              ),
+              title: Text(category.label),
+              subtitle: Text(category.description),
+              onTap: () => Navigator.pop(context, category),
+            ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    ),
+  );
+}
+
+/// 開啟點擊例句單字時的資訊卡：中文意思、詞性，以及可重播的 TTS 發音。
+Future<void> showWordLookupSheet(
+  BuildContext context, {
+  required String word,
+  required LearningItem? match,
+  required Future<void> Function(double speed) onSpeak,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    useSafeArea: true,
+    builder: (context) => WordLookupSheet(word: word, match: match, onSpeak: onSpeak),
+  );
+}
+
+class WordLookupSheet extends StatelessWidget {
+  const WordLookupSheet({
+    super.key,
+    required this.word,
+    required this.match,
+    required this.onSpeak,
+  });
+
+  final String word;
+  final LearningItem? match;
+  final Future<void> Function(double speed) onSpeak;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    word,
+                    style: const TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+                IconButton.filled(
+                  tooltip: '播放發音',
+                  onPressed: () => onSpeak(1.0),
+                  icon: const Icon(Icons.volume_up_rounded),
+                ),
+                const SizedBox(width: 6),
+                IconButton.filledTonal(
+                  tooltip: '慢速播放',
+                  onPressed: () => onSpeak(0.75),
+                  icon: const Icon(Icons.slow_motion_video_rounded),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (match != null) ...[
+              if (match!.partOfSpeech.isNotEmpty) ...[
+                Chip(label: Text(match!.partOfSpeech)),
+                const SizedBox(height: 10),
+              ],
+              Text(
+                match!.translation,
+                style: const TextStyle(
+                  color: AppTheme.forest,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              if (match!.definitionEn.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  match!.definitionEn,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ] else
+              Text(
+                '字典中查無這個字的中文解釋，僅提供發音。',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

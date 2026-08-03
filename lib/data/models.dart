@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-enum ExerciseType { fill, spelling, ordering }
+enum ExerciseType { fill, spelling, ordering, listening }
 
 extension ExerciseTypeX on ExerciseType {
   String get value => name;
@@ -9,12 +9,49 @@ extension ExerciseTypeX on ExerciseType {
     ExerciseType.fill => '句子填空',
     ExerciseType.spelling => '拼字練習',
     ExerciseType.ordering => '句子排序',
+    ExerciseType.listening => '聽力寫作',
   };
 
   static ExerciseType fromValue(String value) {
     return ExerciseType.values.firstWhere(
       (type) => type.name == value,
       orElse: () => ExerciseType.fill,
+    );
+  }
+}
+
+/// 練習模式：對應影片教材常見的三種獨立練習分類，彼此不混題。
+enum PracticeCategory { vocabulary, grammar, listening }
+
+extension PracticeCategoryX on PracticeCategory {
+  String get value => name;
+
+  String get label => switch (this) {
+    PracticeCategory.vocabulary => '單字',
+    PracticeCategory.grammar => '文法',
+    PracticeCategory.listening => '聽力',
+  };
+
+  String get description => switch (this) {
+    PracticeCategory.vocabulary => '看中文與詞性，拼出正確單字',
+    PracticeCategory.grammar => '填空與句子排序，練習文法結構',
+    PracticeCategory.listening => '聽音檔，寫出你聽到的句子',
+  };
+
+  /// 這個模式會用到的題型；同一次練習只會在這個清單內輪流出題。
+  List<ExerciseType> get exerciseTypes => switch (this) {
+    PracticeCategory.vocabulary => const [ExerciseType.spelling],
+    PracticeCategory.grammar => const [
+      ExerciseType.fill,
+      ExerciseType.ordering,
+    ],
+    PracticeCategory.listening => const [ExerciseType.listening],
+  };
+
+  static PracticeCategory fromValue(String? value) {
+    return PracticeCategory.values.firstWhere(
+      (category) => category.name == value,
+      orElse: () => PracticeCategory.vocabulary,
     );
   }
 }
@@ -398,6 +435,7 @@ class StudySession {
     required this.startedAt,
     required this.draft,
     required this.isCompleted,
+    required this.category,
     this.passedIds = const [],
   });
 
@@ -408,6 +446,7 @@ class StudySession {
   final DateTime startedAt;
   final String draft;
   final bool isCompleted;
+  final String category;
   final List<String> passedIds;
 
   StudySession copyWith({
@@ -424,6 +463,7 @@ class StudySession {
     startedAt: startedAt,
     draft: draft ?? this.draft,
     isCompleted: isCompleted ?? this.isCompleted,
+    category: category,
     passedIds: passedIds ?? this.passedIds,
   );
 
@@ -435,6 +475,7 @@ class StudySession {
     'started_at': startedAt.toIso8601String(),
     'draft': draft,
     'is_completed': isCompleted ? 1 : 0,
+    'category': category,
     'passed_ids': jsonEncode(passedIds),
   };
 
@@ -446,6 +487,8 @@ class StudySession {
     startedAt: DateTime.parse(map['started_at']! as String),
     draft: map['draft']! as String,
     isCompleted: (map['is_completed']! as int) == 1,
+    category:
+        (map['category'] as String?) ?? PracticeCategory.vocabulary.value,
     passedIds: map['passed_ids'] == null
         ? const []
         : List<String>.from(jsonDecode(map['passed_ids']! as String)),
@@ -463,7 +506,7 @@ class HomeSnapshot {
     this.favoriteCount = 0,
     this.mistakeCount = 0,
     this.weeklyCounts = const <int>[],
-    this.hasActiveSession = false,
+    this.activeCategories = const <String>{},
   });
 
   final int todayCompleted;
@@ -475,7 +518,7 @@ class HomeSnapshot {
   final int favoriteCount;
   final int mistakeCount;
   final List<int> weeklyCounts;
-  final bool hasActiveSession;
+  final Set<String> activeCategories;
 
   double progressFor(int goal) =>
       goal == 0 ? 0 : (todayCompleted / goal).clamp(0, 1);

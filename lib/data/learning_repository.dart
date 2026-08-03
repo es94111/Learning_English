@@ -63,11 +63,14 @@ class LearningRepository {
     return rows.isEmpty ? null : ReviewState.fromMap(rows.first);
   }
 
-  Future<StudySession?> getActiveSession() async {
+  Future<StudySession?> getActiveSession({PracticeCategory? category}) async {
     final db = await _appDatabase.database;
     final rows = await db.query(
       'study_sessions',
-      where: 'is_completed = 0',
+      where: category == null
+          ? 'is_completed = 0'
+          : 'is_completed = 0 AND category = ?',
+      whereArgs: category == null ? null : [category.value],
       orderBy: 'started_at DESC',
       limit: 1,
     );
@@ -78,8 +81,9 @@ class LearningRepository {
     int sessionSize, {
     int newWordsPerSession = 0,
     List<String>? preferredItemIds,
+    required PracticeCategory category,
   }) async {
-    final active = await getActiveSession();
+    final active = await getActiveSession(category: category);
     if (active != null) return active;
     final db = await _appDatabase.database;
     final now = DateTime.now();
@@ -166,6 +170,7 @@ class LearningRepository {
       startedAt: now,
       draft: '',
       isCompleted: false,
+      category: category.value,
       passedIds: const [],
     );
     await db.insert('study_sessions', session.toMap());
@@ -173,8 +178,40 @@ class LearningRepository {
   }
 
   ExerciseType exerciseTypeFor(StudySession session) {
-    final index = session.currentIndex;
-    return ExerciseType.values[index % ExerciseType.values.length];
+    // 只在該練習模式允許的題型內輪流出題，單字／文法／聽力彼此不混題。
+    final types = PracticeCategoryX.fromValue(session.category).exerciseTypes;
+    return types[session.currentIndex % types.length];
+  }
+
+  /// 依例句中點擊的單字查字典：先精準比對，找不到再嘗試去除常見字尾
+  /// （複數、過去式、進行式等）比對，取本機題庫（[learning_items]）裡的
+  /// 中文翻譯與詞性；找不到就回傳 null，畫面只提供發音。
+  Future<LearningItem?> findItemByTerm(String word) async {
+    final normalized = word.trim().toLowerCase();
+    if (normalized.isEmpty) return null;
+    final db = await _appDatabase.database;
+    final candidates = <String>{normalized};
+    for (final suffix in const ["'s", 'ies', 'es', 'ed', 'ing', 's']) {
+      if (normalized.length > suffix.length + 1 &&
+          normalized.endsWith(suffix)) {
+        candidates.add(
+          normalized.substring(0, normalized.length - suffix.length),
+        );
+      }
+    }
+    if (normalized.endsWith('ies') && normalized.length > 4) {
+      candidates.add('${normalized.substring(0, normalized.length - 3)}y');
+    }
+    for (final candidate in candidates) {
+      final rows = await db.query(
+        'learning_items',
+        where: 'lower(term) = ?',
+        whereArgs: [candidate],
+        limit: 1,
+      );
+      if (rows.isNotEmpty) return LearningItem.fromMap(rows.first);
+    }
+    return null;
   }
 
   Future<void> saveDraft(StudySession session, String draft) async {
@@ -255,11 +292,12 @@ class LearningRepository {
       if (!independentCorrect) {
         await txn.insert('mistakes', {
           'item_id': item.id,
-          'error_type': exerciseType == ExerciseType.spelling
-              ? '拼字錯誤'
-              : exerciseType == ExerciseType.ordering
-              ? '語序錯誤'
-              : '回想錯誤',
+          'error_type': switch (exerciseType) {
+            ExerciseType.spelling => '拼字錯誤',
+            ExerciseType.ordering => '語序錯誤',
+            ExerciseType.listening => '聽力錯誤',
+            ExerciseType.fill => '回想錯誤',
+          },
           'first_answer': firstAnswer,
           'correct_answer': item.acceptableAnswers.first,
           'count': existingMistake.isEmpty
@@ -433,7 +471,17 @@ class LearningRepository {
           ),
         ) ??
         0;
-    final active = await getActiveSession();
+    final activeSessionRows = await db.query(
+      'study_sessions',
+      columns: ['category'],
+      where: 'is_completed = 0',
+    );
+    final activeCategories = activeSessionRows
+        .map(
+          (row) =>
+              (row['category'] as String?) ?? PracticeCategory.vocabulary.value,
+        )
+        .toSet();
     return HomeSnapshot(
       todayCompleted: todayRows.first['total']! as int,
       todayCorrect: todayRows.first['correct']! as int,
@@ -444,7 +492,7 @@ class LearningRepository {
       favoriteCount: favorites,
       mistakeCount: mistakes,
       weeklyCounts: await _weeklyCounts(db, now),
-      hasActiveSession: active != null,
+      activeCategories: activeCategories,
     );
   }
 

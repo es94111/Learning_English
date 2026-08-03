@@ -118,13 +118,18 @@ class StudyState {
 }
 
 class StudyController extends StateNotifier<StudyState> {
-  StudyController(this._repository, this._settings, {this.preferredItemIds})
-    : super(const StudyState()) {
+  StudyController(
+    this._repository,
+    this._settings, {
+    required this.category,
+    this.preferredItemIds,
+  }) : super(const StudyState()) {
     initialize();
   }
 
   final LearningRepository _repository;
   final AppSettings _settings;
+  final PracticeCategory category;
   final List<String>? preferredItemIds;
   final math.Random _random = math.Random();
   DateTime _questionStartedAt = DateTime.now();
@@ -136,6 +141,7 @@ class StudyController extends StateNotifier<StudyState> {
         _settings.sessionSize,
         newWordsPerSession: _settings.newWordsPerSession,
         preferredItemIds: preferredItemIds,
+        category: category,
       );
       await _loadQuestion(session);
     } catch (error) {
@@ -283,7 +289,8 @@ class StudyController extends StateNotifier<StudyState> {
     return switch (state.exerciseType) {
       ExerciseType.fill => AnswerUtils.matches(answer, item.acceptableAnswers),
       ExerciseType.spelling => AnswerUtils.matches(answer, [item.term]),
-      ExerciseType.ordering => AnswerUtils.normalize(answer) ==
+      ExerciseType.ordering ||
+      ExerciseType.listening => AnswerUtils.normalize(answer) ==
           AnswerUtils.normalize(state.activeExample!.text),
     };
   }
@@ -297,11 +304,12 @@ class StudyController extends StateNotifier<StudyState> {
     final correct = _isCorrect(answer);
     if (state.phase == StudyPhase.asking && !correct) {
       final item = state.item!;
-      final hint = state.exerciseType == ExerciseType.spelling
-          ? AnswerUtils.differenceHint(answer, item.term)
-          : state.exerciseType == ExerciseType.ordering
-          ? '語序還不正確。點選已排詞塊可撤回，再重新排列。'
-          : '答案還差一點。請留意片語的每個單字與空格。';
+      final hint = switch (state.exerciseType) {
+        ExerciseType.spelling => AnswerUtils.differenceHint(answer, item.term),
+        ExerciseType.ordering => '語序還不正確。點選已排詞塊可撤回，再重新排列。',
+        ExerciseType.listening => '聽起來還有落差，請重新播放音檔，留意每個單字與空格。',
+        ExerciseType.fill => '答案還差一點。請留意片語的每個單字與空格。',
+      };
       state = state.copyWith(
         phase: StudyPhase.retry,
         firstAnswer: answer,
@@ -393,6 +401,8 @@ class StudyController extends StateNotifier<StudyState> {
         '提示：共 ${item.term.replaceAll(' ', '').length} 個字母，以「${item.term[0].toUpperCase()}」開頭。',
       ExerciseType.ordering =>
         '提示：句子以「${state.activeExample!.chunks.first}」開頭；片語詞塊不需拆開。',
+      ExerciseType.listening =>
+        '提示：句子共 ${state.activeExample!.chunks.length} 個字，以「${state.activeExample!.chunks.first}」開頭。',
     };
     state = state.copyWith(hintCount: state.hintCount + 1, hintText: hint);
     await _persistDraft();
@@ -414,11 +424,16 @@ class StudyController extends StateNotifier<StudyState> {
   }
 }
 
+/// [studyControllerProvider] 的 family 參數：練習模式（必填，決定題型）與
+/// 指定練習的題目清單（選填，來自單字本／錯題本起練）。
+typedef StudyRequest = ({PracticeCategory category, List<String>? preferredItemIds});
+
 final studyControllerProvider = StateNotifierProvider.autoDispose
-    .family<StudyController, StudyState, List<String>?>(
-      (ref, preferredItemIds) => StudyController(
+    .family<StudyController, StudyState, StudyRequest>(
+      (ref, request) => StudyController(
         ref.watch(repositoryProvider),
         ref.watch(appControllerProvider).settings,
-        preferredItemIds: preferredItemIds,
+        category: request.category,
+        preferredItemIds: request.preferredItemIds,
       ),
     );

@@ -11,8 +11,9 @@ import '../widgets/common_widgets.dart';
 import 'settings_screen.dart';
 
 class StudyScreen extends ConsumerStatefulWidget {
-  const StudyScreen({super.key, this.preferredItemIds});
+  const StudyScreen({super.key, required this.category, this.preferredItemIds});
 
+  final PracticeCategory category;
   final List<String>? preferredItemIds;
 
   @override
@@ -49,6 +50,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         context,
       ).showSnackBar(const SnackBar(content: Text('目前無法播放。請確認裝置已安裝英文語音。')));
     }
+  }
+
+  Future<void> _showWordInfo(String word) async {
+    final match = await ref.read(repositoryProvider).findItemByTerm(word);
+    if (!mounted) return;
+    await showWordLookupSheet(
+      context,
+      word: word,
+      match: match,
+      onSpeak: (speed) => _speak(word, speed),
+    );
   }
 
   Future<void> _openAiAssistant(StudyState state) async {
@@ -93,7 +105,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = studyControllerProvider(widget.preferredItemIds);
+    final provider = studyControllerProvider((
+      category: widget.category,
+      preferredItemIds: widget.preferredItemIds,
+    ));
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
     final appState = ref.watch(appControllerProvider);
@@ -107,7 +122,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         offset: _textController.text.length,
       );
     }
-    if (settings.autoPlay &&
+    if ((settings.autoPlay || state.exerciseType == ExerciseType.listening) &&
         state.item != null &&
         _autoPlayedItemId != state.item!.id) {
       _autoPlayedItemId = state.item!.id;
@@ -188,6 +203,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 focusNode: _focusNode,
                 settings: settings,
                 onSpeak: _speak,
+                onWordInfo: _showWordInfo,
               ),
         bottomNavigationBar:
             state.item == null || state.phase == StudyPhase.completed
@@ -213,6 +229,7 @@ class _QuestionBody extends StatelessWidget {
     required this.focusNode,
     required this.settings,
     required this.onSpeak,
+    required this.onWordInfo,
   });
 
   final StudyState state;
@@ -221,12 +238,14 @@ class _QuestionBody extends StatelessWidget {
   final FocusNode focusNode;
   final AppSettings settings;
   final Future<void> Function(String, double) onSpeak;
+  final Future<void> Function(String word) onWordInfo;
 
   @override
   Widget build(BuildContext context) {
     final item = state.item!;
     final example = state.activeExample!;
     final canEdit = state.phase != StudyPhase.feedback;
+    final isListening = state.exerciseType == ExerciseType.listening;
     return SingleChildScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 190),
@@ -259,10 +278,16 @@ class _QuestionBody extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            example.translation,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          // 聽力題不先秀出中文翻譯，答完才在回饋卡顯示，避免變相洩題。
+          isListening
+              ? Text(
+                  '仔細聽幾次音檔，再寫下你聽到的完整句子。',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                )
+              : Text(
+                  example.translation,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
           const SizedBox(height: 18),
           Row(
             children: [
@@ -291,7 +316,7 @@ class _QuestionBody extends StatelessWidget {
                   focusNode: focusNode,
                   enabled: canEdit,
                   onChanged: controller.updateAnswer,
-                  onWordTap: (word) => onSpeak(word, settings.playbackSpeed),
+                  onWordTap: onWordInfo,
                 ),
                 ExerciseType.spelling => _TextExercise(
                   prompt: '${item.partOfSpeech}  ${item.translation}',
@@ -307,6 +332,12 @@ class _QuestionBody extends StatelessWidget {
                   enabled: canEdit,
                   onSelect: controller.selectChunk,
                   onRemove: controller.removeChunkAt,
+                ),
+                ExerciseType.listening => _ListeningExercise(
+                  controller: textController,
+                  focusNode: focusNode,
+                  enabled: canEdit,
+                  onChanged: controller.updateAnswer,
                 ),
               },
             ),
@@ -341,6 +372,7 @@ class _QuestionBody extends StatelessWidget {
               state: state,
               onSpeak: onSpeak,
               speed: settings.playbackSpeed,
+              onWordInfo: onWordInfo,
             ),
           ],
         ],
@@ -352,6 +384,7 @@ class _QuestionBody extends StatelessWidget {
     ExerciseType.fill => '依照中文提示，完成英文句子',
     ExerciseType.spelling => '看提示，拼出單字或片語',
     ExerciseType.ordering => '點選詞塊，排成自然的英文句子',
+    ExerciseType.listening => '播放例句音檔，寫出你聽到的完整句子',
   };
 }
 
@@ -479,6 +512,41 @@ class _OrderingExercise extends StatelessWidget {
   }
 }
 
+class _ListeningExercise extends StatelessWidget {
+  const _ListeningExercise({
+    required this.controller,
+    required this.focusNode,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      focusNode: focusNode,
+      enabled: enabled,
+      autocorrect: false,
+      enableSuggestions: false,
+      minLines: 2,
+      maxLines: 4,
+      textCapitalization: TextCapitalization.sentences,
+      keyboardType: TextInputType.visiblePassword,
+      onChanged: onChanged,
+      onSubmitted: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+      decoration: const InputDecoration(
+        labelText: '寫出你聽到的完整句子',
+        prefixIcon: Icon(Icons.hearing_rounded),
+      ),
+    );
+  }
+}
+
 class _Notice extends StatelessWidget {
   const _Notice({required this.icon, required this.text, required this.color});
 
@@ -517,11 +585,13 @@ class _FeedbackCard extends StatelessWidget {
     required this.state,
     required this.onSpeak,
     required this.speed,
+    required this.onWordInfo,
   });
 
   final StudyState state;
   final Future<void> Function(String, double) onSpeak;
   final double speed;
+  final Future<void> Function(String word) onWordInfo;
 
   @override
   Widget build(BuildContext context) {
@@ -568,22 +638,27 @@ class _FeedbackCard extends StatelessWidget {
           const Text('正確答案', style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           Text(
-            state.exerciseType == ExerciseType.ordering
-                ? example.text
-                : state.exerciseType == ExerciseType.spelling
-                ? item.term
-                : item.acceptableAnswers.first,
+            switch (state.exerciseType) {
+              ExerciseType.ordering ||
+              ExerciseType.listening => example.text,
+              ExerciseType.spelling => item.term,
+              ExerciseType.fill => item.acceptableAnswers.first,
+            },
             style: const TextStyle(
               color: AppTheme.ink,
               fontSize: 24,
               fontWeight: FontWeight.w900,
             ),
           ),
+          if (state.exerciseType == ExerciseType.listening) ...[
+            const SizedBox(height: 6),
+            Text(
+              example.translation,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
           const SizedBox(height: 10),
-          TappableSentenceText(
-            text: example.text,
-            onWordTap: (word) => onSpeak(word, speed),
-          ),
+          TappableSentenceText(text: example.text, onWordTap: onWordInfo),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,

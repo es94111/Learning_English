@@ -9,7 +9,7 @@ class AppDatabase {
   AppDatabase._();
 
   static final AppDatabase instance = AppDatabase._();
-  static const int schemaVersion = 3;
+  static const int schemaVersion = 4;
   Database? _database;
 
   Future<Database> get database async {
@@ -104,6 +104,7 @@ class AppDatabase {
             started_at TEXT NOT NULL,
             draft TEXT NOT NULL DEFAULT '',
             is_completed INTEGER NOT NULL DEFAULT 0,
+            category TEXT NOT NULL DEFAULT 'vocabulary',
             passed_ids TEXT NOT NULL DEFAULT '[]'
           )
         ''');
@@ -127,6 +128,13 @@ class AppDatabase {
           // （JSON 陣列）；缺省為 '[]'，沿用舊的單句 example 欄位回退顯示。
           await db.execute(
             "ALTER TABLE learning_items ADD COLUMN examples TEXT NOT NULL DEFAULT '[]'",
+          );
+        }
+        if (oldVersion < 4) {
+          // v4: study_sessions 新增 category，記錄這次練習屬於單字／文法／聽力
+          // 哪一種模式，讓三種練習各自累積進度、不互相混題。
+          await db.execute(
+            "ALTER TABLE study_sessions ADD COLUMN category TEXT NOT NULL DEFAULT 'vocabulary'",
           );
         }
       },

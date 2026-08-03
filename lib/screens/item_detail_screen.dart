@@ -65,6 +65,17 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
     }
   }
 
+  Future<void> _showWordInfo(String word) async {
+    final match = await ref.read(repositoryProvider).findItemByTerm(word);
+    if (!mounted) return;
+    await showWordLookupSheet(
+      context,
+      word: word,
+      match: match,
+      onSpeak: (speed) => _speak(word, speed: speed),
+    );
+  }
+
   Future<void> _openAiAssistant(ExampleSentence example) async {
     await showAiAssistantSheet(context, item: widget.item, example: example);
   }
@@ -177,6 +188,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
                   _ExampleBlock(
                     example: item.examples[i],
                     onSpeak: _speak,
+                    onWordInfo: _showWordInfo,
                     onAskAi: aiReady
                         ? () => _openAiAssistant(item.examples[i])
                         : null,
@@ -313,11 +325,13 @@ class _ExampleBlock extends StatelessWidget {
   const _ExampleBlock({
     required this.example,
     required this.onSpeak,
+    required this.onWordInfo,
     this.onAskAi,
   });
 
   final ExampleSentence example;
   final Future<void> Function(String text, {double? speed}) onSpeak;
+  final Future<void> Function(String word) onWordInfo;
   final VoidCallback? onAskAi;
 
   @override
@@ -333,7 +347,7 @@ class _ExampleBlock extends StatelessWidget {
             height: 1.5,
             fontWeight: FontWeight.w700,
           ),
-          onWordTap: (word) => onSpeak(word),
+          onWordTap: onWordInfo,
         ),
         const SizedBox(height: 8),
         Text(example.translation),

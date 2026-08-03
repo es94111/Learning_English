@@ -16,9 +16,11 @@ class MistakesScreen extends ConsumerWidget {
     WidgetRef ref,
     List<String> ids,
   ) async {
+    final category = await showPracticeCategoryPicker(context);
+    if (category == null || !context.mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => StudyScreen(preferredItemIds: ids),
+        builder: (_) => StudyScreen(category: category, preferredItemIds: ids),
       ),
     );
     ref.invalidate(mistakesProvider);
