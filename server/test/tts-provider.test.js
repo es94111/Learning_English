@@ -113,6 +113,35 @@ test('ElevenLabs provider surfaces upstream errors without leaking the key', asy
   );
 });
 
+test('ElevenLabs provider attaches status and Retry-After to the thrown error', async () => {
+  const provider = new ElevenLabsTtsProvider(
+    {
+      apiKey: 'eleven-key',
+      baseUrl: 'https://api.elevenlabs.io/v1',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+      outputFormat: 'mp3_44100_128',
+      voiceSettings: null,
+    },
+    async () =>
+      new Response('rate limited', {
+        status: 429,
+        headers: { 'retry-after': '7' },
+      }),
+  );
+  try {
+    await provider.synthesize({
+      text: 'Hello.',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+    });
+    assert.fail('expected synthesize to reject');
+  } catch (error) {
+    assert.equal(error.status, 429);
+    assert.equal(error.retryAfter, 7);
+  }
+});
+
 test('ElevenLabs provider requires a voice_id', async () => {
   const provider = new ElevenLabsTtsProvider(
     {

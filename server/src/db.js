@@ -126,3 +126,96 @@ export async function markAudioFailed(pool, id, error) {
     [id, String(error).slice(0, 2000)],
   );
 }
+
+const TTS_BATCH_JOB_COLUMNS = `
+  id, scope, content_ids, filter_q, filter_type, filter_status, status,
+  total_count, done_count, generated_count, already_ready_count, failed_count,
+  cancel_requested, error_message, created_by, created_at, updated_at,
+  finished_at`;
+
+export async function insertTtsBatchJob(pool, job) {
+  const result = await pool.query(
+    `INSERT INTO tts_batch_jobs (
+       id, scope, content_ids, filter_q, filter_type, filter_status, created_by
+     ) VALUES ($1,$2,$3::jsonb,$4,$5,$6,$7)
+     RETURNING ${TTS_BATCH_JOB_COLUMNS}`,
+    [
+      job.id,
+      job.scope,
+      job.contentIds ? JSON.stringify(job.contentIds) : null,
+      job.filterQ ?? '',
+      job.filterType ?? '',
+      job.filterStatus ?? '',
+      job.createdBy ?? null,
+    ],
+  );
+  return result.rows[0];
+}
+
+export async function findLatestTtsBatchJob(pool) {
+  const result = await pool.query(
+    `SELECT ${TTS_BATCH_JOB_COLUMNS} FROM tts_batch_jobs
+      ORDER BY created_at DESC LIMIT 1`,
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function updateTtsBatchJobProgress(pool, id, progress) {
+  const result = await pool.query(
+    `UPDATE tts_batch_jobs
+        SET status = COALESCE($2, status),
+            total_count = COALESCE($3, total_count),
+            done_count = COALESCE($4, done_count),
+            generated_count = COALESCE($5, generated_count),
+            already_ready_count = COALESCE($6, already_ready_count),
+            failed_count = COALESCE($7, failed_count),
+            updated_at = now()
+      WHERE id = $1
+      RETURNING ${TTS_BATCH_JOB_COLUMNS}`,
+    [
+      id,
+      progress.status ?? null,
+      progress.totalCount ?? null,
+      progress.doneCount ?? null,
+      progress.generatedCount ?? null,
+      progress.alreadyReadyCount ?? null,
+      progress.failedCount ?? null,
+    ],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function requestTtsBatchJobCancel(pool, id) {
+  const result = await pool.query(
+    `UPDATE tts_batch_jobs SET cancel_requested = true, updated_at = now()
+      WHERE id = $1
+      RETURNING ${TTS_BATCH_JOB_COLUMNS}`,
+    [id],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function finishTtsBatchJob(pool, id, { status, errorMessage }) {
+  const result = await pool.query(
+    `UPDATE tts_batch_jobs
+        SET status = $2, error_message = $3, finished_at = now(), updated_at = now()
+      WHERE id = $1
+      RETURNING ${TTS_BATCH_JOB_COLUMNS}`,
+    [id, status, errorMessage ?? null],
+  );
+  return result.rows[0] ?? null;
+}
+
+// 伺服器重啟時，行程內的背景 job 狀態會遺失，把還沒結束的紀錄標成失敗，
+// 避免管理後台一直顯示「執行中」卻永遠不會有進度更新。
+export async function failStaleTtsBatchJobs(pool) {
+  const result = await pool.query(
+    `UPDATE tts_batch_jobs
+        SET status = 'failed',
+            error_message = '伺服器重新啟動，批次處理已中斷',
+            finished_at = now(), updated_at = now()
+      WHERE status IN ('queued', 'scanning', 'running')
+      RETURNING id`,
+  );
+  return result.rowCount;
+}

@@ -131,6 +131,7 @@ async function api(path, options = {}) {
     }
     const error = new Error(data.message || '操作失敗，請稍後再試');
     error.status = response.status;
+    error.data = data;
     const retryAfter = Number.parseInt(response.headers.get('retry-after') ?? '', 10);
     error.retryAfter = Number.isInteger(retryAfter) && retryAfter > 0 ? retryAfter : null;
     throw error;
@@ -264,6 +265,7 @@ async function saveSettings() {
 }
 
 async function loadContent() {
+  void checkActiveBatchTtsJob();
   const params = new URLSearchParams({
     q: element('content-search').value.trim(),
     type: element('content-type-filter').value,
@@ -461,19 +463,23 @@ const BATCH_TTS_FIELDS = [
   { key: 'english', label: '單字/英文內容' },
   { key: 'exampleSentence', label: '例句' },
 ];
-// 同時處理的 TTS 請求數，取代逐筆等待以加快大量文字的產生速度。
-const BATCH_TTS_CONCURRENCY = 5;
-// 遇到 429 時，若回應沒有 Retry-After，退避等待的預設秒數基準。
-const BATCH_TTS_SYNTHESIZE_DELAY_MS = 2200;
 const BATCH_TTS_RESOLVE_CHUNK_SIZE = 500;
-const BATCH_TTS_MAX_RETRIES = 3;
-let batchTtsCancelled = false;
-let batchTtsRunning = false;
+// 批次語音改為 server 背景執行（見 server/src/tts-batch-job.js），前端只需輪詢
+// 目前 job 的進度，不再自己跑併發 worker。
+const BATCH_TTS_POLL_INTERVAL_MS = 2000;
+const BATCH_TTS_ACTIVE_STATUSES = new Set(['queued', 'scanning', 'running']);
+const BATCH_TTS_STATUS_LABELS = {
+  queued: '已排入佇列，準備開始',
+  scanning: '掃描中',
+  running: '處理中',
+  completed: '已完成',
+  cancelled: '已取消',
+  failed: '失敗',
+};
 let batchTtsScanning = false;
-
-function sleep(ms) {
-  return new Promise((resolve) => window.setTimeout(resolve, ms));
-}
+// 目前正在追蹤（輪詢）的 server 端批次 job id；null 代表沒有在執行中的批次。
+let batchTtsJobId = null;
+let batchTtsPollTimer = null;
 
 // 需與 server/src/audio-key.js 的 normalizeSpeechText 保持一致，否則掃描結果對不上文字。
 function normalizeSpeechText(text) {
@@ -523,10 +529,106 @@ async function fetchMissingTtsTexts(texts) {
   return missing;
 }
 
+function stopBatchTtsPolling() {
+  if (batchTtsPollTimer != null) {
+    window.clearTimeout(batchTtsPollTimer);
+    batchTtsPollTimer = null;
+  }
+}
+
+function renderBatchTtsJobProgress(job) {
+  const label = BATCH_TTS_STATUS_LABELS[job.status] || job.status;
+  const progressBar = element('content-batch-tts-bar');
+  const cancelButton = element('content-batch-tts-cancel');
+  progressBar.hidden = false;
+  cancelButton.hidden = !BATCH_TTS_ACTIVE_STATUSES.has(job.status);
+  element('content-batch-tts-progress').textContent =
+    job.status === 'queued' || job.status === 'scanning'
+      ? label
+      : `${label}… ${job.doneCount}/${job.totalCount}` +
+        `（新產生 ${job.generatedCount}、已存在 ${job.alreadyReadyCount}、失敗 ${job.failedCount}）`;
+}
+
+// 批次產生語音在 server 背景執行（見 server/src/tts-batch-job.js），這裡只需每隔
+// 一段時間輪詢目前 job 的進度；分頁關閉或重新整理都不影響 server 端繼續處理，
+// 重新進入時 checkActiveBatchTtsJob() 會偵測到還在跑的 job 並接手輪詢。
+async function pollBatchTtsJob() {
+  let job;
+  try {
+    const data = await api('/v1/admin/audio/batch-jobs/current');
+    job = data.job;
+  } catch {
+    batchTtsPollTimer = window.setTimeout(pollBatchTtsJob, BATCH_TTS_POLL_INTERVAL_MS);
+    return;
+  }
+  if (!job || job.id !== batchTtsJobId) {
+    batchTtsJobId = null;
+    setBatchTtsControlsDisabled(false);
+    hideBatchTtsProgress();
+    return;
+  }
+  renderBatchTtsJobProgress(job);
+  if (!BATCH_TTS_ACTIVE_STATUSES.has(job.status)) {
+    batchTtsJobId = null;
+    setBatchTtsControlsDisabled(false);
+    refreshAllTtsStatus();
+    const cancelledSuffix = job.status === 'cancelled' ? '（使用者已取消，僅處理部分項目）' : '';
+    const failedSuffix =
+      job.status === 'failed' && job.errorMessage ? `（${job.errorMessage}）` : '';
+    setMessage(
+      `批次語音處理${BATCH_TTS_STATUS_LABELS[job.status] || job.status}：` +
+        `新產生 ${job.generatedCount}、已存在 ${job.alreadyReadyCount}、失敗 ${job.failedCount}` +
+        cancelledSuffix + failedSuffix,
+      job.status === 'failed' || job.failedCount > 0,
+    );
+    window.setTimeout(hideBatchTtsProgress, 3000);
+    return;
+  }
+  batchTtsPollTimer = window.setTimeout(pollBatchTtsJob, BATCH_TTS_POLL_INTERVAL_MS);
+}
+
+function trackBatchTtsJob(jobId) {
+  batchTtsJobId = jobId;
+  setBatchTtsControlsDisabled(true);
+  stopBatchTtsPolling();
+  void pollBatchTtsJob();
+}
+
+// 一有 job 在跑就回 409 並附上該 job，前端直接改成追蹤它而不視為錯誤。
+async function startBatchTtsJob(payload) {
+  try {
+    const data = await api('/v1/admin/audio/batch-jobs', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return { job: data.job, conflict: false };
+  } catch (error) {
+    if (error.status === 409 && error.data?.job) {
+      return { job: error.data.job, conflict: true };
+    }
+    throw error;
+  }
+}
+
+// 管理後台重新整理或切回「學習內容」分區時呼叫，偵測是否已有 server 端批次
+// job 還在跑（例如稍早關閉分頁前觸發的批次），有的話接手顯示進度並繼續輪詢。
+async function checkActiveBatchTtsJob() {
+  if (batchTtsJobId) return;
+  try {
+    const data = await api('/v1/admin/audio/batch-jobs/current');
+    if (data.job && BATCH_TTS_ACTIVE_STATUSES.has(data.job.status)) {
+      trackBatchTtsJob(data.job.id);
+    }
+  } catch {
+    // 靜默失敗即可，不影響內容列表載入。
+  }
+}
+
 // 先掃描 tasks 中哪些文字尚未產生語音，全部已產生時直接告知並跳過確認；否則用實際
-// 缺少的筆數組出確認訊息，使用者按下確定後才真正開始批次產生。
-async function scanAndConfirmBatchTts(tasks, buildConfirmMessage) {
-  if (batchTtsRunning || batchTtsScanning) {
+// 缺少的筆數組出確認訊息，使用者按下確定後才呼叫 startPayload 對應的 server 端點
+// 建立背景 job（真正執行/併發交給 server，見 tts-batch-job.js）。
+async function scanAndConfirmBatchTts(tasks, buildConfirmMessage, startPayload) {
+  if (batchTtsJobId || batchTtsScanning) {
     setMessage('已有批次語音處理進行中，請稍候或先取消', true);
     return;
   }
@@ -552,10 +654,21 @@ async function scanAndConfirmBatchTts(tasks, buildConfirmMessage) {
     if (!window.confirm(buildConfirmMessage(missingCount, tasks.length))) {
       return;
     }
-    await executeBatchTts(tasks, missing);
+    showBatchTtsProgress('正在建立批次工作…');
+    let result;
+    try {
+      result = await startBatchTtsJob(startPayload);
+    } catch (error) {
+      setMessage(error.message, true);
+      return;
+    }
+    if (result.conflict) {
+      setMessage('已有批次語音處理進行中，改為顯示目前進度', true);
+    }
+    trackBatchTtsJob(result.job.id);
   } finally {
     batchTtsScanning = false;
-    if (!batchTtsRunning) {
+    if (!batchTtsJobId) {
       setBatchTtsControlsDisabled(false);
       hideBatchTtsProgress();
     }
@@ -603,7 +716,7 @@ function collectBatchTtsTasks(ids) {
 }
 
 async function runBatchTts() {
-  if (batchTtsRunning) return;
+  if (batchTtsJobId) return;
   const ids = [...state.selectedContentIds];
   if (!ids.length) return;
   const tasks = collectBatchTtsTasks(ids);
@@ -615,91 +728,8 @@ async function runBatchTts() {
     tasks,
     (missingCount, totalCount) =>
       `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句＋例句中的單字），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
+    { scope: 'selected', ids },
   );
-}
-
-// 呼叫 TTS 產生語音；若因限流被拒（429）則依 Retry-After 等待後重試幾次，
-// 而不是直接記為失敗。
-async function synthesizeTtsWithRetry(text) {
-  for (let attempt = 0; ; attempt += 1) {
-    try {
-      await api('/v1/admin/audio/synthesize', {
-        method: 'POST',
-        body: JSON.stringify({ text }),
-      });
-      return;
-    } catch (error) {
-      if (error.status !== 429 || attempt >= BATCH_TTS_MAX_RETRIES) throw error;
-      const waitMs = (error.retryAfter ?? BATCH_TTS_SYNTHESIZE_DELAY_MS / 1000) * 1000 + 1000;
-      await sleep(waitMs);
-    }
-  }
-}
-
-// 把指定的 TTS 任務佇列逐筆跑完；missingTexts 是已掃描過、尚未產生語音的正規化文字
-// 集合（由 scanAndConfirmBatchTts 事先算好），不在此再逐筆查詢是否已存在，
-// 只對真的缺少語音的文字呼叫 TTS，並共用進度條與取消機制。
-async function executeBatchTts(tasks, missingTexts) {
-  if (batchTtsRunning) return;
-  batchTtsRunning = true;
-  batchTtsCancelled = false;
-  const progressText = element('content-batch-tts-progress');
-  setBatchTtsControlsDisabled(true);
-  showBatchTtsProgress(`處理中… 0/${tasks.length}`);
-  element('content-batch-tts-cancel').hidden = false;
-
-  let done = 0;
-  let generated = 0;
-  let alreadyReady = 0;
-  let failed = 0;
-  const updateProgress = () => {
-    progressText.textContent =
-      `處理中… ${done}/${tasks.length}` +
-      `（新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}）`;
-  };
-
-  try {
-    // 用固定數量的 worker 併行從共用佇列取任務，取代逐筆等待，
-    // 一次同時呼叫多筆 TTS 以加快整體處理速度；單一任務內的限流退避
-    // （synthesizeTtsWithRetry）不會擋住其他 worker 繼續處理。
-    let nextIndex = 0;
-    async function runWorker() {
-      while (!batchTtsCancelled) {
-        const index = nextIndex;
-        nextIndex += 1;
-        if (index >= tasks.length) return;
-        const task = tasks[index];
-        if (!missingTexts.has(normalizeSpeechText(task.text))) {
-          alreadyReady += 1;
-        } else {
-          try {
-            await synthesizeTtsWithRetry(task.text);
-            generated += 1;
-          } catch {
-            failed += 1;
-          }
-        }
-        done += 1;
-        updateProgress();
-      }
-    }
-
-    const workerCount = Math.min(BATCH_TTS_CONCURRENCY, tasks.length);
-    await Promise.all(Array.from({ length: workerCount }, runWorker));
-
-    refreshAllTtsStatus();
-    const cancelledSuffix = batchTtsCancelled ? '（使用者已取消，僅處理部分項目）' : '';
-    setMessage(
-      `批次語音處理完成：新產生 ${generated}、已存在 ${alreadyReady}、失敗 ${failed}${cancelledSuffix}`,
-      failed > 0,
-    );
-  } catch (error) {
-    setMessage(error.message, true);
-  } finally {
-    batchTtsRunning = false;
-    setBatchTtsControlsDisabled(false);
-    hideBatchTtsProgress();
-  }
 }
 
 async function publishAllContent() {
@@ -734,7 +764,7 @@ async function publishAllContent() {
 
 // 透過 export 端點取得目前篩選條件下的全部內容,組成 TTS 任務後逐筆產生。
 async function runAllBatchTts() {
-  if (batchTtsRunning || batchTtsScanning) {
+  if (batchTtsJobId || batchTtsScanning) {
     setMessage('已有批次語音處理進行中,請稍候或先取消', true);
     return;
   }
@@ -777,9 +807,10 @@ async function runAllBatchTts() {
       tasks,
       (missingCount, totalCount) =>
         `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句＋例句中的單字），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+      { scope: 'filter', q: baseParams.q, type: baseParams.type, status: baseParams.status },
     );
   } finally {
-    if (!batchTtsRunning && !batchTtsScanning) {
+    if (!batchTtsJobId && !batchTtsScanning) {
       setBatchTtsControlsDisabled(false);
       hideBatchTtsProgress();
     }
@@ -1585,7 +1616,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   element('content-publish-all-button').addEventListener('click', publishAllContent);
   element('content-tts-all-button').addEventListener('click', runAllBatchTts);
   element('content-batch-tts-cancel').addEventListener('click', () => {
-    batchTtsCancelled = true;
+    if (!batchTtsJobId) return;
+    void api(`/v1/admin/audio/batch-jobs/${batchTtsJobId}/cancel`, {
+      method: 'POST',
+    }).catch((error) => setMessage(error.message, true));
   });
   element('user-search').addEventListener('input', debounce(loadUsers));
   element('user-status-filter').addEventListener('change', loadUsers);

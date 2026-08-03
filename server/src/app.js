@@ -5,7 +5,14 @@ import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
 
 import { authenticateUser, registerAccountRoutes } from './account-routes.js';
-import { authenticateAdmin, registerAdminRoutes } from './admin-routes.js';
+import {
+  authenticateAdmin,
+  cleanIdList,
+  cleanString,
+  CONTENT_STATUSES,
+  CONTENT_TYPES,
+  registerAdminRoutes,
+} from './admin-routes.js';
 import { normalizeSpeechText, sha256Hex } from './audio-key.js';
 import { AudioService } from './audio-service.js';
 import {
@@ -14,6 +21,7 @@ import {
   findReadyAudioByText,
   findReadyAudioTextHashes,
 } from './db.js';
+import { createTtsBatchJobRunner } from './tts-batch-job.js';
 import {
   getDictionaryEntryById,
   normalizePos,
@@ -90,6 +98,7 @@ export async function buildApp({
     storage,
     provider: ttsProvider,
   });
+  const ttsBatchJobRunner = createTtsBatchJobRunner({ pool, audioService });
 
   await app.register(helmet, {
     global: true,
@@ -324,6 +333,47 @@ export async function buildApp({
       ),
     );
     return reply.code(204).send();
+  });
+
+  // 批次產生語音改為在 server 背景執行（見 tts-batch-job.js），前端只負責建立
+  // job 與輪詢進度，離開頁面或關閉分頁後 job 仍會在伺服器上繼續跑。同一時間
+  // 只允許一個 job 執行，避免多個管理後台分頁各自觸發重複批次。
+  app.post('/v1/admin/audio/batch-jobs', async (request, reply) => {
+    const scope = request.body?.scope === 'selected' ? 'selected' : 'filter';
+    let ids = [];
+    if (scope === 'selected') {
+      ids = cleanIdList(request.body?.ids);
+      if (!ids.length) {
+        return reply.code(400).send({
+          error: 'invalid_ids',
+          message: 'ids 必須為非空陣列',
+        });
+      }
+    }
+    const q = cleanString(request.body?.q, 120);
+    const type = cleanString(request.body?.type, 20);
+    const status = cleanString(request.body?.status, 20);
+    const { conflict, job } = await ttsBatchJobRunner.start({
+      scope,
+      ids,
+      q,
+      type: CONTENT_TYPES.has(type) ? type : '',
+      status: CONTENT_STATUSES.has(status) ? status : '',
+      createdBy: request.adminAuth?.email ?? null,
+    });
+    return reply.code(conflict ? 409 : 202).send({ job });
+  });
+
+  app.get('/v1/admin/audio/batch-jobs/current', async () => ({
+    job: await ttsBatchJobRunner.getCurrent(),
+  }));
+
+  app.post('/v1/admin/audio/batch-jobs/:id/cancel', async (request, reply) => {
+    const job = await ttsBatchJobRunner.cancel(request.params.id);
+    if (!job) {
+      return reply.code(404).send({ error: 'not_found' });
+    }
+    return { job };
   });
 
   app.setErrorHandler((error, request, reply) => {
