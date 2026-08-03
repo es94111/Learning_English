@@ -119,7 +119,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: index == _page
                               ? AppTheme.forest
-                              : const Color(0xFFCDD6D0),
+                              : AppTheme.surfaceSoft,
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -255,12 +255,12 @@ class _LevelPage extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: level == entry.key
                           ? AppTheme.mint
-                          : const Color(0xFFFFFCF8),
+                          : AppTheme.surface,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: level == entry.key
                             ? AppTheme.forest
-                            : const Color(0xFFDDE1DD),
+                            : AppTheme.line,
                         width: level == entry.key ? 2 : 1,
                       ),
                     ),
@@ -270,7 +270,7 @@ class _LevelPage extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: level == entry.key
                                 ? AppTheme.forest
-                                : const Color(0xFFECEFEB),
+                                : AppTheme.surfaceSoft,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: SizedBox(

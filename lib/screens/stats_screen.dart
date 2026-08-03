@@ -98,7 +98,7 @@ class StatsScreen extends ConsumerWidget {
                 child: ListTile(
                   contentPadding: const EdgeInsets.all(17),
                   leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFFFE4DE),
+                    backgroundColor: Color(0xFF3B1E2C),
                     foregroundColor: AppTheme.coral,
                     child: Icon(Icons.fitness_center_rounded),
                   ),
@@ -111,7 +111,7 @@ class StatsScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 18),
               const Card(
-                color: Color(0xFFFFF3DE),
+                color: Color(0xFF28241A),
                 child: Padding(
                   padding: EdgeInsets.all(18),
                   child: Row(

@@ -186,7 +186,7 @@ class _AiAssistantSheetState extends ConsumerState<AiAssistantSheet> {
                   if (_error != null) ...[
                     const SizedBox(height: 18),
                     Card(
-                      color: const Color(0xFFFFEAE5),
+                      color: AppTheme.coral.withValues(alpha: 0.12),
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Row(

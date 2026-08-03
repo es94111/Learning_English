@@ -137,9 +137,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         if (!didPop) _requestExit(state);
       },
       child: Scaffold(
+        resizeToAvoidBottomInset: true,
         appBar: AppBar(
-          backgroundColor: AppTheme.cream,
-          surfaceTintColor: AppTheme.cream,
           leading: IconButton(
             tooltip: '暫停並返回',
             onPressed: () => _requestExit(state),
@@ -147,8 +146,29 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ),
           title: state.phase == StudyPhase.completed
               ? const Text('本次完成')
-              : Text('${state.passedCount} / ${state.uniqueTotal}'),
-          centerTitle: true,
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      widget.category.label.toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.4,
+                        color: AppTheme.muted,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${state.passedCount} / ${state.uniqueTotal}',
+                      style: const TextStyle(
+                        color: AppTheme.ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
           actions: [
             if (state.item != null && state.activeExample != null)
               IconButton(
@@ -176,11 +196,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ],
           bottom: state.uniqueTotal > 0 && state.phase != StudyPhase.completed
               ? PreferredSize(
-                  preferredSize: const Size.fromHeight(5),
-                  child: LinearProgressIndicator(
-                    value: state.passedCount / state.uniqueTotal,
-                    minHeight: 5,
-                    backgroundColor: AppTheme.mint,
+                  preferredSize: const Size.fromHeight(6),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: state.passedCount / state.uniqueTotal,
+                        minHeight: 5,
+                        backgroundColor: AppTheme.surfaceSoft,
+                        color: AppTheme.blue,
+                      ),
+                    ),
                   ),
                 )
               : null,
@@ -198,6 +225,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               )
             : _QuestionBody(
                 state: state,
+                category: widget.category,
                 controller: controller,
                 textController: _textController,
                 focusNode: _focusNode,
@@ -224,6 +252,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 class _QuestionBody extends StatelessWidget {
   const _QuestionBody({
     required this.state,
+    required this.category,
     required this.controller,
     required this.textController,
     required this.focusNode,
@@ -233,6 +262,7 @@ class _QuestionBody extends StatelessWidget {
   });
 
   final StudyState state;
+  final PracticeCategory category;
   final StudyController controller;
   final TextEditingController textController;
   final FocusNode focusNode;
@@ -246,55 +276,95 @@ class _QuestionBody extends StatelessWidget {
     final example = state.activeExample!;
     final canEdit = state.phase != StudyPhase.feedback;
     final isListening = state.exerciseType == ExerciseType.listening;
+    final accent = _categoryAccent(category);
     return SingleChildScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 190),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 184),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              Chip(
-                avatar: const Icon(Icons.extension_rounded, size: 18),
-                label: Text(state.exerciseType.label),
-              ),
-              Chip(label: Text('難度 ${item.difficulty}')),
-              Chip(label: Text(state.reviewState?.status ?? '新學')),
-              if (state.isReview)
-                Chip(
-                  avatar: const Icon(Icons.replay_rounded, size: 18),
-                  label: const Text('再次練習'),
+          Container(
+            padding: const EdgeInsets.fromLTRB(17, 15, 17, 18),
+            decoration: BoxDecoration(
+              color: AppTheme.surface,
+              borderRadius: BorderRadius.circular(23),
+              border: Border.all(color: accent.withValues(alpha: 0.25)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    _ModePill(
+                      icon: practiceCategoryIcon(category),
+                      label: category.label,
+                      color: accent,
+                    ),
+                    const Spacer(),
+                    Text(
+                      state.reviewState?.status ?? '新學',
+                      style: const TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Text(
-            _instructionFor(state.exerciseType),
-            style: const TextStyle(
-              color: AppTheme.forest,
-              fontWeight: FontWeight.w800,
+                const SizedBox(height: 17),
+                Text(
+                  _instructionFor(state.exerciseType),
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 9),
+                // 聽力題不先秀出中文翻譯，答完才在回饋卡顯示，避免變相洩題。
+                isListening
+                    ? const Text(
+                        '仔細聽幾次音檔，再寫下你聽到的完整句子。',
+                        style: TextStyle(color: AppTheme.muted, height: 1.45),
+                      )
+                    : Text(
+                        example.translation,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                if (state.isReview) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.replay_rounded,
+                        size: 16,
+                        color: AppTheme.gold,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '這是一題再次練習，先回想再看提示',
+                        style: TextStyle(
+                          color: AppTheme.gold.withValues(alpha: 0.9),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          // 聽力題不先秀出中文翻譯，答完才在回饋卡顯示，避免變相洩題。
-          isListening
-              ? Text(
-                  '仔細聽幾次音檔，再寫下你聽到的完整句子。',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                )
-              : Text(
-                  example.translation,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 13),
           Row(
             children: [
-              OutlinedButton.icon(
-                onPressed: () => onSpeak(example.text, settings.playbackSpeed),
-                icon: const Icon(Icons.volume_up_rounded),
-                label: Text('${settings.playbackSpeed}× AI 例句'),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      onSpeak(example.text, settings.playbackSpeed),
+                  icon: const Icon(Icons.volume_up_rounded),
+                  label: Text('播放例句 ${settings.playbackSpeed}×'),
+                ),
               ),
               const SizedBox(width: 8),
               IconButton.filledTonal(
@@ -304,10 +374,11 @@ class _QuestionBody extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 13),
           Card(
+            color: AppTheme.surfaceRaised,
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(17),
               child: switch (state.exerciseType) {
                 ExerciseType.fill => _TextExercise(
                   prompt: example.blanked,
@@ -361,9 +432,10 @@ class _QuestionBody extends StatelessWidget {
           if (state.phase == StudyPhase.retry &&
               state.feedbackText != null) ...[
             const SizedBox(height: 10),
-            Text(
-              state.feedbackText!,
-              style: const TextStyle(fontWeight: FontWeight.w700),
+            _Notice(
+              icon: Icons.refresh_rounded,
+              text: state.feedbackText!,
+              color: AppTheme.gold,
             ),
           ],
           if (state.phase == StudyPhase.feedback) ...[
@@ -386,6 +458,50 @@ class _QuestionBody extends StatelessWidget {
     ExerciseType.ordering => '點選詞塊，排成自然的英文句子',
     ExerciseType.listening => '播放例句音檔，寫出你聽到的完整句子',
   };
+}
+
+Color _categoryAccent(PracticeCategory category) => switch (category) {
+  PracticeCategory.vocabulary => AppTheme.blue,
+  PracticeCategory.grammar => AppTheme.purple,
+  PracticeCategory.listening => AppTheme.coral,
+};
+
+class _ModePill extends StatelessWidget {
+  const _ModePill({
+    required this.icon,
+    required this.label,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.13),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 12,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _TextExercise extends StatelessWidget {
@@ -413,9 +529,10 @@ class _TextExercise extends StatelessWidget {
   Widget build(BuildContext context) {
     const promptStyle = TextStyle(
       color: AppTheme.ink,
-      fontSize: 21,
-      height: 1.45,
-      fontWeight: FontWeight.w700,
+      fontSize: 22,
+      height: 1.4,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 0.2,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -445,6 +562,9 @@ class _TextExercise extends StatelessWidget {
           decoration: InputDecoration(
             labelText: hint,
             prefixIcon: const Icon(Icons.keyboard_rounded),
+            suffixIcon: enabled
+                ? const Icon(Icons.edit_rounded, size: 19)
+                : null,
           ),
         ),
       ],
@@ -471,15 +591,24 @@ class _OrderingExercise extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          constraints: const BoxConstraints(minHeight: 92),
-          padding: const EdgeInsets.all(12),
+          constraints: const BoxConstraints(minHeight: 98),
+          padding: const EdgeInsets.all(13),
           decoration: BoxDecoration(
-            color: const Color(0xFFF3F6F3),
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: const Color(0xFFD7DDD8)),
+            color: AppTheme.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: state.selectedChunks.isEmpty
+                  ? AppTheme.line
+                  : AppTheme.purple.withValues(alpha: 0.65),
+            ),
           ),
           child: state.selectedChunks.isEmpty
-              ? const Center(child: Text('依序點選下方詞塊'))
+              ? const Center(
+                  child: Text(
+                    '依序點選下方詞塊',
+                    style: TextStyle(color: AppTheme.muted),
+                  ),
+                )
               : Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -487,22 +616,31 @@ class _OrderingExercise extends StatelessWidget {
                     state.selectedChunks.length,
                     (index) => InputChip(
                       label: Text(state.selectedChunks[index]),
+                      backgroundColor: AppTheme.purpleDeep,
+                      side: BorderSide(
+                        color: AppTheme.purple.withValues(alpha: 0.55),
+                      ),
                       onDeleted: enabled ? () => onRemove(index) : null,
-                      deleteIcon: const Icon(Icons.undo_rounded, size: 18),
+                      deleteIcon: const Icon(
+                        Icons.undo_rounded,
+                        size: 17,
+                        color: AppTheme.muted,
+                      ),
                     ),
                   ),
                 ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
         Wrap(
           spacing: 8,
-          runSpacing: 10,
+          runSpacing: 9,
           children: state.remainingChunks
               .map(
                 (chunk) => ActionChip(
                   label: Text(chunk),
                   onPressed: enabled ? () => onSelect(chunk) : null,
-                  avatar: const Icon(Icons.add_rounded, size: 18),
+                  backgroundColor: AppTheme.surfaceSoft,
+                  side: const BorderSide(color: AppTheme.line),
                 ),
               )
               .toList(),
@@ -639,8 +777,7 @@ class _FeedbackCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             switch (state.exerciseType) {
-              ExerciseType.ordering ||
-              ExerciseType.listening => example.text,
+              ExerciseType.ordering || ExerciseType.listening => example.text,
               ExerciseType.spelling => item.term,
               ExerciseType.fill => item.acceptableAnswers.first,
             },
@@ -742,48 +879,72 @@ class _StudyActions extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Material(
-        color: const Color(0xFFFFFCF8),
-        elevation: 12,
+        color: AppTheme.surface,
+        elevation: 16,
+        shadowColor: Colors.black,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
           child: feedback
-              ? FilledButton.icon(
-                  onPressed: state.isLoading ? null : onNext,
-                  icon: state.isLoading
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Icon(Icons.arrow_forward_rounded),
-                  label: Text(
-                    (state.session?.currentIndex ?? 0) + 1 >=
-                            (state.session?.itemIds.length ?? 0)
-                        ? '查看本次結果'
-                        : '下一題',
+              ? SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: state.isLoading ? null : onNext,
+                    icon: state.isLoading
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.arrow_forward_rounded),
+                    label: Text(
+                      (state.session?.currentIndex ?? 0) + 1 >=
+                              (state.session?.itemIds.length ?? 0)
+                          ? '查看本次結果'
+                          : '下一題',
+                    ),
                   ),
                 )
-              : Row(
+              : Column(
                   children: [
-                    if (settings.hintsEnabled)
-                      IconButton.outlined(
-                        tooltip: '使用提示',
-                        onPressed: state.isLoading ? null : onHint,
-                        icon: const Icon(Icons.lightbulb_outline_rounded),
-                      ),
-                    const SizedBox(width: 8),
-                    TextButton(
-                      onPressed: state.isLoading ? null : onShowAnswer,
-                      child: const Text('查看答案'),
+                    Row(
+                      children: [
+                        if (settings.hintsEnabled)
+                          Expanded(
+                            child: _FooterTool(
+                              icon: Icons.lightbulb_outline_rounded,
+                              label: '提示',
+                              onPressed: state.isLoading ? null : onHint,
+                            ),
+                          ),
+                        Expanded(
+                          child: _FooterTool(
+                            icon: Icons.visibility_outlined,
+                            label: '查看答案',
+                            onPressed: state.isLoading ? null : onShowAnswer,
+                          ),
+                        ),
+                        Expanded(
+                          child: _FooterTool(
+                            icon: Icons.keyboard_hide_rounded,
+                            label: '收起鍵盤',
+                            onPressed: state.isLoading
+                                ? null
+                                : () => FocusManager.instance.primaryFocus
+                                      ?.unfocus(),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: FilledButton(
+                    const SizedBox(height: 7),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
                         onPressed: state.isLoading ? null : onCheck,
-                        child: Text(
+                        icon: const Icon(Icons.check_rounded),
+                        label: Text(
                           state.phase == StudyPhase.retry ? '再次確認' : '確認答案',
                         ),
                       ),
@@ -791,6 +952,38 @@ class _StudyActions extends StatelessWidget {
                   ],
                 ),
         ),
+      ),
+    );
+  }
+}
+
+class _FooterTool extends StatelessWidget {
+  const _FooterTool({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: AppTheme.muted,
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        minimumSize: const Size(44, 42),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20),
+          const SizedBox(height: 3),
+          Text(label, style: const TextStyle(fontSize: 11)),
+        ],
       ),
     );
   }

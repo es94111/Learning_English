@@ -30,61 +30,80 @@ class HomeScreen extends ConsumerWidget {
     final settings = state.settings;
     final now = DateTime.now();
     const weekdayNames = ['一', '二', '三', '四', '五', '六', '日'];
+
     return Scaffold(
       body: RefreshIndicator(
         onRefresh: () => ref.read(appControllerProvider.notifier).refresh(),
+        color: AppTheme.forest,
+        backgroundColor: AppTheme.surface,
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverAppBar(
               pinned: true,
+              toolbarHeight: 70,
               backgroundColor: AppTheme.cream,
               surfaceTintColor: AppTheme.cream,
-              title: const Text(
-                'RecallLoop',
-                style: TextStyle(
-                  color: AppTheme.ink,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.3,
-                ),
-              ),
-              actions: [
-                Semantics(
-                  label: '連續學習 ${home.streak} 天',
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 16),
-                    child: Chip(
-                      avatar: const Icon(
-                        Icons.local_fire_department_rounded,
-                        size: 20,
-                        color: AppTheme.coral,
-                      ),
-                      label: Text(
-                        '${home.streak} 天',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
+              titleSpacing: 18,
+              title: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.asset(
+                      'assets/branding/app_icon.png',
+                      width: 32,
+                      height: 32,
+                      filterQuality: FilterQuality.high,
+                      excludeFromSemantics: true,
                     ),
                   ),
-                ),
+                  const SizedBox(width: 10),
+                  const Text(
+                    'RECALLLOOP',
+                    style: TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                _StreakPill(days: home.streak),
+                const SizedBox(width: 14),
               ],
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(18, 10, 18, 30),
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 34),
               sliver: SliverList.list(
                 children: [
-                  Text(
-                    '${now.month} 月 ${now.day} 日・週${weekdayNames[now.weekday - 1]}',
-                    style: const TextStyle(
-                      color: AppTheme.forest,
-                      fontWeight: FontWeight.w800,
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        '${now.month} 月 ${now.day} 日・週${weekdayNames[now.weekday - 1]}',
+                        style: const TextStyle(
+                          color: AppTheme.forest,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                      const Spacer(),
+                      _StatusDot(label: settings.level),
+                    ],
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Text(
                     home.todayCorrect >= settings.dailyGoal
                         ? '今天的目標完成了！'
-                        : '準備好累積一點進步嗎？',
-                    style: Theme.of(context).textTheme.headlineMedium,
+                        : '今天也來練習吧',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '用幾分鐘，把一個單字變成真正會用的句子。',
+                    style: TextStyle(color: AppTheme.muted, fontSize: 14),
                   ),
                   const SizedBox(height: 20),
                   _DailyHero(
@@ -92,77 +111,70 @@ class HomeScreen extends ConsumerWidget {
                     goal: settings.dailyGoal,
                     dueCount: home.dueCount,
                     newCount: home.newCount,
+                    onStart: () =>
+                        _openStudy(context, ref, PracticeCategory.vocabulary),
                   ),
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 28),
                   const SectionHeader(
-                    title: '選擇練習模式',
-                    subtitle: '單字、文法、聽力各自累積進度，不會混在一起出題',
+                    title: '練習模式',
+                    subtitle: '單字、文法、聽力各自累積進度',
                   ),
                   const SizedBox(height: 12),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final category in PracticeCategory.values) ...[
-                          if (category != PracticeCategory.values.first)
-                            const SizedBox(width: 10),
-                          _CategoryCard(
-                            category: category,
-                            isActive: home.activeCategories.contains(
-                              category.value,
-                            ),
-                            progress: home.progressFor(category),
-                            onTap: () => _openStudy(context, ref, category),
-                          ),
-                        ],
-                      ],
+                  for (final category in PracticeCategory.values) ...[
+                    _CategoryCard(
+                      category: category,
+                      isActive: home.activeCategories.contains(category.value),
+                      progress: home.progressFor(category),
+                      onTap: () => _openStudy(context, ref, category),
                     ),
-                  ),
-                  const SizedBox(height: 26),
+                    if (category != PracticeCategory.values.last)
+                      const SizedBox(height: 10),
+                  ],
+                  const SizedBox(height: 28),
                   const SectionHeader(
                     title: '學習概況',
-                    subtitle: '所有資料都只屬於你，不會進入排行榜',
+                    subtitle: '只記錄你的學習循環，不做排行榜',
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    height: 145,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: MetricCard(
-                            icon: Icons.school_rounded,
-                            value: '${home.totalLearned}',
-                            label: '已學內容',
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _QuickStat(
+                          icon: Icons.school_rounded,
+                          value: '${home.totalLearned}',
+                          label: '已學內容',
+                          color: AppTheme.blue,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(18),
+                          onTap: () => onOpenTab(1),
+                          child: _QuickStat(
+                            icon: Icons.bookmark_rounded,
+                            value: '${home.favoriteCount}',
+                            label: '收藏單字',
+                            color: AppTheme.gold,
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () => onOpenTab(1),
-                            child: MetricCard(
-                              icon: Icons.bookmark_rounded,
-                              value: '${home.favoriteCount}',
-                              label: '收藏單字',
-                              color: AppTheme.gold,
-                            ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(18),
+                          onTap: () => onOpenTab(2),
+                          child: _QuickStat(
+                            icon: Icons.refresh_rounded,
+                            value: '${home.mistakeCount}',
+                            label: '待加強',
+                            color: AppTheme.coral,
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () => onOpenTab(2),
-                            child: MetricCard(
-                              icon: Icons.refresh_rounded,
-                              value: '${home.mistakeCount}',
-                              label: '待加強',
-                              color: AppTheme.coral,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 24),
                   SectionHeader(
                     title: '近 7 日',
                     subtitle: '每天完成的練習題數',
@@ -171,51 +183,60 @@ class HomeScreen extends ConsumerWidget {
                       child: const Text('查看統計'),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Card(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+                      padding: const EdgeInsets.fromLTRB(14, 16, 14, 10),
                       child: WeeklyBars(
                         values: home.weeklyCounts,
                         goal: settings.dailyGoal,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  Card(
-                    color: const Color(0xFFFFF3DE),
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.lightbulb_rounded,
-                            color: AppTheme.gold,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  '今日小提示',
-                                  style: TextStyle(
-                                    color: AppTheme.ink,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  home.dueCount > 0
-                                      ? '先完成到期的 ${home.dueCount} 題複習，記憶會比只學新詞更穩。'
-                                      : '到期複習已清空，適合認識幾個新詞。',
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                  const SizedBox(height: 18),
+                  Container(
+                    padding: const EdgeInsets.all(17),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF19251F),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppTheme.forest.withValues(alpha: 0.22),
                       ),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.lightbulb_rounded,
+                          color: AppTheme.gold,
+                          size: 21,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '今日小提示',
+                                style: TextStyle(
+                                  color: AppTheme.ink,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                home.dueCount > 0
+                                    ? '先完成到期的 ${home.dueCount} 題複習，記憶會比只學新詞更穩。'
+                                    : '到期複習已清空，適合認識幾個新詞。',
+                                style: const TextStyle(
+                                  color: AppTheme.muted,
+                                  height: 1.45,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -228,106 +249,196 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+class _StreakPill extends StatelessWidget {
+  const _StreakPill({required this.days});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '連續學習 $days 天',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppTheme.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppTheme.line),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.local_fire_department_rounded,
+              size: 17,
+              color: AppTheme.coral,
+            ),
+            const SizedBox(width: 5),
+            Text(
+              '$days',
+              style: const TextStyle(
+                color: AppTheme.ink,
+                fontSize: 13,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StatusDot extends StatelessWidget {
+  const _StatusDot({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 7,
+          height: 7,
+          decoration: const BoxDecoration(
+            color: AppTheme.forest,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            color: AppTheme.muted,
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _DailyHero extends StatelessWidget {
   const _DailyHero({
     required this.completed,
     required this.goal,
     required this.dueCount,
     required this.newCount,
+    required this.onStart,
   });
 
   final int completed;
   final int goal;
   final int dueCount;
   final int newCount;
+  final VoidCallback onStart;
 
   @override
   Widget build(BuildContext context) {
     final progress = goal == 0 ? 0.0 : (completed / goal).clamp(0.0, 1.0);
     return Container(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0E6952), Color(0xFF23836A)],
+          colors: [Color(0xFF18251F), Color(0xFF111917)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(color: AppTheme.forest.withValues(alpha: 0.28)),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.forest.withValues(alpha: 0.22),
-            blurRadius: 22,
-            offset: const Offset(0, 10),
+            color: AppTheme.forest.withValues(alpha: 0.08),
+            blurRadius: 24,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(22),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                SizedBox(
-                  width: 72,
-                  height: 72,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      CircularProgressIndicator(
-                        value: progress,
-                        strokeWidth: 7,
-                        backgroundColor: Colors.white24,
-                        color: Colors.white,
-                        strokeCap: StrokeCap.round,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'TODAY\'S LOOP',
+                      style: TextStyle(
+                        color: AppTheme.forest,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.6,
                       ),
-                      Center(
-                        child: Text(
-                          '${(progress * 100).round()}%',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      '$completed / $goal',
+                      style: const TextStyle(
+                        color: AppTheme.ink,
+                        fontSize: 32,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.8,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 2),
+                    const Text(
+                      '題完成',
+                      style: TextStyle(color: AppTheme.muted, fontSize: 13),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        '今日學習',
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '$completed / $goal 題',
+              ),
+              SizedBox(
+                width: 82,
+                height: 82,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CircularProgressIndicator(
+                      value: progress,
+                      strokeWidth: 7,
+                      backgroundColor: AppTheme.surfaceSoft,
+                      color: AppTheme.forest,
+                      strokeCap: StrokeCap.round,
+                    ),
+                    Center(
+                      child: Text(
+                        '${(progress * 100).round()}%',
                         style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 25,
+                          color: AppTheme.ink,
                           fontWeight: FontWeight.w900,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 19),
+          Row(
+            children: [
+              _HeroCount(label: '到期複習', value: dueCount),
+              const SizedBox(width: 9),
+              _HeroCount(label: '可學新詞', value: newCount),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onStart,
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('開始今日單字'),
             ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                _HeroCount(label: '到期複習', value: dueCount),
-                const SizedBox(width: 10),
-                _HeroCount(label: '可學新詞', value: newCount),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -343,18 +454,18 @@ class _HeroCount extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(14),
+          color: AppTheme.surfaceSoft.withValues(alpha: 0.72),
+          borderRadius: BorderRadius.circular(13),
         ),
         child: Row(
           children: [
             Text(
               '$value',
               style: const TextStyle(
-                color: Colors.white,
-                fontSize: 19,
+                color: AppTheme.ink,
+                fontSize: 18,
                 fontWeight: FontWeight.w900,
               ),
             ),
@@ -362,7 +473,7 @@ class _HeroCount extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                style: const TextStyle(color: AppTheme.muted, fontSize: 12),
               ),
             ),
           ],
@@ -385,58 +496,157 @@ class _CategoryCard extends StatelessWidget {
   final CategoryProgress progress;
   final VoidCallback onTap;
 
+  Color get accent => switch (category) {
+    PracticeCategory.vocabulary => AppTheme.blue,
+    PracticeCategory.grammar => AppTheme.purple,
+    PracticeCategory.listening => AppTheme.coral,
+  };
+
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(22),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  practiceCategoryIcon(category),
-                  size: 28,
-                  color: AppTheme.forest,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  category.label,
-                  style: const TextStyle(
-                    color: AppTheme.ink,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 15,
+    final total = progress.dueCount + progress.newCount;
+    final dueRatio = total == 0 ? 0.0 : progress.dueCount / total;
+    return Card(
+      color: AppTheme.surface,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 15, 12, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: accent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Icon(
+                        practiceCategoryIcon(category),
+                        color: accent,
+                        size: 23,
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  category.description,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '到期 ${progress.dueCount}・新詞 ${progress.newCount}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppTheme.forest,
-                    fontWeight: FontWeight.w700,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          category.label,
+                          style: const TextStyle(
+                            color: AppTheme.ink,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          category.description,
+                          style: const TextStyle(
+                            color: AppTheme.muted,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  Icon(Icons.chevron_right_rounded, color: accent),
+                ],
+              ),
+              const SizedBox(height: 15),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: dueRatio,
+                  minHeight: 5,
+                  backgroundColor: AppTheme.surfaceSoft,
+                  color: accent,
                 ),
-                const SizedBox(height: 10),
-                Chip(
-                  visualDensity: VisualDensity.compact,
-                  label: Text(
-                    isActive ? '繼續上次' : '開始練習',
-                    style: const TextStyle(fontSize: 11),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Text(
+                    progress.dueCount > 0
+                        ? '${progress.dueCount} 題待複習'
+                        : '目前沒有到期題',
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(width: 10),
+                  Text(
+                    '${progress.newCount} 個新內容',
+                    style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+                  ),
+                  const Spacer(),
+                  Text(
+                    isActive ? '繼續' : '開始',
+                    style: const TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _QuickStat extends StatelessWidget {
+  const _QuickStat({
+    required this.icon,
+    required this.value,
+    required this.label,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String value;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 13, 10, 13),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppTheme.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 20),
+          const SizedBox(height: 13),
+          Text(
+            value,
+            style: const TextStyle(
+              color: AppTheme.ink,
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(color: AppTheme.muted, fontSize: 11),
+          ),
+        ],
       ),
     );
   }

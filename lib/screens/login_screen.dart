@@ -108,7 +108,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 6),
                   const Text(
                     '需要登入帳號才能使用 RecallLoop',
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(color: AppTheme.muted),
                   ),
                   const SizedBox(height: 28),
                   if (access == null)
