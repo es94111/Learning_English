@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.32.1...learning-english-v0.33.0) (2026-08-03)
+
+
+### Features
+
+* 練習題數可依單字/文法/聽力分別設定，並修正句子排序與今日學習進度顯示，版號更新至 0.33.0 ([#106](https://github.com/es94111/Learning_English/issues/106)) ([fd8c2cc](https://github.com/es94111/Learning_English/commit/fd8c2cc4adc89622c572ca81bc7a706d1e3bebc5))
+
 ## [0.32.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.32.0...learning-english-v0.32.1) (2026-08-03)
 
 
