@@ -1,5 +1,20 @@
 import { ProxyAgent } from 'undici';
 
+// 把 HTTP 錯誤的 status／Retry-After 附到 Error 上（而不是只塞進 message 字串），
+// 讓呼叫端（例如 tts-batch-job.js 的批次 worker）能判斷是否為可退避重試的限流
+// 錯誤，行為對齊 server/public/admin.js 過去透過 /v1/admin/audio/synthesize 這層
+// HTTP 路由取得的 429 + Retry-After。
+async function ttsHttpError(providerLabel, response) {
+  const detail = await response.text();
+  const error = new Error(
+    `${providerLabel} failed (${response.status}): ${detail.slice(0, 1000)}`,
+  );
+  error.status = response.status;
+  const retryAfter = Number.parseInt(response.headers.get('retry-after') ?? '', 10);
+  error.retryAfter = Number.isInteger(retryAfter) && retryAfter > 0 ? retryAfter : null;
+  return error;
+}
+
 function createSilentWav(durationMs = 120) {
   const sampleRate = 24_000;
   const samples = Math.floor((sampleRate * durationMs) / 1000);
@@ -49,10 +64,7 @@ export class OpenAiTtsProvider {
       },
     );
     if (!response.ok) {
-      const detail = await response.text();
-      throw new Error(
-        `OpenAI TTS failed (${response.status}): ${detail.slice(0, 1000)}`,
-      );
+      throw await ttsHttpError('OpenAI TTS', response);
     }
     return {
       body: Buffer.from(await response.arrayBuffer()),
@@ -108,10 +120,7 @@ export class ElevenLabsTtsProvider {
       signal: AbortSignal.timeout(120_000),
     });
     if (!response.ok) {
-      const detail = await response.text();
-      throw new Error(
-        `ElevenLabs TTS failed (${response.status}): ${detail.slice(0, 1000)}`,
-      );
+      throw await ttsHttpError('ElevenLabs TTS', response);
     }
     return {
       body: Buffer.from(await response.arrayBuffer()),
@@ -155,10 +164,7 @@ export class KokoroTtsProvider {
       ...(this.dispatcher ? { dispatcher: this.dispatcher } : {}),
     });
     if (!response.ok) {
-      const detail = await response.text();
-      throw new Error(
-        `Kokoro TTS failed (${response.status}): ${detail.slice(0, 1000)}`,
-      );
+      throw await ttsHttpError('Kokoro TTS', response);
     }
     return {
       body: Buffer.from(await response.arrayBuffer()),

@@ -338,6 +338,17 @@ export async function exportAdminContent(
   };
 }
 
+// 供批次產生語音的背景 job（tts-batch-job.js）依「已選取項目」讀取內容；
+// 回傳 publicContent() 形狀（camelCase），與 buildBatchTtsTasks() 的輸入一致。
+export async function findContentItemsByIds(pool, ids) {
+  if (!ids.length) return [];
+  const result = await pool.query(
+    `${CONTENT_SELECT} WHERE id = ANY($1::text[])`,
+    [ids],
+  );
+  return result.rows.map(publicContent);
+}
+
 // mode='insert' 略過既有的 contentType+title 相同項目；mode='upsert' 會用
 // updateContentRow 完整覆寫該筆內容，呼叫端須自行帶齊欲保留的欄位（例如
 // additionalExamples），否則會被清空。比對鍵刻意不用 id，讓

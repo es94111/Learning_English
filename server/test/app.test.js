@@ -1101,3 +1101,158 @@ test('excludes texts that already have ready audio from the batch resolver resul
   assert.deepEqual(response.json().missing, ['Goodbye.']);
   await app.close();
 });
+
+test('blocks batch TTS job endpoints without admin auth', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const create = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/batch-jobs',
+    payload: { scope: 'filter' },
+  });
+  assert.equal(create.statusCode, 401);
+  const current = await app.inject({
+    method: 'GET',
+    url: '/v1/admin/audio/batch-jobs/current',
+  });
+  assert.equal(current.statusCode, 401);
+  const cancel = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/batch-jobs/some-id/cancel',
+  });
+  assert.equal(cancel.statusCode, 401);
+  await app.close();
+});
+
+test('rejects creating a selected-scope batch TTS job without ids', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/batch-jobs',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { scope: 'selected', ids: [] },
+  });
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.json().error, 'invalid_ids');
+  await app.close();
+});
+
+test('reports 404 when cancelling an unknown batch TTS job', async () => {
+  const fixture = fixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const response = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/batch-jobs/does-not-exist/cancel',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+  });
+  assert.equal(response.statusCode, 404);
+  await app.close();
+});
+
+test('creates a batch TTS job that runs in the background and shows up as the current job', async () => {
+  const fixture = fixtures();
+  const jobs = new Map();
+  fixture.pool.query = async (sql, values) => {
+    fixture.calls.push({ sql, values });
+    if (sql === 'SELECT 1') return { rows: [{ '?column?': 1 }] };
+    if (sql.includes('INSERT INTO tts_batch_jobs')) {
+      const [id, scope, contentIds, filterQ, filterType, filterStatus, createdBy] = values;
+      const row = {
+        id,
+        scope,
+        content_ids: contentIds ? JSON.parse(contentIds) : null,
+        filter_q: filterQ,
+        filter_type: filterType,
+        filter_status: filterStatus,
+        status: 'queued',
+        total_count: 0,
+        done_count: 0,
+        generated_count: 0,
+        already_ready_count: 0,
+        failed_count: 0,
+        cancel_requested: false,
+        error_message: null,
+        created_by: createdBy,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        finished_at: null,
+      };
+      jobs.set(id, row);
+      // 回傳獨立的複本，不要回傳 jobs Map 裡那個會被之後的 UPDATE 原地修改的
+      // 物件參考，行為才會貼近真正的 pg driver（每次查詢都是獨立的一份資料）。
+      return { rows: [{ ...row }] };
+    }
+    if (sql.includes('SET status = COALESCE')) {
+      const [id, status, totalCount, doneCount, generatedCount, alreadyReadyCount, failedCount] =
+        values;
+      const row = jobs.get(id);
+      if (!row) return { rows: [] };
+      if (status != null) row.status = status;
+      if (totalCount != null) row.total_count = totalCount;
+      if (doneCount != null) row.done_count = doneCount;
+      if (generatedCount != null) row.generated_count = generatedCount;
+      if (alreadyReadyCount != null) row.already_ready_count = alreadyReadyCount;
+      if (failedCount != null) row.failed_count = failedCount;
+      return { rows: [{ ...row }] };
+    }
+    if (sql.includes('error_message = $3')) {
+      const [id, status, errorMessage] = values;
+      const row = jobs.get(id);
+      if (!row) return { rows: [] };
+      row.status = status;
+      row.error_message = errorMessage;
+      row.finished_at = new Date().toISOString();
+      return { rows: [{ ...row }] };
+    }
+    if (sql.includes('ORDER BY created_at DESC LIMIT 1')) {
+      const rows = [...jobs.values()].sort(
+        (a, b) => new Date(b.created_at) - new Date(a.created_at),
+      );
+      return { rows: rows.length ? [{ ...rows[0] }] : [] };
+    }
+    if (sql.includes('FROM content_items')) return { rows: [] };
+    return { rows: [], rowCount: 0 };
+  };
+  const app = await buildApp({
+    ...fixture,
+    ttsProvider: new FakeTtsProvider(),
+  });
+
+  const create = await app.inject({
+    method: 'POST',
+    url: '/v1/admin/audio/batch-jobs',
+    headers: { 'x-admin-key': fixture.config.adminApiKey },
+    payload: { scope: 'filter', q: '', type: '', status: '' },
+  });
+  assert.equal(create.statusCode, 202);
+  assert.equal(create.json().job.status, 'queued');
+  assert.equal(create.json().job.scope, 'filter');
+
+  // job 在收到回應後繼續於同一行程內背景執行（見 tts-batch-job.js）；這裡沒有符合
+  // 條件的內容,應該很快就跑到 completed,輪詢幾次直到看到終態。
+  let current;
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const response = await app.inject({
+      method: 'GET',
+      url: '/v1/admin/audio/batch-jobs/current',
+      headers: { 'x-admin-key': fixture.config.adminApiKey },
+    });
+    current = response.json().job;
+    if (current && !['queued', 'scanning', 'running'].includes(current.status)) break;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  assert.equal(current.id, create.json().job.id);
+  assert.equal(current.status, 'completed');
+  assert.equal(current.totalCount, 0);
+  await app.close();
+});
