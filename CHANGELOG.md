@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.31.0...learning-english-v0.32.0) (2026-08-03)
+
+
+### Features
+
+* 練習分成單字、文法、聽力三種獨立模式，並支援點擊例句單字查詢中文與詞性，版號更新至 0.32.0 ([#102](https://github.com/es94111/Learning_English/issues/102)) ([14c7429](https://github.com/es94111/Learning_English/commit/14c742909267c21c02f543a3d57533c8d43cdc89))
+
 ## [0.31.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.3...learning-english-v0.31.0) (2026-08-03)
 
 
