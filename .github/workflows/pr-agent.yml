@@ -22,4 +22,4 @@ jobs:
           OPENAI__API_BASE: ${{ secrets.PR_AGENT_API_BASE }}
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "true"
-          github_action_config.auto_improve: "false"
+          github_action_config.auto_improve: "true"
