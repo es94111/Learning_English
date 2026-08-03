@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.33.1...learning-english-v0.34.0) (2026-08-03)
+
+
+### Features
+
+* 介面全面改為深色主題，並重新設計首頁與練習畫面，版號更新至 0.34.0 ([#111](https://github.com/es94111/Learning_English/issues/111)) ([5af9346](https://github.com/es94111/Learning_English/commit/5af934636747cf5fdb7e75a8fbc8a72172b0a1a2))
+
 ## [0.33.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.33.0...learning-english-v0.33.1) (2026-08-03)
 
 
