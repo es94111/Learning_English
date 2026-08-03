@@ -105,7 +105,11 @@ export function loadConfig(env = process.env) {
         voice: env.OPENAI_TTS_VOICE || 'marin',
         instructions:
           env.OPENAI_TTS_INSTRUCTIONS ||
-          'Speak clear, natural American English for a language learner.',
+          'Speak clear, natural American English for a language learner. ' +
+            'If the input is a single word given without a surrounding ' +
+            'sentence, use its standard American-English dictionary ' +
+            'pronunciation and primary stress — do not reinterpret it as ' +
+            'an exclamation, command, or dramatic reading.',
       },
       elevenlabs: {
         apiKey: env.ELEVENLABS_API_KEY || '',

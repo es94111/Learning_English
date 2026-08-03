@@ -562,23 +562,44 @@ async function scanAndConfirmBatchTts(tasks, buildConfirmMessage) {
   }
 }
 
-function collectBatchTtsTasks(ids) {
-  const idSet = new Set(ids);
+// 需與 App 端 lib/widgets/common_widgets.dart 的 TappableSentenceText._wordPattern
+// 保持一致：練習畫面點擊例句單字時，App 會用該正則切出的原始字串（保留大小寫）去查
+// /v1/audio/resolve，查不到就悄悄回退裝置 TTS。這裡把例句拆出的單字也納入批次產生，
+// 才不會讓「單字＋例句」都有語音、但例句裡點得到的個別單字卻永遠沒有的落差。
+const SENTENCE_WORD_PATTERN = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
+
+function buildBatchTtsTasks(items) {
   const tasks = [];
-  for (const item of state.content) {
-    if (!idSet.has(item.id)) continue;
+  const seenWords = new Set();
+  const collectSentenceWords = (sentence) => {
+    for (const match of sentence.matchAll(SENTENCE_WORD_PATTERN)) {
+      const word = match[0];
+      if (seenWords.has(word)) continue;
+      seenWords.add(word);
+      tasks.push({ itemTitle: '', field: '例句單字', text: word });
+    }
+  };
+  for (const item of items) {
     for (const field of BATCH_TTS_FIELDS) {
       const text = (item[field.key] || '').trim();
       if (text) tasks.push({ itemTitle: item.title, field: field.label, text });
     }
+    const sentence = (item.exampleSentence || '').trim();
+    if (sentence) collectSentenceWords(sentence);
     (item.additionalExamples || []).forEach((example, index) => {
       const text = (example.text || '').trim();
       if (text) {
         tasks.push({ itemTitle: item.title, field: `更多例句 ${index + 1}`, text });
+        collectSentenceWords(text);
       }
     });
   }
   return tasks;
+}
+
+function collectBatchTtsTasks(ids) {
+  const idSet = new Set(ids);
+  return buildBatchTtsTasks(state.content.filter((item) => idSet.has(item.id)));
 }
 
 async function runBatchTts() {
@@ -593,7 +614,7 @@ async function runBatchTts() {
   await scanAndConfirmBatchTts(
     tasks,
     (missingCount, totalCount) =>
-      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
+      `確定要為已選取的 ${ids.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句＋例句中的單字），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（批次產生語音僅處理「目前頁面」中已選取的項目，跨頁選取的項目請切到該頁再執行。）`,
   );
 }
 
@@ -747,19 +768,7 @@ async function runAllBatchTts() {
       setMessage('目前搜尋/篩選條件下沒有可產生語音的內容', true);
       return;
     }
-    const tasks = [];
-    for (const item of items) {
-      const english = (item.english || '').trim();
-      if (english) tasks.push({ itemTitle: item.title, field: '單字/英文內容', text: english });
-      const example = (item.exampleSentence || '').trim();
-      if (example) tasks.push({ itemTitle: item.title, field: '例句', text: example });
-      (item.additionalExamples || []).forEach((additionalExample, index) => {
-        const text = (additionalExample.text || '').trim();
-        if (text) {
-          tasks.push({ itemTitle: item.title, field: `更多例句 ${index + 1}`, text });
-        }
-      });
-    }
+    const tasks = buildBatchTtsTasks(items);
     if (!tasks.length) {
       setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
       return;
@@ -767,7 +776,7 @@ async function runAllBatchTts() {
     await scanAndConfirmBatchTts(
       tasks,
       (missingCount, totalCount) =>
-        `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+        `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句＋例句中的單字），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
     );
   } finally {
     if (!batchTtsRunning && !batchTtsScanning) {
