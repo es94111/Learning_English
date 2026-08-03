@@ -58,6 +58,20 @@ void main() {
       expect(item.blankedExample, "Don't ____ on your dream.");
     });
 
+    test('blanks every occurrence of a repeated term, not just the first', () {
+      final item = mapContentToLearningItem(
+        _content(
+          english: 'up',
+          exampleSentence: 'When you are up, stay up and keep going.',
+        ),
+      );
+
+      expect(
+        item.blankedExample,
+        'When you are ____, stay ____ and keep going.',
+      );
+    });
+
     test('falls back to a bare blank when the term is not in the example', () {
       final item = mapContentToLearningItem(
         _content(english: 'give up', exampleSentence: 'She kept trying every day.'),
@@ -76,9 +90,23 @@ void main() {
       expect(item.blankedExample, '____');
     });
 
-    test('splits the example into whitespace-separated chunks', () {
+    test('keeps a multi-word phrase term as one chunk when splitting the example', () {
       final item = mapContentToLearningItem(
-        _content(exampleSentence: "Don't give up on your dream."),
+        _content(english: 'give up', exampleSentence: "Don't give up on your dream."),
+      );
+
+      expect(item.chunks, [
+        "Don't",
+        'give up',
+        'on',
+        'your',
+        'dream.',
+      ]);
+    });
+
+    test('splits into individual word chunks when the term is a single word', () {
+      final item = mapContentToLearningItem(
+        _content(english: 'dream', exampleSentence: "Don't give up on your dream."),
       );
 
       expect(item.chunks, [
@@ -137,8 +165,7 @@ void main() {
         'She',
         'refused',
         'to',
-        'give',
-        'up.',
+        'give up.',
       ]);
       expect(item.examples[2].text, 'Never give up on your dreams.');
       expect(item.examples[2].translation, '');

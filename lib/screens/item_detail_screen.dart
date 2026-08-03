@@ -20,7 +20,7 @@ class ItemDetailScreen extends ConsumerStatefulWidget {
 
 class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
   bool? _favorite;
-  ReviewState? _review;
+  Map<String, ReviewState> _reviews = const {};
 
   @override
   void initState() {
@@ -31,11 +31,11 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
   Future<void> _load() async {
     final repository = ref.read(repositoryProvider);
     final favorite = await repository.isFavorite(widget.item.id);
-    final review = await repository.getReviewState(widget.item.id);
+    final reviews = await repository.getReviewStates(widget.item.id);
     if (mounted) {
       setState(() {
         _favorite = favorite;
-        _review = review;
+        _reviews = reviews;
       });
     }
   }
@@ -233,23 +233,22 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
           _DetailSection(
             title: '複習狀態',
             icon: Icons.event_repeat_rounded,
-            child: _review == null
-                ? const Text('尚未學習；會依每日佇列安排為新詞。')
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${_review!.status} · ${DateFormat('yyyy/MM/dd HH:mm').format(_review!.dueAt)} 到期',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '穩定度 ${_review!.stability.toStringAsFixed(2)} · 難度 ${_review!.difficulty.toStringAsFixed(1)}',
-                      ),
-                      const SizedBox(height: 6),
-                      Text(_review!.reason),
-                    ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final category in PracticeCategory.values) ...[
+                  if (category != PracticeCategory.values.first)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12),
+                      child: Divider(height: 1),
+                    ),
+                  _ReviewStatusBlock(
+                    category: category,
+                    review: _reviews[category.value],
                   ),
+                ],
+              ],
+            ),
           ),
           const SizedBox(height: 14),
           _DetailSection(
@@ -317,6 +316,44 @@ class _DetailSection extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ReviewStatusBlock extends StatelessWidget {
+  const _ReviewStatusBlock({required this.category, required this.review});
+
+  final PracticeCategory category;
+  final ReviewState? review;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          category.label,
+          style: const TextStyle(
+            color: AppTheme.forest,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 6),
+        if (review == null)
+          const Text('尚未學習；會依每日佇列安排為新詞。')
+        else ...[
+          Text(
+            '${review!.status} · ${DateFormat('yyyy/MM/dd HH:mm').format(review!.dueAt)} 到期',
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '穩定度 ${review!.stability.toStringAsFixed(2)} · 難度 ${review!.difficulty.toStringAsFixed(1)}',
+          ),
+          const SizedBox(height: 6),
+          Text(review!.reason),
+        ],
+      ],
     );
   }
 }

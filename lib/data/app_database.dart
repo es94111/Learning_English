@@ -9,7 +9,7 @@ class AppDatabase {
   AppDatabase._();
 
   static final AppDatabase instance = AppDatabase._();
-  static const int schemaVersion = 4;
+  static const int schemaVersion = 5;
   Database? _database;
 
   Future<Database> get database async {
@@ -48,13 +48,15 @@ class AppDatabase {
         ''');
         await db.execute('''
           CREATE TABLE review_states(
-            item_id TEXT PRIMARY KEY,
+            item_id TEXT NOT NULL,
+            category TEXT NOT NULL DEFAULT 'vocabulary',
             status TEXT NOT NULL,
             difficulty REAL NOT NULL,
             stability REAL NOT NULL,
             due_at TEXT NOT NULL,
             last_reviewed_at TEXT,
             reason TEXT NOT NULL,
+            PRIMARY KEY(item_id, category),
             FOREIGN KEY(item_id) REFERENCES learning_items(id)
           )
         ''');
@@ -109,7 +111,7 @@ class AppDatabase {
           )
         ''');
         await db.execute(
-          'CREATE INDEX idx_review_due ON review_states(due_at)',
+          'CREATE INDEX idx_review_due ON review_states(category, due_at)',
         );
         await db.execute(
           'CREATE INDEX idx_logs_local_date ON review_logs(local_date)',
@@ -135,6 +137,44 @@ class AppDatabase {
           // 哪一種模式，讓三種練習各自累積進度、不互相混題。
           await db.execute(
             "ALTER TABLE study_sessions ADD COLUMN category TEXT NOT NULL DEFAULT 'vocabulary'",
+          );
+        }
+        if (oldVersion < 5) {
+          // v5: review_states 改用 (item_id, category) 複合主鍵，讓單字／文法／
+          // 聽力各自維護獨立的到期時間與穩定度，不再共用同一份 SRS 排程。
+          // SQLite 無法直接改主鍵，改用建新表＋搬資料＋換名的方式migrate；
+          // 既有的單筆複習紀錄複製成三個模式的起點，避免使用者原本的進度消失。
+          await db.execute('''
+            CREATE TABLE review_states_v5(
+              item_id TEXT NOT NULL,
+              category TEXT NOT NULL DEFAULT 'vocabulary',
+              status TEXT NOT NULL,
+              difficulty REAL NOT NULL,
+              stability REAL NOT NULL,
+              due_at TEXT NOT NULL,
+              last_reviewed_at TEXT,
+              reason TEXT NOT NULL,
+              PRIMARY KEY(item_id, category),
+              FOREIGN KEY(item_id) REFERENCES learning_items(id)
+            )
+          ''');
+          for (final category in ['vocabulary', 'grammar', 'listening']) {
+            await db.execute(
+              '''
+              INSERT INTO review_states_v5
+                (item_id, category, status, difficulty, stability, due_at, last_reviewed_at, reason)
+              SELECT item_id, ?, status, difficulty, stability, due_at, last_reviewed_at, reason
+              FROM review_states
+              ''',
+              [category],
+            );
+          }
+          await db.execute('DROP TABLE review_states');
+          await db.execute(
+            'ALTER TABLE review_states_v5 RENAME TO review_states',
+          );
+          await db.execute(
+            'CREATE INDEX idx_review_due ON review_states(category, due_at)',
           );
         }
       },
