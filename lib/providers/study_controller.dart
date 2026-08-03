@@ -138,7 +138,7 @@ class StudyController extends StateNotifier<StudyState> {
   Future<void> initialize() async {
     try {
       final session = await _repository.getOrCreateTodaySession(
-        _settings.sessionSize,
+        _settings.sessionSizeFor(category),
         newWordsPerSession: _settings.newWordsPerSession,
         preferredItemIds: preferredItemIds,
         category: category,
@@ -198,7 +198,7 @@ class StudyController extends StateNotifier<StudyState> {
         ? draftExampleIndex
         : _random.nextInt(examples.length);
     final activeExample = examples[exampleIndex];
-    final remaining = [...activeExample.chunks];
+    final remaining = [...activeExample.chunks]..shuffle(_random);
     for (final chunk in selected) {
       remaining.remove(chunk);
     }

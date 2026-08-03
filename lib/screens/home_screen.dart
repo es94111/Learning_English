@@ -81,14 +81,14 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    home.todayCompleted >= settings.dailyGoal
+                    home.todayCorrect >= settings.dailyGoal
                         ? '今天的目標完成了！'
                         : '準備好累積一點進步嗎？',
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 20),
                   _DailyHero(
-                    completed: home.todayCompleted,
+                    completed: home.todayCorrect,
                     goal: settings.dailyGoal,
                     dueCount: home.dueCount,
                     newCount: home.newCount,

@@ -292,7 +292,9 @@ class AppSettings {
     this.onboardingDone = false,
     this.level = 'A2–B1',
     this.dailyGoal = 20,
-    this.sessionSize = 20,
+    this.vocabularySessionSize = 20,
+    this.grammarSessionSize = 20,
+    this.listeningSessionSize = 20,
     this.newWordsPerSession = 4,
     this.playbackSpeed = 1.0,
     this.autoPlay = false,
@@ -307,7 +309,9 @@ class AppSettings {
   final bool onboardingDone;
   final String level;
   final int dailyGoal;
-  final int sessionSize;
+  final int vocabularySessionSize;
+  final int grammarSessionSize;
+  final int listeningSessionSize;
   final int newWordsPerSession;
   final double playbackSpeed;
   final bool autoPlay;
@@ -318,11 +322,27 @@ class AppSettings {
   final String aiBaseUrl;
   final String aiModel;
 
+  /// 單字／文法／聽力三種練習模式各自的「一次練習題數」。
+  int sessionSizeFor(PracticeCategory category) => switch (category) {
+    PracticeCategory.vocabulary => vocabularySessionSize,
+    PracticeCategory.grammar => grammarSessionSize,
+    PracticeCategory.listening => listeningSessionSize,
+  };
+
+  AppSettings copyWithSessionSize(PracticeCategory category, int size) =>
+      switch (category) {
+        PracticeCategory.vocabulary => copyWith(vocabularySessionSize: size),
+        PracticeCategory.grammar => copyWith(grammarSessionSize: size),
+        PracticeCategory.listening => copyWith(listeningSessionSize: size),
+      };
+
   AppSettings copyWith({
     bool? onboardingDone,
     String? level,
     int? dailyGoal,
-    int? sessionSize,
+    int? vocabularySessionSize,
+    int? grammarSessionSize,
+    int? listeningSessionSize,
     int? newWordsPerSession,
     double? playbackSpeed,
     bool? autoPlay,
@@ -336,7 +356,9 @@ class AppSettings {
     onboardingDone: onboardingDone ?? this.onboardingDone,
     level: level ?? this.level,
     dailyGoal: dailyGoal ?? this.dailyGoal,
-    sessionSize: sessionSize ?? this.sessionSize,
+    vocabularySessionSize: vocabularySessionSize ?? this.vocabularySessionSize,
+    grammarSessionSize: grammarSessionSize ?? this.grammarSessionSize,
+    listeningSessionSize: listeningSessionSize ?? this.listeningSessionSize,
     newWordsPerSession: newWordsPerSession ?? this.newWordsPerSession,
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
     autoPlay: autoPlay ?? this.autoPlay,
@@ -352,7 +374,9 @@ class AppSettings {
     'onboardingDone': onboardingDone,
     'level': level,
     'dailyGoal': dailyGoal,
-    'sessionSize': sessionSize,
+    'vocabularySessionSize': vocabularySessionSize,
+    'grammarSessionSize': grammarSessionSize,
+    'listeningSessionSize': listeningSessionSize,
     'newWordsPerSession': newWordsPerSession,
     'playbackSpeed': playbackSpeed,
     'autoPlay': autoPlay,
@@ -366,11 +390,18 @@ class AppSettings {
 
   factory AppSettings.fromJson(Map<String, Object?> json) {
     final provider = AiProviderX.fromValue(json['aiProvider'] as String?);
+    // 舊版只有單一 sessionSize；沒有新欄位時沿用舊值，避免既有使用者設定被重設。
+    final legacySessionSize = json['sessionSize'] as int? ?? 20;
     return AppSettings(
       onboardingDone: json['onboardingDone'] as bool? ?? false,
       level: json['level'] as String? ?? 'A2–B1',
       dailyGoal: json['dailyGoal'] as int? ?? 20,
-      sessionSize: json['sessionSize'] as int? ?? 20,
+      vocabularySessionSize:
+          json['vocabularySessionSize'] as int? ?? legacySessionSize,
+      grammarSessionSize:
+          json['grammarSessionSize'] as int? ?? legacySessionSize,
+      listeningSessionSize:
+          json['listeningSessionSize'] as int? ?? legacySessionSize,
       newWordsPerSession: json['newWordsPerSession'] as int? ?? 4,
       playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
       autoPlay: json['autoPlay'] as bool? ?? false,
@@ -521,7 +552,7 @@ class HomeSnapshot {
   final Set<String> activeCategories;
 
   double progressFor(int goal) =>
-      goal == 0 ? 0 : (todayCompleted / goal).clamp(0, 1);
+      goal == 0 ? 0 : (todayCorrect / goal).clamp(0, 1);
 }
 
 class StatsSnapshot {
