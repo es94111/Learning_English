@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.33.0...learning-english-v0.33.1) (2026-08-03)
+
+
+### Bug Fixes
+
+* 修正練習判分與模式複習進度不一致問題，並更新版號至 0.33.1 ([#109](https://github.com/es94111/Learning_English/issues/109)) ([df0ea24](https://github.com/es94111/Learning_English/commit/df0ea2492698da44647f597a32df1730665e7e7e))
+
 ## [0.33.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.32.1...learning-english-v0.33.0) (2026-08-03)
 
 
