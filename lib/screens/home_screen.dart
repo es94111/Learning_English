@@ -99,21 +99,23 @@ class HomeScreen extends ConsumerWidget {
                     subtitle: '單字、文法、聽力各自累積進度，不會混在一起出題',
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final category in PracticeCategory.values) ...[
-                        if (category != PracticeCategory.values.first)
-                          const SizedBox(width: 10),
-                        _CategoryCard(
-                          category: category,
-                          isActive: home.activeCategories.contains(
-                            category.value,
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final category in PracticeCategory.values) ...[
+                          if (category != PracticeCategory.values.first)
+                            const SizedBox(width: 10),
+                          _CategoryCard(
+                            category: category,
+                            isActive: home.activeCategories.contains(
+                              category.value,
+                            ),
+                            onTap: () => _openStudy(context, ref, category),
                           ),
-                          onTap: () => _openStudy(context, ref, category),
-                        ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                   const SizedBox(height: 26),
                   const SectionHeader(
