@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.3](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.2...learning-english-v0.30.3) (2026-08-03)
+
+
+### Bug Fixes
+
+* PR-Agent 模型設定加回 openai/ provider 前綴 ([#97](https://github.com/es94111/Learning_English/issues/97)) ([cd920da](https://github.com/es94111/Learning_English/commit/cd920dadffd5328438fbf2a5f02538fa3b560ed3))
+
 ## [0.30.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.1...learning-english-v0.30.2) (2026-08-03)
 
 
