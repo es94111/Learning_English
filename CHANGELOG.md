@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.1...learning-english-v0.30.2) (2026-08-03)
+
+
+### Bug Fixes
+
+* PR-Agent 自訂模型移除多餘前綴並補上 context window 設定 ([#95](https://github.com/es94111/Learning_English/issues/95)) ([d801049](https://github.com/es94111/Learning_English/commit/d801049d638194d8b7e534314e23418f3b0343ca))
+
 ## [0.30.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.0...learning-english-v0.30.1) (2026-08-03)
 
 
