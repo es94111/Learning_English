@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.32.0...learning-english-v0.32.1) (2026-08-03)
+
+
+### Bug Fixes
+
+* 修正首頁練習模式卡片點擊沒反應的問題，並更新版號至 0.32.1 ([#104](https://github.com/es94111/Learning_English/issues/104)) ([37b4bf7](https://github.com/es94111/Learning_English/commit/37b4bf780c7f3eacbc40ca0e6fe1f7d5ab9f5d01))
+
 ## [0.32.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.31.0...learning-english-v0.32.0) (2026-08-03)
 
 
