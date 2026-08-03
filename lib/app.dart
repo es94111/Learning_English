@@ -17,7 +17,7 @@ class RecallLoopApp extends ConsumerWidget {
     return MaterialApp(
       title: 'RecallLoop 英語練習',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
+      theme: AppTheme.dark,
       home: appState.isLoading || accountState.isLoading
           ? const _AppSplash()
           : appState.error != null
