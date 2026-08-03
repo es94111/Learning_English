@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../core/app_theme.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
+import '../widgets/common_widgets.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -204,6 +205,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final accountState = ref.watch(accountControllerProvider);
     final settings = appState.settings;
     final controller = ref.read(appControllerProvider.notifier);
+    final maxSessionSize = PracticeCategory.values
+        .map(settings.sessionSizeFor)
+        .reduce(math.max);
     return Scaffold(
       appBar: AppBar(
         title: const Text('設定'),
@@ -246,36 +250,32 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           ),
                   ),
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.format_list_numbered_rounded),
-                  title: const Text('一次練習題數'),
-                  subtitle: Text('${settings.sessionSize} 題'),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                  child: Slider(
-                    value: settings.sessionSize.toDouble(),
-                    min: 5,
-                    max: 40,
-                    divisions: 7,
-                    label: '${settings.sessionSize} 題',
-                    onChanged: _busy
-                        ? null
-                        : (value) {
-                            final size = value.round();
-                            // 新詞數不可超過 session 題數，自動收斂。
-                            final newWords = settings.newWordsPerSession
-                                .clamp(0, size);
-                            controller.updateSettings(
-                              settings.copyWith(
-                                sessionSize: size,
-                                newWordsPerSession: newWords,
-                              ),
-                            );
-                          },
+                for (final category in PracticeCategory.values) ...[
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: Icon(practiceCategoryIcon(category)),
+                    title: Text('${category.label}練習題數'),
+                    subtitle: Text('${settings.sessionSizeFor(category)} 題'),
                   ),
-                ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                    child: Slider(
+                      value: settings.sessionSizeFor(category).toDouble(),
+                      min: 5,
+                      max: 40,
+                      divisions: 7,
+                      label: '${settings.sessionSizeFor(category)} 題',
+                      onChanged: _busy
+                          ? null
+                          : (value) => controller.updateSettings(
+                              settings.copyWithSessionSize(
+                                category,
+                                value.round(),
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.auto_awesome_outlined),
@@ -287,11 +287,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   child: Slider(
                     value: math.min(
                       settings.newWordsPerSession.toDouble(),
-                      settings.sessionSize.toDouble(),
+                      maxSessionSize.toDouble(),
                     ),
                     min: 0,
-                    max: settings.sessionSize.toDouble(),
-                    divisions: settings.sessionSize,
+                    max: maxSessionSize.toDouble(),
+                    divisions: maxSessionSize,
                     label: '${settings.newWordsPerSession} 題',
                     onChanged: _busy
                         ? null
@@ -299,7 +299,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             settings.copyWith(
                               newWordsPerSession: value.round().clamp(
                                 0,
-                                settings.sessionSize,
+                                maxSessionSize,
                               ),
                             ),
                           ),
