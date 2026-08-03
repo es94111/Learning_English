@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.0...learning-english-v0.30.1) (2026-08-03)
+
+
+### Bug Fixes
+
+* 修正練習例句點擊單字偶爾發音不自然的問題 ([#93](https://github.com/es94111/Learning_English/issues/93)) ([20f194b](https://github.com/es94111/Learning_English/commit/20f194b7a0e7b34c9484d5f924b05ae9746fde7e))
+
 ## [0.30.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.29.0...learning-english-v0.30.0) (2026-08-02)
 
 
