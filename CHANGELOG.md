@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.3...learning-english-v0.31.0) (2026-08-03)
+
+
+### Features
+
+* 批次產生語音改為 server 背景執行並支援進度持久顯示，並更新版號至 0.31.0 ([#100](https://github.com/es94111/Learning_English/issues/100)) ([53d6af5](https://github.com/es94111/Learning_English/commit/53d6af574d6937d07c7d0e710e14780610212cd8))
+
 ## [0.30.3](https://github.com/es94111/Learning_English/compare/learning-english-v0.30.2...learning-english-v0.30.3) (2026-08-03)
 
 
