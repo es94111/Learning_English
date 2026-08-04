@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -132,7 +134,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     return future;
   }
 
-  Future<bool> _performProgressUpload() async {
+  Future<bool> _persistCurrentProgress() async {
     try {
       await ref
           .read(studyControllerProvider(_studyRequest).notifier)
@@ -145,6 +147,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       }
       return false;
     }
+    return true;
+  }
+
+  Future<bool> _performProgressUpload() async {
     if (!ref.read(accountControllerProvider).isSignedIn) return true;
     try {
       await ref.read(accountControllerProvider.notifier).uploadBackup();
@@ -163,10 +169,24 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   Future<void> _syncProgressAndLeave() async {
     if (_isLeaving) return;
     _isLeaving = true;
+    var localProgressSaved = false;
     try {
-      if (!_progressUploaded) await _syncProgressToServer();
+      // 本機保存要在離開前完成，避免剛輸入的答案還沒寫入資料庫就離開。
+      localProgressSaved = await _persistCurrentProgress();
     } finally {
-      if (mounted) Navigator.of(context).pop();
+      if (mounted) {
+        // 雲端同步不能阻塞返回；即使網路中斷，使用者仍可立即回到首頁，
+        // 下一次同步再補上傳即可。
+        if (localProgressSaved && !_progressUploaded) {
+          unawaited(
+            _syncProgressToServer().catchError((error) {
+              debugPrint('背景同步失敗: $error');
+              return false;
+            }),
+          );
+        }
+        Navigator.of(context).pop();
+      }
     }
   }
 
