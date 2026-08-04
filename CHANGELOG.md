@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.34.1...learning-english-v0.35.0) (2026-08-04)
+
+
+### Features
+
+* 學習資料改為自動同步，並更新版號至 0.35.0 ([#115](https://github.com/es94111/Learning_English/issues/115)) ([3de936b](https://github.com/es94111/Learning_English/commit/3de936b937a6f579f7c50b344308522d04c0e7fa))
+
 ## [0.34.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.34.0...learning-english-v0.34.1) (2026-08-04)
 
 
