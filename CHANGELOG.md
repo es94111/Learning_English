@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.1...learning-english-v0.35.2) (2026-08-04)
+
+
+### Bug Fixes
+
+* 修補伺服器端 fast-uri 與 hono 相依套件已知資安漏洞，並更新版號至 0.35.2 ([#119](https://github.com/es94111/Learning_English/issues/119)) ([9ef984f](https://github.com/es94111/Learning_English/commit/9ef984f7383c3bfe63d76372b594d7c2d317f788))
+
 ## [0.35.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.0...learning-english-v0.35.1) (2026-08-04)
 
 
