@@ -242,6 +242,15 @@ class StudyController extends StateNotifier<StudyState> {
     );
   }
 
+  /// Flush the current answer before the screen is closed. Feedback and
+  /// completed states already persist their session changes in the repository.
+  Future<void> persistCurrentProgress() {
+    if (state.phase != StudyPhase.asking && state.phase != StudyPhase.retry) {
+      return Future.value();
+    }
+    return _persistDraft();
+  }
+
   Future<void> updateAnswer(String value) async {
     if (state.phase != StudyPhase.asking && state.phase != StudyPhase.retry) {
       return;

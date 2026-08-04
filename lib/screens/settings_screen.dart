@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../core/app_theme.dart';
 import '../data/models.dart';
@@ -129,69 +128,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     await ref
         .read(appControllerProvider.notifier)
         .updateSettings(settings.copyWith(aiEnabled: enabled));
-  }
-
-  Future<void> _syncContent() => _run(() async {
-    final added = await ref.read(appControllerProvider.notifier).syncContent();
-    ref.invalidate(allItemsProvider);
-    return added > 0 ? '已同步，新增 $added 筆內容' : '已是最新內容';
-  }, success: '內容已同步');
-
-  Future<void> _uploadCloudBackup() async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('上傳目前學習資料？'),
-        content: const Text('伺服器上的舊備份會被這台裝置的最新資料取代。'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('上傳備份'),
-          ),
-        ],
-      ),
-    );
-    if (confirm != true) return;
-    await _run(() async {
-      await ref.read(accountControllerProvider.notifier).uploadBackup();
-      return '';
-    }, success: '學習資料已安全上傳');
-  }
-
-  Future<void> _downloadCloudBackup() async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('下載並還原雲端備份？'),
-        content: const Text('這台裝置的資料會先自動建立本機備份，再以伺服器上的版本完整取代。'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('下載並還原'),
-          ),
-        ],
-      ),
-    );
-    if (confirm != true) return;
-    await _run(() async {
-      final backup = await ref
-          .read(accountControllerProvider.notifier)
-          .downloadBackup();
-      await ref.read(appControllerProvider.notifier).reloadAfterImport();
-      ref.invalidate(allItemsProvider);
-      ref.invalidate(favoritesProvider);
-      ref.invalidate(mistakesProvider);
-      ref.invalidate(statsProvider);
-      return '已還原雲端備份 v${backup.revision}';
-    }, success: '雲端資料已還原');
   }
 
   Future<void> _logoutAccount() => _run(() async {
@@ -462,24 +398,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          const _SettingsHeader('學習內容'),
-          Card(
-            child: ListTile(
-              enabled: !_busy,
-              leading: const Icon(Icons.library_books_outlined),
-              title: const Text('立即更新學習內容'),
-              subtitle: Text(
-                appState.lastContentSyncAt == null
-                    ? '登入後會自動嘗試更新，尚未同步過'
-                    : '上次更新：'
-                          '${DateFormat('yyyy-MM-dd HH:mm').format(appState.lastContentSyncAt!)}',
-              ),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: _syncContent,
-            ),
-          ),
-          const SizedBox(height: 24),
-          const _SettingsHeader('帳號與同步'),
+          const _SettingsHeader('帳號'),
           Card(
             // 進入 MainShell 前一定已通過 LoginScreen 的登入關卡，
             // 所以這裡的 accountState 必為已登入狀態。
@@ -491,24 +410,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   title: Text(accountState.user!.displayName),
                   subtitle: Text(accountState.user!.email),
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  enabled: !_busy && !accountState.isBusy,
-                  leading: const Icon(Icons.cloud_upload_outlined),
-                  title: const Text('上傳學習備份'),
-                  subtitle: const Text('以這台裝置的資料更新伺服器備份'),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: _uploadCloudBackup,
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  enabled: !_busy && !accountState.isBusy,
-                  leading: const Icon(Icons.cloud_download_outlined),
-                  title: const Text('下載並還原備份'),
-                  subtitle: const Text('還原前會先保留目前的本機備份'),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: _downloadCloudBackup,
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -576,8 +477,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   Expanded(
                     child: Text(
                       settings.aiEnabled && appState.hasAiApiKey
-                          ? '只有你主動同步時，學習備份才會上傳；只有你主動詢問時，當前學習內容與問題才會傳給 ${settings.aiProvider.label}。API 金鑰只保存在裝置安全儲存區。'
-                          : '核心練習與進度仍保存在裝置上；只有你主動同步時才會上傳學習備份。App 不要求聯絡人、位置、相簿或麥克風權限。',
+                          ? '進入 App 時會自動下載最新學習資料，完成或離開練習時會自動上傳進度；只有你主動詢問時，當前學習內容與問題才會傳給 ${settings.aiProvider.label}。API 金鑰只保存在裝置安全儲存區。'
+                          : '核心練習與進度仍保存在裝置上；進入 App 時會自動下載最新學習資料，完成或離開練習時會自動上傳進度。App 不要求聯絡人、位置、相簿或麥克風權限。',
                     ),
                   ),
                 ],

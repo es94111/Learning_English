@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart' show compute, debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/app_database.dart';
@@ -240,6 +240,7 @@ class AccountController extends StateNotifier<AccountState> {
     this._repository,
     this._backupService, {
     this.contentSync,
+    this.onDataRestored,
   }) : super(const AccountState()) {
     initialize();
   }
@@ -248,6 +249,32 @@ class AccountController extends StateNotifier<AccountState> {
   final LearningRepository _repository;
   final BackupService _backupService;
   final Future<void> Function()? contentSync;
+  final Future<void> Function()? onDataRestored;
+
+  /// 每次登入／重新開啟 App 時先套用伺服器上的最新個人資料。
+  /// 新帳號尚未有備份是正常情況；網路失敗時則保留本機資料繼續使用。
+  Future<DateTime?> _downloadLatestDataAfterAuthentication() async {
+    final DateTime? syncedAt;
+    try {
+      final backup = await _service.downloadBackup();
+      await _repository.importData(backup.data);
+      syncedAt = backup.serverUpdatedAt ?? DateTime.now();
+    } on AccountException catch (error) {
+      if (error.code != 'backup_not_found') {
+        debugPrint('下載備份失敗: ${error.code}');
+      }
+      return null;
+    } catch (error) {
+      debugPrint('下載備份失敗: $error');
+      return null;
+    }
+    try {
+      await onDataRestored?.call();
+    } catch (error) {
+      debugPrint('套用還原資料後的回呼失敗: $error');
+    }
+    return syncedAt;
+  }
 
   /// Content is protected by the same login session as the account API. Wait
   /// for the first authenticated sync before exposing the signed-in shell so
@@ -278,8 +305,17 @@ class AccountController extends StateNotifier<AccountState> {
       } catch (_) {
         // 視為尚未登入；LoginScreen 會顯示錯誤並提供重試。
       }
-      if (user != null) await _syncContentAfterAuthentication();
-      state = AccountState(isLoading: false, access: access, user: user);
+      DateTime? lastSyncAt;
+      if (user != null) {
+        lastSyncAt = await _downloadLatestDataAfterAuthentication();
+        await _syncContentAfterAuthentication();
+      }
+      state = AccountState(
+        isLoading: false,
+        access: access,
+        user: user,
+        lastSyncAt: lastSyncAt,
+      );
     } catch (error) {
       state = AccountState(isLoading: false, error: error);
     }
@@ -289,8 +325,14 @@ class AccountController extends StateNotifier<AccountState> {
     state = state.copyWith(isBusy: true, clearError: true);
     try {
       final user = await _service.login(email: email, password: password);
+      final lastSyncAt = await _downloadLatestDataAfterAuthentication();
       await _syncContentAfterAuthentication();
-      state = state.copyWith(isBusy: false, user: user, clearError: true);
+      state = state.copyWith(
+        isBusy: false,
+        user: user,
+        lastSyncAt: lastSyncAt,
+        clearError: true,
+      );
     } catch (error) {
       state = state.copyWith(isBusy: false, error: error);
       rethrow;
@@ -309,8 +351,14 @@ class AccountController extends StateNotifier<AccountState> {
         displayName: displayName,
         password: password,
       );
+      final lastSyncAt = await _downloadLatestDataAfterAuthentication();
       await _syncContentAfterAuthentication();
-      state = state.copyWith(isBusy: false, user: user, clearError: true);
+      state = state.copyWith(
+        isBusy: false,
+        user: user,
+        lastSyncAt: lastSyncAt,
+        clearError: true,
+      );
     } catch (error) {
       state = state.copyWith(isBusy: false, error: error);
       rethrow;
@@ -354,6 +402,7 @@ class AccountController extends StateNotifier<AccountState> {
       final backup = await _service.downloadBackup();
       await _backupService.createBackupFile();
       await _repository.importData(backup.data);
+      await onDataRestored?.call();
       state = state.copyWith(
         isBusy: false,
         lastSyncAt: backup.serverUpdatedAt ?? DateTime.now(),
@@ -375,6 +424,8 @@ final accountControllerProvider =
         ref.watch(backupServiceProvider),
         contentSync: () =>
             ref.read(appControllerProvider.notifier).syncContent(),
+        onDataRestored: () =>
+            ref.read(appControllerProvider.notifier).reloadAfterImport(),
       ),
     );
 

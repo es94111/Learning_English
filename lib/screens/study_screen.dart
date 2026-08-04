@@ -25,6 +25,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   final _focusNode = FocusNode();
   String? _loadedItemId;
   String? _autoPlayedItemId;
+  bool _isLeaving = false;
+  bool _completionSyncScheduled = false;
+  bool _progressUploaded = false;
+  Future<bool>? _uploadFuture;
+
+  StudyRequest get _studyRequest => (
+    category: widget.category,
+    preferredItemIds: widget.preferredItemIds,
+  );
 
   @override
   void dispose() {
@@ -80,7 +89,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (state.phase == StudyPhase.completed ||
         state.phase == StudyPhase.feedback ||
         (state.answer.isEmpty && state.selectedChunks.isEmpty)) {
-      if (mounted) Navigator.of(context).pop();
+      await _syncProgressAndLeave();
       return;
     }
     final leave = await showDialog<bool>(
@@ -100,20 +109,73 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         ],
       ),
     );
-    if (leave == true && mounted) Navigator.of(context).pop();
+    if (leave == true) await _syncProgressAndLeave();
+  }
+
+  Future<bool> _syncProgressToServer() {
+    final existing = _uploadFuture;
+    if (existing != null) return existing;
+    final future = _performProgressUpload();
+    _uploadFuture = future;
+    future.whenComplete(() {
+      if (identical(_uploadFuture, future)) _uploadFuture = null;
+    });
+    return future;
+  }
+
+  Future<bool> _performProgressUpload() async {
+    try {
+      await ref
+          .read(studyControllerProvider(_studyRequest).notifier)
+          .persistCurrentProgress();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('進度保存失敗，已保留本機資料：$error')));
+      }
+      return false;
+    }
+    if (!ref.read(accountControllerProvider).isSignedIn) return true;
+    try {
+      await ref.read(accountControllerProvider.notifier).uploadBackup();
+      _progressUploaded = true;
+      return true;
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('進度上傳失敗，已保留本機資料：$error')));
+      }
+      return false;
+    }
+  }
+
+  Future<void> _syncProgressAndLeave() async {
+    if (_isLeaving) return;
+    _isLeaving = true;
+    try {
+      if (!_progressUploaded) await _syncProgressToServer();
+    } finally {
+      if (mounted) Navigator.of(context).pop();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = studyControllerProvider((
-      category: widget.category,
-      preferredItemIds: widget.preferredItemIds,
-    ));
+    final provider = studyControllerProvider(_studyRequest);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
     final appState = ref.watch(appControllerProvider);
     final settings = appState.settings;
     final aiReady = settings.aiEnabled && appState.hasAiApiKey;
+
+    if (state.phase == StudyPhase.completed && !_completionSyncScheduled) {
+      _completionSyncScheduled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _syncProgressToServer();
+      });
+    }
 
     if (state.item != null && _loadedItemId != state.item!.id) {
       _loadedItemId = state.item!.id;
@@ -221,7 +283,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 total: state.totalQuestions,
                 correct: state.correctCount,
                 needsReview: state.needsReviewCount,
-                onDone: () => Navigator.of(context).pop(),
+                onDone: () {
+                  _syncProgressAndLeave();
+                },
               )
             : _QuestionBody(
                 state: state,
