@@ -1,6 +1,15 @@
 {
-  "currentVersion": "0.34.0",
+  "currentVersion": "0.34.1",
   "releases": [
+    {
+      "version": "0.34.1",
+      "date": "2026-08-04",
+      "title": "修正登入後學習內容未即時同步的問題",
+      "type": "fixed",
+      "changes": [
+        { "tag": "fixed", "text": "系統現在會在登入完成後才自動更新學習內容並等待完成，避免剛登入或新安裝時看到尚未同步的空白練習清單。" }
+      ]
+    },
     {
       "version": "0.34.0",
       "date": "2026-08-04",
