@@ -178,7 +178,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         // 雲端同步不能阻塞返回；即使網路中斷，使用者仍可立即回到首頁，
         // 下一次同步再補上傳即可。
         if (localProgressSaved && !_progressUploaded) {
-          unawaited(_syncProgressToServer());
+          unawaited(
+            _syncProgressToServer().catchError((error) {
+              debugPrint('背景同步失敗: $error');
+              return false;
+            }),
+          );
         }
         Navigator.of(context).pop();
       }
