@@ -2,6 +2,7 @@
 model = "openai/deepseek-v4-flash:0731"
 fallback_models = ["openai/deepseek-v4-flash:0731"]
 custom_model_max_tokens = 1048576
+ai_timeout = 600
 
 [pr_reviewer]
 require_score_review = true
