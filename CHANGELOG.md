@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.34.0...learning-english-v0.34.1) (2026-08-04)
+
+
+### Bug Fixes
+
+* 改為登入完成後才同步學習內容，並更新版號至 0.34.1 ([#113](https://github.com/es94111/Learning_English/issues/113)) ([fa87e30](https://github.com/es94111/Learning_English/commit/fa87e3015cb8775fe908698fb680841110d34f7a))
+
 ## [0.34.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.33.1...learning-english-v0.34.0) (2026-08-03)
 
 
