@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.0...learning-english-v0.35.1) (2026-08-04)
+
+
+### Bug Fixes
+
+* 修正練習畫面切換題目時的捲動與版面問題，並更新版號至 0.35.1 ([#117](https://github.com/es94111/Learning_English/issues/117)) ([811148e](https://github.com/es94111/Learning_English/commit/811148e4e4d14078cdf06fb2f0a3a97ceee00270))
+
 ## [0.35.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.34.1...learning-english-v0.35.0) (2026-08-04)
 
 
