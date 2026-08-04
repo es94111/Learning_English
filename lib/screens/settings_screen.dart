@@ -470,7 +470,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               title: const Text('立即更新學習內容'),
               subtitle: Text(
                 appState.lastContentSyncAt == null
-                    ? '開啟 App 時會自動嘗試更新，尚未同步過'
+                    ? '登入後會自動嘗試更新，尚未同步過'
                     : '上次更新：'
                           '${DateFormat('yyyy-MM-dd HH:mm').format(appState.lastContentSyncAt!)}',
               ),

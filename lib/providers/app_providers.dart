@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -116,7 +114,6 @@ class AppController extends StateNotifier<AppState> {
       state = state.copyWith(isLoading: false, error: error);
       return;
     }
-    unawaited(_syncContentSilently());
   }
 
   Future<int> syncContent() async {
@@ -129,14 +126,6 @@ class AppController extends StateNotifier<AppState> {
     final home = await _repository.getHomeSnapshot();
     state = state.copyWith(home: home, lastContentSyncAt: DateTime.now());
     return added;
-  }
-
-  Future<void> _syncContentSilently() async {
-    try {
-      await syncContent();
-    } catch (_) {
-      // 內容伺服器暫時無法連線時，不阻擋本機核心學習。
-    }
   }
 
   Future<void> completeOnboarding({
@@ -246,14 +235,32 @@ class AccountState {
 }
 
 class AccountController extends StateNotifier<AccountState> {
-  AccountController(this._service, this._repository, this._backupService)
-    : super(const AccountState()) {
+  AccountController(
+    this._service,
+    this._repository,
+    this._backupService, {
+    this.contentSync,
+  }) : super(const AccountState()) {
     initialize();
   }
 
   final AccountService _service;
   final LearningRepository _repository;
   final BackupService _backupService;
+  final Future<void> Function()? contentSync;
+
+  /// Content is protected by the same login session as the account API. Wait
+  /// for the first authenticated sync before exposing the signed-in shell so
+  /// a fresh install does not open an empty practice screen.
+  Future<void> _syncContentAfterAuthentication() async {
+    final syncContent = contentSync;
+    if (syncContent == null) return;
+    try {
+      await syncContent();
+    } catch (_) {
+      // Keep existing local content usable when the content server is offline.
+    }
+  }
 
   Future<void> initialize() async {
     if (!_service.isConfigured) {
@@ -271,6 +278,7 @@ class AccountController extends StateNotifier<AccountState> {
       } catch (_) {
         // 視為尚未登入；LoginScreen 會顯示錯誤並提供重試。
       }
+      if (user != null) await _syncContentAfterAuthentication();
       state = AccountState(isLoading: false, access: access, user: user);
     } catch (error) {
       state = AccountState(isLoading: false, error: error);
@@ -281,6 +289,7 @@ class AccountController extends StateNotifier<AccountState> {
     state = state.copyWith(isBusy: true, clearError: true);
     try {
       final user = await _service.login(email: email, password: password);
+      await _syncContentAfterAuthentication();
       state = state.copyWith(isBusy: false, user: user, clearError: true);
     } catch (error) {
       state = state.copyWith(isBusy: false, error: error);
@@ -300,6 +309,7 @@ class AccountController extends StateNotifier<AccountState> {
         displayName: displayName,
         password: password,
       );
+      await _syncContentAfterAuthentication();
       state = state.copyWith(isBusy: false, user: user, clearError: true);
     } catch (error) {
       state = state.copyWith(isBusy: false, error: error);
@@ -363,6 +373,8 @@ final accountControllerProvider =
         ref.watch(accountServiceProvider),
         ref.watch(repositoryProvider),
         ref.watch(backupServiceProvider),
+        contentSync: () =>
+            ref.read(appControllerProvider.notifier).syncContent(),
       ),
     );
 
