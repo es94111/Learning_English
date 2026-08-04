@@ -23,6 +23,7 @@ class StudyScreen extends ConsumerStatefulWidget {
 class _StudyScreenState extends ConsumerState<StudyScreen> {
   final _textController = TextEditingController();
   final _focusNode = FocusNode();
+  final _questionScrollController = ScrollController();
   String? _loadedItemId;
   String? _autoPlayedItemId;
   bool _isLeaving = false;
@@ -39,8 +40,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   void dispose() {
     _textController.dispose();
     _focusNode.dispose();
+    _questionScrollController.dispose();
     ref.read(ttsServiceProvider).stop();
     super.dispose();
+  }
+
+  void _resetQuestionScrollPosition() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_questionScrollController.hasClients) return;
+      _questionScrollController.jumpTo(0);
+    });
   }
 
   Future<void> _speak(String text, double speed) async {
@@ -183,6 +192,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       _textController.selection = TextSelection.collapsed(
         offset: _textController.text.length,
       );
+      _resetQuestionScrollPosition();
     }
     if ((settings.autoPlay || state.exerciseType == ExerciseType.listening) &&
         state.item != null &&
@@ -192,6 +202,31 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         _speak(state.activeExample!.text, settings.playbackSpeed);
       });
     }
+
+    final content = state.isLoading && state.item == null
+        ? const LoadingPane()
+        : state.error != null && state.item == null
+        ? ErrorPane(error: state.error!, onRetry: controller.initialize)
+        : state.phase == StudyPhase.completed
+        ? _SessionComplete(
+            total: state.totalQuestions,
+            correct: state.correctCount,
+            needsReview: state.needsReviewCount,
+            onDone: () {
+              _syncProgressAndLeave();
+            },
+          )
+        : _QuestionBody(
+            state: state,
+            category: widget.category,
+            controller: controller,
+            textController: _textController,
+            focusNode: _focusNode,
+            scrollController: _questionScrollController,
+            settings: settings,
+            onSpeak: _speak,
+            onWordInfo: _showWordInfo,
+          );
 
     return PopScope(
       canPop: false,
@@ -274,33 +309,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 )
               : null,
         ),
-        body: state.isLoading && state.item == null
-            ? const LoadingPane()
-            : state.error != null && state.item == null
-            ? ErrorPane(error: state.error!, onRetry: controller.initialize)
-            : state.phase == StudyPhase.completed
-            ? _SessionComplete(
-                total: state.totalQuestions,
-                correct: state.correctCount,
-                needsReview: state.needsReviewCount,
-                onDone: () {
-                  _syncProgressAndLeave();
-                },
-              )
-            : _QuestionBody(
-                state: state,
-                category: widget.category,
-                controller: controller,
-                textController: _textController,
-                focusNode: _focusNode,
-                settings: settings,
-                onSpeak: _speak,
-                onWordInfo: _showWordInfo,
-              ),
-        bottomNavigationBar:
-            state.item == null || state.phase == StudyPhase.completed
-            ? null
-            : _StudyActions(
+        body: Column(
+          children: [
+            Expanded(child: content),
+            if (state.item != null && state.phase != StudyPhase.completed)
+              _StudyActions(
                 state: state,
                 settings: settings,
                 onHint: controller.useHint,
@@ -308,6 +321,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 onCheck: controller.checkAnswer,
                 onNext: controller.nextQuestion,
               ),
+          ],
+        ),
       ),
     );
   }
@@ -320,6 +335,7 @@ class _QuestionBody extends StatelessWidget {
     required this.controller,
     required this.textController,
     required this.focusNode,
+    required this.scrollController,
     required this.settings,
     required this.onSpeak,
     required this.onWordInfo,
@@ -330,6 +346,7 @@ class _QuestionBody extends StatelessWidget {
   final StudyController controller;
   final TextEditingController textController;
   final FocusNode focusNode;
+  final ScrollController scrollController;
   final AppSettings settings;
   final Future<void> Function(String, double) onSpeak;
   final Future<void> Function(String word) onWordInfo;
@@ -342,8 +359,9 @@ class _QuestionBody extends StatelessWidget {
     final isListening = state.exerciseType == ExerciseType.listening;
     final accent = _categoryAccent(category);
     return SingleChildScrollView(
+      controller: scrollController,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 184),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
