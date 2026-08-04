@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.3](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.2...learning-english-v0.35.3) (2026-08-04)
+
+
+### Bug Fixes
+
+* 修正離開練習畫面時可能短暫卡住的問題 ([#121](https://github.com/es94111/Learning_English/issues/121)) ([2257311](https://github.com/es94111/Learning_English/commit/22573117dc04d77128ec656ee0d68112652c7811))
+
 ## [0.35.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.1...learning-english-v0.35.2) (2026-08-04)
 
 
