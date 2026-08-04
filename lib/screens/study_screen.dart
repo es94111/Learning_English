@@ -128,7 +128,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       await ref
           .read(studyControllerProvider(_studyRequest).notifier)
           .persistCurrentProgress();
-      if (!ref.read(accountControllerProvider).isSignedIn) return true;
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('進度保存失敗，已保留本機資料：$error')));
+      }
+      return false;
+    }
+    if (!ref.read(accountControllerProvider).isSignedIn) return true;
+    try {
       await ref.read(accountControllerProvider.notifier).uploadBackup();
       _progressUploaded = true;
       return true;

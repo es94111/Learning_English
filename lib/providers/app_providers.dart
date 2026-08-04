@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart' show compute, debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/app_database.dart';
@@ -254,17 +254,26 @@ class AccountController extends StateNotifier<AccountState> {
   /// 每次登入／重新開啟 App 時先套用伺服器上的最新個人資料。
   /// 新帳號尚未有備份是正常情況；網路失敗時則保留本機資料繼續使用。
   Future<DateTime?> _downloadLatestDataAfterAuthentication() async {
+    final DateTime? syncedAt;
     try {
       final backup = await _service.downloadBackup();
       await _repository.importData(backup.data);
-      await onDataRestored?.call();
-      return backup.serverUpdatedAt ?? DateTime.now();
+      syncedAt = backup.serverUpdatedAt ?? DateTime.now();
     } on AccountException catch (error) {
-      if (error.code == 'backup_not_found') return null;
+      if (error.code != 'backup_not_found') {
+        debugPrint('下載備份失敗: ${error.code}');
+      }
       return null;
-    } catch (_) {
+    } catch (error) {
+      debugPrint('下載備份失敗: $error');
       return null;
     }
+    try {
+      await onDataRestored?.call();
+    } catch (error) {
+      debugPrint('套用還原資料後的回呼失敗: $error');
+    }
+    return syncedAt;
   }
 
   /// Content is protected by the same login session as the account API. Wait
