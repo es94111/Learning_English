@@ -66,3 +66,17 @@ test('changes cache identity when the voice changes', () => {
   assert.notEqual(marin.id, cedar.id);
   assert.equal(marin.textHash, cedar.textHash);
 });
+
+test('changes cache identity when provider voice changes behind a stable lookup slot', () => {
+  const shared = {
+    text: 'A useful sentence.',
+    provider: 'kokoro',
+    model: 'kokoro',
+    voice: 'marin',
+    instructions: '',
+  };
+  const bella = createAudioCacheKey({ ...shared, providerVoice: 'af_bella' });
+  const heart = createAudioCacheKey({ ...shared, providerVoice: 'af_heart' });
+  assert.notEqual(bella.id, heart.id);
+  assert.equal(bella.textHash, heart.textHash);
+});

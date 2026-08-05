@@ -165,7 +165,7 @@ $env:ADMIN_API_KEY = "<與伺服器相同的管理金鑰>"
 node server/scripts/pregenerate.mjs server/examples/audio-texts.json
 ```
 
-相同文字、供應商、模型、voice、instructions、格式（以及非預設值的 speed）會得到相同內容 ID；重跑不會重複呼叫 TTS。失敗工作可重試，卡住超過 10 分鐘的工作也可重新取得。
+相同文字、供應商、模型、查詢用 voice slot、實際 provider voice（若與 slot 不同）、instructions、格式（以及非預設值的 speed）會得到相同內容 ID；重跑不會重複呼叫 TTS。失敗工作可重試，卡住超過 10 分鐘的工作也可重新取得。
 
 > 調整 `OPENAI_TTS_VOICE`／`OPENAI_TTS_INSTRUCTIONS` 之後，內容 ID 會改變，需重新執行
 > 「批次產生語音」（或刪除舊語音後再產生），App 端才會拿到新語音。孤立單字建議使用
@@ -225,7 +225,7 @@ KOKORO_VOICE=af_bella
 KOKORO_SPEED=1.0
 ```
 
-Kokoro 端點為與 OpenAI 相容的 `POST /v1/audio/speech`，本服務會帶入 `model`、`voice`、`input`、`response_format`、`speed`。自架服務預設不需要驗證；若架在會檢查 `Authorization` 的反向代理後方，才需要另外設定 `KOKORO_API_KEY`。`/v1/admin/audio/synthesize` 也接受請求內帶入 `speed`（0.25–4.0）覆寫單次合成的語速，未帶入時使用 `KOKORO_SPEED`。
+Kokoro 端點為與 OpenAI 相容的 `POST /v1/audio/speech`，本服務會帶入 `model`、`voice`、`input`、`response_format`、`speed`，並使用與 Kokoro Web UI 相同的串流請求參數。自架服務預設不需要驗證；若架在會檢查 `Authorization` 的反向代理後方，才需要另外設定 `KOKORO_API_KEY`。`/v1/admin/audio/synthesize` 也接受請求內帶入 `speed`（0.25–4.0）覆寫單次合成的語速，未帶入時使用 `KOKORO_SPEED`。
 
 #### Kokoro 架在私有網路（Tailscale）後方
 

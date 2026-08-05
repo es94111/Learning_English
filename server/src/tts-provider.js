@@ -225,6 +225,10 @@ export class KokoroTtsProvider {
         input: text,
         response_format: this.outputFormat,
         speed: speed || this.config.speed,
+        // Match Kokoro-FastAPI's Web UI request path.  The response is still
+        // buffered below before it is stored in S3, so streaming here only
+        // changes the upstream generation path, not our storage contract.
+        stream: true,
       }),
       signal: AbortSignal.timeout(120_000),
       ...(this.dispatcher ? { dispatcher: this.dispatcher } : {}),
