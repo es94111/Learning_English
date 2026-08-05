@@ -11,6 +11,11 @@ import {
 } from './auth.js';
 import { computeContentTextHashes } from './content-audio-hash.js';
 import { listPublishedContent } from './dictionary-queries.js';
+import {
+  buildEffectiveTts,
+  getTtsSettingsRow,
+  validateTtsSettingsUpdate,
+} from './tts-settings.js';
 import { verifyTurnstileToken } from './turnstile.js';
 
 const ADMIN_SESSION_SECONDS = 12 * 60 * 60;
@@ -18,6 +23,30 @@ export const CONTENT_TYPES = new Set(['word', 'grammar', 'sentence']);
 export const CONTENT_STATUSES = new Set(['draft', 'published', 'archived']);
 export const USER_STATUSES = new Set(['active', 'suspended']);
 const CONTENT_AUDIO_STATUSES = new Set(['ready', 'missing']);
+
+// 檢查選用中的 provider 是否具備合成所需設定（對齊 config.js 的啟動驗證），
+// 回傳缺漏說明；完整則回傳 null。
+function missingProviderRequirement(tts) {
+  switch (tts.provider) {
+    case 'openai':
+      return tts.openai.apiKey
+        ? null
+        : 'OpenAI 尚未設定 API Key（環境變數與網頁設定皆為空）';
+    case 'elevenlabs':
+      if (!tts.elevenlabs.apiKey) {
+        return 'ElevenLabs 尚未設定 API Key（環境變數與網頁設定皆為空）';
+      }
+      return tts.elevenlabs.voice
+        ? null
+        : 'ElevenLabs 尚未設定 Voice ID（環境變數與網頁設定皆為空）';
+    case 'kokoro':
+      return tts.kokoro.voice
+        ? null
+        : 'Kokoro 尚未設定 Voice（環境變數與網頁設定皆為空）';
+    default:
+      return null;
+  }
+}
 
 export async function authenticateAdmin(pool, request, config) {
   const key = request.headers['x-admin-key'];
@@ -556,7 +585,7 @@ export async function deleteContentById(pool, id) {
 
 export function registerAdminRoutes(
   app,
-  { config, pool, fetchImpl = fetch, requireLogin },
+  { config, pool, fetchImpl = fetch, requireLogin, ttsManager },
 ) {
   app.decorateRequest('adminAuth', null);
 
@@ -690,6 +719,54 @@ export function registerAdminRoutes(
       loginEnabled: row.login_enabled,
       updatedAt: row.updated_at,
     };
+  });
+
+  // TTS 設定：管理員可在網頁指定使用哪個 provider、設定 API key／模型／音色
+  // （kokoro 另可設定 base URL）。留空的欄位一律沿用環境變數，API key 只回傳
+  // 遮罩提示、不回傳完整金鑰。
+  app.get('/v1/admin/tts-settings', async () => ttsManager.publicSettings());
+
+  app.patch('/v1/admin/tts-settings', async (request, reply) => {
+    let update;
+    try {
+      update = validateTtsSettingsUpdate(request.body);
+    } catch (error) {
+      return reply.code(400).send({
+        error: 'invalid_tts_settings',
+        message: error.message,
+      });
+    }
+    // 先以「目前 DB 值 + 本次變更」合併預覽，驗證選用中的 provider 設定
+    // 完整後才寫入，避免儲存到一半才發現缺金鑰/音色。
+    const currentRow = (await getTtsSettingsRow(pool)) ?? {};
+    const previewRow = { ...currentRow, provider: update.provider };
+    update.columns.forEach((column, index) => {
+      previewRow[column] = update.values[index];
+    });
+    const missing = missingProviderRequirement(
+      buildEffectiveTts(config.tts, previewRow),
+    );
+    if (missing) {
+      return reply.code(400).send({
+        error: 'incomplete_tts_settings',
+        message: missing,
+      });
+    }
+    const setClauses = ['provider = $1'];
+    const values = [update.provider];
+    for (const [index, column] of update.columns.entries()) {
+      setClauses.push(`${column} = $${index + 2}`);
+      values.push(update.values[index]);
+    }
+    setClauses.push('updated_at = now()');
+    await pool.query(
+      `UPDATE tts_settings SET ${setClauses.join(', ')}
+        WHERE singleton = TRUE`,
+      values,
+    );
+    // 讓合成請求立即改用新設定（provider 快取重建）。
+    await ttsManager.reload();
+    return ttsManager.publicSettings();
   });
 
   app.get('/v1/admin/users', async (request) => {

@@ -22,6 +22,7 @@ import {
   findReadyAudioTextHashes,
 } from './db.js';
 import { createTtsBatchJobRunner } from './tts-batch-job.js';
+import { publicTtsSettings } from './tts-settings.js';
 import {
   getDictionaryEntryById,
   normalizePos,
@@ -84,6 +85,7 @@ export async function buildApp({
   pool,
   storage,
   ttsProvider,
+  ttsManager,
   fetchImpl = fetch,
   cimdFetch,
 }) {
@@ -92,11 +94,24 @@ export async function buildApp({
     trustProxy: config.trustProxy,
     bodyLimit: 6 * 1024 * 1024,
   });
+  let manager;
+  if (ttsManager) {
+    manager = ttsManager;
+  } else {
+    // 測試直接傳 ttsProvider 時的靜態 fallback，行為等同過去的固定 provider。
+    manager = {
+      resolve: async () => ({ tts: config.tts, provider: ttsProvider }),
+      reload: async () => manager.resolve(),
+      publicSettings: async () => publicTtsSettings(config.tts, null),
+    };
+  }
   const audioService = new AudioService({
     config,
     pool,
     storage,
     provider: ttsProvider,
+    // 正式啟動(index.js)傳 ttsManager，讓管理後台改的 TTS 設定即時生效。
+    ttsManager: manager,
   });
   const ttsBatchJobRunner = createTtsBatchJobRunner({ pool, audioService });
 
@@ -134,7 +149,13 @@ export async function buildApp({
 
   registerSiteRoutes(app);
   registerAccountRoutes(app, { pool });
-  registerAdminRoutes(app, { config, pool, fetchImpl, requireLogin });
+  registerAdminRoutes(app, {
+    config,
+    pool,
+    fetchImpl,
+    requireLogin,
+    ttsManager: manager,
+  });
 
   // MCP (Model Context Protocol) 需要一個穩定、不受請求 Host 標頭影響的
   // issuer/resource 識別碼，因此只在設定了 PUBLIC_BASE_URL 時才註冊；本機
@@ -182,10 +203,13 @@ export async function buildApp({
     return entry;
   });
 
-  app.get('/v1/audio/voice', { preHandler: requireLogin }, async () => ({
-    provider: config.tts.provider,
-    voice: config.tts.defaultVoice,
-  }));
+  app.get('/v1/audio/voice', { preHandler: requireLogin }, async () => {
+    const { tts } = await manager.resolve();
+    return {
+      provider: tts.provider,
+      voice: tts.defaultVoice,
+    };
+  });
 
   app.get('/v1/audio/resolve', { preHandler: requireLogin }, async (request, reply) => {
     const text = validateText(request.query?.text, config.tts.maxTextLength);

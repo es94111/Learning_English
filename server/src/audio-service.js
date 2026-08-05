@@ -7,11 +7,15 @@ import {
 } from './db.js';
 
 export class AudioService {
-  constructor({ config, pool, storage, provider }) {
-    this.config = config;
+  constructor({ config, pool, storage, provider, ttsManager }) {
     this.pool = pool;
     this.storage = storage;
-    this.provider = provider;
+    // 有 ttsManager（DB 設定可動態切換）就走它；測試與舊呼叫端直接傳
+    // provider 時，包成固定解析的靜態 manager 保持相容。
+    this.ttsManager =
+      ttsManager ?? {
+        resolve: async () => ({ tts: config.tts, provider }),
+      };
   }
 
   // 查詢端(/v1/audio/resolve 等)不比對 voice,所以這裡的 voice 純粹是寫入
@@ -19,9 +23,13 @@ export class AudioService {
   // ,固定走 config.tts.defaultVoice,不隨 TTS_PROVIDER 切換而變——實際打給
   // provider 的 voice id 是另一個獨立的 providerVoice,只在呼叫
   // provider.synthesize() 時使用，兩者刻意分開(見 config.js 的 defaultVoice 註解)。
-  defaults() {
-    const tts = this.config.tts;
-    switch (this.provider.name) {
+  async defaults() {
+    const { tts, provider } = await this.ttsManager.resolve();
+    return this.#defaultsFor(tts, provider);
+  }
+
+  #defaultsFor(tts, provider) {
+    switch (provider.name) {
       case 'elevenlabs':
         return {
           model: tts.elevenlabs.model,
@@ -59,7 +67,9 @@ export class AudioService {
   }
 
   async synthesize(input) {
-    const defaults = this.defaults();
+    // 每次合成前重新解析：管理後台改過 TTS 設定後，後續請求自動用新設定。
+    const { tts, provider } = await this.ttsManager.resolve();
+    const defaults = this.#defaultsFor(tts, provider);
     const model = input.model || defaults.model;
     const voice = input.voice || defaults.voice;
     // 顯式傳入 voice(目前只有管理後台手動指定音色時會傳)代表呼叫端指定
@@ -68,10 +78,10 @@ export class AudioService {
     const providerVoice = input.voice || defaults.providerVoice || voice;
     const instructions = input.instructions || defaults.instructions;
     const speed = input.speed ?? defaults.speed;
-    const format = this.provider.outputFormat;
+    const format = provider.outputFormat;
     const key = createAudioCacheKey({
       text: input.text,
-      provider: this.provider.name,
+      provider: provider.name,
       model,
       voice,
       instructions,
@@ -79,13 +89,13 @@ export class AudioService {
       speed,
     });
     const objectKey =
-      `audio/${this.provider.name}/${key.id.slice(0, 2)}/` +
+      `audio/${provider.name}/${key.id.slice(0, 2)}/` +
       `${key.id}.${format}`;
     const reservation = await reserveAudio(this.pool, {
       id: key.id,
       textHash: key.textHash,
       text: key.normalizedText,
-      provider: this.provider.name,
+      provider: provider.name,
       model,
       voice,
       instructions,
@@ -103,7 +113,7 @@ export class AudioService {
     }
 
     try {
-      const audio = await this.provider.synthesize({
+      const audio = await provider.synthesize({
         text: key.normalizedText,
         model,
         voice: providerVoice,

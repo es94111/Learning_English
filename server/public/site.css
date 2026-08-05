@@ -1592,6 +1592,71 @@ tbody tr:last-child td {
   font-size: 13px;
 }
 
+/* ---- TTS 語音設定 ---- */
+.tts-provider-select {
+  flex: 0 0 auto;
+  max-width: 240px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--forest);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tts-card-note {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tts-form {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.tts-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #475650;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tts-field input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--forest);
+  font-size: 15px;
+}
+
+.tts-field input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.tts-api-key-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .tts-provider-select {
+    max-width: none;
+    width: 100%;
+  }
+}
+
 dialog {
   width: min(760px, calc(100vw - 32px));
   max-height: calc(100vh - 50px);
