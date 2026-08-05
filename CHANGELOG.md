@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.37.0...learning-english-v0.38.0) (2026-08-05)
+
+
+### Features
+
+* 語音管理新增全部清除、批次上限與多組金鑰並更新版號至 0.38.0 ([#126](https://github.com/es94111/Learning_English/issues/126)) ([5341483](https://github.com/es94111/Learning_English/commit/53414834c9d4229deee5d434de04b7fd849ca46f))
+
 ## [0.37.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.36.0...learning-english-v0.37.0) (2026-08-05)
 
 
