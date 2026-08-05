@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.38.0...learning-english-v0.38.1) (2026-08-05)
+
+
+### Bug Fixes
+
+* 修正 Kokoro 單字語音快取與發音不一致問題 ([#128](https://github.com/es94111/Learning_English/issues/128)) ([b159f48](https://github.com/es94111/Learning_English/commit/b159f486ac2409e6206965a5d8fceb9b8809383e))
+
 ## [0.38.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.37.0...learning-english-v0.38.0) (2026-08-05)
 
 
