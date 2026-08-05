@@ -18,7 +18,7 @@ jobs:
         uses: The-PR-Agent/pr-agent@main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
+          OPENAI__KEY: ${{ secrets.PR_AGENT_API_KEY }}
           OPENAI__API_BASE: ${{ secrets.PR_AGENT_API_BASE }}
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "true"
