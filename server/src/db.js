@@ -118,6 +118,20 @@ export async function deleteAudioAssetsByTextHash(pool, textHash) {
   return result.rows;
 }
 
+// 管理後台「一鍵全部清除語音」用：先列出所有 object_key（供呼叫端刪 S3），
+// 再刪除全部 audio_assets 列，讓整站回到「未產生語音」狀態。
+export async function listAllAudioObjectKeys(pool) {
+  const result = await pool.query(`SELECT object_key FROM audio_assets`);
+  return result.rows.map((row) => row.object_key);
+}
+
+export async function deleteAllAudioAssets(pool) {
+  const result = await pool.query(
+    `DELETE FROM audio_assets RETURNING object_key`,
+  );
+  return result.rows.map((row) => row.object_key);
+}
+
 export async function markAudioFailed(pool, id, error) {
   await pool.query(
     `UPDATE audio_assets
@@ -130,14 +144,15 @@ export async function markAudioFailed(pool, id, error) {
 const TTS_BATCH_JOB_COLUMNS = `
   id, scope, content_ids, filter_q, filter_type, filter_status, status,
   total_count, done_count, generated_count, already_ready_count, failed_count,
-  cancel_requested, error_message, created_by, created_at, updated_at,
+  limit_count, cancel_requested, error_message, created_by, created_at, updated_at,
   finished_at`;
 
 export async function insertTtsBatchJob(pool, job) {
   const result = await pool.query(
     `INSERT INTO tts_batch_jobs (
-       id, scope, content_ids, filter_q, filter_type, filter_status, created_by
-     ) VALUES ($1,$2,$3::jsonb,$4,$5,$6,$7)
+       id, scope, content_ids, filter_q, filter_type, filter_status,
+       limit_count, created_by
+     ) VALUES ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
      RETURNING ${TTS_BATCH_JOB_COLUMNS}`,
     [
       job.id,
@@ -146,6 +161,7 @@ export async function insertTtsBatchJob(pool, job) {
       job.filterQ ?? '',
       job.filterType ?? '',
       job.filterStatus ?? '',
+      job.limitCount ?? null,
       job.createdBy ?? null,
     ],
   );

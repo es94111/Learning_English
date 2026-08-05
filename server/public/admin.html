@@ -159,6 +159,7 @@
               <button id="content-export-button" class="button button-secondary" type="button">下載目前清單 JSON</button>
               <button id="content-publish-all-button" class="button button-secondary" type="button">一鍵全部設為已發布</button>
               <button id="content-tts-all-button" class="button button-secondary" type="button">一鍵全部批次產生語音</button>
+              <button id="content-tts-clear-all-button" class="button button-secondary button-danger" type="button">一鍵全部清除語音</button>
               <select id="content-import-mode" aria-label="批次匯入模式">
                 <option value="insert">新增（略過已存在標題）</option>
                 <option value="upsert">新增或更新（依內容類型＋標題比對）</option>
@@ -508,6 +509,10 @@
                     <input id="tts-elevenlabs-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
                     <button id="tts-elevenlabs-api-key-clear" class="button button-secondary" type="button">清除</button>
                   </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-elevenlabs-api-keys">API Keys（多組，逗號分隔）</label>
+                  <input id="tts-elevenlabs-api-keys" type="password" autocomplete="off" spellcheck="false" placeholder="多把金鑰以逗號分隔，429 限流時自動換下一把">
                 </div>
                 <div class="tts-field">
                   <label for="tts-elevenlabs-model">模型</label>

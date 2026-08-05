@@ -30,6 +30,7 @@ const PROVIDER_FIELDS = {
   },
   elevenlabs: {
     apiKey: 'elevenlabs_api_key',
+    apiKeys: 'elevenlabs_api_keys',
     model: 'elevenlabs_model',
     voice: 'elevenlabs_voice',
   },
@@ -54,6 +55,8 @@ const PROVIDER_FIELDS = {
 
 const FIELD_LIMITS = {
   apiKey: MAX_API_KEY_LENGTH,
+  // 多組金鑰以逗號分隔；允許較長總量（例如 5 把 × 256）。
+  apiKeys: MAX_API_KEY_LENGTH * 5,
   model: MAX_MODEL_LENGTH,
   voice: MAX_VOICE_LENGTH,
   baseUrl: MAX_BASE_URL_LENGTH,
@@ -63,6 +66,23 @@ const FIELD_LIMITS = {
 function pick(dbValue) {
   const value = typeof dbValue === 'string' ? dbValue.trim() : '';
   return value || null;
+}
+
+// 把逗號分隔的金鑰字串解析成去重的非空 key 陣列；留空（空白）或無效輸入回傳
+// null，讓呼叫端回退到環境變數（與其他欄位「留空 = 沿用環境變數」一致）。
+export function parseApiKeys(raw) {
+  if (raw == null) return null;
+  if (typeof raw !== 'string') return null;
+  const keys = [];
+  const seen = new Set();
+  for (const part of raw.split(',')) {
+    const key = part.trim();
+    if (key && !seen.has(key)) {
+      seen.add(key);
+      keys.push(key);
+    }
+  }
+  return keys.length ? keys : null;
 }
 
 // 把 DB 的 tts_settings 列與環境變數的 tts 設定合併成 createTtsProvider /
@@ -94,6 +114,10 @@ export function buildEffectiveTts(envTts, row) {
     },
     elevenlabs: {
       apiKey: pick(row?.elevenlabs_api_key) ?? envTts.elevenlabs.apiKey,
+      // DB 的逗號分隔字串優先；DB 留空沿用環境變數（config 已把環境變數
+      // ELEVENLABS_API_KEY / ELEVENLABS_API_KEYS 組合成 apiKeys 陣列）。
+      apiKeys:
+        parseApiKeys(row?.elevenlabs_api_keys) ?? envTts.elevenlabs.apiKeys,
       baseUrl: envTts.elevenlabs.baseUrl,
       model: pick(row?.elevenlabs_model) ?? envTts.elevenlabs.model,
       voice: pick(row?.elevenlabs_voice) ?? envTts.elevenlabs.voice,
@@ -137,7 +161,7 @@ export async function getTtsSettingsRow(pool) {
     `SELECT provider, openai_api_key, openai_model, openai_voice,
             openai_compat_base_url, openai_compat_api_key,
             openai_compat_model, openai_compat_voice,
-            elevenlabs_api_key, elevenlabs_model, elevenlabs_voice,
+            elevenlabs_api_key, elevenlabs_api_keys, elevenlabs_model, elevenlabs_voice,
             kokoro_base_url, kokoro_api_key, kokoro_model, kokoro_voice,
             google_api_key, google_model, google_voice, google_language_code,
             gemini_api_key, gemini_model, gemini_voice,
@@ -176,6 +200,8 @@ export function publicTtsSettings(envTts, row) {
     elevenlabs: {
       apiKeyStored: Boolean(pick(row?.elevenlabs_api_key)),
       apiKeyHint: maskApiKey(pick(row?.elevenlabs_api_key) ?? ''),
+      // 生效的多組 key 總數（含環境變數），供 UI 顯示；不送回任何完整金鑰。
+      apiKeyCount: (effective.elevenlabs.apiKeys || []).length,
       model: effective.elevenlabs.model,
       modelInDb: Boolean(pick(row?.elevenlabs_model)),
       voice: effective.elevenlabs.voice,

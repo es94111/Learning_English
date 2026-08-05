@@ -101,6 +101,40 @@ export class ElevenLabsTtsProvider {
     // ElevenLabs output_format 形如 `mp3_44100_128`、`pcm_44100` 等；
     // 取首段作為副檔名與快取鍵的格式識別。
     this.outputFormat = (config.outputFormat || 'mp3_44100_128').split('_')[0];
+    // 支援多組 API Key（逗號分隔）輪替：先建構唯一的 key 集合，並保留 config.apiKey
+    // 作為第一把（相容既有單 key 設定）。429 限流時切到下一把 key 重試一次，避免
+    // 單一 key 額度不足中止批次。keyIndex 是本次 provider 實例的「下一把要用的」游標。
+    this.apiKeys = this.#buildApiKeys(config);
+    this.keyIndex = 0;
+  }
+
+  // 把 config.apiKey（單把）與 config.apiKeys（逗號分隔多把）合併成去重後的 key 陣列。
+  // 順序上 config.apiKey 優先，其後接 config.apiKeys 中不重複的其餘 key。
+  #buildApiKeys(config) {
+    const keys = [];
+    const seen = new Set();
+    const push = (key) => {
+      const trimmed = (key || '').trim();
+      if (trimmed && !seen.has(trimmed)) {
+        seen.add(trimmed);
+        keys.push(trimmed);
+      }
+    };
+    push(config.apiKey);
+    if (Array.isArray(config.apiKeys)) {
+      for (const key of config.apiKeys) push(key);
+    } else if (typeof config.apiKeys === 'string') {
+      for (const key of config.apiKeys.split(',')) push(key);
+    }
+    return keys;
+  }
+
+  #nextKey() {
+    if (this.apiKeys.length === 0) return null;
+    const key = this.apiKeys[this.keyIndex % this.apiKeys.length];
+    // 依序輪替，下次合成使用下一把 key（429 換 key 時由呼叫端再推一次）。
+    this.keyIndex = (this.keyIndex + 1) % this.apiKeys.length;
+    return key;
   }
 
   async synthesize({ text, model, voice, instructions }) {
@@ -128,24 +162,37 @@ export class ElevenLabsTtsProvider {
     }
     if (voiceSettings) body.voice_settings = voiceSettings;
 
-    const response = await this.fetch(url, {
-      method: 'POST',
-      headers: {
-        'xi-api-key': this.config.apiKey,
-        'Content-Type': 'application/json',
-        Accept: 'audio/mpeg',
-      },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(120_000),
-    });
-    if (!response.ok) {
-      throw await ttsHttpError('ElevenLabs TTS', response);
+    // 最多嘗試一把 key；若因 429 限流且還有其他 key 可換，換下一把重試一次。
+    const maxAttempts = Math.min(2, Math.max(1, this.apiKeys.length));
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const apiKey = this.#nextKey();
+      if (!apiKey) {
+        throw new Error('ElevenLabs synthesize requires an API key');
+      }
+      const response = await this.fetch(url, {
+        method: 'POST',
+        headers: {
+          'xi-api-key': apiKey,
+          'Content-Type': 'application/json',
+          Accept: 'audio/mpeg',
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(120_000),
+      });
+      if (!response.ok) {
+        const error = await ttsHttpError('ElevenLabs TTS', response);
+        // 429 = 額度/限流：換下一把 key 重試；非 429 或已是最後一把則直接拋出。
+        if (error.status !== 429 || attempt + 1 >= maxAttempts) throw error;
+        continue;
+      }
+      return {
+        body: Buffer.from(await response.arrayBuffer()),
+        contentType: 'audio/mpeg',
+        extension: 'mp3',
+      };
     }
-    return {
-      body: Buffer.from(await response.arrayBuffer()),
-      contentType: 'audio/mpeg',
-      extension: 'mp3',
-    };
+    // 不可達（for 迴圈至少執行一次，且非 429 會 throw）。
+    throw new Error('ElevenLabs synthesize failed unexpectedly');
   }
 }
 

@@ -17,9 +17,11 @@ import { normalizeSpeechText, sha256Hex } from './audio-key.js';
 import { AudioService } from './audio-service.js';
 import {
   deleteAudioAssetsByTextHash,
+  deleteAllAudioAssets,
   findAudioById,
   findReadyAudioByText,
   findReadyAudioTextHashes,
+  listAllAudioObjectKeys,
 } from './db.js';
 import { createTtsBatchJobRunner } from './tts-batch-job.js';
 import { publicTtsSettings } from './tts-settings.js';
@@ -359,6 +361,24 @@ export async function buildApp({
     return reply.code(204).send();
   });
 
+  // 一鍵全部清除語音：先列出所有 object_key 供刪除 S3 物件，再刪除全部
+  // audio_assets 列，讓整站回到「未產生語音」狀態（可重新批次產生）。
+  app.delete('/v1/admin/audio/all', async (request, reply) => {
+    const objectKeys = await listAllAudioObjectKeys(pool);
+    const deleted = await deleteAllAudioAssets(pool);
+    await Promise.all(
+      objectKeys.map((objectKey) =>
+        storage.delete(objectKey).catch((error) => {
+          request.log.warn(
+            { err: error, objectKey },
+            'failed to delete audio object from storage',
+          );
+        }),
+      ),
+    );
+    return { deleted: deleted.length };
+  });
+
   // 批次產生語音改為在 server 背景執行（見 tts-batch-job.js），前端只負責建立
   // job 與輪詢進度，離開頁面或關閉分頁後 job 仍會在伺服器上繼續跑。同一時間
   // 只允許一個 job 執行，避免多個管理後台分頁各自觸發重複批次。
@@ -377,12 +397,19 @@ export async function buildApp({
     const q = cleanString(request.body?.q, 120);
     const type = cleanString(request.body?.type, 20);
     const status = cleanString(request.body?.status, 20);
+    // 使用者指定的語音任務上限；無效或 ≤0 視為不限制（處理全部）。
+    const rawLimit = request.body?.limit;
+    const limit =
+      Number.isInteger(rawLimit) && rawLimit > 0
+        ? Math.min(rawLimit, 100_000)
+        : null;
     const { conflict, job } = await ttsBatchJobRunner.start({
       scope,
       ids,
       q,
       type: CONTENT_TYPES.has(type) ? type : '',
       status: CONTENT_STATUSES.has(status) ? status : '',
+      limit,
       createdBy: request.adminAuth?.email ?? null,
     });
     return reply.code(conflict ? 409 : 202).send({ job });

@@ -283,6 +283,7 @@ const ttsFieldIds = {
   },
   elevenlabs: {
     apiKey: 'tts-elevenlabs-api-key',
+    apiKeys: 'tts-elevenlabs-api-keys',
     model: 'tts-elevenlabs-model',
     voice: 'tts-elevenlabs-voice',
   },
@@ -369,6 +370,15 @@ function renderTtsSettings() {
     apiKeyInput.placeholder = section.apiKeyStored
       ? `已儲存（${section.apiKeyHint}），輸入新金鑰可取代`
       : '未儲存，留空＝沿用環境變數金鑰';
+    // ElevenLabs 多組金鑰欄位：只顯示生效的 key 總數提示，不送回完整金鑰。
+    if (provider === 'elevenlabs') {
+      const multiInput = element(ids.apiKeys);
+      multiInput.value = '';
+      multiInput.placeholder =
+        section.apiKeyCount > 0
+          ? `目前生效 ${section.apiKeyCount} 把金鑰，輸入逗號分隔多把可取代`
+          : '未設定多組金鑰，留空＝沿用環境變數';
+    }
   }
   renderTtsProviderCard();
 }
@@ -391,6 +401,11 @@ async function saveTtsSettings() {
       }
       if (provider === 'kokoro' || provider === 'openai-compatible') {
         section.baseUrl = element(ids.baseUrl).value.trim();
+      }
+      // ElevenLabs 多組金鑰：有輸入（逗號分隔）就取代，否則不帶欄位。
+      if (provider === 'elevenlabs' && ids.apiKeys) {
+        const apiKeysValue = element(ids.apiKeys).value.trim();
+        if (apiKeysValue) section.apiKeys = apiKeysValue;
       }
       section.model = element(ids.model).value.trim();
       section.voice = element(ids.voice).value.trim();
@@ -665,6 +680,7 @@ function setBatchTtsControlsDisabled(disabled) {
   element('content-batch-tts').disabled = disabled;
   element('content-batch-apply').disabled = disabled;
   element('content-tts-all-button').disabled = disabled;
+  element('content-tts-clear-all-button').disabled = disabled;
   element('content-publish-all-button').disabled = disabled;
 }
 
@@ -711,10 +727,11 @@ function renderBatchTtsJobProgress(job) {
   const cancelButton = element('content-batch-tts-cancel');
   progressBar.hidden = false;
   cancelButton.hidden = !BATCH_TTS_ACTIVE_STATUSES.has(job.status);
+  const limitSuffix = job.limit ? `（上限 ${job.limit} 筆）` : '';
   element('content-batch-tts-progress').textContent =
     job.status === 'queued' || job.status === 'scanning'
-      ? label
-      : `${label}… ${job.doneCount}/${job.totalCount}` +
+      ? label + limitSuffix
+      : `${label}… ${job.doneCount}/${job.totalCount}` + limitSuffix +
         `（新產生 ${job.generatedCount}、已存在 ${job.alreadyReadyCount}、失敗 ${job.failedCount}）`;
 }
 
@@ -942,6 +959,23 @@ async function runAllBatchTts() {
     type: element('content-type-filter').value,
     status: element('content-status-filter').value,
   };
+  // 指定要產生的語音筆數上限（可選）：留空 = 全部。
+  let limit = null;
+  const limitRaw = window.prompt(
+    '要產生幾筆語音？（單字＋例句＋例句中的單字都各算一筆；留空 = 產生全部）',
+    '',
+  );
+  if (limitRaw !== null) {
+    const trimmed = limitRaw.trim();
+    if (trimmed !== '') {
+      const parsed = Number.parseInt(trimmed, 10);
+      if (!Number.isInteger(parsed) || parsed <= 0) {
+        setMessage('語音筆數必須是正整數，或留空產生全部', true);
+        return;
+      }
+      limit = parsed;
+    }
+  }
   // 讀取全部內容前先顯示過渡動畫並鎖定相關按鈕，避免使用者以為點擊沒有反應；
   // 若已進入掃描/產生階段，controls 與進度條交由 scanAndConfirmBatchTts 接手管理。
   setBatchTtsControlsDisabled(true);
@@ -972,17 +1006,46 @@ async function runAllBatchTts() {
       setMessage('符合條件的內容都沒有可產生語音的單字或例句文字', true);
       return;
     }
+    // 有指定上限時，只產生前 N 段語音。
+    const limitedTasks = limit ? tasks.slice(0, limit) : tasks;
     await scanAndConfirmBatchTts(
-      tasks,
+      limitedTasks,
       (missingCount, totalCount) =>
-        `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？共 ${totalCount} 段文字（單字＋例句＋更多例句＋例句中的單字），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
-      { scope: 'filter', q: baseParams.q, type: baseParams.type, status: baseParams.status },
+        `確定要為目前搜尋/篩選條件下的「全部」${items.length} 筆內容批次產生語音嗎？` +
+        (limit ? `（已指定只產生前 ${limit} 段語音）` : '') +
+        `共 ${totalCount} 段文字（單字＋例句＋更多例句＋例句中的單字），其中 ${missingCount} 段尚未產生語音（已產生過的會自動略過）。\n（不限於目前頁面或已選取項目,數量較多時會花較長時間,可隨時取消。）`,
+      {
+        scope: 'filter',
+        q: baseParams.q,
+        type: baseParams.type,
+        status: baseParams.status,
+        limit,
+      },
     );
   } finally {
     if (!batchTtsJobId && !batchTtsScanning) {
       setBatchTtsControlsDisabled(false);
       hideBatchTtsProgress();
     }
+  }
+}
+
+// 一鍵全部清除語音：刪除所有 audio_assets 並同步刪除對應的 S3 物件，
+// 讓整站回到「未產生語音」狀態，之後可重新批次產生。
+async function clearAllTtsAudio() {
+  if (!window.confirm('確定要清除「全部」已產生的語音嗎？\n（會一併刪除 S3 上的音檔，無法復原，之後需重新產生。此操作不限於目前頁面或已選取項目。）')) {
+    return;
+  }
+  const button = element('content-tts-clear-all-button');
+  button.disabled = true;
+  try {
+    const data = await api('/v1/admin/audio/all', { method: 'DELETE' });
+    await refreshAllTtsStatus();
+    setMessage(`已清除 ${data.deleted} 筆語音並刪除對應的 S3 音檔`);
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -1784,6 +1847,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   element('content-batch-tts').addEventListener('click', runBatchTts);
   element('content-publish-all-button').addEventListener('click', publishAllContent);
   element('content-tts-all-button').addEventListener('click', runAllBatchTts);
+  element('content-tts-clear-all-button').addEventListener('click', clearAllTtsAudio);
   element('content-batch-tts-cancel').addEventListener('click', () => {
     if (!batchTtsJobId) return;
     void api(`/v1/admin/audio/batch-jobs/${batchTtsJobId}/cancel`, {

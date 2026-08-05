@@ -34,6 +34,8 @@ export function publicTtsBatchJob(row) {
     generatedCount: row.generated_count,
     alreadyReadyCount: row.already_ready_count,
     failedCount: row.failed_count,
+    // 使用者指定的語音任務上限（NULL = 不限制，處理全部）。
+    limit: row.limit_count ?? null,
     cancelRequested: row.cancel_requested,
     errorMessage: row.error_message,
     createdAt: row.created_at,
@@ -90,7 +92,13 @@ export function createTtsBatchJobRunner({ pool, audioService }) {
       await updateTtsBatchJobProgress(pool, job.id, { status: 'scanning' });
 
       const items = await loadItems(job);
-      const tasks = buildBatchTtsTasks(items);
+      let tasks = buildBatchTtsTasks(items);
+
+      // 使用者指定的語音任務上限：限制只產生前 N 段音訊文字（單字＋例句＋例句
+      // 單字都算一段），避免一次產生全部語音。
+      if (Number.isInteger(job.limit_count) && job.limit_count > 0) {
+        tasks = tasks.slice(0, job.limit_count);
+      }
 
       const hashByNormalizedText = new Map();
       for (const task of tasks) {
@@ -176,7 +184,7 @@ export function createTtsBatchJobRunner({ pool, audioService }) {
     }
   }
 
-  async function start({ scope, ids, q, type, status, createdBy }) {
+  async function start({ scope, ids, q, type, status, limit, createdBy }) {
     if (active) {
       return { conflict: true, job: await getCurrent() };
     }
@@ -187,6 +195,7 @@ export function createTtsBatchJobRunner({ pool, audioService }) {
       filterQ: scope === 'filter' ? q : '',
       filterType: scope === 'filter' ? type : '',
       filterStatus: scope === 'filter' ? status : '',
+      limitCount: Number.isInteger(limit) && limit > 0 ? limit : null,
       createdBy,
     });
     void runJob(row);
