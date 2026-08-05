@@ -38,6 +38,21 @@ function parseVoiceSettings(value) {
   }
 }
 
+// 把逗號分隔的多組 ElevenLabs 金鑰解析成去重的非空陣列；留空回傳 null。
+function parseApiKeysEnv(value) {
+  if (!value || value.trim() === '') return null;
+  const keys = [];
+  const seen = new Set();
+  for (const part of value.split(',')) {
+    const key = part.trim();
+    if (key && !seen.has(key)) {
+      seen.add(key);
+      keys.push(key);
+    }
+  }
+  return keys.length ? keys : null;
+}
+
 export function loadConfig(env = process.env) {
   const ttsProvider = env.TTS_PROVIDER || 'openai';
   const deliveryMode = env.AUDIO_DELIVERY_MODE || 'proxy';
@@ -145,6 +160,10 @@ export function loadConfig(env = process.env) {
       },
       elevenlabs: {
         apiKey: env.ELEVENLABS_API_KEY || '',
+        // 多組金鑰（逗號分隔）：從環境變數組成去重陣列，供批次語音在單一 key
+        // 429 限流時輪替，避免額度不足中斷。config.apiKey 仍保留為第一把，
+        // 由 ElevenLabsTtsProvider 自行合併去重。
+        apiKeys: parseApiKeysEnv(env.ELEVENLABS_API_KEYS),
         baseUrl: (env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io/v1').replace(/\/$/, ''),
         model: env.ELEVENLABS_MODEL || 'eleven_multilingual_v2',
         voice: env.ELEVENLABS_VOICE_ID || '',
@@ -225,7 +244,8 @@ export function loadConfig(env = process.env) {
     );
   }
   if (ttsProvider === 'elevenlabs') {
-    if (!config.tts.elevenlabs.apiKey) {
+    const elevenKeys = (config.tts.elevenlabs.apiKeys || []).length;
+    if (!config.tts.elevenlabs.apiKey && !elevenKeys) {
       throw new Error('ELEVENLABS_API_KEY is required when TTS_PROVIDER=elevenlabs');
     }
     if (!config.tts.elevenlabs.voice) {

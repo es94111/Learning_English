@@ -39,7 +39,7 @@ function createFakePool({ contentItems = [], readyTextHashes = new Set() } = {})
     jobs,
     async query(sql, values = []) {
       if (sql.includes('INSERT INTO tts_batch_jobs')) {
-        const [id, scope, contentIds, filterQ, filterType, filterStatus, createdBy] = values;
+        const [id, scope, contentIds, filterQ, filterType, filterStatus, limitCount, createdBy] = values;
         const row = {
           id,
           scope,
@@ -53,6 +53,7 @@ function createFakePool({ contentItems = [], readyTextHashes = new Set() } = {})
           generated_count: 0,
           already_ready_count: 0,
           failed_count: 0,
+          limit_count: limitCount ?? null,
           cancel_requested: false,
           error_message: null,
           created_by: createdBy,
@@ -183,6 +184,38 @@ test('runs a selected-scope job to completion with correct progress counts', asy
   assert.equal(finished.failedCount, 0);
   assert.ok(finished.finishedAt);
   assert.deepEqual(synthesized, ['Banana']);
+});
+
+test('limits a job to the specified number of speech tasks', async () => {
+  const pool = createFakePool({
+    contentItems: [
+      contentRow({ id: 'item-1', title: 'Apple', english: 'Apple' }),
+      contentRow({ id: 'item-2', title: 'Banana', english: 'Banana' }),
+      contentRow({ id: 'item-3', title: 'Cherry', english: 'Cherry' }),
+    ],
+  });
+  const synthesized = [];
+  const audioService = {
+    async synthesize({ text }) {
+      synthesized.push(text);
+      return { asset: { id: text }, generated: true, pending: false };
+    },
+  };
+  const runner = createTtsBatchJobRunner({ pool, audioService });
+
+  const { job: created } = await runner.start({
+    scope: 'selected',
+    ids: ['item-1', 'item-2', 'item-3'],
+    limit: 2,
+  });
+  assert.equal(created.limit, 2);
+
+  const finished = await waitForStatus(runner, ['completed', 'failed', 'cancelled']);
+  assert.equal(finished.status, 'completed');
+  assert.equal(finished.totalCount, 2);
+  assert.equal(finished.doneCount, 2);
+  assert.equal(finished.generatedCount, 2);
+  assert.deepEqual(synthesized, ['Apple', 'Banana']);
 });
 
 test('rejects starting a second job while one is already active', async () => {

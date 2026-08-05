@@ -6,6 +6,7 @@ import { FakeTtsProvider } from '../src/tts-provider.js';
 import {
   buildEffectiveTts,
   maskApiKey,
+  parseApiKeys,
   TtsManager,
   validateTtsSettingsUpdate,
 } from '../src/tts-settings.js';
@@ -30,6 +31,7 @@ function envTts() {
     },
     elevenlabs: {
       apiKey: 'env-elevenlabs-key',
+      apiKeys: ['env-extra-key'],
       baseUrl: 'https://api.elevenlabs.io/v1',
       model: 'eleven_multilingual_v2',
       voice: 'env_voice_id',
@@ -137,6 +139,30 @@ test('buildEffectiveTts merges DB values for the new providers', () => {
   assert.equal(merged.gemini.voice, 'Puck');
   // instructions 只來自環境變數，不隨網頁設定變動
   assert.equal(merged.gemini.instructions, 'Speak clearly.');
+});
+
+test('buildEffectiveTts parses DB elevenlabs_api_keys and falls back to env', () => {
+  // DB 有值 → 使用 DB 的逗號分隔金鑰
+  const withDb = buildEffectiveTts(envTts(), {
+    elevenlabs_api_keys: ' db-key-1 , db-key-1 , db-key-2 ',
+  });
+  assert.deepEqual(withDb.elevenlabs.apiKeys, ['db-key-1', 'db-key-2']);
+
+  // DB 留空 → 沿用環境變數 apiKeys
+  const fromEnv = buildEffectiveTts(envTts(), {
+    elevenlabs_api_keys: '',
+  });
+  assert.deepEqual(fromEnv.elevenlabs.apiKeys, ['env-extra-key']);
+});
+
+test('parseApiKeys returns deduplicated non-empty keys or null on invalid/empty input', () => {
+  assert.deepEqual(parseApiKeys(' a , b , a , c '), ['a', 'b', 'c']);
+  // 留空視為「沿用環境變數」→ null
+  assert.equal(parseApiKeys(''), null);
+  assert.equal(parseApiKeys('  '), null);
+  assert.equal(parseApiKeys(null), null);
+  assert.equal(parseApiKeys(undefined), null);
+  assert.equal(parseApiKeys(42), null);
 });
 
 test('maskApiKey only exposes the last four characters', () => {

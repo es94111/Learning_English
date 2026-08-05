@@ -145,6 +145,80 @@ test('ElevenLabs provider attaches status and Retry-After to the thrown error', 
   }
 });
 
+test('ElevenLabs provider rotates to the next API key on a 429 rate limit', async () => {
+  const keysUsed = [];
+  const provider = new ElevenLabsTtsProvider(
+    {
+      apiKey: 'key-one',
+      apiKeys: ['key-two', 'key-three'],
+      baseUrl: 'https://api.elevenlabs.io/v1',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+      outputFormat: 'mp3_44100_128',
+      voiceSettings: null,
+    },
+    async (url, options) => {
+      keysUsed.push(options.headers['xi-api-key']);
+      if (options.headers['xi-api-key'] === 'key-two') {
+        return new Response('rate limited', { status: 429 });
+      }
+      return new Response(Buffer.from([1, 2, 3]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  // 第一次合成：key-one → 成功，游標移到 key-two。
+  const first = await provider.synthesize({
+    text: 'Hello.',
+    model: 'eleven_multilingual_v2',
+    voice: 'JBFqnCBsd6RMkjVDRZzb',
+  });
+  assert.deepEqual(first.body, Buffer.from([1, 2, 3]));
+
+  // 第二次合成：key-two → 429，自動換 key-three → 成功。
+  const second = await provider.synthesize({
+    text: 'World.',
+    model: 'eleven_multilingual_v2',
+    voice: 'JBFqnCBsd6RMkjVDRZzb',
+  });
+  assert.deepEqual(second.body, Buffer.from([1, 2, 3]));
+
+  assert.deepEqual(keysUsed, ['key-one', 'key-two', 'key-three']);
+});
+
+test('ElevenLabs provider throws when all keys are rate-limited', async () => {
+  const keysUsed = [];
+  const provider = new ElevenLabsTtsProvider(
+    {
+      apiKey: 'key-one',
+      apiKeys: ['key-two'],
+      baseUrl: 'https://api.elevenlabs.io/v1',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+      outputFormat: 'mp3_44100_128',
+      voiceSettings: null,
+    },
+    async (url, options) => {
+      keysUsed.push(options.headers['xi-api-key']);
+      return new Response('rate limited', { status: 429 });
+    },
+  );
+  try {
+    await provider.synthesize({
+      text: 'Hello.',
+      model: 'eleven_multilingual_v2',
+      voice: 'JBFqnCBsd6RMkjVDRZzb',
+    });
+    assert.fail('expected synthesize to reject');
+  } catch (error) {
+    assert.equal(error.status, 429);
+  }
+  // 兩把 key 各試一次後拋出，沒有無限輪迴。
+  assert.deepEqual(keysUsed, ['key-one', 'key-two']);
+});
+
 test('ElevenLabs provider requires a voice_id', async () => {
   const provider = new ElevenLabsTtsProvider(
     {
