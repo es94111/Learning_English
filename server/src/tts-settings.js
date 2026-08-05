@@ -1,6 +1,14 @@
 import { createTtsProvider } from './tts-provider.js';
 
-export const TTS_PROVIDERS = ['openai', 'elevenlabs', 'kokoro', 'fake'];
+export const TTS_PROVIDERS = [
+  'openai',
+  'openai-compatible',
+  'elevenlabs',
+  'kokoro',
+  'google',
+  'gemini',
+  'fake',
+];
 
 const MAX_API_KEY_LENGTH = 256;
 const MAX_MODEL_LENGTH = 128;
@@ -14,6 +22,12 @@ const PROVIDER_FIELDS = {
     model: 'openai_model',
     voice: 'openai_voice',
   },
+  'openai-compatible': {
+    baseUrl: 'openai_compat_base_url',
+    apiKey: 'openai_compat_api_key',
+    model: 'openai_compat_model',
+    voice: 'openai_compat_voice',
+  },
   elevenlabs: {
     apiKey: 'elevenlabs_api_key',
     model: 'elevenlabs_model',
@@ -24,6 +38,17 @@ const PROVIDER_FIELDS = {
     apiKey: 'kokoro_api_key',
     model: 'kokoro_model',
     voice: 'kokoro_voice',
+  },
+  google: {
+    apiKey: 'google_api_key',
+    model: 'google_model',
+    voice: 'google_voice',
+    languageCode: 'google_language_code',
+  },
+  gemini: {
+    apiKey: 'gemini_api_key',
+    model: 'gemini_model',
+    voice: 'gemini_voice',
   },
 };
 
@@ -61,6 +86,12 @@ export function buildEffectiveTts(envTts, row) {
       voice: pick(row?.openai_voice) ?? envTts.openai.voice,
       instructions: envTts.openai.instructions,
     },
+    openaiCompat: {
+      baseUrl: pick(row?.openai_compat_base_url) ?? envTts.openaiCompat.baseUrl,
+      apiKey: pick(row?.openai_compat_api_key) ?? envTts.openaiCompat.apiKey,
+      model: pick(row?.openai_compat_model) ?? envTts.openaiCompat.model,
+      voice: pick(row?.openai_compat_voice) ?? envTts.openaiCompat.voice,
+    },
     elevenlabs: {
       apiKey: pick(row?.elevenlabs_api_key) ?? envTts.elevenlabs.apiKey,
       baseUrl: envTts.elevenlabs.baseUrl,
@@ -78,6 +109,18 @@ export function buildEffectiveTts(envTts, row) {
       speed: envTts.kokoro.speed,
       proxyUrl: envTts.kokoro.proxyUrl,
     },
+    google: {
+      apiKey: pick(row?.google_api_key) ?? envTts.google.apiKey,
+      model: pick(row?.google_model) ?? envTts.google.model,
+      voice: pick(row?.google_voice) ?? envTts.google.voice,
+      languageCode: pick(row?.google_language_code) ?? envTts.google.languageCode,
+    },
+    gemini: {
+      apiKey: pick(row?.gemini_api_key) ?? envTts.gemini.apiKey,
+      model: pick(row?.gemini_model) ?? envTts.gemini.model,
+      voice: pick(row?.gemini_voice) ?? envTts.gemini.voice,
+      instructions: envTts.gemini.instructions,
+    },
   };
 }
 
@@ -92,8 +135,12 @@ export function maskApiKey(apiKey) {
 export async function getTtsSettingsRow(pool) {
   const result = await pool.query(
     `SELECT provider, openai_api_key, openai_model, openai_voice,
+            openai_compat_base_url, openai_compat_api_key,
+            openai_compat_model, openai_compat_voice,
             elevenlabs_api_key, elevenlabs_model, elevenlabs_voice,
             kokoro_base_url, kokoro_api_key, kokoro_model, kokoro_voice,
+            google_api_key, google_model, google_voice, google_language_code,
+            gemini_api_key, gemini_model, gemini_voice,
             updated_at
        FROM tts_settings WHERE singleton = TRUE`,
   );
@@ -116,6 +163,16 @@ export function publicTtsSettings(envTts, row) {
       voice: effective.openai.voice,
       voiceInDb: Boolean(pick(row?.openai_voice)),
     },
+    'openai-compatible': {
+      baseUrl: effective.openaiCompat.baseUrl,
+      baseUrlInDb: Boolean(pick(row?.openai_compat_base_url)),
+      apiKeyStored: Boolean(pick(row?.openai_compat_api_key)),
+      apiKeyHint: maskApiKey(pick(row?.openai_compat_api_key) ?? ''),
+      model: effective.openaiCompat.model,
+      modelInDb: Boolean(pick(row?.openai_compat_model)),
+      voice: effective.openaiCompat.voice,
+      voiceInDb: Boolean(pick(row?.openai_compat_voice)),
+    },
     elevenlabs: {
       apiKeyStored: Boolean(pick(row?.elevenlabs_api_key)),
       apiKeyHint: maskApiKey(pick(row?.elevenlabs_api_key) ?? ''),
@@ -134,6 +191,24 @@ export function publicTtsSettings(envTts, row) {
       voice: effective.kokoro.voice,
       voiceInDb: Boolean(pick(row?.kokoro_voice)),
     },
+    google: {
+      apiKeyStored: Boolean(pick(row?.google_api_key)),
+      apiKeyHint: maskApiKey(pick(row?.google_api_key) ?? ''),
+      model: effective.google.model,
+      modelInDb: Boolean(pick(row?.google_model)),
+      voice: effective.google.voice,
+      voiceInDb: Boolean(pick(row?.google_voice)),
+      languageCode: effective.google.languageCode,
+      languageCodeInDb: Boolean(pick(row?.google_language_code)),
+    },
+    gemini: {
+      apiKeyStored: Boolean(pick(row?.gemini_api_key)),
+      apiKeyHint: maskApiKey(pick(row?.gemini_api_key) ?? ''),
+      model: effective.gemini.model,
+      modelInDb: Boolean(pick(row?.gemini_model)),
+      voice: effective.gemini.voice,
+      voiceInDb: Boolean(pick(row?.gemini_voice)),
+    },
   };
 }
 
@@ -142,7 +217,7 @@ export function publicTtsSettings(envTts, row) {
 export function validateTtsSettingsUpdate(body) {
   const provider = typeof body?.provider === 'string' ? body.provider.trim() : '';
   if (!TTS_PROVIDERS.includes(provider)) {
-    throw new Error('provider 必須是 openai、elevenlabs、kokoro 或 fake');
+    throw new Error('provider 必須是 openai、openai-compatible、elevenlabs、kokoro、google、gemini 或 fake');
   }
   const columns = [];
   const values = [];
@@ -163,7 +238,7 @@ export function validateTtsSettingsUpdate(body) {
         throw new Error(`${providerName}.${field} 不能超過 ${limit} 個字元`);
       }
       if (field === 'baseUrl' && value && !/^https?:\/\//i.test(value)) {
-        throw new Error('kokoro.baseUrl 必須以 http:// 或 https:// 開頭');
+        throw new Error(`${providerName}.baseUrl 必須以 http:// 或 https:// 開頭`);
       }
       columns.push(column);
       values.push(value);

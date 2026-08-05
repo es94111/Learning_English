@@ -22,6 +22,12 @@ function envTts() {
       voice: 'marin',
       instructions: 'Speak clearly.',
     },
+    openaiCompat: {
+      apiKey: 'env-openai-compat-key',
+      baseUrl: 'https://api.openai.com/v1',
+      model: 'gpt-4o-mini-tts',
+      voice: 'marin',
+    },
     elevenlabs: {
       apiKey: 'env-elevenlabs-key',
       baseUrl: 'https://api.elevenlabs.io/v1',
@@ -38,6 +44,18 @@ function envTts() {
       responseFormat: 'mp3',
       speed: 1,
       proxyUrl: '',
+    },
+    google: {
+      apiKey: 'env-google-key',
+      model: 'chirp3-hd',
+      voice: 'en-US-Chirp3-HD-Aoede',
+      languageCode: 'en-US',
+    },
+    gemini: {
+      apiKey: 'env-gemini-key',
+      model: 'gemini-3.1-flash-tts-preview',
+      voice: 'Kore',
+      instructions: 'Speak clearly.',
     },
   };
 }
@@ -84,6 +102,41 @@ test('buildEffectiveTts prefers DB values and falls back per field', () => {
 test('buildEffectiveTts ignores unknown DB provider values', () => {
   const merged = buildEffectiveTts(envTts(), { provider: 'not-a-provider' });
   assert.equal(merged.provider, 'openai');
+});
+
+test('buildEffectiveTts merges DB values for the new providers', () => {
+  const merged = buildEffectiveTts(
+    envTts(),
+    {
+      provider: 'google',
+      openai_compat_base_url: 'https://compat.example.com/v1',
+      openai_compat_api_key: 'db-compat-key',
+      openai_compat_model: '',
+      openai_compat_voice: 'nova',
+      google_api_key: 'db-google-key',
+      google_model: 'gemini-tts',
+      google_voice: 'en-US-Chirp3-HD-Kore',
+      google_language_code: 'en-GB',
+      gemini_api_key: 'db-gemini-key',
+      gemini_model: 'gemini-2.5-flash-preview-tts',
+      gemini_voice: 'Puck',
+    },
+  );
+  assert.equal(merged.provider, 'google');
+  assert.equal(merged.openaiCompat.baseUrl, 'https://compat.example.com/v1');
+  assert.equal(merged.openaiCompat.apiKey, 'db-compat-key');
+  // DB 留空 → 沿用環境變數
+  assert.equal(merged.openaiCompat.model, 'gpt-4o-mini-tts');
+  assert.equal(merged.openaiCompat.voice, 'nova');
+  assert.equal(merged.google.apiKey, 'db-google-key');
+  assert.equal(merged.google.model, 'gemini-tts');
+  assert.equal(merged.google.voice, 'en-US-Chirp3-HD-Kore');
+  assert.equal(merged.google.languageCode, 'en-GB');
+  assert.equal(merged.gemini.apiKey, 'db-gemini-key');
+  assert.equal(merged.gemini.model, 'gemini-2.5-flash-preview-tts');
+  assert.equal(merged.gemini.voice, 'Puck');
+  // instructions 只來自環境變數，不隨網頁設定變動
+  assert.equal(merged.gemini.instructions, 'Speak clearly.');
 });
 
 test('maskApiKey only exposes the last four characters', () => {
@@ -153,6 +206,56 @@ test('validateTtsSettingsUpdate rejects bad providers, non-strings, and invalid 
         openai: { model: 'x'.repeat(300) },
       }),
     /不能超過/,
+  );
+});
+
+test('validateTtsSettingsUpdate accepts the new providers and validates their fields', () => {
+  const update = validateTtsSettingsUpdate({
+    provider: 'openai-compatible',
+    'openai-compatible': {
+      baseUrl: 'https://compat.example.com/v1',
+      apiKey: 'compat-key',
+      model: 'gpt-4o-mini-tts',
+      voice: 'nova',
+    },
+    google: { apiKey: 'google-key', model: '', voice: 'en-US-Chirp3-HD-Kore', languageCode: 'en-GB' },
+    gemini: { apiKey: 'gemini-key', model: 'gemini-2.5-flash-preview-tts', voice: 'Puck' },
+  });
+  assert.equal(update.provider, 'openai-compatible');
+  assert.deepEqual(update.columns, [
+    'openai_compat_base_url',
+    'openai_compat_api_key',
+    'openai_compat_model',
+    'openai_compat_voice',
+    'google_api_key',
+    'google_model',
+    'google_voice',
+    'google_language_code',
+    'gemini_api_key',
+    'gemini_model',
+    'gemini_voice',
+  ]);
+  assert.deepEqual(update.values, [
+    'https://compat.example.com/v1',
+    'compat-key',
+    'gpt-4o-mini-tts',
+    'nova',
+    'google-key',
+    '',
+    'en-US-Chirp3-HD-Kore',
+    'en-GB',
+    'gemini-key',
+    'gemini-2.5-flash-preview-tts',
+    'Puck',
+  ]);
+  // openai-compatible 的 baseUrl 也要驗證 http(s) 開頭
+  assert.throws(
+    () =>
+      validateTtsSettingsUpdate({
+        provider: 'openai-compatible',
+        'openai-compatible': { baseUrl: 'compat.example.com/v1' },
+      }),
+    /http/,
   );
 });
 
@@ -232,6 +335,12 @@ function fixtures() {
         voice: 'marin',
         instructions: 'Speak clearly.',
       },
+      openaiCompat: {
+        apiKey: 'env-openai-compat-key',
+        baseUrl: 'https://api.openai.com/v1',
+        model: 'gpt-4o-mini-tts',
+        voice: 'marin',
+      },
       elevenlabs: {
         apiKey: 'env-elevenlabs-key',
         baseUrl: 'https://api.elevenlabs.io/v1',
@@ -248,6 +357,18 @@ function fixtures() {
         responseFormat: 'mp3',
         speed: 1,
         proxyUrl: '',
+      },
+      google: {
+        apiKey: 'env-google-key',
+        model: 'chirp3-hd',
+        voice: 'en-US-Chirp3-HD-Aoede',
+        languageCode: 'en-US',
+      },
+      gemini: {
+        apiKey: 'env-gemini-key',
+        model: 'gemini-3.1-flash-tts-preview',
+        voice: 'Kore',
+        instructions: 'Speak clearly.',
       },
     },
     s3: { deliveryMode: 'proxy' },
@@ -361,6 +482,98 @@ test('PATCH /v1/admin/tts-settings validates the body and rejects incomplete pro
   assert.equal(incomplete.json().error, 'incomplete_tts_settings');
   assert.match(incomplete.json().message, /Voice ID/);
   await app2.close();
+});
+
+test('PATCH /v1/admin/tts-settings checks the new providers for missing keys and voices', async () => {
+  // google 缺 voice（環境變數與網頁設定皆為空）→ 擋下
+  const noGoogleVoice = fixtures();
+  noGoogleVoice.config.tts.google.voice = '';
+  const app1 = await buildApp({
+    ...noGoogleVoice,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const googleNoVoice = await app1.inject({
+    method: 'PATCH',
+    url: '/v1/admin/tts-settings',
+    headers: adminHeaders(),
+    payload: { provider: 'google', google: { apiKey: 'web-key' } },
+  });
+  assert.equal(googleNoVoice.statusCode, 400);
+  assert.equal(googleNoVoice.json().error, 'incomplete_tts_settings');
+  assert.match(googleNoVoice.json().message, /Voice/);
+  await app1.close();
+
+  // gemini 缺 API key → 擋下；補上 key 即可儲存
+  const noGeminiKey = fixtures();
+  noGeminiKey.config.tts.gemini.apiKey = '';
+  const app2 = await buildApp({
+    ...noGeminiKey,
+    ttsProvider: new FakeTtsProvider(),
+  });
+  const geminiNoKey = await app2.inject({
+    method: 'PATCH',
+    url: '/v1/admin/tts-settings',
+    headers: adminHeaders(),
+    payload: { provider: 'gemini', gemini: { model: 'gemini-3.1-flash-tts-preview' } },
+  });
+  assert.equal(geminiNoKey.statusCode, 400);
+  assert.equal(geminiNoKey.json().error, 'incomplete_tts_settings');
+  assert.match(geminiNoKey.json().message, /API Key/);
+  await app2.close();
+
+  // 儲存 gemini / openai-compatible / google 成功後，GET 反映已儲存設定
+  const fixture = dbFixtures();
+  const app3 = await buildApp({
+    ...fixture,
+    ttsManager: new TtsManager({
+      envTts: fixture.config.tts,
+      pool: fixture.pool,
+    }),
+  });
+  const geminiOk = await app3.inject({
+    method: 'PATCH',
+    url: '/v1/admin/tts-settings',
+    headers: adminHeaders(),
+    payload: { provider: 'gemini', gemini: { apiKey: 'web-gemini-key' } },
+  });
+  assert.equal(geminiOk.statusCode, 200);
+  assert.equal(geminiOk.json().provider, 'gemini');
+  assert.equal(geminiOk.json().gemini.apiKeyStored, true);
+  assert.equal(geminiOk.json().gemini.apiKeyHint, maskApiKey('web-gemini-key'));
+
+  const compatOk = await app3.inject({
+    method: 'PATCH',
+    url: '/v1/admin/tts-settings',
+    headers: adminHeaders(),
+    payload: {
+      provider: 'openai-compatible',
+      'openai-compatible': {
+        baseUrl: 'https://compat.example.com/v1',
+        apiKey: 'compat-key',
+      },
+    },
+  });
+  assert.equal(compatOk.statusCode, 200);
+  assert.equal(compatOk.json().provider, 'openai-compatible');
+  assert.equal(
+    compatOk.json()['openai-compatible'].baseUrl,
+    'https://compat.example.com/v1',
+  );
+
+  const googleOk = await app3.inject({
+    method: 'PATCH',
+    url: '/v1/admin/tts-settings',
+    headers: adminHeaders(),
+    payload: {
+      provider: 'google',
+      google: { apiKey: 'web-google-key', voice: 'en-US-Chirp3-HD-Kore' },
+    },
+  });
+  assert.equal(googleOk.statusCode, 200);
+  assert.equal(googleOk.json().provider, 'google');
+  assert.equal(googleOk.json().google.voice, 'en-US-Chirp3-HD-Kore');
+  assert.equal(googleOk.json().google.languageCode, 'en-US');
+  await app3.close();
 });
 
 test('PATCH /v1/admin/tts-settings persists an update and reports it as stored', async () => {

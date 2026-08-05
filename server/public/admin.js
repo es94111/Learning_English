@@ -275,6 +275,12 @@ const ttsFieldIds = {
     model: 'tts-openai-model',
     voice: 'tts-openai-voice',
   },
+  'openai-compatible': {
+    baseUrl: 'tts-openai-compatible-base-url',
+    apiKey: 'tts-openai-compatible-api-key',
+    model: 'tts-openai-compatible-model',
+    voice: 'tts-openai-compatible-voice',
+  },
   elevenlabs: {
     apiKey: 'tts-elevenlabs-api-key',
     model: 'tts-elevenlabs-model',
@@ -286,11 +292,44 @@ const ttsFieldIds = {
     model: 'tts-kokoro-model',
     voice: 'tts-kokoro-voice',
   },
+  google: {
+    apiKey: 'tts-google-api-key',
+    model: 'tts-google-model',
+    voice: 'tts-google-voice',
+    languageCode: 'tts-google-language-code',
+  },
+  gemini: {
+    apiKey: 'tts-gemini-api-key',
+    model: 'tts-gemini-model',
+    voice: 'tts-gemini-voice',
+  },
 };
+
+// 各 provider 卡片上的文字欄位（不含 API Key，由 renderTtsSettings 另外處理）。
+const ttsProviderTextFields = (provider, ids) => {
+  const fields = [];
+  if (provider === 'kokoro' || provider === 'openai-compatible') {
+    fields.push(['baseUrl', ids.baseUrl]);
+  }
+  fields.push(['model', ids.model], ['voice', ids.voice]);
+  if (provider === 'google') {
+    fields.push(['languageCode', ids.languageCode]);
+  }
+  return fields;
+};
+
+const TTS_SETTING_PROVIDERS = [
+  'openai',
+  'openai-compatible',
+  'elevenlabs',
+  'kokoro',
+  'google',
+  'gemini',
+];
 
 function renderTtsProviderCard() {
   const provider = element('tts-provider-select').value;
-  for (const name of ['openai', 'elevenlabs', 'kokoro', 'fake']) {
+  for (const name of [...TTS_SETTING_PROVIDERS, 'fake']) {
     element(`tts-card-${name}`).hidden = name !== provider;
   }
 }
@@ -314,13 +353,10 @@ function renderTtsSettings() {
     : `目前依環境變數 TTS_PROVIDER 使用 ${data.provider}；儲存後將改以網頁設定為準。`;
   element('tts-updated').textContent =
     `上次更新：${formatDate(data.updatedAt)}`;
-  for (const provider of ['openai', 'elevenlabs', 'kokoro']) {
+  for (const provider of TTS_SETTING_PROVIDERS) {
     const section = data[provider];
     const ids = ttsFieldIds[provider];
-    const textFields = provider === 'kokoro'
-      ? [['baseUrl', ids.baseUrl], ['model', ids.model], ['voice', ids.voice]]
-      : [['model', ids.model], ['voice', ids.voice]];
-    for (const [field, id] of textFields) {
+    for (const [field, id] of ttsProviderTextFields(provider, ids)) {
       const input = element(id);
       input.value = '';
       // 留空儲存 = 清除 DB 值、改回環境變數；placeholder 顯示目前生效值。
@@ -342,7 +378,7 @@ async function saveTtsSettings() {
   button.disabled = true;
   try {
     const payload = { provider: element('tts-provider-select').value };
-    for (const provider of ['openai', 'elevenlabs', 'kokoro']) {
+    for (const provider of TTS_SETTING_PROVIDERS) {
       const ids = ttsFieldIds[provider];
       const section = {};
       // API Key：有輸入就取代；標記「清除」則傳空字串（改回環境變數）；
@@ -353,11 +389,14 @@ async function saveTtsSettings() {
       } else if (state.ttsClearKeys.has(provider)) {
         section.apiKey = '';
       }
-      if (provider === 'kokoro') {
+      if (provider === 'kokoro' || provider === 'openai-compatible') {
         section.baseUrl = element(ids.baseUrl).value.trim();
       }
       section.model = element(ids.model).value.trim();
       section.voice = element(ids.voice).value.trim();
+      if (provider === 'google') {
+        section.languageCode = element(ids.languageCode).value.trim();
+      }
       payload[provider] = section;
     }
     state.tts = await api('/v1/admin/tts-settings', {
@@ -474,7 +513,15 @@ function statusLabel(status) {
   return { draft: '草稿', published: '已發布', archived: '已封存' }[status] || status;
 }
 
-const TTS_PROVIDER_LABELS = { openai: 'OpenAI', elevenlabs: 'ElevenLabs', fake: 'Fake' };
+const TTS_PROVIDER_LABELS = {
+  openai: 'OpenAI',
+  'openai-compatible': '相容 OpenAI API',
+  elevenlabs: 'ElevenLabs',
+  kokoro: 'Kokoro',
+  google: 'Google Cloud TTS',
+  gemini: 'Gemini TTS',
+  fake: 'Fake',
+};
 
 function ttsProviderLabel(provider) {
   return TTS_PROVIDER_LABELS[provider] || provider || '—';
@@ -1757,7 +1804,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   element('save-tts-button').addEventListener('click', saveTtsSettings);
   element('tts-provider-select').addEventListener('change', renderTtsProviderCard);
-  for (const provider of ['openai', 'elevenlabs', 'kokoro']) {
+  for (const provider of TTS_SETTING_PROVIDERS) {
     bindTtsApiKeyClear(provider);
   }
 

@@ -5,8 +5,11 @@ import { ProxyAgent } from 'undici';
 import {
   FakeTtsProvider,
   OpenAiTtsProvider,
+  OpenAiCompatibleTtsProvider,
   ElevenLabsTtsProvider,
   KokoroTtsProvider,
+  GoogleCloudTtsProvider,
+  GeminiTtsProvider,
 } from '../src/tts-provider.js';
 
 test('OpenAI provider calls the speech endpoint without exposing its key', async () => {
@@ -303,4 +306,252 @@ test('fake provider returns a valid WAV container for local smoke tests', async 
   assert.equal(result.contentType, 'audio/wav');
   assert.equal(result.body.subarray(0, 4).toString(), 'RIFF');
   assert.equal(result.body.subarray(8, 12).toString(), 'WAVE');
+});
+
+test('OpenAI-compatible provider posts to a custom baseUrl speech endpoint', async () => {
+  let captured;
+  const provider = new OpenAiCompatibleTtsProvider(
+    {
+      apiKey: 'compat-key',
+      baseUrl: 'https://compat.example.com/v1',
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([1, 2, 3]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  const result = await provider.synthesize({
+    text: 'Hello.',
+    model: 'gpt-4o-mini-tts',
+    voice: 'nova',
+  });
+
+  assert.equal(provider.name, 'openai-compatible');
+  assert.equal(provider.outputFormat, 'mp3');
+  assert.equal(captured.url, 'https://compat.example.com/v1/audio/speech');
+  assert.equal(captured.options.headers.Authorization, 'Bearer compat-key');
+  assert.deepEqual(JSON.parse(captured.options.body), {
+    model: 'gpt-4o-mini-tts',
+    voice: 'nova',
+    input: 'Hello.',
+    response_format: 'mp3',
+  });
+  assert.equal(result.contentType, 'audio/mpeg');
+  assert.deepEqual(result.body, Buffer.from([1, 2, 3]));
+});
+
+test('Google Cloud provider posts to text:synthesize and decodes the base64 audioContent', async () => {
+  let captured;
+  const provider = new GoogleCloudTtsProvider(
+    {
+      apiKey: 'google-key',
+      baseUrl: 'https://texttospeech.googleapis.com/v1beta1',
+      model: '',
+      voice: 'en-US-Chirp3-HD-Aoede',
+      languageCode: 'en-US',
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(
+        JSON.stringify({ audioContent: Buffer.from([9, 8, 7]).toString('base64') }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      );
+    },
+  );
+
+  const result = await provider.synthesize({
+    text: 'Hello.',
+    model: '',
+    voice: 'en-US-Chirp3-HD-Aoede',
+  });
+
+  assert.equal(provider.name, 'google');
+  assert.equal(captured.url, 'https://texttospeech.googleapis.com/v1beta1/text:synthesize');
+  assert.equal(captured.options.headers['x-goog-api-key'], 'google-key');
+  assert.deepEqual(JSON.parse(captured.options.body), {
+    input: { text: 'Hello.' },
+    voice: { languageCode: 'en-US', name: 'en-US-Chirp3-HD-Aoede' },
+    audioConfig: { audioEncoding: 'MP3' },
+  });
+  assert.equal(result.contentType, 'audio/mpeg');
+  assert.equal(result.extension, 'mp3');
+  assert.deepEqual(result.body, Buffer.from([9, 8, 7]));
+});
+
+test('Google Cloud provider includes voiceConfig.model and defaults the language when set', async () => {
+  let captured;
+  const provider = new GoogleCloudTtsProvider(
+    {
+      apiKey: 'google-key',
+      baseUrl: 'https://texttospeech.googleapis.com/v1beta1',
+      model: 'gemini-tts',
+      voice: 'en-US-Gemini-TTS-A',
+      languageCode: '',
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(JSON.stringify({ audioContent: 'AAAA' }), { status: 200 });
+    },
+  );
+
+  await provider.synthesize({ text: 'Hello.', model: '', voice: '' });
+
+  const body = JSON.parse(captured.options.body);
+  assert.equal(body.voice.languageCode, 'en-US');
+  assert.deepEqual(body.voiceConfig, { model: 'gemini-tts' });
+});
+
+test('Google Cloud provider requires a voice and surfaces upstream errors', async () => {
+  const provider = new GoogleCloudTtsProvider(
+    {
+      apiKey: 'google-key',
+      baseUrl: 'https://texttospeech.googleapis.com/v1beta1',
+      model: '',
+      voice: '',
+      languageCode: 'en-US',
+    },
+    async () => new Response('{"error":{"message":"bad"}}', { status: 400 }),
+  );
+  await assert.rejects(
+    provider.synthesize({ text: 'Hello.' }),
+    /voice name/,
+  );
+
+  const failing = new GoogleCloudTtsProvider(
+    {
+      apiKey: 'google-key',
+      baseUrl: 'https://texttospeech.googleapis.com/v1beta1',
+      model: '',
+      voice: 'en-US-Chirp3-HD-Aoede',
+      languageCode: 'en-US',
+    },
+    async () => new Response('{"error":{"message":"bad"}}', { status: 400 }),
+  );
+  await assert.rejects(
+    failing.synthesize({ text: 'Hello.' }),
+    /Google Cloud TTS failed \(400\)/,
+  );
+});
+
+test('Gemini provider posts to the interactions endpoint and wraps raw PCM in a WAV header', async () => {
+  const pcm = Buffer.from([1, 2, 3, 4, 5, 6]);
+  let captured;
+  const provider = new GeminiTtsProvider(
+    {
+      apiKey: 'gemini-key',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+      model: 'gemini-3.1-flash-tts-preview',
+      voice: 'Kore',
+      instructions: 'Speak clearly.',
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(
+        JSON.stringify({
+          steps: [
+            {
+              type: 'model_output',
+              content: [
+                { type: 'audio', data: pcm.toString('base64') },
+              ],
+            },
+          ],
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      );
+    },
+  );
+
+  const result = await provider.synthesize({
+    text: 'Hello.',
+    model: 'gemini-3.1-flash-tts-preview',
+    voice: 'Kore',
+    instructions: 'Speak clearly.',
+  });
+
+  assert.equal(provider.name, 'gemini');
+  assert.equal(provider.outputFormat, 'wav');
+  assert.equal(captured.url, 'https://generativelanguage.googleapis.com/v1beta/interactions');
+  assert.equal(captured.options.headers['x-goog-api-key'], 'gemini-key');
+  const body = JSON.parse(captured.options.body);
+  assert.equal(body.model, 'gemini-3.1-flash-tts-preview');
+  assert.match(body.input, /^Speak clearly\.\n\nTTS the following text exactly: Hello\.$/);
+  assert.deepEqual(body.response_format, { type: 'audio' });
+  assert.deepEqual(body.generation_config.speech_config, [{ voice: 'Kore' }]);
+  // raw PCM 會被包上 WAV 檔頭
+  assert.equal(result.contentType, 'audio/wav');
+  assert.equal(result.extension, 'wav');
+  assert.equal(result.body.subarray(0, 4).toString(), 'RIFF');
+  assert.equal(result.body.subarray(8, 12).toString(), 'WAVE');
+  assert.deepEqual(result.body.subarray(44), pcm);
+});
+
+test('Gemini provider passes a full WAV through untouched and omits speech_config without a voice', async () => {
+  const wav = Buffer.concat([
+    Buffer.from('RIFF', 'ascii'),
+    Buffer.from([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+  ]);
+  let captured;
+  const provider = new GeminiTtsProvider(
+    {
+      apiKey: 'gemini-key',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+      model: 'gemini-3.1-flash-tts-preview',
+      voice: '',
+      instructions: '',
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(
+        JSON.stringify({
+          steps: [
+            { type: 'thought', content: [] },
+            {
+              type: 'model_output',
+              content: [{ type: 'text', text: 'unexpected' }],
+            },
+            {
+              type: 'model_output',
+              content: [{ type: 'audio', data: wav.toString('base64') }],
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    },
+  );
+
+  const result = await provider.synthesize({ text: 'Hello.', model: '', voice: '' });
+
+  assert.equal(captured.options.headers['x-goog-api-key'], 'gemini-key');
+  const body = JSON.parse(captured.options.body);
+  assert.equal(body.input, 'Hello.');
+  assert.equal(body.generation_config.speech_config, undefined);
+  // 已是完整 WAV（RIFF 開頭）時原樣回傳，不重包
+  assert.deepEqual(result.body, wav);
+});
+
+test('Gemini provider rejects responses without audio data', async () => {
+  const provider = new GeminiTtsProvider(
+    {
+      apiKey: 'gemini-key',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+      model: 'gemini-3.1-flash-tts-preview',
+      voice: 'Kore',
+      instructions: '',
+    },
+    async () =>
+      new Response(JSON.stringify({ steps: [] }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+  );
+  await assert.rejects(
+    provider.synthesize({ text: 'Hello.' }),
+    /missing audio data/,
+  );
 });

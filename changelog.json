@@ -1,6 +1,26 @@
 {
-  "currentVersion": "0.36.0",
+  "currentVersion": "0.37.0",
   "releases": [
+    {
+      "version": "0.37.0",
+      "date": "2026-08-05",
+      "title": "語音服務新增 Google 與相容 OpenAI 選項",
+      "type": "feature",
+      "changes": [
+        {
+          "tag": "new",
+          "text": "管理後台的「使用的語音服務」新增「相容 OpenAI API」選項，可連接任何採用 OpenAI 相容介面的語音服務，並直接在網頁設定服務位址。"
+        },
+        {
+          "tag": "new",
+          "text": "新增 Google 的 Text-to-Speech AI 語音服務，填入 Google API 金鑰並選擇語音名稱後，即可產生清晰自然的英文發音。"
+        },
+        {
+          "tag": "new",
+          "text": "新增 Google Gemini 的文字轉語音生成服務，可從 30 種預設音色中挑選，適合需要更自然、帶有語氣變化的朗讀。"
+        }
+      ]
+    },
     {
       "version": "0.36.0",
       "date": "2026-08-05",

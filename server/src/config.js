@@ -41,8 +41,20 @@ function parseVoiceSettings(value) {
 export function loadConfig(env = process.env) {
   const ttsProvider = env.TTS_PROVIDER || 'openai';
   const deliveryMode = env.AUDIO_DELIVERY_MODE || 'proxy';
-  if (!['openai', 'elevenlabs', 'kokoro', 'fake'].includes(ttsProvider)) {
-    throw new Error('TTS_PROVIDER must be openai, elevenlabs, kokoro or fake');
+  if (
+    ![
+      'openai',
+      'openai-compatible',
+      'elevenlabs',
+      'kokoro',
+      'google',
+      'gemini',
+      'fake',
+    ].includes(ttsProvider)
+  ) {
+    throw new Error(
+      'TTS_PROVIDER must be openai, openai-compatible, elevenlabs, kokoro, google, gemini or fake',
+    );
   }
   if (!['proxy', 'presigned'].includes(deliveryMode)) {
     throw new Error('AUDIO_DELIVERY_MODE must be proxy or presigned');
@@ -55,7 +67,13 @@ export function loadConfig(env = process.env) {
       ? env.ELEVENLABS_VOICE_ID
       : ttsProvider === 'kokoro'
         ? env.KOKORO_VOICE
-        : env.OPENAI_TTS_VOICE) ||
+        : ttsProvider === 'google'
+          ? env.GOOGLE_TTS_VOICE
+          : ttsProvider === 'gemini'
+            ? env.GEMINI_TTS_VOICE
+            : ttsProvider === 'openai-compatible'
+              ? env.OPENAI_COMPAT_TTS_VOICE
+              : env.OPENAI_TTS_VOICE) ||
     'marin';
 
   const config = {
@@ -113,6 +131,18 @@ export function loadConfig(env = process.env) {
             'rising or falling question intonation and do not perform a ' +
             'dramatic, excited, or exclamatory reading.',
       },
+      // TTS_PROVIDER=openai-compatible 時改用任何相容 OpenAI Audio API 的
+      // 服務（POST {baseUrl}/audio/speech），例如 OpenAI 官方或其他第三方
+      // 供應商；與 openai 的差別只在於 baseUrl 可以在管理後台網頁直接設定。
+      openaiCompat: {
+        apiKey: env.OPENAI_COMPAT_API_KEY || '',
+        baseUrl: (env.OPENAI_COMPAT_BASE_URL || 'https://api.openai.com/v1').replace(
+          /\/$/,
+          '',
+        ),
+        model: env.OPENAI_COMPAT_TTS_MODEL || 'gpt-4o-mini-tts',
+        voice: env.OPENAI_COMPAT_TTS_VOICE || 'marin',
+      },
       elevenlabs: {
         apiKey: env.ELEVENLABS_API_KEY || '',
         baseUrl: (env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io/v1').replace(/\/$/, ''),
@@ -136,6 +166,38 @@ export function loadConfig(env = process.env) {
         // http://tailscale.zeabur.internal:1055)讓合成請求改走該 proxy。
         proxyUrl: env.KOKORO_PROXY_URL || '',
       },
+      // TTS_PROVIDER=google 時改用 Google Cloud Text-to-Speech
+      // (https://cloud.google.com/text-to-speech)。voice 為完整語音名稱
+      // (例如 en-US-Chirp3-HD-Aoede，模型已內含在名稱中)；model 選填，會
+      // 傳入 voiceConfig.model(例如 gemini-tts)；languageCode 預設 en-US。
+      google: {
+        apiKey: env.GOOGLE_TTS_API_KEY || '',
+        baseUrl: (
+          env.GOOGLE_TTS_BASE_URL || 'https://texttospeech.googleapis.com/v1beta1'
+        ).replace(/\/$/, ''),
+        model: env.GOOGLE_TTS_MODEL || '',
+        voice: env.GOOGLE_TTS_VOICE || '',
+        languageCode: env.GOOGLE_TTS_LANGUAGE_CODE || 'en-US',
+      },
+      // TTS_PROVIDER=gemini 時改用 Gemini API 的 TTS 生成
+      // (https://ai.google.dev/gemini-api/docs/speech-generation)，走
+      // interactions 端點並以 speech_config.voice 指定預設的 30 個語音之一
+      // (例如 Kore、Puck、Aoede)。instructions 會當成提示前綴控制語氣/風格。
+      gemini: {
+        apiKey: env.GEMINI_API_KEY || '',
+        baseUrl: (
+          env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta'
+        ).replace(/\/$/, ''),
+        model: env.GEMINI_TTS_MODEL || 'gemini-3.1-flash-tts-preview',
+        voice: env.GEMINI_TTS_VOICE || 'Kore',
+        instructions:
+          env.GEMINI_TTS_INSTRUCTIONS ||
+          'Speak clear, natural American English for a language learner. ' +
+            'When the input is a single word or short phrase, read it like a ' +
+            'neutral dictionary entry: standard American-English pronunciation, ' +
+            'flat even pitch, no emphasis, no question intonation, no dramatic ' +
+            'or exclamatory reading.',
+      },
     },
     adminApiKey: required('ADMIN_API_KEY', env.ADMIN_API_KEY),
     admin: {
@@ -157,6 +219,11 @@ export function loadConfig(env = process.env) {
   if (ttsProvider === 'openai' && !config.tts.openai.apiKey) {
     throw new Error('OPENAI_API_KEY is required when TTS_PROVIDER=openai');
   }
+  if (ttsProvider === 'openai-compatible' && !config.tts.openaiCompat.apiKey) {
+    throw new Error(
+      'OPENAI_COMPAT_API_KEY is required when TTS_PROVIDER=openai-compatible',
+    );
+  }
   if (ttsProvider === 'elevenlabs') {
     if (!config.tts.elevenlabs.apiKey) {
       throw new Error('ELEVENLABS_API_KEY is required when TTS_PROVIDER=elevenlabs');
@@ -167,6 +234,17 @@ export function loadConfig(env = process.env) {
   }
   if (ttsProvider === 'kokoro' && !config.tts.kokoro.voice) {
     throw new Error('KOKORO_VOICE is required when TTS_PROVIDER=kokoro');
+  }
+  if (ttsProvider === 'google') {
+    if (!config.tts.google.apiKey) {
+      throw new Error('GOOGLE_TTS_API_KEY is required when TTS_PROVIDER=google');
+    }
+    if (!config.tts.google.voice) {
+      throw new Error('GOOGLE_TTS_VOICE is required when TTS_PROVIDER=google');
+    }
+  }
+  if (ttsProvider === 'gemini' && !config.tts.gemini.apiKey) {
+    throw new Error('GEMINI_API_KEY is required when TTS_PROVIDER=gemini');
   }
   if (deliveryMode === 'presigned' && !config.s3.publicEndpoint) {
     throw new Error(

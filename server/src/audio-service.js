@@ -46,6 +46,30 @@ export class AudioService {
           instructions: '',
           speed: tts.kokoro.speed,
         };
+      case 'openai-compatible':
+        return {
+          model: tts.openaiCompat.model,
+          voice: tts.defaultVoice,
+          providerVoice: tts.openaiCompat.voice,
+          instructions: '',
+          speed: undefined,
+        };
+      case 'google':
+        return {
+          model: tts.google.model,
+          voice: tts.defaultVoice,
+          providerVoice: tts.google.voice,
+          instructions: '',
+          speed: undefined,
+        };
+      case 'gemini':
+        return {
+          model: tts.gemini.model,
+          voice: tts.defaultVoice,
+          providerVoice: tts.gemini.voice,
+          instructions: tts.gemini.instructions,
+          speed: undefined,
+        };
       case 'fake':
         return {
           model: '',

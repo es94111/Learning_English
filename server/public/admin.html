@@ -404,14 +404,18 @@
                 </div>
                 <select id="tts-provider-select" class="tts-provider-select" aria-label="TTS 服務">
                   <option value="openai">OpenAI</option>
+                  <option value="openai-compatible">相容 OpenAI API</option>
                   <option value="elevenlabs">ElevenLabs</option>
                   <option value="kokoro">Kokoro（自架）</option>
+                  <option value="google">Google Cloud Text-to-Speech</option>
+                  <option value="gemini">Gemini TTS（生成文字轉語音）</option>
                   <option value="fake">Fake（測試用）</option>
                 </select>
               </div>
               <p class="tts-card-note">
-                留空的欄位會沿用環境變數（OPENAI_API_KEY / OPENAI_TTS_MODEL /
-                ELEVENLABS_* / KOKORO_* / TTS_PROVIDER）。儲存後立即生效，不需重啟伺服器。
+                留空的欄位會沿用環境變數（OPENAI_API_KEY / OPENAI_COMPAT_* /
+                ELEVENLABS_* / KOKORO_* / GOOGLE_TTS_* / GEMINI_* / TTS_PROVIDER）。
+                儲存後立即生效，不需重啟伺服器。
               </p>
             </article>
 
@@ -437,6 +441,48 @@
                   <label for="tts-openai-voice">音色</label>
                   <input id="tts-openai-voice" list="tts-openai-voices" autocomplete="off" placeholder="輸入音色名稱">
                   <datalist id="tts-openai-voices">
+                    <option value="marin"></option>
+                    <option value="alloy"></option>
+                    <option value="echo"></option>
+                    <option value="fable"></option>
+                    <option value="onyx"></option>
+                    <option value="nova"></option>
+                    <option value="shimmer"></option>
+                    <option value="coral"></option>
+                    <option value="sage"></option>
+                    <option value="ash"></option>
+                    <option value="ballad"></option>
+                  </datalist>
+                </div>
+              </div>
+            </article>
+
+            <article id="tts-card-openai-compatible" class="panel access-control-card" hidden>
+              <p class="eyebrow">相容 OPENAI API</p>
+              <div class="tts-form">
+                <div class="tts-field">
+                  <label for="tts-openai-compatible-base-url">服務位址</label>
+                  <input id="tts-openai-compatible-base-url" type="url" autocomplete="off" spellcheck="false" placeholder="例如 https://api.openai.com/v1">
+                </div>
+                <div class="tts-field">
+                  <label for="tts-openai-compatible-api-key">API Key</label>
+                  <div class="tts-api-key-row">
+                    <input id="tts-openai-compatible-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
+                    <button id="tts-openai-compatible-api-key-clear" class="button button-secondary" type="button">清除</button>
+                  </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-openai-compatible-model">模型</label>
+                  <input id="tts-openai-compatible-model" list="tts-openai-compatible-models" autocomplete="off" placeholder="輸入模型名稱">
+                  <datalist id="tts-openai-compatible-models">
+                    <option value="gpt-4o-mini-tts"></option>
+                    <option value="gpt-4o-tts"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-openai-compatible-voice">音色</label>
+                  <input id="tts-openai-compatible-voice" list="tts-openai-compatible-voices" autocomplete="off" placeholder="輸入音色名稱">
+                  <datalist id="tts-openai-compatible-voices">
                     <option value="marin"></option>
                     <option value="alloy"></option>
                     <option value="echo"></option>
@@ -512,6 +558,123 @@
                     <option value="am_onyx"></option>
                     <option value="bf_emma"></option>
                     <option value="bf_isabella"></option>
+                  </datalist>
+                </div>
+              </div>
+            </article>
+
+            <article id="tts-card-google" class="panel access-control-card" hidden>
+              <p class="eyebrow">GOOGLE CLOUD TEXT-TO-SPEECH</p>
+              <div class="tts-form">
+                <div class="tts-field">
+                  <label for="tts-google-api-key">API Key</label>
+                  <div class="tts-api-key-row">
+                    <input id="tts-google-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
+                    <button id="tts-google-api-key-clear" class="button button-secondary" type="button">清除</button>
+                  </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-google-language-code">語言代碼（選填）</label>
+                  <input id="tts-google-language-code" list="tts-google-language-codes" autocomplete="off" placeholder="例如 en-US">
+                  <datalist id="tts-google-language-codes">
+                    <option value="en-US"></option>
+                    <option value="en-GB"></option>
+                    <option value="en-AU"></option>
+                    <option value="en-IN"></option>
+                    <option value="zh-TW"></option>
+                    <option value="zh-CN"></option>
+                    <option value="ja-JP"></option>
+                    <option value="ko-KR"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-google-model">模型（選填）</label>
+                  <input id="tts-google-model" list="tts-google-models" autocomplete="off" placeholder="輸入模型名稱，留空沿用環境變數">
+                  <datalist id="tts-google-models">
+                    <option value="chirp3-hd"></option>
+                    <option value="chirp3-hd-lite"></option>
+                    <option value="gemini-tts"></option>
+                    <option value="neural2"></option>
+                    <option value="standard"></option>
+                    <option value="journey"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-google-voice">音色（語音名稱）</label>
+                  <input id="tts-google-voice" list="tts-google-voices" autocomplete="off" placeholder="例如 en-US-Chirp3-HD-Aoede">
+                  <datalist id="tts-google-voices">
+                    <option value="en-US-Chirp3-HD-Aoede"></option>
+                    <option value="en-US-Chirp3-HD-Charon"></option>
+                    <option value="en-US-Chirp3-HD-Fenrir"></option>
+                    <option value="en-US-Chirp3-HD-Kore"></option>
+                    <option value="en-US-Chirp3-HD-Leda"></option>
+                    <option value="en-US-Chirp3-HD-Orus"></option>
+                    <option value="en-US-Chirp3-HD-Puck"></option>
+                    <option value="en-US-Chirp3-HD-Zephyr"></option>
+                    <option value="en-US-Neural2-D"></option>
+                    <option value="en-US-Neural2-F"></option>
+                    <option value="en-US-Journey-D"></option>
+                    <option value="en-US-Standard-A"></option>
+                    <option value="zh-TW-Chirp3-HD-Aoede"></option>
+                    <option value="zh-TW-Chirp3-HD-Puck"></option>
+                  </datalist>
+                </div>
+              </div>
+            </article>
+
+            <article id="tts-card-gemini" class="panel access-control-card" hidden>
+              <p class="eyebrow">GEMINI TTS（生成文字轉語音）</p>
+              <div class="tts-form">
+                <div class="tts-field">
+                  <label for="tts-gemini-api-key">API Key</label>
+                  <div class="tts-api-key-row">
+                    <input id="tts-gemini-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
+                    <button id="tts-gemini-api-key-clear" class="button button-secondary" type="button">清除</button>
+                  </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-gemini-model">模型</label>
+                  <input id="tts-gemini-model" list="tts-gemini-models" autocomplete="off" placeholder="輸入模型名稱">
+                  <datalist id="tts-gemini-models">
+                    <option value="gemini-3.1-flash-tts-preview"></option>
+                    <option value="gemini-2.5-flash-preview-tts"></option>
+                    <option value="gemini-2.5-pro-preview-tts"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-gemini-voice">音色</label>
+                  <input id="tts-gemini-voice" list="tts-gemini-voices" autocomplete="off" placeholder="輸入音色名稱">
+                  <datalist id="tts-gemini-voices">
+                    <option value="Kore"></option>
+                    <option value="Puck"></option>
+                    <option value="Zephyr"></option>
+                    <option value="Charon"></option>
+                    <option value="Fenrir"></option>
+                    <option value="Leda"></option>
+                    <option value="Orus"></option>
+                    <option value="Aoede"></option>
+                    <option value="Callirrhoe"></option>
+                    <option value="Autonoe"></option>
+                    <option value="Enceladus"></option>
+                    <option value="Iapetus"></option>
+                    <option value="Umbriel"></option>
+                    <option value="Algieba"></option>
+                    <option value="Despina"></option>
+                    <option value="Erinome"></option>
+                    <option value="Algenib"></option>
+                    <option value="Rasalgethi"></option>
+                    <option value="Laomedeia"></option>
+                    <option value="Achernar"></option>
+                    <option value="Alnilam"></option>
+                    <option value="Schedar"></option>
+                    <option value="Gacrux"></option>
+                    <option value="Pulcherrima"></option>
+                    <option value="Achird"></option>
+                    <option value="Zubenelgenubi"></option>
+                    <option value="Vindemiatrix"></option>
+                    <option value="Sadachbia"></option>
+                    <option value="Sadaltager"></option>
+                    <option value="Sulafat"></option>
                   </datalist>
                 </div>
               </div>

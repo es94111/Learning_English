@@ -15,10 +15,10 @@ async function ttsHttpError(providerLabel, response) {
   return error;
 }
 
-function createSilentWav(durationMs = 120) {
-  const sampleRate = 24_000;
-  const samples = Math.floor((sampleRate * durationMs) / 1000);
-  const dataSize = samples * 2;
+// 把 16-bit 單聲道 PCM 資料包上 WAV 檔頭（Gemini TTS 回傳的是 raw PCM，
+// 需要自己加 header 才能當成音檔播放/儲存）。
+function createWavFromPcm(pcm, sampleRate = 24_000) {
+  const dataSize = pcm.length;
   const buffer = Buffer.alloc(44 + dataSize);
   buffer.write('RIFF', 0);
   buffer.writeUInt32LE(36 + dataSize, 4);
@@ -33,7 +33,14 @@ function createSilentWav(durationMs = 120) {
   buffer.writeUInt16LE(16, 34);
   buffer.write('data', 36);
   buffer.writeUInt32LE(dataSize, 40);
+  pcm.copy(buffer, 44);
   return buffer;
+}
+
+function createSilentWav(durationMs = 120) {
+  const sampleRate = 24_000;
+  const samples = Math.floor((sampleRate * durationMs) / 1000);
+  return createWavFromPcm(Buffer.alloc(samples * 2), sampleRate);
 }
 
 export class OpenAiTtsProvider {
@@ -41,6 +48,7 @@ export class OpenAiTtsProvider {
     this.config = config;
     this.fetch = fetchImpl;
     this.name = 'openai';
+    this.label = 'OpenAI TTS';
     this.outputFormat = 'mp3';
   }
 
@@ -64,13 +72,24 @@ export class OpenAiTtsProvider {
       },
     );
     if (!response.ok) {
-      throw await ttsHttpError('OpenAI TTS', response);
+      throw await ttsHttpError(this.label, response);
     }
     return {
       body: Buffer.from(await response.arrayBuffer()),
       contentType: response.headers.get('content-type') || 'audio/mpeg',
       extension: 'mp3',
     };
+  }
+}
+
+// 相容 OpenAI Audio API 的第三方服務：協定與 OpenAiTtsProvider 完全相同
+// （POST {baseUrl}/audio/speech），只是以獨立 provider 身份出現在管理後台，
+// 讓 baseUrl 可以直接在網頁設定，不用動環境變數。
+export class OpenAiCompatibleTtsProvider extends OpenAiTtsProvider {
+  constructor(config, fetchImpl = fetch) {
+    super(config, fetchImpl);
+    this.name = 'openai-compatible';
+    this.label = 'OpenAI-compatible TTS';
   }
 }
 
@@ -189,6 +208,138 @@ export class FakeTtsProvider {
   }
 }
 
+// Google Cloud Text-to-Speech (https://cloud.google.com/text-to-speech)。
+// 呼叫 v1beta1 text:synthesize，回傳 JSON 內含 base64 的 audioContent。
+// voice 為完整語音名稱（例如 en-US-Chirp3-HD-Aoede）；model 選填，設定時
+// 傳入 voiceConfig.model（例如 gemini-tts）。
+export class GoogleCloudTtsProvider {
+  constructor(config, fetchImpl = fetch) {
+    this.config = config;
+    this.fetch = fetchImpl;
+    this.name = 'google';
+    this.outputFormat = 'mp3';
+  }
+
+  async synthesize({ text, model, voice }) {
+    const voiceName = voice || this.config.voice;
+    if (!voiceName) {
+      throw new Error('Google Cloud TTS synthesize requires a voice name');
+    }
+    const body = {
+      input: { text },
+      voice: {
+        languageCode: this.config.languageCode || 'en-US',
+        name: voiceName,
+      },
+      audioConfig: { audioEncoding: 'MP3' },
+    };
+    const modelName = model || this.config.model;
+    if (modelName) {
+      // 語音名稱通常已內含模型（例如 Chirp3-HD）；model 只在需要明確指定
+      // voiceConfig.model（例如 gemini-tts）時才送。
+      body.voiceConfig = { model: modelName };
+    }
+    const response = await this.fetch(`${this.config.baseUrl}/text:synthesize`, {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': this.config.apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!response.ok) {
+      throw await ttsHttpError('Google Cloud TTS', response);
+    }
+    const json = await response.json();
+    const audioContent = json?.audioContent;
+    if (typeof audioContent !== 'string' || !audioContent) {
+      throw new Error('Google Cloud TTS response missing audioContent');
+    }
+    return {
+      body: Buffer.from(audioContent, 'base64'),
+      contentType: 'audio/mpeg',
+      extension: 'mp3',
+    };
+  }
+}
+
+// Gemini API 的 TTS 生成 (https://ai.google.dev/gemini-api/docs/speech-generation)，
+// 走 v1beta interactions 端點，以 speech_config.voice 指定預設的 30 個語音之一。
+// 回傳的 audio data 是 raw PCM（24kHz、16-bit、單聲道），需要包上 WAV 檔頭；
+// 若上游已回傳含 RIFF 檔頭的完整 WAV 則原樣使用。
+function extractGeminiAudio(json) {
+  const steps = Array.isArray(json?.steps) ? json.steps : [];
+  let audio = null;
+  for (const step of steps) {
+    if (step?.type !== 'model_output' || !Array.isArray(step.content)) continue;
+    for (const entry of step.content) {
+      if (entry && entry.type === 'audio' && typeof entry.data === 'string' && entry.data) {
+        audio = entry;
+      }
+    }
+  }
+  return audio;
+}
+
+export class GeminiTtsProvider {
+  constructor(config, fetchImpl = fetch) {
+    this.config = config;
+    this.fetch = fetchImpl;
+    this.name = 'gemini';
+    this.outputFormat = 'wav';
+  }
+
+  async synthesize({ text, model, voice, instructions }) {
+    const modelName = model || this.config.model;
+    if (!modelName) {
+      throw new Error('Gemini TTS synthesize requires a model');
+    }
+    const prompt =
+      instructions && instructions.trim()
+        ? `${instructions.trim()}\n\nTTS the following text exactly: ${text}`
+        : text;
+    const speechConfig = [{ voice: voice || this.config.voice }];
+    const body = {
+      model: modelName,
+      input: prompt,
+      response_format: { type: 'audio' },
+      generation_config: { speech_config: speechConfig },
+    };
+    if (!speechConfig[0].voice) {
+      // 未指定語音時不送 speech_config，讓模型自行選擇預設語音。
+      delete body.generation_config.speech_config;
+    }
+    const response = await this.fetch(`${this.config.baseUrl}/interactions`, {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': this.config.apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!response.ok) {
+      throw await ttsHttpError('Gemini TTS', response);
+    }
+    const json = await response.json();
+    const audio = extractGeminiAudio(json);
+    if (!audio) {
+      throw new Error('Gemini TTS response missing audio data');
+    }
+    const pcm = Buffer.from(audio.data, 'base64');
+    const bodyWithHeader =
+      pcm.subarray(0, 4).toString('ascii') === 'RIFF'
+        ? pcm
+        : createWavFromPcm(pcm);
+    return {
+      body: bodyWithHeader,
+      contentType: 'audio/wav',
+      extension: 'wav',
+    };
+  }
+}
+
 export function createTtsProvider(config) {
   if (config.provider === 'fake') return new FakeTtsProvider();
   if (config.provider === 'elevenlabs') {
@@ -196,6 +347,15 @@ export function createTtsProvider(config) {
   }
   if (config.provider === 'kokoro') {
     return new KokoroTtsProvider(config.kokoro);
+  }
+  if (config.provider === 'openai-compatible') {
+    return new OpenAiCompatibleTtsProvider(config.openaiCompat);
+  }
+  if (config.provider === 'google') {
+    return new GoogleCloudTtsProvider(config.google);
+  }
+  if (config.provider === 'gemini') {
+    return new GeminiTtsProvider(config.gemini);
   }
   return new OpenAiTtsProvider(config.openai);
 }

@@ -32,6 +32,10 @@ function missingProviderRequirement(tts) {
       return tts.openai.apiKey
         ? null
         : 'OpenAI 尚未設定 API Key（環境變數與網頁設定皆為空）';
+    case 'openai-compatible':
+      return tts.openaiCompat.apiKey
+        ? null
+        : '相容 OpenAI API 尚未設定 API Key（環境變數與網頁設定皆為空）';
     case 'elevenlabs':
       if (!tts.elevenlabs.apiKey) {
         return 'ElevenLabs 尚未設定 API Key（環境變數與網頁設定皆為空）';
@@ -43,6 +47,17 @@ function missingProviderRequirement(tts) {
       return tts.kokoro.voice
         ? null
         : 'Kokoro 尚未設定 Voice（環境變數與網頁設定皆為空）';
+    case 'google':
+      if (!tts.google.apiKey) {
+        return 'Google Cloud TTS 尚未設定 API Key（環境變數與網頁設定皆為空）';
+      }
+      return tts.google.voice
+        ? null
+        : 'Google Cloud TTS 尚未設定 Voice（環境變數與網頁設定皆為空）';
+    case 'gemini':
+      return tts.gemini.apiKey
+        ? null
+        : 'Gemini TTS 尚未設定 API Key（環境變數與網頁設定皆為空）';
     default:
       return null;
   }

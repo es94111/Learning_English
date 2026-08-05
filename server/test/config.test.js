@@ -89,6 +89,78 @@ test('requires a voice for the kokoro provider and applies KOKORO_* defaults', (
   assert.equal(config.tts.defaultVoice, 'af_bella');
 });
 
+test('requires an API key for the openai-compatible provider and applies OPENAI_COMPAT_* defaults', () => {
+  assert.throws(
+    () => loadConfig({ ...base, TTS_PROVIDER: 'openai-compatible' }),
+    /OPENAI_COMPAT_API_KEY/,
+  );
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'openai-compatible',
+    OPENAI_COMPAT_API_KEY: 'compat-key',
+    OPENAI_COMPAT_BASE_URL: 'https://compat.example.com/v1/',
+  });
+  assert.equal(config.tts.provider, 'openai-compatible');
+  // baseUrl 結尾的斜線會被移除
+  assert.equal(config.tts.openaiCompat.baseUrl, 'https://compat.example.com/v1');
+  assert.equal(config.tts.openaiCompat.model, 'gpt-4o-mini-tts');
+  assert.equal(config.tts.openaiCompat.voice, 'marin');
+  assert.equal(config.tts.defaultVoice, 'marin');
+});
+
+test('requires an API key and voice for the google provider', () => {
+  assert.throws(
+    () => loadConfig({ ...base, TTS_PROVIDER: 'google' }),
+    /GOOGLE_TTS_API_KEY/,
+  );
+  assert.throws(
+    () =>
+      loadConfig({
+        ...base,
+        TTS_PROVIDER: 'google',
+        GOOGLE_TTS_API_KEY: 'google-key',
+      }),
+    /GOOGLE_TTS_VOICE/,
+  );
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'google',
+    GOOGLE_TTS_API_KEY: 'google-key',
+    GOOGLE_TTS_VOICE: 'en-US-Chirp3-HD-Aoede',
+  });
+  assert.equal(config.tts.provider, 'google');
+  assert.equal(
+    config.tts.google.baseUrl,
+    'https://texttospeech.googleapis.com/v1beta1',
+  );
+  assert.equal(config.tts.google.voice, 'en-US-Chirp3-HD-Aoede');
+  assert.equal(config.tts.google.languageCode, 'en-US');
+  assert.equal(config.tts.google.model, '');
+  assert.equal(config.tts.defaultVoice, 'en-US-Chirp3-HD-Aoede');
+});
+
+test('requires an API key for the gemini provider and applies GEMINI_* defaults', () => {
+  assert.throws(
+    () => loadConfig({ ...base, TTS_PROVIDER: 'gemini' }),
+    /GEMINI_API_KEY/,
+  );
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'gemini',
+    GEMINI_API_KEY: 'gemini-key',
+    GEMINI_TTS_VOICE: 'Kore',
+  });
+  assert.equal(config.tts.provider, 'gemini');
+  assert.equal(
+    config.tts.gemini.baseUrl,
+    'https://generativelanguage.googleapis.com/v1beta',
+  );
+  assert.equal(config.tts.gemini.model, 'gemini-3.1-flash-tts-preview');
+  assert.equal(config.tts.gemini.voice, 'Kore');
+  assert.match(config.tts.gemini.instructions, /American English/);
+  assert.equal(config.tts.defaultVoice, 'Kore');
+});
+
 test('TTS_VOICE_SLOT pins defaultVoice independently of the active provider voice', () => {
   const config = loadConfig({
     ...base,

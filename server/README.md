@@ -71,8 +71,9 @@ ADMIN_API_KEY=<至少 32 字元、供自動化腳本使用的獨立金鑰>
 - 搜尋使用者、停權／恢復或刪除帳號、撤銷所有登入工作階段。
 - 分別開關新帳號註冊與現有帳號登入。
 - 在「語音設定」頁指定使用哪個 TTS 供應商，並直接設定 API key、模型與
-  音色（Kokoro 另含 base URL）。儲存後立即生效、不需重啟伺服器；未在網頁
-  儲存的欄位沿用環境變數，API key 在後台只顯示遮罩提示、不回傳完整金鑰。
+  音色（Kokoro 與「相容 OpenAI API」另含 base URL）。儲存後立即生效、不需
+  重啟伺服器；未在網頁儲存的欄位沿用環境變數，API key 在後台只顯示遮罩
+  提示、不回傳完整金鑰。
 - 查看使用者、已發布內容及雲端備份摘要。
 
 管理後台使用 12 小時的 HttpOnly、SameSite=Strict cookie；密碼不寫入
@@ -176,6 +177,20 @@ OpenAI 的語音端點為 `/v1/audio/speech`，本服務使用 MP3。官方文�
 - [OpenAI speech generation guide](https://developers.openai.com/api/docs/guides/text-to-speech)
 - [GPT-4o mini TTS model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts)
 
+### 相容 OpenAI API
+
+任何實作 OpenAI Audio API 協定（`POST {baseUrl}/audio/speech`）的第三方服務都可
+直接沿用，只要把 `TTS_PROVIDER` 設為 `openai-compatible` 並提供金鑰；`baseUrl`
+也可以在管理後台「語音設定」頁直接設定，不需要動環境變數：
+
+```dotenv
+TTS_PROVIDER=openai-compatible
+OPENAI_COMPAT_BASE_URL=https://api.openai.com/v1
+OPENAI_COMPAT_API_KEY=...
+OPENAI_COMPAT_TTS_MODEL=gpt-4o-mini-tts
+OPENAI_COMPAT_TTS_VOICE=marin
+```
+
 ### ElevenLabs
 
 改用 ElevenLabs 只需切換 `TTS_PROVIDER` 並提供 ElevenLabs 的金鑰與 voice_id（注意 ElevenLabs 以 voice_id 識別語音，例如 `JBFqnCBsd6RMkjVDRZzb`，需從 Voice Library 取得，不是名稱）：
@@ -239,11 +254,45 @@ KOKORO_PROXY_URL=http://<tailscale 服務內部位址>:1055
 
 `KOKORO_PROXY_URL` 留空（預設）時完全不影響現有行為，直接連線 `KOKORO_BASE_URL`。
 
+### Google Cloud Text-to-Speech
+
+改用 [Google Cloud Text-to-Speech](https://cloud.google.com/text-to-speech)（Text-to-Speech AI）時，
+以 API key 呼叫 `text:synthesize`。`GOOGLE_TTS_VOICE` 為完整語音名稱（模型已內含在
+名稱中，例如 `en-US-Chirp3-HD-Aoede`），必填；`GOOGLE_TTS_MODEL` 選填（傳入
+`voiceConfig.model`，例如 Gemini-TTS 語音需要 `gemini-tts`）；`GOOGLE_TTS_LANGUAGE_CODE`
+預設 `en-US`：
+
+```dotenv
+TTS_PROVIDER=google
+GOOGLE_TTS_API_KEY=...
+GOOGLE_TTS_VOICE=en-US-Chirp3-HD-Aoede
+GOOGLE_TTS_MODEL=
+GOOGLE_TTS_LANGUAGE_CODE=en-US
+```
+
+### Gemini TTS（生成文字轉語音）
+
+改用 [Gemini API 的 TTS 生成](https://ai.google.dev/gemini-api/docs/speech-generation)時，
+本服務呼叫 `v1beta/interactions` 端點，以 `speech_config.voice` 指定預設的 30 個語音
+之一（例如 `Kore`、`Puck`、`Aoede`）。回傳的 raw PCM 會自動包成 WAV 音檔：
+
+```dotenv
+TTS_PROVIDER=gemini
+GEMINI_API_KEY=...
+GEMINI_TTS_MODEL=gemini-3.1-flash-tts-preview
+GEMINI_TTS_VOICE=Kore
+GEMINI_TTS_INSTRUCTIONS=Speak clear, natural American English for a language learner. When the input is a single word or short phrase, read it like a neutral dictionary entry: standard American-English pronunciation, flat even pitch, no emphasis, no question intonation, no dramatic or exclamatory reading.
+```
+
+`GEMINI_TTS_INSTRUCTIONS` 會作為提示前綴控制語氣與風格；單字/短句類內容建議維持
+語調平穩的讀法（預設值即為此用途設計）。
+
 ### 切換供應商不影響既有語音的查詢
 
 `GET /v1/audio/resolve`、`POST /v1/audio/resolve-batch` 與管理後台內容列表判斷「這段文字是否
 已經產生過語音」時不比對 voice，只要該文字有任一筆狀態為 `ready` 的音檔就會回傳最新一筆。因此
-不管怎麼調整 `TTS_PROVIDER` / `OPENAI_TTS_VOICE` / `ELEVENLABS_VOICE_ID` / `KOKORO_VOICE` 等
+不管怎麼調整 `TTS_PROVIDER` / `OPENAI_TTS_VOICE` / `OPENAI_COMPAT_TTS_VOICE` /
+`ELEVENLABS_VOICE_ID` / `KOKORO_VOICE` / `GOOGLE_TTS_VOICE` / `GEMINI_TTS_VOICE` 等
 環境變數，既有音檔都不會在查詢端消失；只有等該文字用新設定重新產生語音後，才會換成新的一筆。
 
 `TTS_VOICE_SLOT` 只是新產生語音時記錄在 `audio_assets.voice` 的標籤，供 `GET /v1/audio/voice`
