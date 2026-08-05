@@ -271,6 +271,7 @@ test('Kokoro provider posts to the OpenAI-compatible speech endpoint with voice 
     input: 'Hello.',
     response_format: 'mp3',
     speed: 1.3,
+    stream: true,
   });
   assert.equal(result.contentType, 'audio/mpeg');
   assert.equal(result.extension, 'mp3');
@@ -306,6 +307,7 @@ test('Kokoro provider falls back to configured voice/speed and only sends an aut
     input: 'Hello.',
     response_format: 'mp3',
     speed: 0.9,
+    stream: true,
   });
 });
 

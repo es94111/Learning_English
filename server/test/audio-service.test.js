@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { AudioService } from '../src/audio-service.js';
+import { createAudioCacheKey } from '../src/audio-key.js';
 
 class SpyProvider {
   constructor(name = 'kokoro') {
@@ -71,6 +72,17 @@ test('synthesize keeps the cached voice slot stable while calling the provider w
 
   await service.synthesize({ text: 'Daily practice helps.' });
 
+  const expectedKey = createAudioCacheKey({
+    text: 'Daily practice helps.',
+    provider: 'kokoro',
+    model: 'kokoro',
+    voice: 'marin',
+    providerVoice: 'af_bella',
+    instructions: '',
+    format: 'mp3',
+    speed: 1,
+  });
+  assert.equal(insertedValues()[0], expectedKey.id);
   assert.equal(insertedValues()[5], 'marin');
   assert.equal(provider.calls.length, 1);
   assert.equal(provider.calls[0].voice, 'af_bella');

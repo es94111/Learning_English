@@ -19,10 +19,10 @@ export class AudioService {
   }
 
   // 查詢端(/v1/audio/resolve 等)不比對 voice,所以這裡的 voice 純粹是寫入
-  // audio_assets.voice 的標籤,用於顯示/除錯與快取鍵(見下方 createAudioCacheKey)
-  // ,固定走 config.tts.defaultVoice,不隨 TTS_PROVIDER 切換而變——實際打給
-  // provider 的 voice id 是另一個獨立的 providerVoice,只在呼叫
-  // provider.synthesize() 時使用，兩者刻意分開(見 config.js 的 defaultVoice 註解)。
+  // audio_assets.voice 的標籤,用於顯示/除錯與查詢 slot;固定走
+  // config.tts.defaultVoice,不隨 TTS_PROVIDER 切換而變。實際打給 provider
+  // 的 voice id 是另一個獨立的 providerVoice;它也會納入快取身分，避免
+  // provider voice 改變後仍重用舊音檔。
   async defaults() {
     const { tts, provider } = await this.ttsManager.resolve();
     return this.#defaultsFor(tts, provider);
@@ -108,6 +108,7 @@ export class AudioService {
       provider: provider.name,
       model,
       voice,
+      providerVoice,
       instructions,
       format,
       speed,
