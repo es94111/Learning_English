@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.36.0...learning-english-v0.37.0) (2026-08-05)
+
+
+### Features
+
+* 語音服務新增相容 OpenAI API 與 Google TTS 並更新版號至 0.37.0 ([5334941](https://github.com/es94111/Learning_English/commit/53349413665b4a7b39b00cb374c5951fa9261165))
+
 ## [0.36.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.3...learning-english-v0.36.0) (2026-08-05)
 
 
