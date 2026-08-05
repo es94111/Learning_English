@@ -70,6 +70,9 @@ ADMIN_API_KEY=<至少 32 字元、供自動化腳本使用的獨立金鑰>
 - 從已匯入的 OEWN 2025 搜尋並帶入定義、例句、同義詞與授權署名。
 - 搜尋使用者、停權／恢復或刪除帳號、撤銷所有登入工作階段。
 - 分別開關新帳號註冊與現有帳號登入。
+- 在「語音設定」頁指定使用哪個 TTS 供應商，並直接設定 API key、模型與
+  音色（Kokoro 另含 base URL）。儲存後立即生效、不需重啟伺服器；未在網頁
+  儲存的欄位沿用環境變數，API key 在後台只顯示遮罩提示、不回傳完整金鑰。
 - 查看使用者、已發布內容及雲端備份摘要。
 
 管理後台使用 12 小時的 HttpOnly、SameSite=Strict cookie；密碼不寫入
@@ -162,6 +165,11 @@ node server/scripts/pregenerate.mjs server/examples/audio-texts.json
 ```
 
 相同文字、供應商、模型、voice、instructions、格式（以及非預設值的 speed）會得到相同內容 ID；重跑不會重複呼叫 TTS。失敗工作可重試，卡住超過 10 分鐘的工作也可重新取得。
+
+> 調整 `OPENAI_TTS_VOICE`／`OPENAI_TTS_INSTRUCTIONS` 之後，內容 ID 會改變，需重新執行
+> 「批次產生語音」（或刪除舊語音後再產生），App 端才會拿到新語音。孤立單字建議使用
+> 語調平穩的音色（例如 `alloy`、`nova`、`echo`），`marin` 等表現力較強的音色在單獨念
+> 單字時容易聽起來過於戲劇化。
 
 OpenAI 的語音端點為 `/v1/audio/speech`，本服務使用 MP3。官方文件也要求向使用者揭露聲音由 AI 生成；App 已在播放區和內容詳情顯示揭露：
 
@@ -313,6 +321,7 @@ Release 應只使用 HTTPS。音訊會下載到 App support directory，以伺�
 | GET/POST/PUT/DELETE | `/v1/admin/content...` | 管理員 | 管理學習內容 |
 | GET/PATCH | `/v1/admin/users...` | 管理員 | 管理使用者與工作階段 |
 | GET/PATCH | `/v1/admin/settings` | 管理員 | 控制使用者註冊與登入 |
+| GET/PATCH | `/v1/admin/tts-settings` | 管理員 | 指定 TTS 供應商、API key、模型與音色 |
 
 ## MCP（Model Context Protocol）
 

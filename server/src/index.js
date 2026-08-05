@@ -5,7 +5,7 @@ import { loadConfig } from './config.js';
 import { backfillContentAudioTextHashes } from './content-audio-hash.js';
 import { createDatabase, failStaleTtsBatchJobs, migrateDatabase } from './db.js';
 import { createStorage } from './storage.js';
-import { createTtsProvider } from './tts-provider.js';
+import { TtsManager } from './tts-settings.js';
 
 async function retry(label, operation, attempts = 20) {
   let lastError;
@@ -43,7 +43,9 @@ const app = await buildApp({
   config,
   pool,
   storage,
-  ttsProvider: createTtsProvider(config.tts),
+  // 以 DB 設定為準的動態 TTS provider：管理後台改 API key／模型／provider
+  // 後，不必重啟伺服器即可生效（未設定處沿用環境變數）。
+  ttsManager: new TtsManager({ envTts: config.tts, pool }),
 });
 
 async function close(signal) {

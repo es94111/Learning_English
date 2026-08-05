@@ -3,6 +3,8 @@ const state = {
   content: [],
   users: [],
   settings: null,
+  tts: null,
+  ttsClearKeys: new Set(),
   currentSection: 'dashboard',
   selectedContentIds: new Set(),
   selectedUserIds: new Set(),
@@ -18,6 +20,7 @@ const sectionMeta = {
   content: ['LEARNING LIBRARY', '學習內容'],
   users: ['PEOPLE & ACCESS', '使用者管理'],
   access: ['ACCOUNT CONTROLS', '存取設定'],
+  tts: ['TTS STUDIO', '語音設定'],
 };
 
 // Keep in sync with ADMIN_SECTION_PATHS in server/src/site-routes.js so a
@@ -27,6 +30,7 @@ const sectionPaths = {
   content: '/admin/learning_library',
   users: '/admin/people',
   access: '/admin/access_control',
+  tts: '/admin/tts',
 };
 const pathToSection = Object.fromEntries(
   Object.entries(sectionPaths).map(([section, path]) => [path, section]),
@@ -200,6 +204,7 @@ function showSection(section, { updateHistory = true } = {}) {
   if (section === 'content') void loadContent();
   if (section === 'users') void loadUsers();
   if (section === 'access') void loadSettings();
+  if (section === 'tts') void loadTtsSettings();
 }
 
 async function loadDashboard() {
@@ -262,6 +267,123 @@ async function saveSettings() {
   } finally {
     button.disabled = false;
   }
+}
+
+const ttsFieldIds = {
+  openai: {
+    apiKey: 'tts-openai-api-key',
+    model: 'tts-openai-model',
+    voice: 'tts-openai-voice',
+  },
+  elevenlabs: {
+    apiKey: 'tts-elevenlabs-api-key',
+    model: 'tts-elevenlabs-model',
+    voice: 'tts-elevenlabs-voice',
+  },
+  kokoro: {
+    baseUrl: 'tts-kokoro-base-url',
+    apiKey: 'tts-kokoro-api-key',
+    model: 'tts-kokoro-model',
+    voice: 'tts-kokoro-voice',
+  },
+};
+
+function renderTtsProviderCard() {
+  const provider = element('tts-provider-select').value;
+  for (const name of ['openai', 'elevenlabs', 'kokoro', 'fake']) {
+    element(`tts-card-${name}`).hidden = name !== provider;
+  }
+}
+
+async function loadTtsSettings() {
+  try {
+    state.tts = await api('/v1/admin/tts-settings');
+    state.ttsClearKeys = new Set();
+    renderTtsSettings();
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+function renderTtsSettings() {
+  const data = state.tts;
+  if (!data) return;
+  element('tts-provider-select').value = data.provider;
+  element('tts-provider-note').textContent = data.providerInDb
+    ? `已儲存設定指定使用 ${data.provider}；未儲存的欄位沿用環境變數。`
+    : `目前依環境變數 TTS_PROVIDER 使用 ${data.provider}；儲存後將改以網頁設定為準。`;
+  element('tts-updated').textContent =
+    `上次更新：${formatDate(data.updatedAt)}`;
+  for (const provider of ['openai', 'elevenlabs', 'kokoro']) {
+    const section = data[provider];
+    const ids = ttsFieldIds[provider];
+    const textFields = provider === 'kokoro'
+      ? [['baseUrl', ids.baseUrl], ['model', ids.model], ['voice', ids.voice]]
+      : [['model', ids.model], ['voice', ids.voice]];
+    for (const [field, id] of textFields) {
+      const input = element(id);
+      input.value = '';
+      // 留空儲存 = 清除 DB 值、改回環境變數；placeholder 顯示目前生效值。
+      input.placeholder = section[`${field}InDb`]
+        ? `已儲存（${section[field]}），留空＝改回環境變數`
+        : `環境變數：${section[field]}`;
+    }
+    const apiKeyInput = element(ids.apiKey);
+    apiKeyInput.value = '';
+    apiKeyInput.placeholder = section.apiKeyStored
+      ? `已儲存（${section.apiKeyHint}），輸入新金鑰可取代`
+      : '未儲存，留空＝沿用環境變數金鑰';
+  }
+  renderTtsProviderCard();
+}
+
+async function saveTtsSettings() {
+  const button = element('save-tts-button');
+  button.disabled = true;
+  try {
+    const payload = { provider: element('tts-provider-select').value };
+    for (const provider of ['openai', 'elevenlabs', 'kokoro']) {
+      const ids = ttsFieldIds[provider];
+      const section = {};
+      // API Key：有輸入就取代；標記「清除」則傳空字串（改回環境變數）；
+      // 否則不帶欄位（保持原值）。
+      const apiKeyValue = element(ids.apiKey).value.trim();
+      if (apiKeyValue) {
+        section.apiKey = apiKeyValue;
+      } else if (state.ttsClearKeys.has(provider)) {
+        section.apiKey = '';
+      }
+      if (provider === 'kokoro') {
+        section.baseUrl = element(ids.baseUrl).value.trim();
+      }
+      section.model = element(ids.model).value.trim();
+      section.voice = element(ids.voice).value.trim();
+      payload[provider] = section;
+    }
+    state.tts = await api('/v1/admin/tts-settings', {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+    state.ttsClearKeys = new Set();
+    renderTtsSettings();
+    setMessage('語音設定已儲存並立即生效');
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function bindTtsApiKeyClear(provider) {
+  const input = element(ttsFieldIds[provider].apiKey);
+  element(`${ttsFieldIds[provider].apiKey}-clear`).addEventListener('click', () => {
+    input.value = '';
+    state.ttsClearKeys.add(provider);
+    input.placeholder = '未儲存，留空＝沿用環境變數金鑰';
+  });
+  input.addEventListener('input', () => {
+    if (input.value.trim()) state.ttsClearKeys.delete(provider);
+  });
 }
 
 async function loadContent() {
@@ -1632,6 +1754,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderUsers();
   });
   element('users-batch-apply').addEventListener('click', applyUsersBatchStatus);
+
+  element('save-tts-button').addEventListener('click', saveTtsSettings);
+  element('tts-provider-select').addEventListener('change', renderTtsProviderCard);
+  for (const provider of ['openai', 'elevenlabs', 'kokoro']) {
+    bindTtsApiKeyClear(provider);
+  }
 
   element('dictionary-button').addEventListener('click', () => {
     element('dictionary-query').value = element('content-title').value;

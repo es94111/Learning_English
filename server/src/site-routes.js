@@ -27,6 +27,7 @@ const ADMIN_SECTION_PATHS = [
   '/admin/learning_library',
   '/admin/people',
   '/admin/access_control',
+  '/admin/tts',
 ];
 
 export function registerSiteRoutes(app) {

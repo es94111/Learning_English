@@ -65,6 +65,9 @@
           <button class="nav-item" data-section="access" type="button">
             <span>存取設定</span><small>Access</small>
           </button>
+          <button class="nav-item" data-section="tts" type="button">
+            <span>語音設定</span><small>TTS</small>
+          </button>
         </nav>
         <div class="admin-account">
           <small>目前管理員</small>
@@ -386,6 +389,144 @@
             <div class="access-save-row">
               <p id="access-updated">尚未載入設定</p>
               <button id="save-access-button" class="button button-primary" type="button">儲存存取設定</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-tts" class="admin-section" hidden>
+          <div class="access-layout">
+            <article class="panel access-control-card">
+              <p class="eyebrow">TTS PROVIDER</p>
+              <div class="setting-heading">
+                <div>
+                  <h2>使用的語音服務</h2>
+                  <p id="tts-provider-note">尚未載入設定</p>
+                </div>
+                <select id="tts-provider-select" class="tts-provider-select" aria-label="TTS 服務">
+                  <option value="openai">OpenAI</option>
+                  <option value="elevenlabs">ElevenLabs</option>
+                  <option value="kokoro">Kokoro（自架）</option>
+                  <option value="fake">Fake（測試用）</option>
+                </select>
+              </div>
+              <p class="tts-card-note">
+                留空的欄位會沿用環境變數（OPENAI_API_KEY / OPENAI_TTS_MODEL /
+                ELEVENLABS_* / KOKORO_* / TTS_PROVIDER）。儲存後立即生效，不需重啟伺服器。
+              </p>
+            </article>
+
+            <article id="tts-card-openai" class="panel access-control-card" hidden>
+              <p class="eyebrow">OPENAI</p>
+              <div class="tts-form">
+                <div class="tts-field">
+                  <label for="tts-openai-api-key">API Key</label>
+                  <div class="tts-api-key-row">
+                    <input id="tts-openai-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
+                    <button id="tts-openai-api-key-clear" class="button button-secondary" type="button">清除</button>
+                  </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-openai-model">模型</label>
+                  <input id="tts-openai-model" list="tts-openai-models" autocomplete="off" placeholder="輸入模型名稱">
+                  <datalist id="tts-openai-models">
+                    <option value="gpt-4o-mini-tts"></option>
+                    <option value="gpt-4o-tts"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-openai-voice">音色</label>
+                  <input id="tts-openai-voice" list="tts-openai-voices" autocomplete="off" placeholder="輸入音色名稱">
+                  <datalist id="tts-openai-voices">
+                    <option value="marin"></option>
+                    <option value="alloy"></option>
+                    <option value="echo"></option>
+                    <option value="fable"></option>
+                    <option value="onyx"></option>
+                    <option value="nova"></option>
+                    <option value="shimmer"></option>
+                    <option value="coral"></option>
+                    <option value="sage"></option>
+                    <option value="ash"></option>
+                    <option value="ballad"></option>
+                  </datalist>
+                </div>
+              </div>
+            </article>
+
+            <article id="tts-card-elevenlabs" class="panel access-control-card" hidden>
+              <p class="eyebrow">ELEVENLABS</p>
+              <div class="tts-form">
+                <div class="tts-field">
+                  <label for="tts-elevenlabs-api-key">API Key</label>
+                  <div class="tts-api-key-row">
+                    <input id="tts-elevenlabs-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
+                    <button id="tts-elevenlabs-api-key-clear" class="button button-secondary" type="button">清除</button>
+                  </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-elevenlabs-model">模型</label>
+                  <input id="tts-elevenlabs-model" list="tts-elevenlabs-models" autocomplete="off" placeholder="輸入模型名稱">
+                  <datalist id="tts-elevenlabs-models">
+                    <option value="eleven_multilingual_v2"></option>
+                    <option value="eleven_multilingual_v1"></option>
+                    <option value="eleven_turbo_v2_5"></option>
+                    <option value="eleven_flash_v2_5"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-elevenlabs-voice">Voice ID</label>
+                  <input id="tts-elevenlabs-voice" autocomplete="off" placeholder="輸入 Voice ID">
+                </div>
+              </div>
+            </article>
+
+            <article id="tts-card-kokoro" class="panel access-control-card" hidden>
+              <p class="eyebrow">KOKORO（自架）</p>
+              <div class="tts-form">
+                <div class="tts-field">
+                  <label for="tts-kokoro-base-url">服務位址</label>
+                  <input id="tts-kokoro-base-url" type="url" autocomplete="off" spellcheck="false" placeholder="例如 http://localhost:8880/v1">
+                </div>
+                <div class="tts-field">
+                  <label for="tts-kokoro-api-key">API Key（選填）</label>
+                  <div class="tts-api-key-row">
+                    <input id="tts-kokoro-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="輸入金鑰以取代目前設定">
+                    <button id="tts-kokoro-api-key-clear" class="button button-secondary" type="button">清除</button>
+                  </div>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-kokoro-model">模型</label>
+                  <input id="tts-kokoro-model" list="tts-kokoro-models" autocomplete="off" placeholder="輸入模型名稱">
+                  <datalist id="tts-kokoro-models">
+                    <option value="kokoro"></option>
+                  </datalist>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-kokoro-voice">音色</label>
+                  <input id="tts-kokoro-voice" list="tts-kokoro-voices" autocomplete="off" placeholder="輸入音色名稱">
+                  <datalist id="tts-kokoro-voices">
+                    <option value="af_heart"></option>
+                    <option value="af_bella"></option>
+                    <option value="am_michael"></option>
+                    <option value="bm_george"></option>
+                    <option value="am_onyx"></option>
+                    <option value="bf_emma"></option>
+                    <option value="bf_isabella"></option>
+                  </datalist>
+                </div>
+              </div>
+            </article>
+
+            <article id="tts-card-fake" class="panel access-control-card" hidden>
+              <p class="eyebrow">FAKE（測試用）</p>
+              <p class="tts-card-note">
+                Fake 不呼叫任何外部服務，直接產生靜音音檔，適合本機開發與測試流程。
+              </p>
+            </article>
+
+            <div class="access-save-row">
+              <p id="tts-updated">尚未載入設定</p>
+              <button id="save-tts-button" class="button button-primary" type="button">儲存語音設定</button>
             </div>
           </div>
         </section>
