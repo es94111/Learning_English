@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.3...learning-english-v0.36.0) (2026-08-05)
+
+
+### Features
+
+* 管理後台新增語音設定頁並更新版號至 0.36.0 ([#123](https://github.com/es94111/Learning_English/issues/123)) ([5284d99](https://github.com/es94111/Learning_English/commit/5284d995a9db32f66e45b0ac7c193215212ac93c))
+
 ## [0.35.3](https://github.com/es94111/Learning_English/compare/learning-english-v0.35.2...learning-english-v0.35.3) (2026-08-04)
 
 
