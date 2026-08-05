@@ -163,6 +163,11 @@ node server/scripts/pregenerate.mjs server/examples/audio-texts.json
 
 相同文字、供應商、模型、voice、instructions、格式（以及非預設值的 speed）會得到相同內容 ID；重跑不會重複呼叫 TTS。失敗工作可重試，卡住超過 10 分鐘的工作也可重新取得。
 
+> 調整 `OPENAI_TTS_VOICE`／`OPENAI_TTS_INSTRUCTIONS` 之後，內容 ID 會改變，需重新執行
+> 「批次產生語音」（或刪除舊語音後再產生），App 端才會拿到新語音。孤立單字建議使用
+> 語調平穩的音色（例如 `alloy`、`nova`、`echo`），`marin` 等表現力較強的音色在單獨念
+> 單字時容易聽起來過於戲劇化。
+
 OpenAI 的語音端點為 `/v1/audio/speech`，本服務使用 MP3。官方文件也要求向使用者揭露聲音由 AI 生成；App 已在播放區和內容詳情顯示揭露：
 
 - [OpenAI speech generation guide](https://developers.openai.com/api/docs/guides/text-to-speech)

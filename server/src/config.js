@@ -106,10 +106,12 @@ export function loadConfig(env = process.env) {
         instructions:
           env.OPENAI_TTS_INSTRUCTIONS ||
           'Speak clear, natural American English for a language learner. ' +
-            'If the input is a single word given without a surrounding ' +
-            'sentence, use its standard American-English dictionary ' +
-            'pronunciation and primary stress — do not reinterpret it as ' +
-            'an exclamation, command, or dramatic reading.',
+            'When the input is a single word or short phrase given without a ' +
+            'surrounding sentence, read it like a neutral dictionary entry: ' +
+            'use the standard American-English pronunciation with correct ' +
+            'primary stress, flat even pitch, and no emphasis. Do not use a ' +
+            'rising or falling question intonation and do not perform a ' +
+            'dramatic, excited, or exclamatory reading.',
       },
       elevenlabs: {
         apiKey: env.ELEVENLABS_API_KEY || '',

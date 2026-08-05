@@ -59,7 +59,12 @@ class TtsService {
     bool preferDevice = false,
   }) async {
     await stop();
-    if (!preferDevice && _contentApiUrl.isNotEmpty) {
+    // just_audio 的 setSpeed 在 Android 用 Sonic 做時間拉伸，對單字這種極短
+    // 音檔會產生機械化、失真的怪聲。因此單字類的短文本在非 1.0 倍速時改用
+    // 裝置 TTS 重新合成，語速自然且音質穩定；句子仍走雲端語音拉伸。
+    final isSingleWord = !text.trim().contains(RegExp(r'\s'));
+    final cloudPlayable = speed == 1.0 || !isSingleWord;
+    if (!preferDevice && cloudPlayable && _contentApiUrl.isNotEmpty) {
       try {
         await _speakCachedAudio(text, speed);
         return;
@@ -127,11 +132,9 @@ class TtsService {
   }
 
   Future<void> _speakWithDeviceTts(String text, double speed) async {
-    final rate = switch (speed) {
-      <= 0.8 => 0.34,
-      >= 1.15 => 0.52,
-      _ => 0.44,
-    };
+    // flutter_tts 的 speech rate 已跨平台標準化（Android/iOS 皆 0.5 = 正常
+    // 速度），直接以 0.5 為基準線依倍率縮放即可，不需再分平台處理。
+    final rate = (0.5 * speed).clamp(0.3, 0.7);
     await _tts.setSpeechRate(rate);
     await _tts.speak(text);
   }
