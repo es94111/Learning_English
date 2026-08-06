@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.39.0...learning-english-v0.39.1) (2026-08-06)
+
+
+### Bug Fixes
+
+* Kokoro volumeMultiplier 為 null 或空字串時應改用預設值 ([#132](https://github.com/es94111/Learning_English/issues/132)) ([927ba7d](https://github.com/es94111/Learning_English/commit/927ba7d6bebc7bff058649ed2bdab62c9a4d0dd1))
+
 ## [0.39.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.38.1...learning-english-v0.39.0) (2026-08-06)
 
 
