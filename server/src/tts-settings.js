@@ -47,6 +47,8 @@ const PROVIDER_FIELDS = {
     responseFormat: 'kokoro_response_format',
     downloadFormat: 'kokoro_download_format',
     speed: 'kokoro_speed',
+    wordSpeed: 'kokoro_word_speed',
+    exampleSpeed: 'kokoro_example_speed',
     stream: 'kokoro_stream',
     returnDownloadLink: 'kokoro_return_download_link',
     langCode: 'kokoro_lang_code',
@@ -80,7 +82,13 @@ const FIELD_LIMITS = {
 };
 
 const KOKORO_BOOLEAN_FIELDS = new Set(['stream', 'returnDownloadLink']);
-const KOKORO_NUMBER_FIELDS = new Set(['speed', 'volumeMultiplier']);
+const KOKORO_NUMBER_FIELDS = new Set([
+  'speed',
+  'wordSpeed',
+  'exampleSpeed',
+  'volumeMultiplier',
+]);
+const KOKORO_SPEED_FIELDS = new Set(['speed', 'wordSpeed', 'exampleSpeed']);
 
 function dbNumber(dbValue, fallback) {
   const value = pick(dbValue);
@@ -135,6 +143,7 @@ export function buildEffectiveTts(envTts, row) {
   const dbProvider = pick(row?.provider);
   const provider =
     dbProvider && TTS_PROVIDERS.includes(dbProvider) ? dbProvider : envTts.provider;
+  const kokoroSpeed = dbNumber(row?.kokoro_speed, envTts.kokoro.speed ?? 1);
   return {
     provider,
     maxTextLength: envTts.maxTextLength,
@@ -182,7 +191,14 @@ export function buildEffectiveTts(envTts, row) {
         '',
         { allowEmpty: true, label: 'Kokoro downloadFormat' },
       ),
-      speed: dbNumber(row?.kokoro_speed, envTts.kokoro.speed ?? 1),
+      speed: kokoroSpeed,
+      // 留空沿用共用的 speed（DB/環境變數皆已解析完的生效值），讓管理員只需要
+      // 在單字/例句語速不同時才個別覆寫。
+      wordSpeed: dbNumber(row?.kokoro_word_speed, envTts.kokoro.wordSpeed ?? kokoroSpeed),
+      exampleSpeed: dbNumber(
+        row?.kokoro_example_speed,
+        envTts.kokoro.exampleSpeed ?? kokoroSpeed,
+      ),
       stream: dbBoolean(row?.kokoro_stream, envKokoro.stream),
       returnDownloadLink: dbBoolean(
         row?.kokoro_return_download_link,
@@ -230,6 +246,7 @@ export async function getTtsSettingsRow(pool) {
             elevenlabs_api_key, elevenlabs_api_keys, elevenlabs_model, elevenlabs_voice,
             kokoro_base_url, kokoro_api_key, kokoro_model, kokoro_voice,
             kokoro_response_format, kokoro_download_format, kokoro_speed,
+            kokoro_word_speed, kokoro_example_speed,
             kokoro_stream, kokoro_return_download_link, kokoro_lang_code,
             kokoro_volume_multiplier, kokoro_normalization_options,
             google_api_key, google_model, google_voice, google_language_code,
@@ -291,6 +308,10 @@ export function publicTtsSettings(envTts, row) {
       downloadFormatInDb: Boolean(pick(row?.kokoro_download_format)),
       speed: effective.kokoro.speed,
       speedInDb: Boolean(pick(row?.kokoro_speed)),
+      wordSpeed: effective.kokoro.wordSpeed,
+      wordSpeedInDb: Boolean(pick(row?.kokoro_word_speed)),
+      exampleSpeed: effective.kokoro.exampleSpeed,
+      exampleSpeedInDb: Boolean(pick(row?.kokoro_example_speed)),
       stream: effective.kokoro.stream,
       streamInDb: Boolean(pick(row?.kokoro_stream)),
       returnDownloadLink: effective.kokoro.returnDownloadLink,
@@ -353,8 +374,8 @@ function normalizeTtsUpdateField(providerName, field, raw) {
     if (!Number.isFinite(value)) {
       throw new Error(`${providerName}.${field} 必須是數字`);
     }
-    if (field === 'speed' && (value < 0.25 || value > 4)) {
-      throw new Error(`${providerName}.speed 必須介於 0.25 到 4`);
+    if (KOKORO_SPEED_FIELDS.has(field) && (value < 0.25 || value > 4)) {
+      throw new Error(`${providerName}.${field} 必須介於 0.25 到 4`);
     }
     if (field === 'volumeMultiplier' && (value < 0 || value > 10)) {
       throw new Error(`${providerName}.volumeMultiplier 必須介於 0 到 10`);
