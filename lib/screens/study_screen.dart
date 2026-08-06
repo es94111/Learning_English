@@ -219,7 +219,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         _autoPlayedItemId != state.item!.id) {
       _autoPlayedItemId = state.item!.id;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _speak(state.activeExample!.text, settings.playbackSpeed);
+        _speak(state.activeExample!.text, settings.examplePlaybackSpeed);
       });
     }
 
@@ -463,9 +463,9 @@ class _QuestionBody extends StatelessWidget {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () =>
-                      onSpeak(example.text, settings.playbackSpeed),
+                      onSpeak(example.text, settings.examplePlaybackSpeed),
                   icon: const Icon(Icons.volume_up_rounded),
-                  label: Text('播放例句 ${settings.playbackSpeed}×'),
+                  label: Text('播放例句 ${settings.examplePlaybackSpeed}×'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -545,7 +545,8 @@ class _QuestionBody extends StatelessWidget {
             _FeedbackCard(
               state: state,
               onSpeak: onSpeak,
-              speed: settings.playbackSpeed,
+              wordSpeed: settings.playbackSpeed,
+              exampleSpeed: settings.examplePlaybackSpeed,
               onWordInfo: onWordInfo,
             ),
           ],
@@ -824,13 +825,15 @@ class _FeedbackCard extends StatelessWidget {
   const _FeedbackCard({
     required this.state,
     required this.onSpeak,
-    required this.speed,
+    required this.wordSpeed,
+    required this.exampleSpeed,
     required this.onWordInfo,
   });
 
   final StudyState state;
   final Future<void> Function(String, double) onSpeak;
-  final double speed;
+  final double wordSpeed;
+  final double exampleSpeed;
   final Future<void> Function(String word) onWordInfo;
 
   @override
@@ -903,12 +906,12 @@ class _FeedbackCard extends StatelessWidget {
             spacing: 8,
             children: [
               OutlinedButton.icon(
-                onPressed: () => onSpeak(item.term, speed),
+                onPressed: () => onSpeak(item.term, wordSpeed),
                 icon: const Icon(Icons.volume_up_rounded),
                 label: const Text('聽字詞'),
               ),
               OutlinedButton.icon(
-                onPressed: () => onSpeak(example.text, speed),
+                onPressed: () => onSpeak(example.text, exampleSpeed),
                 icon: const Icon(Icons.replay_rounded),
                 label: const Text('重聽例句'),
               ),
