@@ -31,6 +31,43 @@ void main() {
     });
   });
 
+  group('AnswerUtils.diffSpelling', () {
+    test('flags a perfect match as all correct', () {
+      final diffs = AnswerUtils.diffSpelling('apple', 'apple');
+      expect(diffs.map((d) => d.type), everyElement(SpellDiffType.correct));
+      expect(diffs.map((d) => d.char).join(), 'apple');
+    });
+
+    test('marks a replaced letter as wrong', () {
+      final diffs = AnswerUtils.diffSpelling('abble', 'apple');
+      final wrong = diffs.where((d) => d.type == SpellDiffType.wrong).toList();
+      expect(wrong.length, 2);
+      expect(wrong.map((d) => d.char).join(), 'pp');
+    });
+
+    test('marks a missing letter as missing (underlined)', () {
+      final diffs = AnswerUtils.diffSpelling('appl', 'apple');
+      final missing = diffs.where((d) => d.type == SpellDiffType.missing).toList();
+      expect(missing.length, 1);
+      expect(missing.single.char, 'e');
+      expect(diffs.where((d) => d.type == SpellDiffType.wrong), isEmpty);
+    });
+
+    test('skips an inserted extra letter without marking answer letters', () {
+      final diffs = AnswerUtils.diffSpelling('applee', 'apple');
+      expect(diffs.map((d) => d.char).join(), 'apple');
+      expect(diffs.where((d) => d.type == SpellDiffType.wrong), isEmpty);
+      expect(diffs.where((d) => d.type == SpellDiffType.missing), isEmpty);
+    });
+
+    test('treats transposition as two wrong letters', () {
+      final diffs = AnswerUtils.diffSpelling('aplpe', 'apple');
+      final wrong = diffs.where((d) => d.type == SpellDiffType.wrong).toList();
+      expect(wrong.length, 2);
+      expect(wrong.map((d) => d.char).join(), 'pl');
+    });
+  });
+
   group('Damerau-Levenshtein', () {
     test('detects insertion', () {
       expect(AnswerUtils.damerauLevenshtein('reliablee', 'reliable'), 1);
