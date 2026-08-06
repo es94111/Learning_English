@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.39.1...learning-english-v0.40.0) (2026-08-06)
+
+
+### Features
+
+* Kokoro 語音例句與單字新增各自的播放速度設定並更新版號至 0.40.0 ([#134](https://github.com/es94111/Learning_English/issues/134)) ([e6fcc03](https://github.com/es94111/Learning_English/commit/e6fcc03080c966cfa2651f4498c77f7a22a3f1f9))
+
 ## [0.39.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.39.0...learning-english-v0.39.1) (2026-08-06)
 
 
