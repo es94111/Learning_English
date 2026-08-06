@@ -127,12 +127,26 @@ test('buildEffectiveTts prefers DB values and falls back per field', () => {
   assert.equal(merged.kokoro.responseFormat, 'wav');
   assert.equal(merged.kokoro.downloadFormat, 'flac');
   assert.equal(merged.kokoro.speed, 1.25);
+  // DB 沒填 kokoro_word_speed/kokoro_example_speed → 沿用共用的 speed
+  assert.equal(merged.kokoro.wordSpeed, 1.25);
+  assert.equal(merged.kokoro.exampleSpeed, 1.25);
   assert.equal(merged.kokoro.stream, false);
   assert.equal(merged.kokoro.returnDownloadLink, true);
   assert.equal(merged.kokoro.langCode, 'a');
   assert.equal(merged.kokoro.volumeMultiplier, 1.2);
   assert.equal(merged.kokoro.normalizationOptions.normalize, false);
   assert.equal(merged.kokoro.normalizationOptions.unitNormalization, true);
+});
+
+test('buildEffectiveTts prefers explicit DB word/example speeds over the shared speed', () => {
+  const merged = buildEffectiveTts(envTts(), {
+    kokoro_speed: '1.0',
+    kokoro_word_speed: '0.8',
+    kokoro_example_speed: '1.15',
+  });
+  assert.equal(merged.kokoro.speed, 1.0);
+  assert.equal(merged.kokoro.wordSpeed, 0.8);
+  assert.equal(merged.kokoro.exampleSpeed, 1.15);
 });
 
 test('buildEffectiveTts ignores unknown DB provider values', () => {
@@ -321,6 +335,23 @@ test('validateTtsSettingsUpdate accepts and normalizes Kokoro Web/API options', 
   assert.throws(
     () => validateTtsSettingsUpdate({ provider: 'kokoro', kokoro: { responseFormat: 'ogg' } }),
     /responseFormat/,
+  );
+});
+
+test('validateTtsSettingsUpdate accepts and normalizes Kokoro word/example speed overrides', () => {
+  const update = validateTtsSettingsUpdate({
+    provider: 'kokoro',
+    kokoro: { wordSpeed: 0.8, exampleSpeed: 1.15 },
+  });
+  assert.deepEqual(update.columns, ['kokoro_word_speed', 'kokoro_example_speed']);
+  assert.deepEqual(update.values, ['0.8', '1.15']);
+  assert.throws(
+    () => validateTtsSettingsUpdate({ provider: 'kokoro', kokoro: { wordSpeed: 5 } }),
+    /wordSpeed/,
+  );
+  assert.throws(
+    () => validateTtsSettingsUpdate({ provider: 'kokoro', kokoro: { exampleSpeed: 0.1 } }),
+    /exampleSpeed/,
   );
 });
 

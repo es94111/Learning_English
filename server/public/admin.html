@@ -593,6 +593,17 @@
                 <div class="tts-field">
                   <label for="tts-kokoro-speed">語速倍率</label>
                   <input id="tts-kokoro-speed" type="number" min="0.25" max="4" step="0.05" inputmode="decimal" placeholder="1.0">
+                  <p class="tts-field-help">單字／例句沒有各自設定語速倍率時的共用預設值。</p>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-kokoro-word-speed">單字語速倍率（選填）</label>
+                  <input id="tts-kokoro-word-speed" type="number" min="0.25" max="4" step="0.05" inputmode="decimal" placeholder="沿用語速倍率">
+                  <p class="tts-field-help">合成單一單字（無空白）時使用；留空沿用上方語速倍率。</p>
+                </div>
+                <div class="tts-field">
+                  <label for="tts-kokoro-example-speed">例句語速倍率（選填）</label>
+                  <input id="tts-kokoro-example-speed" type="number" min="0.25" max="4" step="0.05" inputmode="decimal" placeholder="沿用語速倍率">
+                  <p class="tts-field-help">合成例句（含空白）時使用；留空沿用上方語速倍率。</p>
                 </div>
                 <div class="tts-field">
                   <label for="tts-kokoro-lang-code">語言代碼（選填）</label>

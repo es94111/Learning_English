@@ -191,6 +191,13 @@ export function loadConfig(env = process.env) {
           label: 'KOKORO_DOWNLOAD_FORMAT',
         }),
         speed: floatValue(env.KOKORO_SPEED, 1, { min: 0.25, max: 4 }),
+        // 留空沿用上面的 speed；讓自架環境不用同時設兩個變數也能運作。
+        wordSpeed: env.KOKORO_WORD_SPEED
+          ? floatValue(env.KOKORO_WORD_SPEED, 1, { min: 0.25, max: 4 })
+          : undefined,
+        exampleSpeed: env.KOKORO_EXAMPLE_SPEED
+          ? floatValue(env.KOKORO_EXAMPLE_SPEED, 1, { min: 0.25, max: 4 })
+          : undefined,
         stream: booleanValue(env.KOKORO_STREAM, true),
         returnDownloadLink: booleanValue(env.KOKORO_RETURN_DOWNLOAD_LINK),
         langCode: (env.KOKORO_LANG_CODE || '').trim(),

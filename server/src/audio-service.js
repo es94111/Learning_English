@@ -3,6 +3,12 @@ import {
   audioMimeTypeForFormat,
   normalizeKokoroOptions,
 } from './kokoro-options.js';
+
+// 與 App 端 lib/services/tts_service.dart 的 isSingleWord 判斷方式一致：沒有
+// 空白字元就視為單字，用來決定 Kokoro 合成要套用 wordSpeed 還是 exampleSpeed。
+function isSingleWordText(text) {
+  return !/\s/.test(String(text ?? '').trim());
+}
 import {
   findAudioById,
   markAudioFailed,
@@ -49,6 +55,9 @@ export class AudioService {
           providerVoice: tts.kokoro.voice,
           instructions: '',
           speed: tts.kokoro.speed,
+          // 沒有分別設定單字/例句語速時，沿用共用的 speed。
+          wordSpeed: tts.kokoro.wordSpeed ?? tts.kokoro.speed,
+          exampleSpeed: tts.kokoro.exampleSpeed ?? tts.kokoro.speed,
           kokoroOptions: normalizeKokoroOptions(tts.kokoro),
         };
       case 'openai-compatible':
@@ -106,7 +115,11 @@ export class AudioService {
     // provider 專屬 voice。
     const providerVoice = input.voice || defaults.providerVoice || voice;
     const instructions = input.instructions || defaults.instructions;
-    const speed = input.speed ?? defaults.speed;
+    const defaultSpeed =
+      provider.name === 'kokoro'
+        ? (isSingleWordText(input.text) ? defaults.wordSpeed : defaults.exampleSpeed)
+        : defaults.speed;
+    const speed = input.speed ?? defaultSpeed;
     const format = provider.outputFormat;
     const kokoroOptions =
       provider.name === 'kokoro'

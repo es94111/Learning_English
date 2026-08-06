@@ -225,7 +225,7 @@ KOKORO_VOICE=af_bella
 KOKORO_SPEED=1.0
 ```
 
-Kokoro 端點為與 OpenAI 相容的 `POST /v1/audio/speech`，本服務會帶入 `model`、`voice`、`input`、`response_format`、`speed`，並使用與 Kokoro Web UI 相同的串流請求參數。自架服務預設不需要驗證；若架在會檢查 `Authorization` 的反向代理後方，才需要另外設定 `KOKORO_API_KEY`。`/v1/admin/audio/synthesize` 也接受請求內帶入 `speed`（0.25–4.0）覆寫單次合成的語速，未帶入時使用 `KOKORO_SPEED`。
+Kokoro 端點為與 OpenAI 相容的 `POST /v1/audio/speech`，本服務會帶入 `model`、`voice`、`input`、`response_format`、`speed`，並使用與 Kokoro Web UI 相同的串流請求參數。自架服務預設不需要驗證；若架在會檢查 `Authorization` 的反向代理後方，才需要另外設定 `KOKORO_API_KEY`。`/v1/admin/audio/synthesize` 也接受請求內帶入 `speed`（0.25–4.0）覆寫單次合成的語速，未帶入時依文字是否含空白自動套用 `KOKORO_WORD_SPEED`（單字）或 `KOKORO_EXAMPLE_SPEED`（例句），兩者留空則回退 `KOKORO_SPEED`。管理後台的 Kokoro 設定卡片可個別覆寫這兩個語速，同樣留空即沿用共用的語速倍率。
 
 #### Kokoro 架在私有網路（Tailscale）後方
 

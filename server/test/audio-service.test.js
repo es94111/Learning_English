@@ -150,3 +150,67 @@ test('synthesize forwards Kokoro generation options and isolates their cache key
   assert.equal(provider.calls[0].kokoroOptions.volumeMultiplier, 1.2);
   assert.equal(provider.calls[0].kokoroOptions.normalizationOptions.normalize, false);
 });
+
+test('synthesize applies wordSpeed to single words and exampleSpeed to sentences', async () => {
+  const { pool, storage } = fixtures();
+  const provider = new SpyProvider('kokoro');
+  const config = {
+    tts: {
+      defaultVoice: 'marin',
+      kokoro: {
+        model: 'kokoro',
+        voice: 'af_bella',
+        speed: 1,
+        wordSpeed: 0.8,
+        exampleSpeed: 1.1,
+      },
+    },
+  };
+  const service = new AudioService({ config, pool, storage, provider });
+
+  await service.synthesize({ text: 'sustain' });
+  await service.synthesize({ text: 'Daily practice helps.' });
+
+  assert.equal(provider.calls[0].speed, 0.8);
+  assert.equal(provider.calls[1].speed, 1.1);
+});
+
+test('synthesize falls back to the shared speed when wordSpeed/exampleSpeed are unset', async () => {
+  const { pool, storage } = fixtures();
+  const provider = new SpyProvider('kokoro');
+  const config = {
+    tts: {
+      defaultVoice: 'marin',
+      kokoro: { model: 'kokoro', voice: 'af_bella', speed: 1.3 },
+    },
+  };
+  const service = new AudioService({ config, pool, storage, provider });
+
+  await service.synthesize({ text: 'sustain' });
+  await service.synthesize({ text: 'Daily practice helps.' });
+
+  assert.equal(provider.calls[0].speed, 1.3);
+  assert.equal(provider.calls[1].speed, 1.3);
+});
+
+test('synthesize lets an explicit speed override win over word/example defaults', async () => {
+  const { pool, storage } = fixtures();
+  const provider = new SpyProvider('kokoro');
+  const config = {
+    tts: {
+      defaultVoice: 'marin',
+      kokoro: {
+        model: 'kokoro',
+        voice: 'af_bella',
+        speed: 1,
+        wordSpeed: 0.8,
+        exampleSpeed: 1.1,
+      },
+    },
+  };
+  const service = new AudioService({ config, pool, storage, provider });
+
+  await service.synthesize({ text: 'sustain', speed: 2 });
+
+  assert.equal(provider.calls[0].speed, 2);
+});
