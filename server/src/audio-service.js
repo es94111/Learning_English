@@ -1,5 +1,9 @@
 import { sha256Hex, createAudioCacheKey } from './audio-key.js';
 import {
+  audioMimeTypeForFormat,
+  normalizeKokoroOptions,
+} from './kokoro-options.js';
+import {
   findAudioById,
   markAudioFailed,
   markAudioReady,
@@ -45,6 +49,7 @@ export class AudioService {
           providerVoice: tts.kokoro.voice,
           instructions: '',
           speed: tts.kokoro.speed,
+          kokoroOptions: normalizeKokoroOptions(tts.kokoro),
         };
       case 'openai-compatible':
         return {
@@ -103,6 +108,10 @@ export class AudioService {
     const instructions = input.instructions || defaults.instructions;
     const speed = input.speed ?? defaults.speed;
     const format = provider.outputFormat;
+    const kokoroOptions =
+      provider.name === 'kokoro'
+        ? normalizeKokoroOptions(defaults.kokoroOptions)
+        : null;
     const key = createAudioCacheKey({
       text: input.text,
       provider: provider.name,
@@ -112,6 +121,10 @@ export class AudioService {
       instructions,
       format,
       speed,
+      stream: kokoroOptions?.stream,
+      langCode: kokoroOptions?.langCode,
+      volumeMultiplier: kokoroOptions?.volumeMultiplier,
+      normalizationOptions: kokoroOptions?.normalizationOptions,
     });
     const objectKey =
       `audio/${provider.name}/${key.id.slice(0, 2)}/` +
@@ -126,7 +139,7 @@ export class AudioService {
       instructions,
       speed: speed ?? null,
       objectKey,
-      mimeType: format === 'wav' ? 'audio/wav' : 'audio/mpeg',
+      mimeType: audioMimeTypeForFormat(format),
     });
 
     if (!reservation.claimed) {
@@ -144,6 +157,7 @@ export class AudioService {
         voice: providerVoice,
         instructions,
         speed,
+        ...(kokoroOptions ? { kokoroOptions } : {}),
       });
       const digest = sha256Hex(audio.body);
       await this.storage.put(

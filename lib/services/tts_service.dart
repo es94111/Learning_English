@@ -127,7 +127,15 @@ class TtsService {
     final root = await getApplicationSupportDirectory();
     final directory = Directory(p.join(root.path, 'audio_cache'));
     await directory.create(recursive: true);
-    final extension = mimeType == 'audio/wav' ? 'wav' : 'mp3';
+    final normalizedMimeType = mimeType.toLowerCase().split(';').first.trim();
+    final extension = switch (normalizedMimeType) {
+      'audio/wav' => 'wav',
+      'audio/opus' => 'opus',
+      'audio/aac' => 'aac',
+      'audio/flac' => 'flac',
+      'audio/pcm' => 'pcm',
+      _ => 'mp3',
+    };
     return File(p.join(directory.path, '$sha.$extension'));
   }
 

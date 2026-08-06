@@ -84,7 +84,13 @@ test('requires a voice for the kokoro provider and applies KOKORO_* defaults', (
   assert.equal(config.tts.kokoro.model, 'kokoro');
   assert.equal(config.tts.kokoro.voice, 'af_bella');
   assert.equal(config.tts.kokoro.responseFormat, 'mp3');
+  assert.equal(config.tts.kokoro.downloadFormat, '');
   assert.equal(config.tts.kokoro.speed, 1);
+  assert.equal(config.tts.kokoro.stream, true);
+  assert.equal(config.tts.kokoro.returnDownloadLink, false);
+  assert.equal(config.tts.kokoro.langCode, '');
+  assert.equal(config.tts.kokoro.volumeMultiplier, 1);
+  assert.equal(config.tts.kokoro.normalizationOptions.normalize, true);
   assert.equal(config.tts.kokoro.proxyUrl, '');
   assert.equal(config.tts.defaultVoice, 'af_bella');
 });
@@ -197,6 +203,39 @@ test('clamps KOKORO_SPEED into the 0.25-4.0 range', () => {
     KOKORO_SPEED: '1.3',
   });
   assert.equal(custom.tts.kokoro.speed, 1.3);
+});
+
+test('reads the Kokoro-FastAPI Web/API options from environment variables', () => {
+  const config = loadConfig({
+    ...base,
+    TTS_PROVIDER: 'kokoro',
+    KOKORO_VOICE: 'af_bella',
+    KOKORO_RESPONSE_FORMAT: 'wav',
+    KOKORO_DOWNLOAD_FORMAT: 'flac',
+    KOKORO_STREAM: 'false',
+    KOKORO_RETURN_DOWNLOAD_LINK: 'true',
+    KOKORO_LANG_CODE: 'a',
+    KOKORO_VOLUME_MULTIPLIER: '1.25',
+    KOKORO_NORMALIZATION_OPTIONS: JSON.stringify({
+      normalize: false,
+      unit_normalization: true,
+    }),
+  });
+  assert.equal(config.tts.kokoro.responseFormat, 'wav');
+  assert.equal(config.tts.kokoro.downloadFormat, 'flac');
+  assert.equal(config.tts.kokoro.stream, false);
+  assert.equal(config.tts.kokoro.returnDownloadLink, true);
+  assert.equal(config.tts.kokoro.langCode, 'a');
+  assert.equal(config.tts.kokoro.volumeMultiplier, 1.25);
+  assert.deepEqual(config.tts.kokoro.normalizationOptions, {
+    normalize: false,
+    unitNormalization: true,
+    urlNormalization: true,
+    emailNormalization: true,
+    optionalPluralizationNormalization: true,
+    phoneNormalization: true,
+    replaceRemainingSymbols: true,
+  });
 });
 
 test('rejects an invalid ELEVENLABS_VOICE_SETTINGS JSON', () => {

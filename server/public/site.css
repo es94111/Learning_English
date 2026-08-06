@@ -1654,6 +1654,34 @@ tbody tr:last-child td {
   opacity: 0.85;
 }
 
+.tts-field-help {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.tts-check-group {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.tts-check-row {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 9px !important;
+  color: var(--forest) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.tts-check-row:last-of-type {
+  margin-bottom: 0 !important;
+}
+
 .tts-api-key-row {
   display: grid;
   grid-template-columns: 1fr auto;

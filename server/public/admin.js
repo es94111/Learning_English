@@ -292,6 +292,23 @@ const ttsFieldIds = {
     apiKey: 'tts-kokoro-api-key',
     model: 'tts-kokoro-model',
     voice: 'tts-kokoro-voice',
+    responseFormat: 'tts-kokoro-response-format',
+    downloadFormat: 'tts-kokoro-download-format',
+    speed: 'tts-kokoro-speed',
+    stream: 'tts-kokoro-stream',
+    returnDownloadLink: 'tts-kokoro-return-download-link',
+    langCode: 'tts-kokoro-lang-code',
+    volumeMultiplier: 'tts-kokoro-volume-multiplier',
+    normalizationOptions: {
+      normalize: 'tts-kokoro-normalize',
+      unitNormalization: 'tts-kokoro-unit-normalization',
+      urlNormalization: 'tts-kokoro-url-normalization',
+      emailNormalization: 'tts-kokoro-email-normalization',
+      optionalPluralizationNormalization:
+        'tts-kokoro-optional-pluralization-normalization',
+      phoneNormalization: 'tts-kokoro-phone-normalization',
+      replaceRemainingSymbols: 'tts-kokoro-replace-remaining-symbols',
+    },
   },
   google: {
     apiKey: 'tts-google-api-key',
@@ -319,6 +336,27 @@ const ttsProviderTextFields = (provider, ids) => {
   return fields;
 };
 
+// Kokoro-FastAPI Web/API 的非文字欄位。normalizationOptions 內的 checkbox
+// 會在儲存時合併成一個完整物件，再由 server 轉成 API 要求的 snake_case。
+const ttsProviderControlFields = (provider, ids) => {
+  if (provider !== 'kokoro') return [];
+  return [
+    ['responseFormat', ids.responseFormat, 'select'],
+    ['downloadFormat', ids.downloadFormat, 'select'],
+    ['speed', ids.speed, 'number'],
+    ['stream', ids.stream, 'checkbox'],
+    ['returnDownloadLink', ids.returnDownloadLink, 'checkbox'],
+    ['langCode', ids.langCode, 'text'],
+    ['volumeMultiplier', ids.volumeMultiplier, 'number'],
+    ...Object.entries(ids.normalizationOptions).map(([option, id]) => [
+      'normalizationOptions',
+      id,
+      'checkbox',
+      option,
+    ]),
+  ];
+};
+
 const TTS_SETTING_PROVIDERS = [
   'openai',
   'openai-compatible',
@@ -332,6 +370,37 @@ function renderTtsProviderCard() {
   const provider = element('tts-provider-select').value;
   for (const name of [...TTS_SETTING_PROVIDERS, 'fake']) {
     element(`tts-card-${name}`).hidden = name !== provider;
+  }
+}
+
+// 文字欄位初始保持空白，讓已儲存值只出現在 placeholder，避免把設定值
+// 回傳到可編輯欄位造成誤覆寫。記錄使用者是否真的編輯過，讓「未修改」和
+// 「主動清空以回退環境變數」可以區分開來。
+function bindTtsTextFieldTracking() {
+  for (const provider of TTS_SETTING_PROVIDERS) {
+    const ids = ttsFieldIds[provider];
+    for (const [, id] of ttsProviderTextFields(provider, ids)) {
+      element(id).addEventListener('input', (event) => {
+        event.currentTarget.dataset.ttsDirty = 'true';
+      });
+    }
+  }
+}
+
+function bindTtsControlFieldTracking() {
+  for (const provider of TTS_SETTING_PROVIDERS) {
+    const ids = ttsFieldIds[provider];
+    for (const [, id] of ttsProviderControlFields(provider, ids)) {
+      const input = element(id);
+      input.addEventListener('change', (event) => {
+        event.currentTarget.dataset.ttsDirty = 'true';
+      });
+      if (input.type !== 'checkbox' && input.type !== 'select-one') {
+        input.addEventListener('input', (event) => {
+          event.currentTarget.dataset.ttsDirty = 'true';
+        });
+      }
+    }
   }
 }
 
@@ -360,10 +429,22 @@ function renderTtsSettings() {
     for (const [field, id] of ttsProviderTextFields(provider, ids)) {
       const input = element(id);
       input.value = '';
+      input.dataset.ttsDirty = 'false';
       // 留空儲存 = 清除 DB 值、改回環境變數；placeholder 顯示目前生效值。
       input.placeholder = section[`${field}InDb`]
         ? `已儲存（${section[field]}），留空＝改回環境變數`
         : `環境變數：${section[field]}`;
+    }
+    for (const [field, id, type, option] of ttsProviderControlFields(provider, ids)) {
+      const input = element(id);
+      input.dataset.ttsDirty = 'false';
+      if (field === 'normalizationOptions') {
+        input.checked = Boolean(section.normalizationOptions?.[option]);
+      } else if (type === 'checkbox') {
+        input.checked = Boolean(section[field]);
+      } else {
+        input.value = section[field] ?? '';
+      }
     }
     const apiKeyInput = element(ids.apiKey);
     apiKeyInput.value = '';
@@ -407,10 +488,35 @@ async function saveTtsSettings() {
         const apiKeysValue = element(ids.apiKeys).value.trim();
         if (apiKeysValue) section.apiKeys = apiKeysValue;
       }
-      section.model = element(ids.model).value.trim();
-      section.voice = element(ids.voice).value.trim();
-      if (provider === 'google') {
-        section.languageCode = element(ids.languageCode).value.trim();
+      // 未修改的空白欄位不送出，避免把目前已儲存的 voice/model 清掉；
+      // 使用者若真的清空欄位，input 事件會標記 dirty，才會送出空字串回退環境變數。
+      for (const [field, id] of ttsProviderTextFields(provider, ids)) {
+        const input = element(id);
+        if (input.dataset.ttsDirty === 'true') {
+          section[field] = input.value.trim();
+        }
+      }
+      const kokoroNormalizationOptions =
+        provider === 'kokoro'
+          ? { ...(state.tts?.kokoro?.normalizationOptions || {}) }
+          : null;
+      let normalizationDirty = false;
+      for (const [field, id, type, option] of ttsProviderControlFields(provider, ids)) {
+        const input = element(id);
+        if (input.dataset.ttsDirty !== 'true') continue;
+        if (field === 'normalizationOptions') {
+          kokoroNormalizationOptions[option] = input.checked;
+          normalizationDirty = true;
+        } else if (type === 'checkbox') {
+          section[field] = input.checked;
+        } else if (type === 'number') {
+          section[field] = input.value.trim() === '' ? '' : Number(input.value);
+        } else {
+          section[field] = input.value.trim();
+        }
+      }
+      if (normalizationDirty) {
+        section.normalizationOptions = kokoroNormalizationOptions;
       }
       payload[provider] = section;
     }
@@ -1868,6 +1974,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   element('save-tts-button').addEventListener('click', saveTtsSettings);
   element('tts-provider-select').addEventListener('change', renderTtsProviderCard);
+  bindTtsTextFieldTracking();
+  bindTtsControlFieldTracking();
   for (const provider of TTS_SETTING_PROVIDERS) {
     bindTtsApiKeyClear(provider);
   }

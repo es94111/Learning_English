@@ -1,4 +1,9 @@
 import { ProxyAgent } from 'undici';
+import {
+  audioMimeTypeForFormat,
+  kokoroNormalizationOptionsToApi,
+  normalizeKokoroOptions,
+} from './kokoro-options.js';
 
 // 把 HTTP 錯誤的 status／Retry-After 附到 Error 上（而不是只塞進 message 字串），
 // 讓呼叫端（例如 tts-batch-job.js 的批次 worker）能判斷是否為可退避重試的限流
@@ -198,10 +203,13 @@ export class ElevenLabsTtsProvider {
 
 export class KokoroTtsProvider {
   constructor(config, fetchImpl = fetch) {
-    this.config = config;
+    this.config = {
+      ...config,
+      ...normalizeKokoroOptions(config),
+    };
     this.fetch = fetchImpl;
     this.name = 'kokoro';
-    this.outputFormat = config.responseFormat || 'mp3';
+    this.outputFormat = this.config.responseFormat;
     // Kokoro 常架在只能透過 Tailscale 之類私有網路連到的主機上；設定
     // KOKORO_PROXY_URL 時，改經由該 SOCKS5/HTTP proxy(例如同專案內的
     // Tailscale userspace-networking sidecar)發出這一個請求,不影響其他
@@ -209,27 +217,41 @@ export class KokoroTtsProvider {
     this.dispatcher = config.proxyUrl ? new ProxyAgent(config.proxyUrl) : undefined;
   }
 
-  async synthesize({ text, model, voice, speed }) {
+  async synthesize({ text, model, voice, speed, kokoroOptions }) {
+    const options = {
+      ...this.config,
+      ...(kokoroOptions || {}),
+    };
+    const normalizedOptions = normalizeKokoroOptions(options);
     const headers = { 'Content-Type': 'application/json' };
     // Kokoro-FastAPI 自架時預設不需要驗證，但若架在需要驗證的反向代理後方，
     // 有設定 KOKORO_API_KEY 時仍會附上 Authorization。
     if (this.config.apiKey) {
       headers.Authorization = `Bearer ${this.config.apiKey}`;
     }
+    const body = {
+      model: model || this.config.model,
+      voice: voice || this.config.voice,
+      input: text,
+      response_format: this.outputFormat,
+      speed: speed ?? this.config.speed,
+      stream: normalizedOptions.stream,
+      return_download_link: normalizedOptions.returnDownloadLink,
+      volume_multiplier: normalizedOptions.volumeMultiplier,
+      normalization_options: kokoroNormalizationOptionsToApi(
+        normalizedOptions.normalizationOptions,
+      ),
+    };
+    if (normalizedOptions.downloadFormat) {
+      body.download_format = normalizedOptions.downloadFormat;
+    }
+    if (normalizedOptions.langCode) {
+      body.lang_code = normalizedOptions.langCode;
+    }
     const response = await this.fetch(`${this.config.baseUrl}/audio/speech`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({
-        model: model || this.config.model,
-        voice: voice || this.config.voice,
-        input: text,
-        response_format: this.outputFormat,
-        speed: speed || this.config.speed,
-        // Match Kokoro-FastAPI's Web UI request path.  The response is still
-        // buffered below before it is stored in S3, so streaming here only
-        // changes the upstream generation path, not our storage contract.
-        stream: true,
-      }),
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(120_000),
       ...(this.dispatcher ? { dispatcher: this.dispatcher } : {}),
     });
@@ -238,7 +260,9 @@ export class KokoroTtsProvider {
     }
     return {
       body: Buffer.from(await response.arrayBuffer()),
-      contentType: response.headers.get('content-type') || 'audio/mpeg',
+      contentType:
+        response.headers.get('content-type') ||
+        audioMimeTypeForFormat(this.outputFormat),
       extension: this.outputFormat,
     };
   }

@@ -44,7 +44,21 @@ function envTts() {
       model: 'kokoro',
       voice: 'af_bella',
       responseFormat: 'mp3',
+      downloadFormat: '',
       speed: 1,
+      stream: true,
+      returnDownloadLink: false,
+      langCode: '',
+      volumeMultiplier: 1,
+      normalizationOptions: {
+        normalize: true,
+        unitNormalization: false,
+        urlNormalization: true,
+        emailNormalization: true,
+        optionalPluralizationNormalization: true,
+        phoneNormalization: true,
+        replaceRemainingSymbols: true,
+      },
       proxyUrl: '',
     },
     google: {
@@ -88,6 +102,17 @@ test('buildEffectiveTts prefers DB values and falls back per field', () => {
       kokoro_api_key: '',
       kokoro_model: '',
       kokoro_voice: 'am_michael',
+      kokoro_response_format: 'wav',
+      kokoro_download_format: 'flac',
+      kokoro_speed: '1.25',
+      kokoro_stream: 'false',
+      kokoro_return_download_link: 'true',
+      kokoro_lang_code: 'a',
+      kokoro_volume_multiplier: '1.2',
+      kokoro_normalization_options: JSON.stringify({
+        normalize: false,
+        unitNormalization: true,
+      }),
     },
   );
   assert.equal(merged.provider, 'elevenlabs');
@@ -99,6 +124,15 @@ test('buildEffectiveTts prefers DB values and falls back per field', () => {
   assert.equal(merged.kokoro.baseUrl, 'http://kokoro.local:8880/v1');
   assert.equal(merged.kokoro.apiKey, '');
   assert.equal(merged.kokoro.voice, 'am_michael');
+  assert.equal(merged.kokoro.responseFormat, 'wav');
+  assert.equal(merged.kokoro.downloadFormat, 'flac');
+  assert.equal(merged.kokoro.speed, 1.25);
+  assert.equal(merged.kokoro.stream, false);
+  assert.equal(merged.kokoro.returnDownloadLink, true);
+  assert.equal(merged.kokoro.langCode, 'a');
+  assert.equal(merged.kokoro.volumeMultiplier, 1.2);
+  assert.equal(merged.kokoro.normalizationOptions.normalize, false);
+  assert.equal(merged.kokoro.normalizationOptions.unitNormalization, true);
 });
 
 test('buildEffectiveTts ignores unknown DB provider values', () => {
@@ -232,6 +266,61 @@ test('validateTtsSettingsUpdate rejects bad providers, non-strings, and invalid 
         openai: { model: 'x'.repeat(300) },
       }),
     /不能超過/,
+  );
+});
+
+test('validateTtsSettingsUpdate accepts and normalizes Kokoro Web/API options', () => {
+  const update = validateTtsSettingsUpdate({
+    provider: 'kokoro',
+    kokoro: {
+      responseFormat: ' WAV ',
+      downloadFormat: 'flac',
+      speed: 1.25,
+      stream: false,
+      returnDownloadLink: true,
+      langCode: ' a ',
+      volumeMultiplier: 1.2,
+      normalizationOptions: {
+        normalize: false,
+        unitNormalization: true,
+      },
+    },
+  });
+  assert.deepEqual(update.columns, [
+    'kokoro_response_format',
+    'kokoro_download_format',
+    'kokoro_speed',
+    'kokoro_stream',
+    'kokoro_return_download_link',
+    'kokoro_lang_code',
+    'kokoro_volume_multiplier',
+    'kokoro_normalization_options',
+  ]);
+  assert.deepEqual(update.values, [
+    'wav',
+    'flac',
+    '1.25',
+    'false',
+    'true',
+    'a',
+    '1.2',
+    JSON.stringify({
+      normalize: false,
+      unitNormalization: true,
+      urlNormalization: true,
+      emailNormalization: true,
+      optionalPluralizationNormalization: true,
+      phoneNormalization: true,
+      replaceRemainingSymbols: true,
+    }),
+  ]);
+  assert.throws(
+    () => validateTtsSettingsUpdate({ provider: 'kokoro', kokoro: { speed: 5 } }),
+    /speed/,
+  );
+  assert.throws(
+    () => validateTtsSettingsUpdate({ provider: 'kokoro', kokoro: { responseFormat: 'ogg' } }),
+    /responseFormat/,
   );
 });
 
@@ -379,10 +468,24 @@ function fixtures() {
         baseUrl: 'http://localhost:8880/v1',
         apiKey: '',
         model: 'kokoro',
-        voice: 'af_bella',
-        responseFormat: 'mp3',
-        speed: 1,
-        proxyUrl: '',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      downloadFormat: '',
+      speed: 1,
+      stream: true,
+      returnDownloadLink: false,
+      langCode: '',
+      volumeMultiplier: 1,
+      normalizationOptions: {
+        normalize: true,
+        unitNormalization: false,
+        urlNormalization: true,
+        emailNormalization: true,
+        optionalPluralizationNormalization: true,
+        phoneNormalization: true,
+        replaceRemainingSymbols: true,
+      },
+      proxyUrl: '',
       },
       google: {
         apiKey: 'env-google-key',
@@ -458,6 +561,11 @@ test('GET /v1/admin/tts-settings requires admin auth and returns effective setti
   assert.equal(data.openai.apiKeyStored, false);
   assert.equal(data.elevenlabs.apiKeyStored, false);
   assert.equal(data.kokoro.baseUrl, 'http://localhost:8880/v1');
+  assert.equal(data.kokoro.responseFormat, 'mp3');
+  assert.equal(data.kokoro.downloadFormat, '');
+  assert.equal(data.kokoro.stream, true);
+  assert.equal(data.kokoro.returnDownloadLink, false);
+  assert.equal(data.kokoro.volumeMultiplier, 1);
   await app.close();
 });
 
@@ -653,6 +761,59 @@ test('PATCH /v1/admin/tts-settings persists an update and reports it as stored',
   assert.equal(view.statusCode, 200);
   assert.equal(view.json().provider, 'elevenlabs');
   assert.equal(view.json().elevenlabs.modelInDb, true);
+  await app.close();
+});
+
+test('PATCH /v1/admin/tts-settings persists Kokoro-FastAPI Web/API options', async () => {
+  const fixture = dbFixtures();
+  const app = await buildApp({
+    ...fixture,
+    ttsManager: new TtsManager({
+      envTts: fixture.config.tts,
+      pool: fixture.pool,
+    }),
+  });
+
+  const response = await app.inject({
+    method: 'PATCH',
+    url: '/v1/admin/tts-settings',
+    headers: adminHeaders(),
+    payload: {
+      provider: 'kokoro',
+      kokoro: {
+        voice: 'af_bella',
+        responseFormat: 'wav',
+        downloadFormat: 'flac',
+        speed: 1.25,
+        stream: false,
+        returnDownloadLink: true,
+        langCode: 'a',
+        volumeMultiplier: 1.2,
+        normalizationOptions: { normalize: false },
+      },
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  const data = response.json();
+  assert.equal(data.provider, 'kokoro');
+  assert.equal(data.kokoro.voice, 'af_bella');
+  assert.equal(data.kokoro.responseFormat, 'wav');
+  assert.equal(data.kokoro.downloadFormat, 'flac');
+  assert.equal(data.kokoro.speed, 1.25);
+  assert.equal(data.kokoro.stream, false);
+  assert.equal(data.kokoro.returnDownloadLink, true);
+  assert.equal(data.kokoro.langCode, 'a');
+  assert.equal(data.kokoro.volumeMultiplier, 1.2);
+  assert.equal(data.kokoro.normalizationOptions.normalize, false);
+
+  const update = fixture.calls.find(
+    (call) => call.sql && call.sql.startsWith('UPDATE tts_settings'),
+  );
+  assert.ok(update, 'expected an UPDATE against tts_settings');
+  assert.match(update.sql, /kokoro_response_format = \$\d+/);
+  assert.match(update.sql, /kokoro_normalization_options = \$\d+/);
+  assert.ok(update.values.includes('wav'));
+  assert.ok(update.values.includes('false'));
   await app.close();
 });
 

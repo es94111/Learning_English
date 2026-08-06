@@ -272,6 +272,17 @@ test('Kokoro provider posts to the OpenAI-compatible speech endpoint with voice 
     response_format: 'mp3',
     speed: 1.3,
     stream: true,
+    return_download_link: false,
+    volume_multiplier: 1,
+    normalization_options: {
+      normalize: true,
+      unit_normalization: false,
+      url_normalization: true,
+      email_normalization: true,
+      optional_pluralization_normalization: true,
+      phone_normalization: true,
+      replace_remaining_symbols: true,
+    },
   });
   assert.equal(result.contentType, 'audio/mpeg');
   assert.equal(result.extension, 'mp3');
@@ -308,6 +319,70 @@ test('Kokoro provider falls back to configured voice/speed and only sends an aut
     response_format: 'mp3',
     speed: 0.9,
     stream: true,
+    return_download_link: false,
+    volume_multiplier: 1,
+    normalization_options: {
+      normalize: true,
+      unit_normalization: false,
+      url_normalization: true,
+      email_normalization: true,
+      optional_pluralization_normalization: true,
+      phone_normalization: true,
+      replace_remaining_symbols: true,
+    },
+  });
+});
+
+test('Kokoro provider forwards Web/API language, delivery, volume, and normalization options', async () => {
+  let captured;
+  const provider = new KokoroTtsProvider(
+    {
+      baseUrl: 'http://localhost:8880/v1',
+      model: 'kokoro',
+      voice: 'af_bella',
+      responseFormat: 'mp3',
+      downloadFormat: 'wav',
+      speed: 1,
+      stream: false,
+      returnDownloadLink: true,
+      langCode: 'a',
+      volumeMultiplier: 1.25,
+      normalizationOptions: {
+        normalize: false,
+        unitNormalization: true,
+      },
+    },
+    async (url, options) => {
+      captured = { url, options };
+      return new Response(Buffer.from([4, 5, 6]), {
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg' },
+      });
+    },
+  );
+
+  await provider.synthesize({ text: 'sustain' });
+
+  assert.deepEqual(JSON.parse(captured.options.body), {
+    model: 'kokoro',
+    voice: 'af_bella',
+    input: 'sustain',
+    response_format: 'mp3',
+    download_format: 'wav',
+    speed: 1,
+    stream: false,
+    return_download_link: true,
+    lang_code: 'a',
+    volume_multiplier: 1.25,
+    normalization_options: {
+      normalize: false,
+      unit_normalization: true,
+      url_normalization: true,
+      email_normalization: true,
+      optional_pluralization_normalization: true,
+      phone_normalization: true,
+      replace_remaining_symbols: true,
+    },
   });
 });
 

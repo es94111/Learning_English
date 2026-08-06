@@ -104,3 +104,49 @@ test('an explicit voice override in the request applies to both the cache slot a
   assert.equal(insertedValues()[5], 'af_sky');
   assert.equal(provider.calls[0].voice, 'af_sky');
 });
+
+test('synthesize forwards Kokoro generation options and isolates their cache key', async () => {
+  const { pool, storage, insertedValues } = fixtures();
+  const provider = new SpyProvider('kokoro');
+  const config = {
+    tts: {
+      defaultVoice: 'marin',
+      kokoro: {
+        model: 'kokoro',
+        voice: 'af_bella',
+        responseFormat: 'mp3',
+        speed: 1,
+        stream: false,
+        returnDownloadLink: true,
+        downloadFormat: 'wav',
+        langCode: 'a',
+        volumeMultiplier: 1.2,
+        normalizationOptions: { normalize: false },
+      },
+    },
+  };
+  const service = new AudioService({ config, pool, storage, provider });
+
+  await service.synthesize({ text: 'sustain' });
+
+  const expectedKey = createAudioCacheKey({
+    text: 'sustain',
+    provider: 'kokoro',
+    model: 'kokoro',
+    voice: 'marin',
+    providerVoice: 'af_bella',
+    instructions: '',
+    format: 'mp3',
+    speed: 1,
+    stream: false,
+    langCode: 'a',
+    volumeMultiplier: 1.2,
+    normalizationOptions: { normalize: false },
+  });
+  assert.equal(insertedValues()[0], expectedKey.id);
+  assert.equal(provider.calls[0].kokoroOptions.stream, false);
+  assert.equal(provider.calls[0].kokoroOptions.downloadFormat, 'wav');
+  assert.equal(provider.calls[0].kokoroOptions.langCode, 'a');
+  assert.equal(provider.calls[0].kokoroOptions.volumeMultiplier, 1.2);
+  assert.equal(provider.calls[0].kokoroOptions.normalizationOptions.normalize, false);
+});
