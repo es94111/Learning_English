@@ -491,14 +491,17 @@ class _QuestionBody extends StatelessWidget {
                   onChanged: controller.updateAnswer,
                   onWordTap: onWordInfo,
                 ),
-                ExerciseType.spelling => _TextExercise(
-                  prompt: '${item.partOfSpeech}  ${item.translation}',
-                  secondary: item.definitionEn,
-                  hint: '拼出英文答案',
+                ExerciseType.spelling => _SpellingExercise(
+                  item: item,
+                  example: example,
+                  wordSpeed: settings.playbackSpeed,
+                  exampleSpeed: settings.examplePlaybackSpeed,
                   controller: textController,
                   focusNode: focusNode,
                   enabled: canEdit,
                   onChanged: controller.updateAnswer,
+                  onSpeak: onSpeak,
+                  onWordInfo: onWordInfo,
                 ),
                 ExerciseType.ordering => _OrderingExercise(
                   state: state,
@@ -615,12 +618,10 @@ class _TextExercise extends StatelessWidget {
     required this.focusNode,
     required this.enabled,
     required this.onChanged,
-    this.secondary,
     this.onWordTap,
   });
 
   final String prompt;
-  final String? secondary;
   final String hint;
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -647,10 +648,6 @@ class _TextExercise extends StatelessWidget {
                 style: promptStyle,
                 onWordTap: onWordTap!,
               ),
-        if (secondary != null) ...[
-          const SizedBox(height: 8),
-          Text(secondary!, style: Theme.of(context).textTheme.bodyMedium),
-        ],
         const SizedBox(height: 20),
         TextField(
           controller: controller,
@@ -668,6 +665,128 @@ class _TextExercise extends StatelessWidget {
             suffixIcon: enabled
                 ? const Icon(Icons.edit_rounded, size: 19)
                 : null,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SpellingExercise extends StatelessWidget {
+  const _SpellingExercise({
+    required this.item,
+    required this.example,
+    required this.wordSpeed,
+    required this.exampleSpeed,
+    required this.controller,
+    required this.focusNode,
+    required this.enabled,
+    required this.onChanged,
+    required this.onSpeak,
+    required this.onWordInfo,
+  });
+
+  final LearningItem item;
+  final ExampleSentence example;
+  final double wordSpeed;
+  final double exampleSpeed;
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+  final Future<void> Function(String, double) onSpeak;
+  final Future<void> Function(String word) onWordInfo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // 單字中文 + TTS 播放按鈕
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                item.translation,
+                style: const TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 22,
+                  height: 1.4,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.2,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            IconButton.filled(
+              tooltip: '播放單字發音',
+              onPressed: () => onSpeak(item.term, wordSpeed),
+              icon: const Icon(Icons.volume_up_rounded),
+            ),
+          ],
+        ),
+        // 單字詞性
+        if (item.partOfSpeech.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            item.partOfSpeech,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              color: AppTheme.blue,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+        const Divider(height: 28),
+        // 中文例句
+        Text(
+          example.translation,
+          style: const TextStyle(
+            color: AppTheme.ink,
+            fontSize: 18,
+            height: 1.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        // 英文例句（測驗單字留空格）
+        Row(
+          children: [
+            IconButton.filledTonal(
+              tooltip: '播放例句',
+              onPressed: () => onSpeak(example.text, exampleSpeed),
+              icon: const Icon(Icons.volume_up_rounded, size: 20),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: TappableSentenceText(
+                text: example.blanked,
+                style: const TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 20,
+                  height: 1.5,
+                  fontWeight: FontWeight.w700,
+                ),
+                onWordTap: onWordInfo,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        TextField(
+          controller: controller,
+          focusNode: focusNode,
+          enabled: enabled,
+          autocorrect: false,
+          enableSuggestions: false,
+          textCapitalization: TextCapitalization.none,
+          keyboardType: TextInputType.visiblePassword,
+          onChanged: onChanged,
+          onSubmitted: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+          decoration: InputDecoration(
+            labelText: '拼出英文答案',
+            prefixIcon: const Icon(Icons.keyboard_rounded),
+            suffixIcon: enabled ? const Icon(Icons.edit_rounded, size: 19) : null,
           ),
         ),
       ],
