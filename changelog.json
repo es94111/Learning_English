@@ -1,6 +1,18 @@
 {
-  "currentVersion": "0.39.0",
+  "currentVersion": "0.39.1",
   "releases": [
+    {
+      "version": "0.39.1",
+      "date": "2026-08-06",
+      "title": "修正語音音量設定未填時可能被誤設為靜音",
+      "type": "fixed",
+      "changes": [
+        {
+          "tag": "fixed",
+          "text": "修正管理後台的語音音量倍率欄位留空或清除時，系統誤將音量設為靜音而非套用預設值的問題。"
+        }
+      ]
+    },
     {
       "version": "0.39.0",
       "date": "2026-08-05",
