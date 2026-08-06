@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.40.0...learning-english-v0.41.0) (2026-08-06)
+
+
+### Features
+
+* Kokoro 語音管理後台新增單字/例句各自語速倍率設定並更新版號至 0.41.0 ([#136](https://github.com/es94111/Learning_English/issues/136)) ([ca41538](https://github.com/es94111/Learning_English/commit/ca415381c75d03f36707fcabe33b9d9371a5fc4f))
+
 ## [0.40.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.39.1...learning-english-v0.40.0) (2026-08-06)
 
 
