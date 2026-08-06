@@ -1,4 +1,9 @@
 import { createTtsProvider } from './tts-provider.js';
+import {
+  normalizeKokoroFormat,
+  normalizeKokoroOptions,
+  normalizeKokoroNormalizationOptions,
+} from './kokoro-options.js';
 
 export const TTS_PROVIDERS = [
   'openai',
@@ -39,6 +44,14 @@ const PROVIDER_FIELDS = {
     apiKey: 'kokoro_api_key',
     model: 'kokoro_model',
     voice: 'kokoro_voice',
+    responseFormat: 'kokoro_response_format',
+    downloadFormat: 'kokoro_download_format',
+    speed: 'kokoro_speed',
+    stream: 'kokoro_stream',
+    returnDownloadLink: 'kokoro_return_download_link',
+    langCode: 'kokoro_lang_code',
+    volumeMultiplier: 'kokoro_volume_multiplier',
+    normalizationOptions: 'kokoro_normalization_options',
   },
   google: {
     apiKey: 'google_api_key',
@@ -60,7 +73,36 @@ const FIELD_LIMITS = {
   model: MAX_MODEL_LENGTH,
   voice: MAX_VOICE_LENGTH,
   baseUrl: MAX_BASE_URL_LENGTH,
+  responseFormat: 16,
+  downloadFormat: 16,
+  langCode: 32,
+  normalizationOptions: 2048,
 };
+
+const KOKORO_BOOLEAN_FIELDS = new Set(['stream', 'returnDownloadLink']);
+const KOKORO_NUMBER_FIELDS = new Set(['speed', 'volumeMultiplier']);
+
+function dbNumber(dbValue, fallback) {
+  const value = pick(dbValue);
+  if (value == null) return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function dbBoolean(dbValue, fallback) {
+  const value = pick(dbValue);
+  if (value == null) return fallback;
+  if (['true', '1', 'yes', 'on'].includes(value.toLowerCase())) return true;
+  if (['false', '0', 'no', 'off'].includes(value.toLowerCase())) return false;
+  return fallback;
+}
+
+function dbNormalizationOptions(dbValue, fallback) {
+  const value = pick(dbValue);
+  return value == null
+    ? normalizeKokoroNormalizationOptions(fallback)
+    : normalizeKokoroNormalizationOptions(value, fallback);
+}
 
 // DB 值有填（非空白）就回傳 trim 後的值，否則 null。
 function pick(dbValue) {
@@ -89,6 +131,7 @@ export function parseApiKeys(raw) {
 // AudioService 用的完整 tts 設定物件。DB 有值的欄位優先；DB 留空一律沿用
 // 環境變數，因此管理員在網頁清除某欄位後，行為等同「改回環境變數」。
 export function buildEffectiveTts(envTts, row) {
+  const envKokoro = normalizeKokoroOptions(envTts.kokoro);
   const dbProvider = pick(row?.provider);
   const provider =
     dbProvider && TTS_PROVIDERS.includes(dbProvider) ? dbProvider : envTts.provider;
@@ -129,9 +172,32 @@ export function buildEffectiveTts(envTts, row) {
       apiKey: pick(row?.kokoro_api_key) ?? envTts.kokoro.apiKey,
       model: pick(row?.kokoro_model) ?? envTts.kokoro.model,
       voice: pick(row?.kokoro_voice) ?? envTts.kokoro.voice,
-      responseFormat: envTts.kokoro.responseFormat,
-      speed: envTts.kokoro.speed,
-      proxyUrl: envTts.kokoro.proxyUrl,
+      responseFormat: normalizeKokoroFormat(
+        pick(row?.kokoro_response_format) ?? envKokoro.responseFormat,
+        'mp3',
+        { label: 'Kokoro responseFormat' },
+      ),
+      downloadFormat: normalizeKokoroFormat(
+        pick(row?.kokoro_download_format) ?? envKokoro.downloadFormat,
+        '',
+        { allowEmpty: true, label: 'Kokoro downloadFormat' },
+      ),
+      speed: dbNumber(row?.kokoro_speed, envTts.kokoro.speed ?? 1),
+      stream: dbBoolean(row?.kokoro_stream, envKokoro.stream),
+      returnDownloadLink: dbBoolean(
+        row?.kokoro_return_download_link,
+        envKokoro.returnDownloadLink,
+      ),
+      langCode: pick(row?.kokoro_lang_code) ?? envKokoro.langCode,
+      volumeMultiplier: dbNumber(
+        row?.kokoro_volume_multiplier,
+        envKokoro.volumeMultiplier,
+      ),
+      normalizationOptions: dbNormalizationOptions(
+        row?.kokoro_normalization_options,
+        envKokoro.normalizationOptions,
+      ),
+      proxyUrl: envTts.kokoro.proxyUrl || '',
     },
     google: {
       apiKey: pick(row?.google_api_key) ?? envTts.google.apiKey,
@@ -163,6 +229,9 @@ export async function getTtsSettingsRow(pool) {
             openai_compat_model, openai_compat_voice,
             elevenlabs_api_key, elevenlabs_api_keys, elevenlabs_model, elevenlabs_voice,
             kokoro_base_url, kokoro_api_key, kokoro_model, kokoro_voice,
+            kokoro_response_format, kokoro_download_format, kokoro_speed,
+            kokoro_stream, kokoro_return_download_link, kokoro_lang_code,
+            kokoro_volume_multiplier, kokoro_normalization_options,
             google_api_key, google_model, google_voice, google_language_code,
             gemini_api_key, gemini_model, gemini_voice,
             updated_at
@@ -216,6 +285,22 @@ export function publicTtsSettings(envTts, row) {
       modelInDb: Boolean(pick(row?.kokoro_model)),
       voice: effective.kokoro.voice,
       voiceInDb: Boolean(pick(row?.kokoro_voice)),
+      responseFormat: effective.kokoro.responseFormat,
+      responseFormatInDb: Boolean(pick(row?.kokoro_response_format)),
+      downloadFormat: effective.kokoro.downloadFormat,
+      downloadFormatInDb: Boolean(pick(row?.kokoro_download_format)),
+      speed: effective.kokoro.speed,
+      speedInDb: Boolean(pick(row?.kokoro_speed)),
+      stream: effective.kokoro.stream,
+      streamInDb: Boolean(pick(row?.kokoro_stream)),
+      returnDownloadLink: effective.kokoro.returnDownloadLink,
+      returnDownloadLinkInDb: Boolean(pick(row?.kokoro_return_download_link)),
+      langCode: effective.kokoro.langCode,
+      langCodeInDb: Boolean(pick(row?.kokoro_lang_code)),
+      volumeMultiplier: effective.kokoro.volumeMultiplier,
+      volumeMultiplierInDb: Boolean(pick(row?.kokoro_volume_multiplier)),
+      normalizationOptions: effective.kokoro.normalizationOptions,
+      normalizationOptionsInDb: Boolean(pick(row?.kokoro_normalization_options)),
     },
     google: {
       apiKeyStored: Boolean(pick(row?.google_api_key)),
@@ -238,6 +323,57 @@ export function publicTtsSettings(envTts, row) {
   };
 }
 
+function normalizeTtsUpdateField(providerName, field, raw) {
+  if (providerName !== 'kokoro') {
+    if (typeof raw !== 'string') {
+      throw new Error(`${providerName}.${field} 必須是字串`);
+    }
+    return raw.trim();
+  }
+
+  if (field === 'normalizationOptions') {
+    if (raw === '' || raw == null) return '';
+    const normalized = normalizeKokoroNormalizationOptions(raw);
+    return JSON.stringify(normalized);
+  }
+  if (KOKORO_BOOLEAN_FIELDS.has(field)) {
+    if (raw === '') return '';
+    if (typeof raw !== 'boolean' && typeof raw !== 'string') {
+      throw new Error(`${providerName}.${field} 必須是布林值`);
+    }
+    const normalized = String(raw).trim().toLowerCase();
+    if (!['true', 'false', '1', '0', 'yes', 'no', 'on', 'off'].includes(normalized)) {
+      throw new Error(`${providerName}.${field} 必須是布林值`);
+    }
+    return ['true', '1', 'yes', 'on'].includes(normalized) ? 'true' : 'false';
+  }
+  if (KOKORO_NUMBER_FIELDS.has(field)) {
+    if (raw === '') return '';
+    const value = Number(raw);
+    if (!Number.isFinite(value)) {
+      throw new Error(`${providerName}.${field} 必須是數字`);
+    }
+    if (field === 'speed' && (value < 0.25 || value > 4)) {
+      throw new Error(`${providerName}.speed 必須介於 0.25 到 4`);
+    }
+    if (field === 'volumeMultiplier' && (value < 0 || value > 10)) {
+      throw new Error(`${providerName}.volumeMultiplier 必須介於 0 到 10`);
+    }
+    return String(value);
+  }
+  if (typeof raw !== 'string') {
+    throw new Error(`${providerName}.${field} 必須是字串`);
+  }
+  const value = raw.trim();
+  if (field === 'responseFormat' || field === 'downloadFormat') {
+    return normalizeKokoroFormat(value, '', {
+      allowEmpty: true,
+      label: `${providerName}.${field}`,
+    });
+  }
+  return value;
+}
+
 // 驗證 PATCH body，回傳 { provider, columns, values } 供組 UPDATE 語句。
 // 未提供的欄位 = 不變更；空字串 = 清除 DB 值（回退環境變數）。
 export function validateTtsSettingsUpdate(body) {
@@ -255,12 +391,9 @@ export function validateTtsSettingsUpdate(body) {
     for (const [field, column] of Object.entries(mapping)) {
       const raw = section[field];
       if (raw === undefined) continue;
-      if (typeof raw !== 'string') {
-        throw new Error(`${providerName}.${field} 必須是字串`);
-      }
-      const value = raw.trim();
+      const value = normalizeTtsUpdateField(providerName, field, raw);
       const limit = FIELD_LIMITS[field];
-      if (value.length > limit) {
+      if (limit != null && value.length > limit) {
         throw new Error(`${providerName}.${field} 不能超過 ${limit} 個字元`);
       }
       if (field === 'baseUrl' && value && !/^https?:\/\//i.test(value)) {
@@ -309,3 +442,7 @@ export class TtsManager {
     return publicTtsSettings(this.envTts, await getTtsSettingsRow(this.pool));
   }
 }
+
+
+
+

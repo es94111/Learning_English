@@ -36,3 +36,4 @@ android/app/tmp.b64
 
 # Local-only backup copy, never tracked
 _corrupted_backup/
+*.mp3

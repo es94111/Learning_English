@@ -1,3 +1,8 @@
+import {
+  normalizeKokoroFormat,
+  normalizeKokoroNormalizationOptions,
+} from './kokoro-options.js';
+
 function booleanValue(value, fallback = false) {
   if (value == null || value === '') return fallback;
   return ['1', 'true', 'yes', 'on'].includes(value.toLowerCase());
@@ -178,8 +183,24 @@ export function loadConfig(env = process.env) {
         apiKey: env.KOKORO_API_KEY || '',
         model: env.KOKORO_MODEL || 'kokoro',
         voice: env.KOKORO_VOICE || '',
-        responseFormat: env.KOKORO_RESPONSE_FORMAT || 'mp3',
+        responseFormat: normalizeKokoroFormat(env.KOKORO_RESPONSE_FORMAT, 'mp3', {
+          label: 'KOKORO_RESPONSE_FORMAT',
+        }),
+        downloadFormat: normalizeKokoroFormat(env.KOKORO_DOWNLOAD_FORMAT, '', {
+          allowEmpty: true,
+          label: 'KOKORO_DOWNLOAD_FORMAT',
+        }),
         speed: floatValue(env.KOKORO_SPEED, 1, { min: 0.25, max: 4 }),
+        stream: booleanValue(env.KOKORO_STREAM, true),
+        returnDownloadLink: booleanValue(env.KOKORO_RETURN_DOWNLOAD_LINK),
+        langCode: (env.KOKORO_LANG_CODE || '').trim(),
+        volumeMultiplier: floatValue(env.KOKORO_VOLUME_MULTIPLIER, 1, {
+          min: 0,
+          max: 10,
+        }),
+        normalizationOptions: normalizeKokoroNormalizationOptions(
+          env.KOKORO_NORMALIZATION_OPTIONS,
+        ),
         // 選填。KOKORO_BASE_URL 若指向只能透過私有網路(例如 Tailscale)才連得到
         // 的主機，設定這個 SOCKS5/HTTP proxy 位址(例如
         // http://tailscale.zeabur.internal:1055)讓合成請求改走該 proxy。

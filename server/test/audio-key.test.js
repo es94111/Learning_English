@@ -80,3 +80,37 @@ test('changes cache identity when provider voice changes behind a stable lookup 
   assert.notEqual(bella.id, heart.id);
   assert.equal(bella.textHash, heart.textHash);
 });
+
+test('changes cache identity for Kokoro generation options that affect audio', () => {
+  const shared = {
+    text: 'A useful sentence.',
+    provider: 'kokoro',
+    model: 'kokoro',
+    voice: 'af_bella',
+    instructions: '',
+    stream: true,
+    langCode: '',
+    volumeMultiplier: 1,
+    normalizationOptions: {
+      normalize: true,
+      unitNormalization: false,
+      urlNormalization: true,
+      emailNormalization: true,
+      optionalPluralizationNormalization: true,
+      phoneNormalization: true,
+      replaceRemainingSymbols: true,
+    },
+  };
+  const normal = createAudioCacheKey(shared);
+  const nonStreaming = createAudioCacheKey({ ...shared, stream: false });
+  const british = createAudioCacheKey({ ...shared, langCode: 'b' });
+  const louder = createAudioCacheKey({ ...shared, volumeMultiplier: 1.2 });
+  const unnormalized = createAudioCacheKey({
+    ...shared,
+    normalizationOptions: { ...shared.normalizationOptions, normalize: false },
+  });
+  assert.notEqual(normal.id, nonStreaming.id);
+  assert.notEqual(normal.id, british.id);
+  assert.notEqual(normal.id, louder.id);
+  assert.notEqual(normal.id, unnormalized.id);
+});
