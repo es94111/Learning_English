@@ -188,6 +188,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
                   _ExampleBlock(
                     example: item.examples[i],
                     onSpeak: _speak,
+                    defaultSpeed: appState.settings.examplePlaybackSpeed,
                     onWordInfo: _showWordInfo,
                     onAskAi: aiReady
                         ? () => _openAiAssistant(item.examples[i])
@@ -362,12 +363,14 @@ class _ExampleBlock extends StatelessWidget {
   const _ExampleBlock({
     required this.example,
     required this.onSpeak,
+    required this.defaultSpeed,
     required this.onWordInfo,
     this.onAskAi,
   });
 
   final ExampleSentence example;
   final Future<void> Function(String text, {double? speed}) onSpeak;
+  final double defaultSpeed;
   final Future<void> Function(String word) onWordInfo;
   final VoidCallback? onAskAi;
 
@@ -393,7 +396,7 @@ class _ExampleBlock extends StatelessWidget {
           spacing: 8,
           children: [
             OutlinedButton.icon(
-              onPressed: () => onSpeak(example.text),
+              onPressed: () => onSpeak(example.text, speed: defaultSpeed),
               icon: const Icon(Icons.volume_up_rounded),
               label: const Text('播放'),
             ),

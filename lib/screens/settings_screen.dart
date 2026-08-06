@@ -301,7 +301,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        '預設播放速度',
+                        '單字播放速度',
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 12),
@@ -316,6 +316,35 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             ? null
                             : (value) => controller.updateSettings(
                                 settings.copyWith(playbackSpeed: value.first),
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '例句播放速度',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 12),
+                      SegmentedButton<double>(
+                        segments: const [
+                          ButtonSegment(value: 0.75, label: Text('慢速')),
+                          ButtonSegment(value: 1.0, label: Text('正常')),
+                          ButtonSegment(value: 1.2, label: Text('實際')),
+                        ],
+                        selected: {settings.examplePlaybackSpeed},
+                        onSelectionChanged: _busy
+                            ? null
+                            : (value) => controller.updateSettings(
+                                settings.copyWith(
+                                  examplePlaybackSpeed: value.first,
+                                ),
                               ),
                       ),
                     ],

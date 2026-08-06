@@ -310,6 +310,7 @@ class AppSettings {
     this.listeningSessionSize = 20,
     this.newWordsPerSession = 4,
     this.playbackSpeed = 1.0,
+    this.examplePlaybackSpeed = 1.0,
     this.autoPlay = false,
     this.ttsSource = TtsSource.cloud,
     this.hintsEnabled = true,
@@ -327,6 +328,7 @@ class AppSettings {
   final int listeningSessionSize;
   final int newWordsPerSession;
   final double playbackSpeed;
+  final double examplePlaybackSpeed;
   final bool autoPlay;
   final TtsSource ttsSource;
   final bool hintsEnabled;
@@ -358,6 +360,7 @@ class AppSettings {
     int? listeningSessionSize,
     int? newWordsPerSession,
     double? playbackSpeed,
+    double? examplePlaybackSpeed,
     bool? autoPlay,
     TtsSource? ttsSource,
     bool? hintsEnabled,
@@ -374,6 +377,7 @@ class AppSettings {
     listeningSessionSize: listeningSessionSize ?? this.listeningSessionSize,
     newWordsPerSession: newWordsPerSession ?? this.newWordsPerSession,
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
+    examplePlaybackSpeed: examplePlaybackSpeed ?? this.examplePlaybackSpeed,
     autoPlay: autoPlay ?? this.autoPlay,
     ttsSource: ttsSource ?? this.ttsSource,
     hintsEnabled: hintsEnabled ?? this.hintsEnabled,
@@ -392,6 +396,7 @@ class AppSettings {
     'listeningSessionSize': listeningSessionSize,
     'newWordsPerSession': newWordsPerSession,
     'playbackSpeed': playbackSpeed,
+    'examplePlaybackSpeed': examplePlaybackSpeed,
     'autoPlay': autoPlay,
     'ttsSource': ttsSource.value,
     'hintsEnabled': hintsEnabled,
@@ -417,6 +422,11 @@ class AppSettings {
           json['listeningSessionSize'] as int? ?? legacySessionSize,
       newWordsPerSession: json['newWordsPerSession'] as int? ?? 4,
       playbackSpeed: (json['playbackSpeed'] as num?)?.toDouble() ?? 1.0,
+      // 舊版沒有例句專屬速度時，沿用單字速度，避免既有使用者設定被重設。
+      examplePlaybackSpeed:
+          (json['examplePlaybackSpeed'] as num?)?.toDouble() ??
+          (json['playbackSpeed'] as num?)?.toDouble() ??
+          1.0,
       autoPlay: json['autoPlay'] as bool? ?? false,
       ttsSource: TtsSourceX.fromValue(json['ttsSource'] as String?),
       hintsEnabled: json['hintsEnabled'] as bool? ?? true,
