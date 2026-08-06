@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.42.0...learning-english-v0.43.0) (2026-08-06)
+
+
+### Features
+
+* 單字拼寫錯誤提示改為逐字母標註（錯字紅字、漏字紅底線）並更新版號至 0.43.0 ([#140](https://github.com/es94111/Learning_English/issues/140)) ([efc5fde](https://github.com/es94111/Learning_English/commit/efc5fdeb786963bbff5b4241ea45c02f439aab5c))
+
 ## [0.42.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.41.0...learning-english-v0.42.0) (2026-08-06)
 
 
