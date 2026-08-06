@@ -113,7 +113,11 @@ export function kokoroNormalizationOptionsToApi(value) {
 
 export function normalizeKokoroOptions(value = {}) {
   const source = isPlainObject(value) ? value : {};
-  const volumeMultiplier = Number(source.volumeMultiplier);
+  const rawVolumeMultiplier = source.volumeMultiplier;
+  const volumeMultiplier =
+    rawVolumeMultiplier == null || rawVolumeMultiplier === ''
+      ? NaN
+      : Number(rawVolumeMultiplier);
   return {
     responseFormat: normalizeKokoroFormat(
       source.responseFormat,
