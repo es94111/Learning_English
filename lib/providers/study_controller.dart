@@ -26,6 +26,7 @@ class StudyState {
     this.hintCount = 0,
     this.hintText,
     this.feedbackText,
+    this.spellDiff,
     this.finalCorrect = false,
     this.revealedAnswer = false,
     this.nextDue,
@@ -50,6 +51,7 @@ class StudyState {
   final int hintCount;
   final String? hintText;
   final String? feedbackText;
+  final List<SpellDiff>? spellDiff;
   final bool finalCorrect;
   final bool revealedAnswer;
   final DateTime? nextDue;
@@ -80,6 +82,7 @@ class StudyState {
     int? hintCount,
     String? hintText,
     String? feedbackText,
+    List<SpellDiff>? spellDiff,
     bool? finalCorrect,
     bool? revealedAnswer,
     DateTime? nextDue,
@@ -106,6 +109,7 @@ class StudyState {
     hintCount: hintCount ?? this.hintCount,
     hintText: clearHint ? null : hintText ?? this.hintText,
     feedbackText: clearFeedback ? null : feedbackText ?? this.feedbackText,
+    spellDiff: clearHint ? null : spellDiff ?? this.spellDiff,
     finalCorrect: finalCorrect ?? this.finalCorrect,
     revealedAnswer: revealedAnswer ?? this.revealedAnswer,
     nextDue: nextDue ?? this.nextDue,
@@ -329,6 +333,12 @@ class StudyController extends StateNotifier<StudyState> {
         phase: StudyPhase.retry,
         firstAnswer: answer,
         hintText: hint,
+        spellDiff: state.exerciseType == ExerciseType.spelling
+            ? AnswerUtils.diffSpelling(
+                answer,
+                AnswerUtils.closestMatch(answer, item.acceptableAnswers),
+              )
+            : null,
         feedbackText: '第一次答案已保留，修正後再確認一次。',
       );
       await _persistDraft();
@@ -419,7 +429,11 @@ class StudyController extends StateNotifier<StudyState> {
       ExerciseType.listening =>
         '提示：句子共 ${state.activeExample!.chunks.length} 個字，以「${state.activeExample!.chunks.first}」開頭。',
     };
-    state = state.copyWith(hintCount: state.hintCount + 1, hintText: hint);
+    state = state.copyWith(
+      hintCount: state.hintCount + 1,
+      hintText: hint,
+      spellDiff: null,
+    );
     await _persistDraft();
   }
 

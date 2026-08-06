@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../core/app_theme.dart';
+import '../core/answer_utils.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
 import '../providers/study_controller.dart';
@@ -534,6 +535,14 @@ class _QuestionBody extends StatelessWidget {
               color: AppTheme.gold,
             ),
           ],
+          if (state.spellDiff != null &&
+              state.spellDiff!.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _SpellDiffNotice(
+              diffs: state.spellDiff!,
+              answer: state.firstAnswer,
+            ),
+          ],
           if (state.phase == StudyPhase.retry &&
               state.feedbackText != null) ...[
             const SizedBox(height: 10),
@@ -905,6 +914,86 @@ class _ListeningExercise extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SpellDiffNotice extends StatelessWidget {
+  const _SpellDiffNotice({required this.diffs, required this.answer});
+
+  final List<SpellDiff> diffs;
+  final String answer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.coral.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppTheme.coral.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.priority_high_rounded, color: AppTheme.coral, size: 21),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '你輸入：$answer',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.muted,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      for (final diff in diffs)
+                        TextSpan(
+                          text: diff.char,
+                          style: _styleFor(diff.type),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  '紅字＝拼錯的字母；紅字底線＝漏寫的字母。',
+                  style: TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  TextStyle _styleFor(SpellDiffType type) => switch (type) {
+    SpellDiffType.correct => const TextStyle(
+      color: AppTheme.ink,
+      fontWeight: FontWeight.w700,
+      fontSize: 18,
+    ),
+    SpellDiffType.wrong => const TextStyle(
+      color: AppTheme.coral,
+      fontWeight: FontWeight.w800,
+      fontSize: 18,
+    ),
+    SpellDiffType.missing => const TextStyle(
+      color: AppTheme.coral,
+      fontWeight: FontWeight.w800,
+      fontSize: 18,
+      decoration: TextDecoration.underline,
+      decorationColor: AppTheme.coral,
+    ),
+  };
 }
 
 class _Notice extends StatelessWidget {

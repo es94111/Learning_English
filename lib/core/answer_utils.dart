@@ -88,4 +88,74 @@ class AnswerUtils {
         : '第 ${firstDifference + 1} 個字母附近';
     return '相差 $distance 個編輯步驟，請檢查$location。';
   }
+
+  /// 比對輸入與答案，回傳答案逐字元的標註序列，供拼字提示用：
+  /// - [SpellDiffType.correct]：正確的字母
+  /// - [SpellDiffType.wrong]：拼錯的字母（顯示為紅色）
+  /// - [SpellDiffType.missing]：漏寫的字母（顯示為紅色底線）
+  static List<SpellDiff> diffSpelling(String input, String answer) {
+    final a = normalize(input, ignoreEndPunctuation: false);
+    final b = normalize(answer, ignoreEndPunctuation: false);
+    final n = a.length;
+    final m = b.length;
+
+    // dp[i][j] = 把 a[0..i) 轉成 b[0..j) 的最小編輯數
+    final dp = List.generate(
+      n + 1,
+      (_) => List<int>.filled(m + 1, 0),
+    );
+    for (var i = 0; i <= n; i++) {
+      dp[i][0] = i;
+    }
+    for (var j = 0; j <= m; j++) {
+      dp[0][j] = j;
+    }
+    for (var i = 1; i <= n; i++) {
+      for (var j = 1; j <= m; j++) {
+        final cost = a[i - 1] == b[j - 1] ? 0 : 1;
+        dp[i][j] = [
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + cost,
+        ].reduce((left, right) => left < right ? left : right);
+      }
+    }
+
+    // 由右下角回溯對齊。優先取「替換」而非「插入＋刪除」，讓拼錯的字母
+    // 直接標成紅色，漏寫的字母標成紅色底線，避免把一個錯誤拆成兩個。
+    final result = <SpellDiff>[];
+    var i = n;
+    var j = m;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && a[i - 1] == b[j - 1]) {
+        result.add(SpellDiff(b[j - 1], SpellDiffType.correct));
+        i--;
+        j--;
+      } else if (i > 0 &&
+          j > 0 &&
+          dp[i - 1][j - 1] <= dp[i - 1][j] &&
+          dp[i - 1][j - 1] <= dp[i][j - 1]) {
+        // 拼錯：以替換處理
+        result.add(SpellDiff(b[j - 1], SpellDiffType.wrong));
+        i--;
+        j--;
+      } else if (j > 0 && (i == 0 || dp[i][j - 1] < dp[i - 1][j])) {
+        // 漏寫：答案有、輸入沒有
+        result.add(SpellDiff(b[j - 1], SpellDiffType.missing));
+        j--;
+      } else {
+        // 輸入多打的字元，答案中無對應，略過
+        i--;
+      }
+    }
+    return result.reversed.toList();
+  }
+}
+
+enum SpellDiffType { correct, wrong, missing }
+
+class SpellDiff {
+  final String char;
+  final SpellDiffType type;
+  const SpellDiff(this.char, this.type);
 }
