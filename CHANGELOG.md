@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.41.0...learning-english-v0.42.0) (2026-08-06)
+
+
+### Features
+
+* 單字測驗畫面重新排版（中文、發音按鈕、詞性、中文/英文例句並讓測驗單字留空）並更新版號至 0.42.0 ([#138](https://github.com/es94111/Learning_English/issues/138)) ([ed902a4](https://github.com/es94111/Learning_English/commit/ed902a4ba2129aa50ac1e5253084e7e585f628fd))
+
 ## [0.41.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.40.0...learning-english-v0.41.0) (2026-08-06)
 
 
