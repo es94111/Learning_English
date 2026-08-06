@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.38.1...learning-english-v0.39.0) (2026-08-06)
+
+
+### Features
+
+* Kokoro 語音新增完整生成參數設定並修正設定更新覆蓋問題，更新版號至 0.39.0 ([#130](https://github.com/es94111/Learning_English/issues/130)) ([0879510](https://github.com/es94111/Learning_English/commit/08795107fdaf06e5dc3cd1235c18def8589e2907))
+
 ## [0.38.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.38.0...learning-english-v0.38.1) (2026-08-05)
 
 
