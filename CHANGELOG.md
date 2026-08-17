@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.43.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.43.1...learning-english-v0.43.2) (2026-08-17)
+
+
+### Bug Fixes
+
+* compile Android app against SDK 37 ([c946ef2](https://github.com/es94111/Learning_English/commit/c946ef223a01ff0c74632f7ea32105914cf0ef1b))
+* update backup import for file_picker 12 ([b06c2e2](https://github.com/es94111/Learning_English/commit/b06c2e23829fc5f28658835e6df96c215ecb5c1b))
+
+## [0.43.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.43.0...learning-english-v0.43.1) (2026-08-17)
+
+
+### Bug Fixes
+
+* 修正拼字提示洩漏答案與重試答錯計分，並更新版號至 0.43.1 ([#142](https://github.com/es94111/Learning_English/issues/142)) ([082dde4](https://github.com/es94111/Learning_English/commit/082dde4fa865cbaf663b48be664f6cb529e7f944))
+
 ## [0.43.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.42.0...learning-english-v0.43.0) (2026-08-06)
 
 

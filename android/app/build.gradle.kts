@@ -19,6 +19,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "one.shao.learning_english"
+    // flutter_secure_storage 11.x requires compiling against Android SDK 37.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -32,7 +33,6 @@ android {
         applicationId = "one.shao.learning_english"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        // flutter_secure_storage 10.x uses Android Keystore APIs from API 23.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
