@@ -96,6 +96,7 @@ class StudyState {
     Object? error,
     bool clearHint = false,
     bool clearFeedback = false,
+    bool clearSpell = false,
     bool clearError = false,
   }) => StudyState(
     isLoading: isLoading ?? this.isLoading,
@@ -112,8 +113,8 @@ class StudyState {
     hintCount: hintCount ?? this.hintCount,
     hintText: clearHint ? null : hintText ?? this.hintText,
     feedbackText: clearFeedback ? null : feedbackText ?? this.feedbackText,
-    spellDiff: clearHint ? null : spellDiff ?? this.spellDiff,
-    spellInput: clearHint ? null : spellInput ?? this.spellInput,
+    spellDiff: clearHint || clearSpell ? null : spellDiff ?? this.spellDiff,
+    spellInput: clearHint || clearSpell ? null : spellInput ?? this.spellInput,
     finalCorrect: finalCorrect ?? this.finalCorrect,
     revealedAnswer: revealedAnswer ?? this.revealedAnswer,
     nextDue: nextDue ?? this.nextDue,
@@ -272,6 +273,7 @@ class StudyController extends StateNotifier<StudyState> {
       state = state.copyWith(
         answer: value,
         clearError: true,
+        clearSpell: correct,
         spellDiff: correct
             ? null
             : AnswerUtils.diffSpelling(
@@ -402,8 +404,8 @@ class StudyController extends StateNotifier<StudyState> {
     final item = state.item!;
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      // 過關＝最終答對（首次答對或重試後答對都算過關）；用過提示、查看答案
-      // 仍算未過關，會排入重練。
+      // 過關＝最終答對且沒有查看答案。提示會影響 independentCorrect，
+      // 但依此 PR 的規則，不阻止使用者修正後過關。
       final passed = finalCorrect && !revealed;
       final outcome = await _repository.recordResult(
         session: session,
@@ -457,8 +459,7 @@ class StudyController extends StateNotifier<StudyState> {
     state = state.copyWith(
       hintCount: state.hintCount + 1,
       hintText: hint,
-      spellDiff: null,
-      spellInput: null,
+      clearSpell: true,
     );
     await _persistDraft();
   }
