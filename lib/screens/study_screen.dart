@@ -540,7 +540,7 @@ class _QuestionBody extends StatelessWidget {
             const SizedBox(height: 12),
             _SpellDiffNotice(
               diffs: state.spellDiff!,
-              answer: state.firstAnswer,
+              input: state.spellInput ?? state.answer,
             ),
           ],
           if (state.phase == StudyPhase.retry &&
@@ -917,10 +917,10 @@ class _ListeningExercise extends StatelessWidget {
 }
 
 class _SpellDiffNotice extends StatelessWidget {
-  const _SpellDiffNotice({required this.diffs, required this.answer});
+  const _SpellDiffNotice({required this.diffs, required this.input});
 
   final List<SpellDiff> diffs;
-  final String answer;
+  final String input;
 
   @override
   Widget build(BuildContext context) {
@@ -941,7 +941,7 @@ class _SpellDiffNotice extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '你輸入：$answer',
+                  '你輸入：$input',
                   style: const TextStyle(
                     fontWeight: FontWeight.w600,
                     color: AppTheme.muted,
@@ -961,7 +961,7 @@ class _SpellDiffNotice extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  '紅字＝拼錯的字母；紅字底線＝漏寫的字母。',
+                  '紅字＝拼錯或多打的字母；紅字底線＿＝漏寫的字母。',
                   style: TextStyle(
                     color: AppTheme.muted,
                     fontSize: 12,

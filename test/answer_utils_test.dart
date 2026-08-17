@@ -42,29 +42,30 @@ void main() {
       final diffs = AnswerUtils.diffSpelling('abble', 'apple');
       final wrong = diffs.where((d) => d.type == SpellDiffType.wrong).toList();
       expect(wrong.length, 2);
-      expect(wrong.map((d) => d.char).join(), 'pp');
+      expect(wrong.map((d) => d.char).join(), 'bb');
     });
 
-    test('marks a missing letter as missing (underlined)', () {
+    test('marks a missing letter as missing (placeholder, not the answer char)', () {
       final diffs = AnswerUtils.diffSpelling('appl', 'apple');
       final missing = diffs.where((d) => d.type == SpellDiffType.missing).toList();
       expect(missing.length, 1);
-      expect(missing.single.char, 'e');
+      expect(missing.single.char, '＿');
       expect(diffs.where((d) => d.type == SpellDiffType.wrong), isEmpty);
     });
 
-    test('skips an inserted extra letter without marking answer letters', () {
+    test('marks an inserted extra letter as wrong instead of skipping it', () {
       final diffs = AnswerUtils.diffSpelling('applee', 'apple');
-      expect(diffs.map((d) => d.char).join(), 'apple');
-      expect(diffs.where((d) => d.type == SpellDiffType.wrong), isEmpty);
+      final wrong = diffs.where((d) => d.type == SpellDiffType.wrong).toList();
+      expect(wrong.length, 1);
+      expect(wrong.single.char, 'e');
       expect(diffs.where((d) => d.type == SpellDiffType.missing), isEmpty);
     });
 
-    test('treats transposition as two wrong letters', () {
+    test('treats transposition as two wrong letters (shows the input letters)', () {
       final diffs = AnswerUtils.diffSpelling('aplpe', 'apple');
       final wrong = diffs.where((d) => d.type == SpellDiffType.wrong).toList();
       expect(wrong.length, 2);
-      expect(wrong.map((d) => d.char).join(), 'pl');
+      expect(wrong.map((d) => d.char).join(), 'lp');
     });
   });
 

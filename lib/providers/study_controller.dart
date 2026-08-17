@@ -27,6 +27,7 @@ class StudyState {
     this.hintText,
     this.feedbackText,
     this.spellDiff,
+    this.spellInput,
     this.finalCorrect = false,
     this.revealedAnswer = false,
     this.nextDue,
@@ -52,6 +53,7 @@ class StudyState {
   final String? hintText;
   final String? feedbackText;
   final List<SpellDiff>? spellDiff;
+  final String? spellInput;
   final bool finalCorrect;
   final bool revealedAnswer;
   final DateTime? nextDue;
@@ -83,6 +85,7 @@ class StudyState {
     String? hintText,
     String? feedbackText,
     List<SpellDiff>? spellDiff,
+    String? spellInput,
     bool? finalCorrect,
     bool? revealedAnswer,
     DateTime? nextDue,
@@ -110,6 +113,7 @@ class StudyState {
     hintText: clearHint ? null : hintText ?? this.hintText,
     feedbackText: clearFeedback ? null : feedbackText ?? this.feedbackText,
     spellDiff: clearHint ? null : spellDiff ?? this.spellDiff,
+    spellInput: clearHint ? null : spellInput ?? this.spellInput,
     finalCorrect: finalCorrect ?? this.finalCorrect,
     revealedAnswer: revealedAnswer ?? this.revealedAnswer,
     nextDue: nextDue ?? this.nextDue,
@@ -259,7 +263,26 @@ class StudyController extends StateNotifier<StudyState> {
     if (state.phase != StudyPhase.asking && state.phase != StudyPhase.retry) {
       return;
     }
-    state = state.copyWith(answer: value, clearError: true);
+    // 重試階段即時重算拼字提示，讓提示永遠對齊「目前輸入」，而不是停留在
+    // 第一次答錯的舊內容；一旦輸入正確就清空提示，避免洩漏答案。
+    if (state.phase == StudyPhase.retry &&
+        state.exerciseType == ExerciseType.spelling) {
+      final item = state.item!;
+      final correct = _isCorrect(value);
+      state = state.copyWith(
+        answer: value,
+        clearError: true,
+        spellDiff: correct
+            ? null
+            : AnswerUtils.diffSpelling(
+                value,
+                AnswerUtils.closestMatch(value, item.acceptableAnswers),
+              ),
+        spellInput: correct ? null : value,
+      );
+    } else {
+      state = state.copyWith(answer: value, clearError: true);
+    }
     await _persistDraft();
   }
 
@@ -339,6 +362,7 @@ class StudyController extends StateNotifier<StudyState> {
                 AnswerUtils.closestMatch(answer, item.acceptableAnswers),
               )
             : null,
+        spellInput: state.exerciseType == ExerciseType.spelling ? answer : null,
         feedbackText: '第一次答案已保留，修正後再確認一次。',
       );
       await _persistDraft();
@@ -378,8 +402,9 @@ class StudyController extends StateNotifier<StudyState> {
     final item = state.item!;
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      // 過關＝首次答對（retry 後才答對、用過提示、查看答案都算未過關）。
-      final passed = independentCorrect;
+      // 過關＝最終答對（首次答對或重試後答對都算過關）；用過提示、查看答案
+      // 仍算未過關，會排入重練。
+      final passed = finalCorrect && !revealed;
       final outcome = await _repository.recordResult(
         session: session,
         item: item,
@@ -395,10 +420,10 @@ class StudyController extends StateNotifier<StudyState> {
       final feedback = independentCorrect
           ? (state.isReview ? '重練過關！這次首次就答對。' : '獨立答對，做得很好。')
           : finalCorrect
-          ? '修正成功，但首次答錯仍會排入重練，直到首次答對才算過關。'
+          ? '修正成功，這題已過關。'
           : revealed
           ? '已顯示答案，這題稍後會再練一次。'
-          : '這題稍後會再練一次，直到首次答對才算過關。';
+          : '這題稍後會再練一次，直到答對才算過關。';
       state = state.copyWith(
         isLoading: false,
         session: outcome.session,
@@ -433,6 +458,7 @@ class StudyController extends StateNotifier<StudyState> {
       hintCount: state.hintCount + 1,
       hintText: hint,
       spellDiff: null,
+      spellInput: null,
     );
     await _persistDraft();
   }

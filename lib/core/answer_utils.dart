@@ -89,10 +89,11 @@ class AnswerUtils {
     return '相差 $distance 個編輯步驟，請檢查$location。';
   }
 
-  /// 比對輸入與答案，回傳答案逐字元的標註序列，供拼字提示用：
-  /// - [SpellDiffType.correct]：正確的字母
-  /// - [SpellDiffType.wrong]：拼錯的字母（顯示為紅色）
-  /// - [SpellDiffType.missing]：漏寫的字母（顯示為紅色底線）
+  /// 比對輸入與答案，回傳「使用者輸入」逐字元的標註序列，供拼字提示用。
+  /// 標註以輸入的字元為主，避免直接洩漏正確答案：
+  /// - [SpellDiffType.correct]：正確的字母（顯示輸入字元）
+  /// - [SpellDiffType.wrong]：拼錯或多打的字母（顯示輸入字元，紅色）
+  /// - [SpellDiffType.missing]：漏寫的字母（顯示佔位符 ＿，紅色底線，不洩漏答案字母）
   static List<SpellDiff> diffSpelling(String input, String answer) {
     final a = normalize(input, ignoreEndPunctuation: false);
     final b = normalize(answer, ignoreEndPunctuation: false);
@@ -128,23 +129,24 @@ class AnswerUtils {
     var j = m;
     while (i > 0 || j > 0) {
       if (i > 0 && j > 0 && a[i - 1] == b[j - 1]) {
-        result.add(SpellDiff(b[j - 1], SpellDiffType.correct));
+        result.add(SpellDiff(a[i - 1], SpellDiffType.correct));
         i--;
         j--;
       } else if (i > 0 &&
           j > 0 &&
           dp[i - 1][j - 1] <= dp[i - 1][j] &&
           dp[i - 1][j - 1] <= dp[i][j - 1]) {
-        // 拼錯：以替換處理
-        result.add(SpellDiff(b[j - 1], SpellDiffType.wrong));
+        // 拼錯：以替換處理，顯示輸入的錯字
+        result.add(SpellDiff(a[i - 1], SpellDiffType.wrong));
         i--;
         j--;
       } else if (j > 0 && (i == 0 || dp[i][j - 1] < dp[i - 1][j])) {
-        // 漏寫：答案有、輸入沒有
-        result.add(SpellDiff(b[j - 1], SpellDiffType.missing));
+        // 漏寫：答案有、輸入沒有，用佔位符表示，不洩漏答案字母
+        result.add(SpellDiff('＿', SpellDiffType.missing));
         j--;
       } else {
-        // 輸入多打的字元，答案中無對應，略過
+        // 輸入多打的字元，答案中無對應，標為錯字
+        result.add(SpellDiff(a[i - 1], SpellDiffType.wrong));
         i--;
       }
     }
