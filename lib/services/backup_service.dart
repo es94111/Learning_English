@@ -40,8 +40,8 @@ class BackupService {
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    if (result == null || result.files.isEmpty) return false;
-    final path = result.files.single.path;
+    if (result == null || result.isEmpty) return false;
+    final path = result.single.path;
     if (path == null) throw const FileSystemException('無法讀取所選檔案');
     final text = await File(path).readAsString();
     final decoded = jsonDecode(text);
