@@ -9,7 +9,7 @@ class AppDatabase {
   AppDatabase._();
 
   static final AppDatabase instance = AppDatabase._();
-  static const int schemaVersion = 5;
+  static const int schemaVersion = 6;
   Database? _database;
 
   Future<Database> get database async {
@@ -110,6 +110,15 @@ class AppDatabase {
             passed_ids TEXT NOT NULL DEFAULT '[]'
           )
         ''');
+        await db.execute('''
+          CREATE TABLE dialogue_progress(
+            lesson_id TEXT PRIMARY KEY,
+            current_turn INTEGER NOT NULL DEFAULT 0,
+            completed_turns INTEGER NOT NULL DEFAULT 0,
+            last_answer TEXT NOT NULL DEFAULT '',
+            updated_at TEXT
+          )
+        ''');
         await db.execute(
           'CREATE INDEX idx_review_due ON review_states(category, due_at)',
         );
@@ -176,6 +185,18 @@ class AppDatabase {
           await db.execute(
             'CREATE INDEX idx_review_due ON review_states(category, due_at)',
           );
+        }
+        if (oldVersion < 6) {
+          // v6: 新增情境式實戰對話的可續學進度，不與題庫的複習排程混用。
+          await db.execute('''
+            CREATE TABLE dialogue_progress(
+              lesson_id TEXT PRIMARY KEY,
+              current_turn INTEGER NOT NULL DEFAULT 0,
+              completed_turns INTEGER NOT NULL DEFAULT 0,
+              last_answer TEXT NOT NULL DEFAULT '',
+              updated_at TEXT
+            )
+          ''');
         }
       },
     );
@@ -245,6 +266,7 @@ class AppDatabase {
       'wordbook',
       'mistakes',
       'study_sessions',
+      'dialogue_progress',
     ];
     final data = <String, Object?>{
       'format': 'recallloop-backup',
@@ -272,7 +294,7 @@ class AppDatabase {
     // StudySession.fromMap 對缺欄容錯為 []，舊未完成 session 會被當作全未過關，
     // 但既存舊 session 多已完成，影響極小。
     final db = await database;
-    const tables = [
+    const requiredTables = [
       'app_settings',
       'learning_items',
       'review_states',
@@ -281,18 +303,27 @@ class AppDatabase {
       'mistakes',
       'study_sessions',
     ];
-    for (final table in tables) {
+    for (final table in requiredTables) {
       if (data[table] is! List) {
         throw FormatException('備份缺少資料表：$table');
       }
     }
     await db.transaction((txn) async {
-      for (final table in tables.reversed) {
+      for (final table in [...requiredTables, 'dialogue_progress'].reversed) {
         await txn.delete(table);
       }
-      for (final table in tables) {
+      for (final table in requiredTables) {
         for (final row in data[table]! as List) {
           await txn.insert(table, Map<String, Object?>.from(row as Map));
+        }
+      }
+      // 舊版備份沒有對話進度，視為尚未開始即可。
+      if (data['dialogue_progress'] is List) {
+        for (final row in data['dialogue_progress']! as List) {
+          await txn.insert(
+            'dialogue_progress',
+            Map<String, Object?>.from(row as Map),
+          );
         }
       }
     });
@@ -306,6 +337,7 @@ class AppDatabase {
       await txn.delete('wordbook');
       await txn.delete('mistakes');
       await txn.delete('study_sessions');
+      await txn.delete('dialogue_progress');
       await txn.delete('app_settings');
     });
     await saveSettings(const AppSettings());

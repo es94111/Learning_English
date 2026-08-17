@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/app_theme.dart';
+import '../data/dialogue_content.dart';
 import '../data/models.dart';
 import '../providers/app_providers.dart';
 import '../widgets/common_widgets.dart';
+import 'dialogue_screen.dart';
 import 'study_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -23,11 +25,25 @@ class HomeScreen extends ConsumerWidget {
     await ref.read(appControllerProvider.notifier).refresh();
   }
 
+  Future<void> _openDialogue(BuildContext context, WidgetRef ref) async {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const DialogueScreen()));
+    ref.invalidate(dialogueProgressProvider);
+    await ref.read(appControllerProvider.notifier).refresh();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(appControllerProvider);
     final home = state.home;
     final settings = state.settings;
+    final dialogueProgress = ref
+        .watch(dialogueProgressProvider)
+        .maybeWhen(
+          data: (value) => value,
+          orElse: () => DialogueProgress(lessonId: primaryDialogueLesson.id),
+        );
     final now = DateTime.now();
     const weekdayNames = ['一', '二', '三', '四', '五', '六', '日'];
 
@@ -117,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(height: 28),
                   const SectionHeader(
                     title: '練習模式',
-                    subtitle: '單字、文法、聽力各自累積進度',
+                    subtitle: '單字、文法、聽力與情境對話各自累積進度',
                   ),
                   const SizedBox(height: 12),
                   for (final category in PracticeCategory.values) ...[
@@ -130,6 +146,11 @@ class HomeScreen extends ConsumerWidget {
                     if (category != PracticeCategory.values.last)
                       const SizedBox(height: 10),
                   ],
+                  const SizedBox(height: 10),
+                  _DialogueCard(
+                    progress: dialogueProgress,
+                    onTap: () => _openDialogue(context, ref),
+                  ),
                   const SizedBox(height: 28),
                   const SectionHeader(
                     title: '學習概況',
@@ -504,8 +525,9 @@ class _CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final total = progress.dueCount + progress.newCount;
-    final dueRatio = total == 0 ? 0.0 : progress.dueCount / total;
+    final reviewCount = progress.dueCount + progress.retryCount;
+    final total = reviewCount + progress.newCount;
+    final dueRatio = total == 0 ? 0.0 : reviewCount / total;
     return Card(
       color: AppTheme.surface,
       child: InkWell(
@@ -573,15 +595,24 @@ class _CategoryCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    progress.dueCount > 0
-                        ? '${progress.dueCount} 題待複習'
-                        : '目前沒有到期題',
+                    reviewCount > 0 ? '$reviewCount 題待複習' : '目前沒有到期題',
                     style: TextStyle(
                       color: accent,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
+                  if (progress.retryCount > 0) ...[
+                    const SizedBox(width: 7),
+                    Text(
+                      '${progress.retryCount} 題待加強',
+                      style: const TextStyle(
+                        color: AppTheme.coral,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                   const SizedBox(width: 10),
                   Text(
                     '${progress.newCount} 個新內容',
@@ -590,6 +621,123 @@ class _CategoryCard extends StatelessWidget {
                   const Spacer(),
                   Text(
                     isActive ? '繼續' : '開始',
+                    style: const TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DialogueCard extends StatelessWidget {
+  const _DialogueCard({required this.progress, required this.onTap});
+
+  final DialogueProgress progress;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final lesson = primaryDialogueLesson;
+    final total = lesson.turns.length;
+    final completed = progress.completedTurns.clamp(0, total).toInt();
+    final ratio = total == 0 ? 0.0 : (completed / total).toDouble();
+    final isComplete = completed >= total;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      color: const Color(0xFF19231F),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 14, 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: AppTheme.cyan.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.forum_rounded,
+                      color: AppTheme.cyan,
+                      size: 23,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '實戰對話',
+                          style: TextStyle(
+                            color: AppTheme.ink,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        SizedBox(height: 3),
+                        Text(
+                          '在真實情境中練習說出完整英文',
+                          style: TextStyle(color: AppTheme.muted, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Chip(label: Text('A2')),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.chevron_right_rounded, color: AppTheme.cyan),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(
+                lesson.title,
+                style: const TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                lesson.subtitle,
+                style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+              ),
+              const SizedBox(height: 13),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: ratio,
+                  minHeight: 5,
+                  backgroundColor: AppTheme.surfaceSoft,
+                  color: AppTheme.cyan,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Text(
+                    isComplete ? '已完成情境課程' : '$completed / $total 回合',
+                    style: const TextStyle(
+                      color: AppTheme.cyan,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    isComplete ? '重新練習' : (completed == 0 ? '開始' : '繼續'),
                     style: const TextStyle(
                       color: AppTheme.ink,
                       fontSize: 12,

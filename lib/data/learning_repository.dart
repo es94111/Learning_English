@@ -24,6 +24,30 @@ class LearningRepository {
   Future<void> saveSettings(AppSettings settings) =>
       _appDatabase.saveSettings(settings);
 
+  Future<DialogueProgress> loadDialogueProgress(String lessonId) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      'dialogue_progress',
+      where: 'lesson_id = ?',
+      whereArgs: [lessonId],
+      limit: 1,
+    );
+    return rows.isEmpty
+        ? DialogueProgress(lessonId: lessonId)
+        : DialogueProgress.fromMap(rows.first);
+  }
+
+  Future<void> saveDialogueProgress(DialogueProgress progress) async {
+    final db = await _appDatabase.database;
+    await db.insert(
+      'dialogue_progress',
+      progress
+          .copyWith(updatedAt: progress.updatedAt ?? DateTime.now())
+          .toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
   Future<List<LearningItem>> getAllItems({String query = ''}) async {
     final db = await _appDatabase.database;
     final normalized = query.trim();
@@ -493,14 +517,29 @@ class LearningRepository {
             ),
           ) ??
           0;
+      final retryPlaceholders = List.filled(
+        category.mistakeErrorTypes.length,
+        '?',
+      ).join(',');
+      final retryCount =
+          Sqflite.firstIntValue(
+            await db.rawQuery(
+              'SELECT COUNT(*) FROM mistakes WHERE is_active = 1 AND error_type IN ($retryPlaceholders)',
+              category.mistakeErrorTypes,
+            ),
+          ) ??
+          0;
       categoryProgress[category.value] = CategoryProgress(
         dueCount: dueCount,
         newCount: newCount,
+        retryCount: retryCount,
       );
     }
     final totalLearned =
         Sqflite.firstIntValue(
-          await db.rawQuery('SELECT COUNT(DISTINCT item_id) FROM review_states'),
+          await db.rawQuery(
+            'SELECT COUNT(DISTINCT item_id) FROM review_states',
+          ),
         ) ??
         0;
     final favorites =
@@ -610,12 +649,20 @@ class LearningRepository {
         : ExerciseTypeX.fromValue(
             weakRows.first['exercise_type']! as String,
           ).label;
+    final dialogueTurnsCompleted =
+        Sqflite.firstIntValue(
+          await db.rawQuery(
+            'SELECT COALESCE(SUM(completed_turns), 0) FROM dialogue_progress',
+          ),
+        ) ??
+        0;
     return StatsSnapshot(
       weeklyCounts: await _weeklyCounts(db, now),
       totalAnswers: total,
       accuracy: total == 0 ? 0 : correct / total,
       retention: learned == 0 ? 0 : reviewed / learned,
       weakestType: weakest,
+      dialogueTurnsCompleted: dialogueTurnsCompleted,
     );
   }
 

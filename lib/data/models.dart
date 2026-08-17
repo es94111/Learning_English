@@ -292,8 +292,9 @@ class LearningItem {
       contentVersion: map['content_version']! as int,
       examples: decoded
           .map(
-            (entry) =>
-                ExampleSentence.fromJson(Map<String, Object?>.from(entry as Map)),
+            (entry) => ExampleSentence.fromJson(
+              Map<String, Object?>.from(entry as Map),
+            ),
           )
           .toList(),
     );
@@ -474,8 +475,7 @@ class ReviewState {
 
   factory ReviewState.fromMap(Map<String, Object?> map) => ReviewState(
     itemId: map['item_id']! as String,
-    category:
-        (map['category'] as String?) ?? PracticeCategory.vocabulary.value,
+    category: (map['category'] as String?) ?? PracticeCategory.vocabulary.value,
     status: map['status']! as String,
     difficulty: (map['difficulty']! as num).toDouble(),
     stability: (map['stability']! as num).toDouble(),
@@ -548,20 +548,73 @@ class StudySession {
     startedAt: DateTime.parse(map['started_at']! as String),
     draft: map['draft']! as String,
     isCompleted: (map['is_completed']! as int) == 1,
-    category:
-        (map['category'] as String?) ?? PracticeCategory.vocabulary.value,
+    category: (map['category'] as String?) ?? PracticeCategory.vocabulary.value,
     passedIds: map['passed_ids'] == null
         ? const []
         : List<String>.from(jsonDecode(map['passed_ids']! as String)),
   );
 }
 
+/// 情境式實戰對話的本機進度；與單字／文法／聽力的題目排程分開保存。
+class DialogueProgress {
+  const DialogueProgress({
+    required this.lessonId,
+    this.currentTurn = 0,
+    this.completedTurns = 0,
+    this.lastAnswer = '',
+    this.updatedAt,
+  });
+
+  final String lessonId;
+  final int currentTurn;
+  final int completedTurns;
+  final String lastAnswer;
+  final DateTime? updatedAt;
+
+  DialogueProgress copyWith({
+    int? currentTurn,
+    int? completedTurns,
+    String? lastAnswer,
+    DateTime? updatedAt,
+  }) => DialogueProgress(
+    lessonId: lessonId,
+    currentTurn: currentTurn ?? this.currentTurn,
+    completedTurns: completedTurns ?? this.completedTurns,
+    lastAnswer: lastAnswer ?? this.lastAnswer,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+
+  Map<String, Object?> toMap() => {
+    'lesson_id': lessonId,
+    'current_turn': currentTurn,
+    'completed_turns': completedTurns,
+    'last_answer': lastAnswer,
+    'updated_at': updatedAt?.toIso8601String(),
+  };
+
+  factory DialogueProgress.fromMap(Map<String, Object?> map) =>
+      DialogueProgress(
+        lessonId: map['lesson_id']! as String,
+        currentTurn: (map['current_turn'] as int?) ?? 0,
+        completedTurns: (map['completed_turns'] as int?) ?? 0,
+        lastAnswer: (map['last_answer'] as String?) ?? '',
+        updatedAt: map['updated_at'] == null
+            ? null
+            : DateTime.tryParse(map['updated_at']! as String),
+      );
+}
+
 /// 單一練習模式（單字／文法／聽力）各自的到期複習／可學新詞數量。
 class CategoryProgress {
-  const CategoryProgress({this.dueCount = 0, this.newCount = 0});
+  const CategoryProgress({
+    this.dueCount = 0,
+    this.newCount = 0,
+    this.retryCount = 0,
+  });
 
   final int dueCount;
   final int newCount;
+  final int retryCount;
 }
 
 class HomeSnapshot {
@@ -610,6 +663,7 @@ class StatsSnapshot {
     required this.accuracy,
     required this.retention,
     required this.weakestType,
+    this.dialogueTurnsCompleted = 0,
   });
 
   final List<int> weeklyCounts;
@@ -617,6 +671,7 @@ class StatsSnapshot {
   final double accuracy;
   final double retention;
   final String weakestType;
+  final int dialogueTurnsCompleted;
 }
 
 class MistakeEntry {
