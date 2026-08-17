@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.1](https://github.com/es94111/Learning_English/compare/learning-english-v0.43.0...learning-english-v0.43.1) (2026-08-17)
+
+
+### Bug Fixes
+
+* 修正拼字提示洩漏答案與重試答錯計分，並更新版號至 0.43.1 ([#142](https://github.com/es94111/Learning_English/issues/142)) ([082dde4](https://github.com/es94111/Learning_English/commit/082dde4fa865cbaf663b48be664f6cb529e7f944))
+
 ## [0.43.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.42.0...learning-english-v0.43.0) (2026-08-06)
 
 
