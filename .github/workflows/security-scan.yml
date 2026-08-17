@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  security-events: write
 
 jobs:
   trivy-fs:
@@ -46,28 +48,32 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dockerfile:
+        image:
           - name: server
             file: ./server/Dockerfile
+            context: .
           - name: importer
             file: ./server/importer/Dockerfile
+            context: ./server/importer
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Run Trivy on Dockerfile
+      - name: Build container image
+        run: docker build --file "${{ matrix.image.file }}" --tag "learning-english-${{ matrix.image.name }}:ci" "${{ matrix.image.context }}"
+
+      - name: Run Trivy image scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          scan-type: fs
-          scan-ref: .
+          scan-type: image
+          image-ref: learning-english-${{ matrix.image.name }}:ci
           scanners: vuln
-          dockerfile: ${{ matrix.dockerfile.file }}
           severity: HIGH,CRITICAL
           exit-code: 1
           format: sarif
-          output: trivy-image-${{ matrix.dockerfile.name }}.sarif
+          output: trivy-image-${{ matrix.image.name }}.sarif
 
       - name: Upload Trivy results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: trivy-image-${{ matrix.dockerfile.name }}.sarif
+          sarif_file: trivy-image-${{ matrix.image.name }}.sarif
