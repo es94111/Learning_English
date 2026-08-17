@@ -36,12 +36,12 @@ class BackupService {
   }
 
   Future<bool> pickAndImport() async {
-    final result = await FilePicker.pickFiles(
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    if (result == null || result.files.isEmpty) return false;
-    final path = result.files.single.path;
+    if (files.isEmpty) return false;
+    final path = files.single.path;
     if (path == null) throw const FileSystemException('無法讀取所選檔案');
     final text = await File(path).readAsString();
     final decoded = jsonDecode(text);

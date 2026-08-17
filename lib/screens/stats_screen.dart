@@ -82,6 +82,30 @@ class StatsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 14),
+              Card(
+                child: ListTile(
+                  contentPadding: const EdgeInsets.fromLTRB(17, 8, 17, 8),
+                  leading: const CircleAvatar(
+                    backgroundColor: AppTheme.purpleDeep,
+                    foregroundColor: AppTheme.cyan,
+                    child: Icon(Icons.forum_rounded),
+                  ),
+                  title: const Text(
+                    '實戰對話',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  subtitle: const Text('已完成的情境對話回合'),
+                  trailing: Text(
+                    '${data.dialogueTurnsCompleted}',
+                    style: const TextStyle(
+                      color: AppTheme.cyan,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 26),
               const SectionHeader(title: '近 7 日完成量', subtitle: '每一次作答都會立即記錄'),
               const SizedBox(height: 12),

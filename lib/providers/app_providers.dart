@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/app_database.dart';
 import '../data/content_sync_mapper.dart';
+import '../data/dialogue_content.dart';
 import '../data/learning_repository.dart';
 import '../data/models.dart';
 import '../services/ai_assistant_service.dart';
 import '../services/account_service.dart';
 import '../services/backup_service.dart';
 import '../services/content_sync_service.dart';
+import '../services/speech_service.dart';
 import '../services/tts_service.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) => AppDatabase.instance);
@@ -45,6 +47,20 @@ final ttsServiceProvider = Provider<TtsService>((ref) {
     service.dispose();
   });
   return service;
+});
+
+final speechServiceProvider = Provider<SpeechService>((ref) {
+  final service = SpeechService();
+  ref.onDispose(service.dispose);
+  return service;
+});
+
+final dialogueProgressProvider = FutureProvider.autoDispose<DialogueProgress>((
+  ref,
+) {
+  return ref
+      .watch(repositoryProvider)
+      .loadDialogueProgress(primaryDialogueLesson.id);
 });
 
 final contentSyncServiceProvider = Provider<ContentSyncService>((ref) {
