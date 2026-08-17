@@ -22,25 +22,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Run Trivy filesystem scan
+      - name: Generate Trivy filesystem SARIF
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
-          scanners: vuln,config
-          # 依賴掃描涵蓋 server/package-lock.json、server/importer/requirements.txt、pubspec.lock；
-          # config 掃描檢查 server/ 與 server/importer/ 的 Dockerfile。
-          # 排除產物目錄與測試，避免噪音與誤報。
+          scanners: vuln,misconfig
           skip-dirs: server/node_modules,server/coverage,build,.dart_tool,.git,analysis_audio,analysis_frames,analysis_transcripts,analysis_python,video,word,test,.claude
           severity: HIGH,CRITICAL
-          exit-code: 1
+          exit-code: 0
           format: sarif
           output: trivy-fs-results.sarif
 
       - name: Upload Trivy results to GitHub Security tab
+        continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: trivy-fs-results.sarif
+
+      - name: Gate on HIGH/CRITICAL filesystem findings
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          skip-dirs: server/node_modules,server/coverage,build,.dart_tool,.git,analysis_audio,analysis_frames,analysis_transcripts,analysis_python,video,word,test,.claude
+          severity: HIGH,CRITICAL
+          exit-code: 1
+          format: table
 
   trivy-image:
     name: Trivy — container image scan
@@ -62,7 +71,24 @@ jobs:
       - name: Build container image
         run: docker build --file "${{ matrix.image.file }}" --tag "learning-english-${{ matrix.image.name }}:ci" "${{ matrix.image.context }}"
 
-      - name: Run Trivy image scan
+      - name: Generate Trivy image SARIF
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: learning-english-${{ matrix.image.name }}:ci
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: 0
+          format: sarif
+          output: trivy-image-${{ matrix.image.name }}.sarif
+
+      - name: Upload Trivy results to GitHub Security tab
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-image-${{ matrix.image.name }}.sarif
+
+      - name: Gate on HIGH/CRITICAL image findings
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -70,10 +96,4 @@ jobs:
           scanners: vuln
           severity: HIGH,CRITICAL
           exit-code: 1
-          format: sarif
-          output: trivy-image-${{ matrix.image.name }}.sarif
-
-      - name: Upload Trivy results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: trivy-image-${{ matrix.image.name }}.sarif
+          format: table
