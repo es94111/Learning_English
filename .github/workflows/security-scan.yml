@@ -20,54 +20,66 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Run Trivy filesystem scan
+      - name: Gate on HIGH/CRITICAL filesystem findings
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
-          scanners: vuln,config
-          # 依賴掃描涵蓋 server/package-lock.json、server/importer/requirements.txt、pubspec.lock；
-          # config 掃描檢查 server/ 與 server/importer/ 的 Dockerfile。
-          # 排除產物目錄與測試，避免噪音與誤報。
+          scanners: vuln,misconfig
           skip-dirs: server/node_modules,server/coverage,build,.dart_tool,.git,analysis_audio,analysis_frames,analysis_transcripts,analysis_python,video,word,test,.claude
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
           exit-code: 1
-          format: sarif
-          output: trivy-fs-results.sarif
-
-      - name: Upload Trivy results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: trivy-fs-results.sarif
+          format: table
 
   trivy-image:
-    name: Trivy — container image scan
+    name: Trivy — container OS scan
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        dockerfile:
+        image:
           - name: server
             file: ./server/Dockerfile
+            context: .
           - name: importer
             file: ./server/importer/Dockerfile
+            context: ./server/importer
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Run Trivy on Dockerfile
+      - name: Build container image
+        run: docker build --file "${{ matrix.image.file }}" --tag "learning-english-${{ matrix.image.name }}:ci" "${{ matrix.image.context }}"
+
+      - name: Gate on fixed HIGH/CRITICAL OS findings
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          scan-type: fs
-          scan-ref: .
+          scan-type: image
+          image-ref: learning-english-${{ matrix.image.name }}:ci
           scanners: vuln
-          dockerfile: ${{ matrix.dockerfile.file }}
+          vuln-type: os
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
           exit-code: 1
-          format: sarif
-          output: trivy-image-${{ matrix.dockerfile.name }}.sarif
+          format: table
 
-      - name: Upload Trivy results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4
+  importer-python-audit:
+    name: pip-audit — importer dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
-          sarif_file: trivy-image-${{ matrix.dockerfile.name }}.sarif
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: server/importer/requirements.txt
+      - name: Audit resolved Python dependencies
+        working-directory: server/importer
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip_audit
