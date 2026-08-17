@@ -33,7 +33,7 @@ jobs:
           format: table
 
   trivy-image:
-    name: Trivy — container image scan
+    name: Trivy — container OS scan
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -52,13 +52,34 @@ jobs:
       - name: Build container image
         run: docker build --file "${{ matrix.image.file }}" --tag "learning-english-${{ matrix.image.name }}:ci" "${{ matrix.image.context }}"
 
-      - name: Gate on fixed HIGH/CRITICAL image findings
+      - name: Gate on fixed HIGH/CRITICAL OS findings
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: learning-english-${{ matrix.image.name }}:ci
           scanners: vuln
+          vuln-type: os
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: 1
           format: table
+
+  importer-python-audit:
+    name: pip-audit — importer dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: server/importer/requirements.txt
+      - name: Audit resolved Python dependencies
+        working-directory: server/importer
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip_audit
