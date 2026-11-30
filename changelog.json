@@ -1,6 +1,22 @@
 {
-  "currentVersion": "0.43.1",
+  "currentVersion": "0.43.3",
   "releases": [
+    {
+      "version": "0.43.3",
+      "date": "2026-11-30",
+      "title": "修補學習應用和內容服務依賴的安全問題",
+      "type": "fixed",
+      "changes": [
+        {
+          "tag": "fixed",
+          "text": "更新學習應用及內容服務所使用的套件，修補已知的安全漏洞，並維持登入、複習和學習進度同步流程。"
+        },
+        {
+          "tag": "fixed",
+          "text": "調整 Android 版本的建置設定，讓新版 Android SDK 可以產生學習應用的安裝檔。"
+        }
+      ]
+    },
     {
       "version": "0.43.1",
       "date": "2026-08-07",

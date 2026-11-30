@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart' show compute, debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart'
+    show StateNotifier, StateNotifierProvider;
 
 import '../data/app_database.dart';
 import '../data/content_sync_mapper.dart';

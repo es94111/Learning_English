@@ -173,8 +173,8 @@ class LearningItem {
     required this.license,
     required this.chunks,
     this.contentVersion = 1,
-    List<ExampleSentence> examples = const [],
-  }) : _examples = examples;
+    this._examples = const [],
+  });
 
   final String id;
   final String term;
