@@ -1,6 +1,5 @@
 import {
   createHash,
-  createHmac,
   randomBytes,
   randomUUID,
   scrypt as scryptCallback,
@@ -55,10 +54,14 @@ export async function verifyPassword(password, encoded) {
 }
 
 export function secureEqual(actual, expected) {
-  const secret = 'recallloop-constant-time-comparison-v1';
-  const left = createHmac('sha256', secret).update(String(actual)).digest();
-  const right = createHmac('sha256', secret).update(String(expected)).digest();
-  return timingSafeEqual(left, right);
+  const actualBytes = Buffer.from(String(actual));
+  const expectedBytes = Buffer.from(String(expected));
+  const length = Math.max(actualBytes.length, expectedBytes.length);
+  const left = Buffer.alloc(length);
+  const right = Buffer.alloc(length);
+  actualBytes.copy(left);
+  expectedBytes.copy(right);
+  return timingSafeEqual(left, right) && actualBytes.length === expectedBytes.length;
 }
 
 export function createOpaqueToken() {
@@ -94,7 +97,7 @@ export function parseCookies(cookieHeader) {
 export function bearerToken(request) {
   const authorization = request.headers.authorization;
   if (typeof authorization !== 'string') return null;
-  const match = /^Bearer\s+(.+)$/i.exec(authorization);
+  const match = /^Bearer\s+(\S+)$/i.exec(authorization);
   return match?.[1] || null;
 }
 
