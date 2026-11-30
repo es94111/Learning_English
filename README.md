@@ -31,15 +31,15 @@ Open English WordNet 查詢，以及保存於 S3 相容空間的 AI 合成音訊
 
 ## 開發環境
 
-- Flutter 3.44.1 / Dart 3.12.1
-- Riverpod 2
+- Flutter 3.47.2 / Dart 3.13.2
+- Riverpod 3
 - SQLite (`sqflite`)
 - Content Server：Node.js 24 / Fastify / PostgreSQL 17
 - Object Storage：任意 S3 相容服務；Docker Compose 內建 MinIO
 - 開源字典：Open English WordNet 2025（CC BY 4.0）
-- Android Gradle Plugin 8.11.1
-- Gradle 8.14
-- Kotlin 2.2.21 / Java 17
+- Android Gradle Plugin 9.1.1
+- Gradle 9.3.1
+- Kotlin 2.4.0 / Java 17
 
 ## 執行
 

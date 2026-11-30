@@ -24,7 +24,7 @@ Map<String, dynamic> _content({
   'definition': definition,
   'exampleSentence': exampleSentence,
   'exampleTranslation': exampleTranslation,
-  if (additionalExamples != null) 'additionalExamples': additionalExamples,
+  'additionalExamples': ?additionalExamples,
   'difficulty': difficulty,
   'tags': tags,
   'sourceName': sourceName,
