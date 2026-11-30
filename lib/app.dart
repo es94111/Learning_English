@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
 import 'providers/app_providers.dart';
@@ -18,6 +18,11 @@ class RecallLoopApp extends ConsumerWidget {
       title: 'RecallLoop 英語練習',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
+      builder: (context, child) {
+        // flutter_markdown_plus still reads the in-framework Material theme.
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(child: child!);
+      },
       home: appState.isLoading || accountState.isLoading
           ? const _AppSplash()
           : appState.error != null
