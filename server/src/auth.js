@@ -54,14 +54,10 @@ export async function verifyPassword(password, encoded) {
 }
 
 export function secureEqual(actual, expected) {
-  const actualBytes = Buffer.from(String(actual));
-  const expectedBytes = Buffer.from(String(expected));
-  const length = Math.max(actualBytes.length, expectedBytes.length);
-  const left = Buffer.alloc(length);
-  const right = Buffer.alloc(length);
-  actualBytes.copy(left);
-  expectedBytes.copy(right);
-  return timingSafeEqual(left, right) && actualBytes.length === expectedBytes.length;
+  // These request-local digests make both inputs the same size. Stored passwords use scrypt.
+  const left = createHash('sha256').update(String(actual)).digest();
+  const right = createHash('sha256').update(String(expected)).digest();
+  return timingSafeEqual(left, right);
 }
 
 export function createOpaqueToken() {

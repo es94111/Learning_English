@@ -23,6 +23,8 @@ test('bearer authentication accepts one nonempty token', () => {
   assert.equal(read('bEaReR  token_123'), 'token_123');
   assert.equal(read('Bearer '), null);
   assert.equal(read('Bearer token extra'), null);
+  assert.equal(read('Bearer token_123 '), null);
+  assert.equal(read('Bearer token_123\n'), null);
   assert.equal(read(undefined), null);
 });
 
