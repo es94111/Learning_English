@@ -83,3 +83,6 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip check
           python -m pip_audit
+      - name: Smoke-test importer startup
+        working-directory: server/importer
+        run: python import_oewn.py --help
