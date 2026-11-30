@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.44.0](https://github.com/es94111/Learning_English/compare/learning-english-v0.43.2...learning-english-v0.44.0) (2026-11-30)
+
+
+### Features
+
+* add learning-focused scenario dialogue practice ([b1b2fd5](https://github.com/es94111/Learning_English/commit/b1b2fd5056257de7ac1abb173b714e9a8c41c2a2))
+* add scenario dialogue learning ([2545627](https://github.com/es94111/Learning_English/commit/2545627cbf707a2335136091b65380ce60674ec3))
+
+
+### Bug Fixes
+
+* 修補內容服務與手機應用的安全依賴 ([#147](https://github.com/es94111/Learning_English/issues/147)) ([b9f02cb](https://github.com/es94111/Learning_English/commit/b9f02cb9431edb21736dec01b3af51c2e452ae3d))
+* 完成安全掃描修復並升級 Flutter 與 Android 工具鏈 ([#150](https://github.com/es94111/Learning_English/issues/150)) ([b096c10](https://github.com/es94111/Learning_English/commit/b096c101848a5aedbd800ef85901e2b81417e7ea))
+
 ## [0.43.2](https://github.com/es94111/Learning_English/compare/learning-english-v0.43.1...learning-english-v0.43.2) (2026-08-17)
 
 
