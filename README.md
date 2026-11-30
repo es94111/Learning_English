@@ -39,7 +39,7 @@ Open English WordNet 查詢，以及保存於 S3 相容空間的 AI 合成音訊
 - 開源字典：Open English WordNet 2025（CC BY 4.0）
 - Android Gradle Plugin 9.5.3
 - Gradle 9.9.3
-- Kotlin 2.4.0 / Java 17
+- Kotlin 2.4.21 / Java 17
 
 ## 執行
 
