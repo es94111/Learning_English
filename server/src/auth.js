@@ -1,6 +1,5 @@
 import {
   createHash,
-  createHmac,
   randomBytes,
   randomUUID,
   scrypt as scryptCallback,
@@ -55,9 +54,9 @@ export async function verifyPassword(password, encoded) {
 }
 
 export function secureEqual(actual, expected) {
-  const secret = 'recallloop-constant-time-comparison-v1';
-  const left = createHmac('sha256', secret).update(String(actual)).digest();
-  const right = createHmac('sha256', secret).update(String(expected)).digest();
+  // These request-local digests make both inputs the same size. Stored passwords use scrypt.
+  const left = createHash('sha256').update(String(actual)).digest();
+  const right = createHash('sha256').update(String(expected)).digest();
   return timingSafeEqual(left, right);
 }
 
@@ -94,7 +93,7 @@ export function parseCookies(cookieHeader) {
 export function bearerToken(request) {
   const authorization = request.headers.authorization;
   if (typeof authorization !== 'string') return null;
-  const match = /^Bearer\s+(.+)$/i.exec(authorization);
+  const match = /^Bearer\s+(\S+)$/i.exec(authorization);
   return match?.[1] || null;
 }
 

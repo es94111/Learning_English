@@ -1,15 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 
+import { bearerToken } from '../auth.js';
 import { verifyAccessToken } from './store.js';
 import { registerAdminTools, registerProgressTools, registerReadTools } from './tools.js';
-
-function bearerToken(request) {
-  const header = request.headers.authorization;
-  if (typeof header !== 'string') return null;
-  const match = /^Bearer\s+(.+)$/i.exec(header);
-  return match?.[1] || null;
-}
 
 function sendUnauthorized(reply, config) {
   const resourceMetadataUrl = `${config.publicBaseUrl}/.well-known/oauth-protected-resource`;

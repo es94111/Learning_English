@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_theme.dart';
 import '../data/models.dart';
@@ -240,9 +240,7 @@ class _AiAssistantSheetState extends ConsumerState<AiAssistantSheet> {
                             SelectionArea(
                               child: MarkdownBody(
                                 data: _answer!,
-                                styleSheet: MarkdownStyleSheet.fromTheme(
-                                  Theme.of(context),
-                                ).copyWith(
+                                styleSheet: MarkdownStyleSheet(
                                   p: Theme.of(context).textTheme.bodyLarge,
                                   code: Theme.of(context).textTheme.bodyMedium
                                       ?.copyWith(
