@@ -13,7 +13,7 @@
     "check": "node --check src/index.js && node --check src/app.js && node --check src/admin-routes.js && node --check src/account-routes.js && node --check src/turnstile.js && node --check src/dictionary-queries.js && node --check src/tts-settings.js && node --check src/mcp/cimd.js && node --check src/mcp/store.js && node --check src/mcp/oauth-routes.js && node --check src/mcp/routes.js && node --check src/mcp/tools.js && node --check public/admin.js && node scripts/validate-admin.mjs"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1181.0",
+    "@aws-sdk/client-s3": "^3.1185.0",
     "@aws-sdk/s3-request-presigner": "^3.1181.0",
     "@fastify/cors": "^11.4.3",
     "@fastify/formbody": "^9.0.2",
